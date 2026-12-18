@@ -1,0 +1,70 @@
+# Testhaus „Haus“: Einfamilienhaus, 2 Etagen, gemischte Gerätenamen (Raum im Namen, ohne Raum, Technik-Namen).
+# Alle Werte sind erfunden. Gleiche Namen in mehreren Räumen sind Absicht (z. B. „Deckenlicht“).
+name: Haus
+areas: [Wohnzimmer, Küche, Esszimmer, Flur, Bad, Schlafzimmer, Kinderzimmer, Büro, Garage, Garten, Keller]
+entities:
+  # Wohnzimmer
+  - {id: light.wohnzimmer_decke, name: Deckenlicht, g: n, area: Wohnzimmer, state: off}
+  - {id: light.stehlampe, name: Stehlampe, g: f, area: Wohnzimmer, state: on, brightness: 60, color: true}
+  - {id: light.hue_play_bar, name: Hue Play Bar, g: f, area: Wohnzimmer, state: off, color: true}
+  - {id: switch.wohnzimmer_lichterkette, name: Lichterkette, g: f, area: Wohnzimmer, state: off}
+  - {id: cover.wohnzimmer_rollladen, name: Rollladen Wohnzimmer, g: m, area: Wohnzimmer, position: 100, device_class: shutter}
+  - {id: climate.wohnzimmer_heizung, name: Heizung Wohnzimmer, g: f, area: Wohnzimmer, temperature: 21, current_temperature: 20.5}
+  - {id: media_player.wohnzimmer_tv, name: Fernseher, g: m, area: Wohnzimmer, state: off, device_class: tv}
+  - {id: media_player.sonos_wohnzimmer, name: Sonos Wohnzimmer, g: m, area: Wohnzimmer, state: paused, volume: 30, device_class: speaker}
+  - {id: sensor.wohnzimmer_temperatur, name: Temperatur Wohnzimmer, g: f, area: Wohnzimmer, state: "20.5", device_class: temperature, unit: "°C"}
+  - {id: sensor.wohnzimmer_luftfeuchte, name: Luftfeuchtigkeit Wohnzimmer, g: f, area: Wohnzimmer, state: "48", device_class: humidity, unit: "%"}
+  - {id: binary_sensor.wohnzimmer_fenster, name: Fenster Wohnzimmer, g: n, area: Wohnzimmer, state: off, device_class: window}
+  - {id: scene.filmabend, name: Filmabend, g: m, area: Wohnzimmer}
+  # Küche
+  - {id: light.kueche_decke, name: Deckenlicht, g: n, area: Küche, state: on, brightness: 100}
+  - {id: light.kueche_arbeitsplatte, name: Arbeitsplatte, g: f, area: Küche, state: off}
+  - {id: switch.kaffeemaschine, name: Kaffeemaschine, g: f, area: Küche, state: off, device_class: outlet}
+  - {id: switch.shelly_plug_s_kueche, name: Shelly Plus Plug S Küche, g: m, area: Küche, state: on, device_class: outlet}
+  - {id: cover.kueche_jalousie, name: Jalousie Küche, g: f, area: Küche, position: 100, device_class: blind}
+  - {id: sensor.kueche_temperatur, name: Temperatur Küche, g: f, area: Küche, state: "22.1", device_class: temperature, unit: "°C"}
+  - {id: binary_sensor.kuehlschrank_tuer, name: Kühlschranktür, g: f, area: Küche, state: off, device_class: door}
+  # Esszimmer
+  - {id: light.esstisch, name: Esstischlampe, g: f, area: Esszimmer, state: off, brightness: 80}
+  - {id: cover.esszimmer_rollladen, name: Rollladen Esszimmer, g: m, area: Esszimmer, position: 100, device_class: shutter}
+  # Flur
+  - {id: light.flur, name: Flurlicht, g: n, area: Flur, state: off, dimmable: false}
+  - {id: lock.haustuer, name: Haustür, g: f, area: Flur, state: locked}
+  - {id: binary_sensor.flur_bewegung, name: Bewegungsmelder Flur, g: m, area: Flur, state: off, device_class: motion}
+  # Bad
+  - {id: light.bad_spiegel, name: Spiegelschrank, g: m, area: Bad, state: off}
+  - {id: light.bad_decke, name: Deckenlicht, g: n, area: Bad, state: off}
+  - {id: fan.bad_luefter, name: Lüfter Bad, g: m, area: Bad, state: off}
+  - {id: climate.bad_heizung, name: Heizung Bad, g: f, area: Bad, temperature: 22, current_temperature: 21.0}
+  - {id: sensor.bad_luftfeuchte, name: Luftfeuchtigkeit Bad, g: f, area: Bad, state: "67", device_class: humidity, unit: "%"}
+  # Schlafzimmer
+  - {id: light.schlafzimmer_decke, name: Deckenlicht, g: n, area: Schlafzimmer, state: off}
+  - {id: light.nachttisch_links, name: Nachttischlampe links, g: f, area: Schlafzimmer, state: off, color: true}
+  - {id: light.nachttisch_rechts, name: Nachttischlampe rechts, g: f, area: Schlafzimmer, state: off, color: true}
+  - {id: cover.schlafzimmer_rollladen, name: Rollladen Schlafzimmer, g: m, area: Schlafzimmer, position: 0, device_class: shutter}
+  - {id: climate.schlafzimmer_heizung, name: Heizung Schlafzimmer, g: f, area: Schlafzimmer, temperature: 18, current_temperature: 18.5}
+  - {id: binary_sensor.schlafzimmer_fenster, name: Fenster Schlafzimmer, g: n, area: Schlafzimmer, state: on, device_class: window}
+  # Kinderzimmer
+  - {id: light.kinderzimmer, name: Kinderzimmerlicht, g: n, area: Kinderzimmer, state: off, color: true}
+  - {id: switch.nachtlicht, name: Nachtlicht, g: n, area: Kinderzimmer, state: off}
+  - {id: climate.kinderzimmer_heizung, name: Heizung Kinderzimmer, g: f, area: Kinderzimmer, temperature: 20, current_temperature: 19.5}
+  # Büro
+  - {id: light.buero_decke, name: Bürolicht, g: n, area: Büro, state: on, brightness: 100}
+  - {id: light.schreibtischlampe, name: Schreibtischlampe, g: f, area: Büro, state: off}
+  - {id: switch.drucker, name: Drucker, g: m, area: Büro, state: off, device_class: outlet}
+  - {id: switch.shelly_1pm_buero, name: Shelly 1PM Büro, g: m, area: Büro, state: off}
+  - {id: sensor.buero_temperatur, name: Temperatur Büro, g: f, area: Büro, state: "21.3", device_class: temperature, unit: "°C"}
+  # Garage
+  - {id: cover.garagentor, name: Garagentor, g: n, area: Garage, position: 0, device_class: garage}
+  - {id: light.garage, name: Garagenlicht, g: n, area: Garage, state: off, dimmable: false}
+  - {id: switch.wallbox, name: Wallbox, g: f, area: Garage, state: off}
+  # Garten
+  - {id: light.terrasse, name: Terrassenlicht, g: n, area: Garten, state: off}
+  - {id: switch.gartenpumpe, name: Gartenpumpe, g: f, area: Garten, state: off}
+  - {id: cover.markise, name: Markise, g: f, area: Garten, position: 0, device_class: awning}
+  - {id: sensor.aussentemperatur, name: Außentemperatur, g: f, area: Garten, state: "4.2", device_class: temperature, unit: "°C"}
+  # Keller / Technik
+  - {id: switch.waschmaschine, name: Waschmaschine, g: f, area: Keller, state: on, device_class: outlet}
+  - {id: sensor.netzbezug, name: Netzbezug, g: m, area: Keller, state: "412", device_class: power, unit: W}
+  - {id: sensor.pv_leistung, name: PV-Leistung, g: f, area: Keller, state: "1870", device_class: power, unit: W}
+  - {id: vacuum.saugroboter, name: Saugroboter, g: m, area: Wohnzimmer, state: docked}

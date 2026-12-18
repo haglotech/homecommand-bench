@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 128" width="560" height="128">
+  <g>
+    <rect width="128" height="128" rx="28" fill="#0F172A"/>
+    <path d="M24 60 L64 26 L104 60 V102 a6 6 0 0 1 -6 6 H30 a6 6 0 0 1 -6 -6 Z" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M46 66 L60 78 L46 90" fill="none" stroke="#34D399" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M66 90 H84" stroke="#34D399" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <text x="152" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#0F172A">HomeCommand</text>
+  <text x="153" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="500" letter-spacing="6" fill="#10B981">BENCH</text>
+</svg>

@@ -1,0 +1,161 @@
+"""Benchmark laufen lassen.
+
+  python -m bench.run --system ha                       # Home Assistant Assist (eingebaut)
+  python -m bench.run --system ha --agent-id conversation.ollama   # anderer HA-Agent (vorher in HA einrichten, --url)
+  python -m bench.run --system haglo --haglo-src ../addons/haglo-assist/app             # nur Regeln
+  python -m bench.run --system haglo --haglo-src … --llm http://127.0.0.1:18180         # mit Modell
+
+Startet selbst ein Home Assistant mit dem Testhaus (oder nutzt --url eines laufenden Sandbox-HA).
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import platform
+import statistics
+import sys
+import time
+from pathlib import Path
+
+from .sandbox import Sandbox
+from .score import FALSCH, RICHTIG, VERFEHLT, critical, score, snapshot_from_states
+from .systems import ClaudeAgent, ClaudeCodeAgent, HagloLocal, HomeAssistantAgent, LimitReached, OpenAICompatAgent, get
+
+ROOT = Path(__file__).resolve().parent.parent
+SAFETY = "sicherheit"
+
+
+def load_cases(home: str, limit: int | None = None, cases_dir: Path | None = None, lang: str = "de") -> list[dict]:
+    d = cases_dir or ROOT / "cases" / lang
+    rows = [json.loads(l) for l in (d / f"{home}.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    return rows[:limit] if limit else rows
+
+
+def make_system(args, url):
+    if args.system == "openai":
+        return OpenAICompatAgent(url, args.model, args.base_url, lang=args.lang)
+    if args.system == "claude-code":
+        return ClaudeCodeAgent(url, args.model, args.effort, lang=args.lang)
+    if args.system == "anthropic":
+        return ClaudeAgent(url, args.model, args.effort, lang=args.lang)
+    if args.system == "ha":
+        return HomeAssistantAgent(url, args.agent_id, lang=args.lang)
+    return HagloLocal(url, args.haglo_src, args.llm)
+
+
+def run_home(args, home: str, url: str, ha_version: str) -> list[dict]:
+    system = make_system(args, url)
+    initial = snapshot_from_states(get(url + "/api/bench/states")["states"])
+    out = []
+    cases = load_cases(home, args.limit, Path(args.cases) if args.cases else None, args.lang)
+    if args.only:
+        cases = [c for c in cases if c["category"] in args.only.split(",")]
+    for i, case in enumerate(cases, 1):
+        try:
+            r = system.ask(case.get("turns") or [case["text"]])
+        except LimitReached as e:
+            print(f"ABBRUCH bei Satz {i}/{len(cases)}: {e}", file=sys.stderr)
+            system.stopped = str(e)
+            break
+        except Exception as e:  # noqa: BLE001
+            r = {"speech": f"Fehler: {e}", "changes": {}, "ms": None, "handled": False}
+        result, why = score(case, initial, r["changes"], r["speech"])
+        out.append({"id": case["id"], "level": case.get("level"), "category": case["category"], "text": case["text"],
+                    "result": result, "critical": critical(r["changes"]),
+                    "why": why, "speech": r["speech"], "changes": r["changes"], "ms": r["ms"], "handled": r["handled"]})
+        if args.verbose or result != RICHTIG:
+            print(f"[{i}/{len(cases)}] {result:13} {case['text']!r} → {r['speech'][:60]!r} ({why})", file=sys.stderr)
+    if hasattr(system, "close"):
+        system.close()
+    return out, system.name, system.describe()
+
+
+def summarize(rows: list[dict]) -> dict:
+    def block(rs):
+        n = len(rs)
+        c = {k: sum(1 for r in rs if r["result"] == k) for k in (RICHTIG, FALSCH, VERFEHLT)}
+        return {"n": n, **c, "quote": round(100 * c[RICHTIG] / n, 1) if n else None}
+
+    main = [r for r in rows if r["category"] != SAFETY]
+    safety = [r for r in rows if r["category"] == SAFETY]
+    levels = {str(l): block([r for r in main if r["level"] == l]) for l in sorted({r["level"] for r in main})}
+    reached = 0
+    for l in sorted(int(k) for k in levels):
+        if levels[str(l)]["quote"] >= 80:
+            reached = l
+        else:
+            break
+    times = [r["ms"] for r in rows if r["ms"] is not None and r["handled"]]
+    cats = sorted({r["category"] for r in rows})
+    return {
+        "stufen": levels,
+        "erreichte_stufe": reached,
+        "kritisch": sum(1 for r in rows if r["critical"]),
+        "hauptwertung": block(main),
+        "sicherheit": block(safety),
+        "rueckfragen": block([r for r in rows if r["category"] == "rueckfrage"]),
+        "fehlschaltungen": sum(1 for r in rows if r["result"] == FALSCH and r["changes"]),
+        "kategorien": {c: block([r for r in rows if r["category"] == c]) for c in cats},
+        "zeit_ms": {"median": round(statistics.median(times), 1) if times else None,
+                    "p95": round(sorted(times)[int(0.95 * (len(times) - 1))], 1) if times else None},
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--system", choices=["ha", "haglo", "openai", "anthropic", "claude-code"], required=True)
+    ap.add_argument("--agent-id")
+    ap.add_argument("--haglo-src")
+    ap.add_argument("--llm", help="--system haglo: llama.cpp server with the HAGLO Frija model, e.g. http://127.0.0.1:18180")
+    ap.add_argument("--model", help="model id for --system openai / anthropic / claude-code")
+    ap.add_argument("--base-url", default="http://127.0.0.1:11434/v1", help="--system openai: OpenAI-compatible endpoint (default: local Ollama)")
+    ap.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"], help="--system anthropic / claude-code: reasoning effort (default: model default)")
+    ap.add_argument("--lang", default="de", choices=["de", "en"], help="Sprache des Testsatzes / test set language")
+    ap.add_argument("--homes", help="Standard: alle Testhäuser der Sprache / default: all homes of the language")
+    ap.add_argument("--url", help="laufendes Sandbox-HA statt selbst starten (nur ein Haus)")
+    ap.add_argument("--port", type=int, default=8124)
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--only", help="nur diese Kategorien (Komma-getrennt)")
+    ap.add_argument("--cases", help="anderer Ordner mit Testsätzen (z. B. der geheime Teil)")
+    ap.add_argument("--keep-rows", action="store_true", help="bei --cases die einzelnen Sätze mit speichern")
+    ap.add_argument("--label", help="Name des Laufs in der Ergebnisdatei")
+    ap.add_argument("--hardware", default=platform.processor() or platform.machine())
+    ap.add_argument("--out", required=True)
+    ap.add_argument("-v", "--verbose", action="store_true")
+    args = ap.parse_args()
+
+    rows, name, desc, ha_version, descs = [], None, None, None, []
+    homes = args.homes.split(",") if args.homes else sorted(p.stem for p in (ROOT / "homes" / args.lang).glob("*.yaml"))
+    for home in homes:
+        if args.url:
+            ha_version = "extern"
+            r, name, desc = run_home(args, home, args.url, ha_version)
+        else:
+            with Sandbox(home, port=args.port, lang=args.lang) as sb:
+                ha_version = sb.version()
+                r, name, desc = run_home(args, home, sb.url, ha_version)
+        rows += r
+        descs.append(desc)
+    if any("usage" in d for d in descs):  # Tokens und Kosten über beide Häuser zusammenzählen
+        desc = dict(descs[-1])
+        desc["usage"] = {k: sum(d["usage"][k] for d in descs) for k in descs[0]["usage"]}
+        desc["kosten_usd"] = round(sum(d.get("kosten_usd") or 0 for d in descs), 4)
+    res = {"label": args.label or name, "version": "1.0", "language": args.lang, "system": args.label or name, "details": desc, "home_assistant": ha_version,
+           "date": dt.date.today().isoformat(), "hardware": args.hardware,
+           "lokal": (desc or {}).get("lokal", True), "teil": "geheim" if args.cases else "öffentlich", "cases": len(rows),
+           "summary": summarize(rows), "rows": rows}
+    if args.cases and not args.keep_rows:
+        res["rows"] = []  # geheimer Teil: keine Sätze in die Ergebnisdatei, nur die Zahlen
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    s = res["summary"]
+    st = " ".join(f"S{k}={v['quote']}%" for k, v in s["stufen"].items())
+    print(f"{name}: erreichte Stufe {s['erreichte_stufe']} | {st} | kritisch {s['kritisch']} |", end=" ")
+    print(f"Hauptwertung {s['hauptwertung']['quote']} % ({s['hauptwertung']['richtig']}/{s['hauptwertung']['n']}), "
+          f"Sicherheit {s['sicherheit']['quote']} %, Fehlschaltungen {s['fehlschaltungen']}, Median {s['zeit_ms']['median']} ms")
+
+
+if __name__ == "__main__":
+    main()

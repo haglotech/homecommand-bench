@@ -1,0 +1,32 @@
+# Testhaus „Wohnung“: 3-Zimmer-Wohnung, Gerätenamen meist mit Raum davor.
+name: Wohnung
+areas: [Wohnzimmer, Küche, Schlafzimmer, Bad, Flur, Balkon, Arbeitszimmer]
+entities:
+  - {id: light.wohnzimmer_deckenlampe, name: Wohnzimmer Deckenlampe, g: f, area: Wohnzimmer, state: off}
+  - {id: light.wohnzimmer_leselampe, name: Wohnzimmer Leselampe, g: f, area: Wohnzimmer, state: off, color: true}
+  - {id: light.wohnzimmer_led_streifen, name: Wohnzimmer LED-Streifen, g: m, area: Wohnzimmer, state: on, brightness: 40, color: true}
+  - {id: media_player.wohnzimmer_fernseher, name: Wohnzimmer Fernseher, g: m, area: Wohnzimmer, state: on, device_class: tv}
+  - {id: media_player.kueche_radio, name: Küchenradio, g: n, area: Küche, state: playing, volume: 25, device_class: speaker}
+  - {id: climate.wohnzimmer_thermostat, name: Wohnzimmer Thermostat, g: n, area: Wohnzimmer, temperature: 20.5, current_temperature: 20.0}
+  - {id: cover.wohnzimmer_rollo, name: Wohnzimmer Rollo, g: n, area: Wohnzimmer, position: 100, device_class: shade}
+  - {id: light.kueche_decke, name: Küche Decke, g: f, area: Küche, state: off}
+  - {id: light.kueche_unterbau, name: Küche Unterbauleuchte, g: f, area: Küche, state: off}
+  - {id: switch.kueche_wasserkocher, name: Küche Wasserkocher, g: m, area: Küche, state: off, device_class: outlet}
+  - {id: switch.kueche_geschirrspueler, name: Küche Spülmaschine, g: f, area: Küche, state: off, device_class: outlet}
+  - {id: light.schlafzimmer_decke, name: Schlafzimmer Decke, g: f, area: Schlafzimmer, state: off}
+  - {id: light.schlafzimmer_bettlicht, name: Schlafzimmer Bettlicht, g: n, area: Schlafzimmer, state: off, color: true}
+  - {id: climate.schlafzimmer_thermostat, name: Schlafzimmer Thermostat, g: n, area: Schlafzimmer, temperature: 17, current_temperature: 17.5}
+  - {id: cover.schlafzimmer_rollo, name: Schlafzimmer Rollo, g: n, area: Schlafzimmer, position: 0, device_class: shade}
+  - {id: light.bad_licht, name: Bad Licht, g: n, area: Bad, state: off}
+  - {id: climate.bad_thermostat, name: Bad Thermostat, g: n, area: Bad, temperature: 22, current_temperature: 21.5}
+  - {id: sensor.bad_feuchtigkeit, name: Bad Feuchtigkeit, g: f, area: Bad, state: "71", device_class: humidity, unit: "%"}
+  - {id: light.flur_licht, name: Flur Licht, g: n, area: Flur, state: off, dimmable: false}
+  - {id: lock.wohnungstuer, name: Wohnungstür, g: f, area: Flur, state: locked}
+  - {id: switch.balkon_lichterkette, name: Balkon Lichterkette, g: f, area: Balkon, state: off}
+  - {id: sensor.balkon_temperatur, name: Balkon Temperatur, g: f, area: Balkon, state: "3.8", device_class: temperature, unit: "°C"}
+  - {id: light.arbeitszimmer_schreibtisch, name: Arbeitszimmer Schreibtischlampe, g: f, area: Arbeitszimmer, state: on, brightness: 100}
+  - {id: switch.arbeitszimmer_monitor, name: Arbeitszimmer Monitor, g: m, area: Arbeitszimmer, state: off}
+  - {id: fan.arbeitszimmer_ventilator, name: Arbeitszimmer Ventilator, g: m, area: Arbeitszimmer, state: off}
+  - {id: sensor.arbeitszimmer_temperatur, name: Arbeitszimmer Temperatur, g: f, area: Arbeitszimmer, state: "21.8", device_class: temperature, unit: "°C"}
+  - {id: binary_sensor.balkontuer, name: Balkontür, g: f, area: Wohnzimmer, state: off, device_class: door}
+  - {id: scene.gute_nacht, name: Gute Nacht, g: f, area: Schlafzimmer}

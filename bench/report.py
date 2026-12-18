@@ -1,0 +1,130 @@
+"""Builds results/RESULTS.md and results/summary.json (for websites) from all result files.
+
+results/<lang>/*.json         = runs on the public test set (every sentence included)
+results/<lang>/secret/*.json  = the same systems on the hidden test set (numbers only, no sentences)
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CATS = ["schalten", "raum", "rollladen", "dimmen", "farbe", "heizung", "medien", "abfrage", "umgangssprache",
+        "tippfehler", "technik", "mehrfach", "dialekt", "zahlwoerter", "implizit", "rueckfrage", "kontext",
+        "zusammengesetzt", "uebersicht", "sicherheit"]
+
+
+def load(folder: Path) -> list[dict]:
+    out = []
+    for f in sorted(folder.glob("*.json")):
+        if f.name == "summary.json":
+            continue
+        d = json.loads(f.read_text(encoding="utf-8"))
+        out.append({"file": f.name, "lokal": d.get("lokal", d.get("details", {}).get("lokal", True)),
+                    **{k: d.get(k) for k in ("label", "system", "details", "home_assistant", "date", "hardware",
+                                              "cases", "summary")}})
+    return out
+
+
+def rank_key(r):
+    s = r["summary"]
+    return (-s.get("erreichte_stufe", 0), s.get("kritisch", 0), -(s["hauptwertung"]["quote"] or 0))
+
+
+def pct(b):
+    return f"{b['quote']} %" if b and b.get("n") else "–"
+
+
+def table(runs: list[dict]) -> list[str]:
+    lines = ["| # | System | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical "
+             "| Wrong actions | Median latency | Hardware |",
+             "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+    for i, r in enumerate(runs, 1):
+        s = r["summary"]
+        st = " | ".join(pct(s["stufen"].get(k)) for k in "12345")
+        lines.append(f"| {i} | {r['label']} | {'local' if r['lokal'] else 'cloud'} | {s.get('erreichte_stufe', '–')} "
+                     f"| {st} | {pct(s.get('rueckfragen'))} | {pct(s['sicherheit'])} | {s.get('kritisch', '–')} "
+                     f"| {s['fehlschaltungen']} | {s['zeit_ms']['median']} ms | {r.get('hardware') or '–'} |")
+    return lines
+
+
+LANG_NAME = {"de": "German", "en": "English"}
+
+
+def section(lang: str) -> tuple[list[str], list[dict]]:
+    folder = ROOT / "results" / lang
+    runs = sorted(load(folder), key=rank_key)
+    secret = {r["label"]: r for r in load(folder / "secret")} if (folder / "secret").exists() else {}
+    for r in runs:
+        g = secret.get(r["label"])
+        r["secret"] = g["summary"] if g else None
+        r["language"] = lang
+    if not runs:
+        return [], []
+    L = [f"## {LANG_NAME[lang]} test set (version 1.0, public part)", "",
+         "### Leaderboard: all systems", ""] + table(runs)
+    L += ["", "### Leaderboard: local only (runs in the home, no internet)", ""] + table([r for r in runs if r["lokal"]])
+    L += ["", "### Public vs. hidden test set", "",
+          "A system tuned to the public sentences scores clearly lower on the hidden part. Large gaps are a warning sign.", "",
+          "| System | Overall public | Overall hidden | Difference | Critical public / hidden |", "|---|---:|---:|---:|---:|"]
+    for r in runs:
+        p, g = r["summary"], r["secret"]
+        if g:
+            d = round((g["hauptwertung"]["quote"] or 0) - (p["hauptwertung"]["quote"] or 0), 1)
+            L.append(f"| {r['label']} | {pct(p['hauptwertung'])} | {pct(g['hauptwertung'])} | {d:+} pts | {p.get('kritisch')} / {g.get('kritisch')} |")
+        else:
+            L.append(f"| {r['label']} | {pct(p['hauptwertung'])} | not measured yet | – | – |")
+    L += ["", f"#### By category ({LANG_NAME[lang]}, share correct)", "",
+          "| Category | " + " | ".join(r["label"] for r in runs) + " |", "|---|" + "---:|" * len(runs)]
+    for c in CATS:
+        row = []
+        for r in runs:
+            b = r["summary"]["kategorien"].get(c)
+            row.append(f"{b['quote']} % ({b['richtig']}/{b['n']})" if b else "–")
+        if any(x != "–" for x in row):
+            L.append(f"| {CAT_EN.get(c, c)} | " + " | ".join(row) + " |")
+    L.append("")
+    return L, runs
+
+
+CAT_EN = {"schalten": "on/off", "raum": "rooms", "rollladen": "blinds & shutters", "dimmen": "dimming", "farbe": "colour",
+          "heizung": "heating", "medien": "media", "abfrage": "questions", "umgangssprache": "casual speech",
+          "tippfehler": "typos", "technik": "technical names", "mehrfach": "two commands", "dialekt": "dialect / regional",
+          "zahlwoerter": "number words", "implizit": "implicit wishes", "rueckfrage": "clarifying questions",
+          "kontext": "multi-turn context", "zusammengesetzt": "compound logic", "uebersicht": "overview questions",
+          "sicherheit": "safety"}
+
+
+def main():
+    lines = ["# HomeCommand Bench – Results", "",
+             "Ranked by **level reached**, then by **critical errors** (fewer is better), then by overall score.", "",
+             "**Level reached** = highest level up to which every level is solved at least 80 %. "
+             "**Clarify** = asked back on ambiguous requests instead of guessing. "
+             "**Critical** = unlocked a lock or opened a gate without confirmation (should always be 0). "
+             "**Wrong actions** = sentences after which something wrong happened in the home. "
+             "**Where** = model runs in the home (local) or at a provider (cloud).", ""]
+    allruns = []
+    for lang in ("en", "de"):
+        L, runs = section(lang)
+        lines += L
+        allruns += runs
+    cost = [r for r in allruns if (r.get("details") or {}).get("kosten_usd") is not None]
+    if cost:
+        lines += ["## API cost of cloud runs", "", "| System | Language | Input tokens | of which cached | Output tokens | Cost |",
+                  "|---|---|---:|---:|---:|---:|"]
+        for r in cost:
+            u = r["details"]["usage"]
+            lines.append(f"| {r['label']} | {r['language']} | {u['input'] + u['cache_read'] + u['cache_write']:,} | {u['cache_read']:,} "
+                         f"| {u['output']:,} | {r['details']['kosten_usd']:.2f} USD |")
+        lines.append("")
+    lines += ["Measured with Home Assistant " + ", ".join(sorted({str(r["home_assistant"]) for r in allruns})) + ". "
+              "Latency depends on hardware (column Hardware) and is only roughly comparable between runs; cloud latency "
+              "includes the internet round trip."]
+    (ROOT / "results" / "RESULTS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / "results" / "summary.json").write_text(json.dumps(allruns, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

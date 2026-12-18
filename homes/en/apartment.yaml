@@ -1,0 +1,32 @@
+# Test home "Apartment": two-bedroom apartment, device names mostly start with the room.
+name: Apartment
+areas: [Living Room, Kitchen, Bedroom, Bathroom, Hallway, Balcony, Study]
+entities:
+  - {id: light.living_room_ceiling_lamp, name: Living Room Ceiling Lamp, area: Living Room, state: off}
+  - {id: light.living_room_reading_lamp, name: Living Room Reading Lamp, area: Living Room, state: off, color: true}
+  - {id: light.living_room_led_strip, name: Living Room LED Strip, area: Living Room, state: on, brightness: 40, color: true}
+  - {id: media_player.living_room_tv, name: Living Room TV, area: Living Room, state: on, device_class: tv}
+  - {id: media_player.kitchen_radio, name: Kitchen Radio, area: Kitchen, state: playing, volume: 25, device_class: speaker}
+  - {id: climate.living_room_thermostat, name: Living Room Thermostat, area: Living Room, temperature: 20.5, current_temperature: 20.0}
+  - {id: cover.living_room_shade, name: Living Room Shade, area: Living Room, position: 100, device_class: shade}
+  - {id: light.kitchen_ceiling, name: Kitchen Ceiling, area: Kitchen, state: off}
+  - {id: light.kitchen_under_cabinet, name: Kitchen Under Cabinet Light, area: Kitchen, state: off}
+  - {id: switch.kitchen_kettle, name: Kitchen Kettle, area: Kitchen, state: off, device_class: outlet}
+  - {id: switch.kitchen_dishwasher, name: Kitchen Dishwasher, area: Kitchen, state: off, device_class: outlet}
+  - {id: light.bedroom_ceiling, name: Bedroom Ceiling, area: Bedroom, state: off}
+  - {id: light.bedroom_bed_light, name: Bedroom Bed Light, area: Bedroom, state: off, color: true}
+  - {id: climate.bedroom_thermostat, name: Bedroom Thermostat, area: Bedroom, temperature: 17, current_temperature: 17.5}
+  - {id: cover.bedroom_shade, name: Bedroom Shade, area: Bedroom, position: 0, device_class: shade}
+  - {id: light.bathroom_light, name: Bathroom Light, area: Bathroom, state: off}
+  - {id: climate.bathroom_thermostat, name: Bathroom Thermostat, area: Bathroom, temperature: 22, current_temperature: 21.5}
+  - {id: sensor.bathroom_humidity, name: Bathroom Humidity, area: Bathroom, state: "71", device_class: humidity, unit: "%"}
+  - {id: light.hallway_light, name: Hallway Light, area: Hallway, state: off, dimmable: false}
+  - {id: lock.apartment_door, name: Apartment Door, area: Hallway, state: locked}
+  - {id: switch.balcony_string_lights, name: Balcony String Lights, area: Balcony, state: off}
+  - {id: sensor.balcony_temperature, name: Balcony Temperature, area: Balcony, state: "3.8", device_class: temperature, unit: "°C"}
+  - {id: light.study_desk_lamp, name: Study Desk Lamp, area: Study, state: on, brightness: 100}
+  - {id: switch.study_monitor, name: Study Monitor, area: Study, state: off}
+  - {id: fan.study_fan, name: Study Fan, area: Study, state: off}
+  - {id: sensor.study_temperature, name: Study Temperature, area: Study, state: "21.8", device_class: temperature, unit: "°C"}
+  - {id: binary_sensor.balcony_door, name: Balcony Door, area: Living Room, state: off, device_class: door}
+  - {id: scene.good_night, name: Good Night, area: Bedroom}

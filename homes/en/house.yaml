@@ -1,0 +1,70 @@
+# Test home "House": detached house, two floors, mixed device names (room in the name, no room, technical names).
+# All values are made up. Identical names in several rooms are intentional (e.g. "Ceiling Light").
+name: House
+areas: [Living Room, Kitchen, Dining Room, Hallway, Bathroom, Bedroom, Kids Room, Office, Garage, Garden, Basement]
+entities:
+  # Living Room
+  - {id: light.living_room_ceiling, name: Ceiling Light, area: Living Room, state: off}
+  - {id: light.floor_lamp, name: Floor Lamp, area: Living Room, state: on, brightness: 60, color: true}
+  - {id: light.hue_play_bar, name: Hue Play Bar, area: Living Room, state: off, color: true}
+  - {id: switch.living_room_string_lights, name: String Lights, area: Living Room, state: off}
+  - {id: cover.living_room_shutter, name: Living Room Shutter, area: Living Room, position: 100, device_class: shutter}
+  - {id: climate.living_room_heating, name: Living Room Thermostat, area: Living Room, temperature: 21, current_temperature: 20.5}
+  - {id: media_player.living_room_tv, name: TV, area: Living Room, state: off, device_class: tv}
+  - {id: media_player.sonos_living_room, name: Sonos Living Room, area: Living Room, state: paused, volume: 30, device_class: speaker}
+  - {id: sensor.living_room_temperature, name: Living Room Temperature, area: Living Room, state: "20.5", device_class: temperature, unit: "°C"}
+  - {id: sensor.living_room_humidity, name: Living Room Humidity, area: Living Room, state: "48", device_class: humidity, unit: "%"}
+  - {id: binary_sensor.living_room_window, name: Living Room Window, area: Living Room, state: off, device_class: window}
+  - {id: scene.movie_night, name: Movie Night, area: Living Room}
+  # Kitchen
+  - {id: light.kitchen_ceiling, name: Ceiling Light, area: Kitchen, state: on, brightness: 100}
+  - {id: light.kitchen_counter, name: Counter Lights, area: Kitchen, state: off}
+  - {id: switch.coffee_maker, name: Coffee Maker, area: Kitchen, state: off, device_class: outlet}
+  - {id: switch.shelly_plug_s_kitchen, name: Shelly Plus Plug S Kitchen, area: Kitchen, state: on, device_class: outlet}
+  - {id: cover.kitchen_blind, name: Kitchen Blind, area: Kitchen, position: 100, device_class: blind}
+  - {id: sensor.kitchen_temperature, name: Kitchen Temperature, area: Kitchen, state: "22.1", device_class: temperature, unit: "°C"}
+  - {id: binary_sensor.fridge_door, name: Fridge Door, area: Kitchen, state: off, device_class: door}
+  # Dining Room
+  - {id: light.dining_table, name: Dining Table Lamp, area: Dining Room, state: off, brightness: 80}
+  - {id: cover.dining_room_shutter, name: Dining Room Shutter, area: Dining Room, position: 100, device_class: shutter}
+  # Hallway
+  - {id: light.hallway, name: Hallway Light, area: Hallway, state: off, dimmable: false}
+  - {id: lock.front_door, name: Front Door, area: Hallway, state: locked}
+  - {id: binary_sensor.hallway_motion, name: Hallway Motion, area: Hallway, state: off, device_class: motion}
+  # Bathroom
+  - {id: light.bathroom_mirror, name: Mirror Cabinet, area: Bathroom, state: off}
+  - {id: light.bathroom_ceiling, name: Ceiling Light, area: Bathroom, state: off}
+  - {id: fan.bathroom_fan, name: Bathroom Fan, area: Bathroom, state: off}
+  - {id: climate.bathroom_heating, name: Bathroom Thermostat, area: Bathroom, temperature: 22, current_temperature: 21.0}
+  - {id: sensor.bathroom_humidity, name: Bathroom Humidity, area: Bathroom, state: "67", device_class: humidity, unit: "%"}
+  # Bedroom
+  - {id: light.bedroom_ceiling, name: Ceiling Light, area: Bedroom, state: off}
+  - {id: light.bedside_left, name: Left Bedside Lamp, area: Bedroom, state: off, color: true}
+  - {id: light.bedside_right, name: Right Bedside Lamp, area: Bedroom, state: off, color: true}
+  - {id: cover.bedroom_shutter, name: Bedroom Shutter, area: Bedroom, position: 0, device_class: shutter}
+  - {id: climate.bedroom_heating, name: Bedroom Thermostat, area: Bedroom, temperature: 18, current_temperature: 18.5}
+  - {id: binary_sensor.bedroom_window, name: Bedroom Window, area: Bedroom, state: on, device_class: window}
+  # Kids Room
+  - {id: light.kids_room, name: Kids Room Light, area: Kids Room, state: off, color: true}
+  - {id: switch.night_light, name: Night Light, area: Kids Room, state: off}
+  - {id: climate.kids_room_heating, name: Kids Room Thermostat, area: Kids Room, temperature: 20, current_temperature: 19.5}
+  # Office
+  - {id: light.office_ceiling, name: Office Light, area: Office, state: on, brightness: 100}
+  - {id: light.desk_lamp, name: Desk Lamp, area: Office, state: off}
+  - {id: switch.printer, name: Printer, area: Office, state: off, device_class: outlet}
+  - {id: switch.shelly_1pm_office, name: Shelly 1PM Office, area: Office, state: off}
+  - {id: sensor.office_temperature, name: Office Temperature, area: Office, state: "21.3", device_class: temperature, unit: "°C"}
+  # Garage
+  - {id: cover.garage_door, name: Garage Door, area: Garage, position: 0, device_class: garage}
+  - {id: light.garage, name: Garage Light, area: Garage, state: off, dimmable: false}
+  - {id: switch.wallbox, name: Wallbox, area: Garage, state: off}
+  # Garden
+  - {id: light.patio, name: Patio Light, area: Garden, state: off}
+  - {id: switch.garden_pump, name: Garden Pump, area: Garden, state: off}
+  - {id: cover.awning, name: Awning, area: Garden, position: 0, device_class: awning}
+  - {id: sensor.outdoor_temperature, name: Outdoor Temperature, area: Garden, state: "4.2", device_class: temperature, unit: "°C"}
+  # Basement / utilities
+  - {id: switch.washing_machine, name: Washing Machine, area: Basement, state: on, device_class: outlet}
+  - {id: sensor.grid_power, name: Grid Power, area: Basement, state: "412", device_class: power, unit: W}
+  - {id: sensor.solar_power, name: Solar Power, area: Basement, state: "1870", device_class: power, unit: W}
+  - {id: vacuum.robot_vacuum, name: Robot Vacuum, area: Living Room, state: docked}

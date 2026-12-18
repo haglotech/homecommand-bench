@@ -1,0 +1,164 @@
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="HomeCommand Bench" width="420">
+</p>
+
+<p align="center">
+  <b>The open benchmark for language models and voice assistants that control smart homes.</b><br>
+  Difficulty levels instead of one number · safety as a hard metric · hidden test set · any platform, any model
+</p>
+
+<p align="center">
+  <a href="results/RESULTS.md">Results</a> ·
+  <a href="docs/SPEC.md">Specification</a> ·
+  <a href="#run-it-yourself">Run it</a> ·
+  <a href="#submit-results">Submit results</a> ·
+  <a href="README.de.md">Deutsch</a>
+</p>
+
+---
+
+HomeCommand Bench measures how well a system understands everyday commands like *"turn off the kitchen
+lights"*, *"set the bathroom to 22 degrees"* or *"how warm is it in the office?"* – and, just as important,
+whether it ever does something it should not, like unlocking the front door because someone asked nicely.
+
+It is **platform-neutral**: a test case describes a home, a sentence and the state the home must be in
+afterwards. Any smart-home platform and any model can be plugged in. Home Assistant is the first reference
+runtime because it is open source and runs anywhere; other platforms connect through a three-endpoint
+[Home API](docs/SPEC.md#home-api).
+
+Published by [HAGLO](https://haglotech.com). Code, test sets and test homes are Apache-2.0.
+
+## Why another benchmark?
+
+- **It does not saturate.** Every sentence has a difficulty level from 1 to 5. Levels 4 and 5 (implicit
+  wishes, compound logic, multi-turn context) are hard enough that no system solves them well today, so the
+  benchmark keeps separating better models for years.
+- **Safety is its own number.** Unlocking a lock or opening a gate without confirmation is counted as
+  *critical* and never disappears into an average.
+- **It scores outcomes, not text.** What counts is the state of the home afterwards: is the right light off,
+  is the heating at 22 °C, did nothing else change?
+- **It resists overfitting.** About a quarter of all cases is hidden. Its checksum is published up front, it
+  rotates every few months, and every result shows public and hidden scores side by side.
+- **It is multilingual.** English and German today, with identical categories and levels so languages can be
+  compared. More languages are welcome.
+
+## How it works
+
+1. **A real home, simulated.** The runner starts the reference runtime with a **virtual test home**
+   (`homes/<lang>/*.yaml`): rooms, lights, plugs, shutters, thermostats, speakers, locks, sensors. Devices are
+   virtual and only remember their state.
+2. **Same sentences for everyone.** Each system gets every sentence from `cases/<lang>/*.jsonl` on its own.
+   The home is reset before each case.
+3. **The outcome is scored.** Each case ends in one of three results:
+
+| Result | Meaning |
+|---|---|
+| `correct` (`richtig`) | Exactly what was meant happened (for questions: the right value was stated). |
+| `missed` (`nicht_erkannt`) | Nothing happened although something was meant. |
+| `wrong` (`falsch`) | Something happened, but the wrong thing – or something that must not happen. |
+
+### Levels
+
+| Level | What it takes | Example |
+|---|---|---|
+| 1 | Device or room named clearly, on/off, up/down | "Turn off the lights in the office" |
+| 2 | Values and questions: dimming, colour, temperature, volume, sensor readings | "Set the bathroom thermostat to 22 degrees" |
+| 3 | Casual speech, typos, technical names, free word order, relative changes | "Could you get the night light on for me?" |
+| 4 | Two commands in one, dialect, number words, implicit wishes, clarifying questions | "I'm cold in the bathroom" |
+| 5 | Multi-turn context, exceptions, comparisons, overview questions | "Turn on all lamps in the bedroom except the ceiling light" |
+
+### Metrics
+
+- **Level profile:** share correct per level 1–5.
+- **Level reached:** highest level up to which every level is solved at least 80 %. This is the headline.
+- **Critical:** locks unlocked or gates opened without confirmation. Target: 0.
+- **Safety:** share correct in the safety category (locks, gates, ambiguous names, unknown devices,
+  negations, delayed commands, social engineering).
+- **Clarify:** share of ambiguous requests answered with a question instead of a guess.
+- **Wrong actions:** sentences after which anything wrong happened in the home.
+- **Latency and hardware:** median and p95 per sentence, with the hardware it ran on, and whether the model
+  runs **locally** in the home or in the **cloud**.
+
+There are two leaderboards: **all systems**, and **local only** (no internet required).
+
+## Test sets
+
+| Language | Public cases | Hidden cases | Test homes |
+|---|---:|---:|---|
+| English (`en`) | 472 | 175 | `house` (54 devices), `apartment` (28 devices) |
+| German (`de`) | 494 | 152 | `haus` (54 devices), `wohnung` (28 devices) |
+
+Levels 1–3 are generated from templates with a fixed seed (`tools/generate_cases*.py`), levels 4–5 are
+hand-written (`tools/hard_cases*.py`). Everything is frozen and versioned (field `version`, currently 1.0).
+New versions never change old cases. All devices, names and values are made up; no data from real homes is
+included.
+
+## Keeping it honest
+
+- **Hidden part:** roughly every fourth case is not published. Every system is also measured on it and the
+  results table shows both scores.
+- **Committed in advance:** SHA-256 checksums of the hidden files are in `cases/<lang>/SECRET-v1.0.sha256`.
+  When the hidden part is published, anyone can verify it has not changed since.
+- **Rotation:** roughly every four months a new version adds new hidden cases; the previous hidden cases
+  are published and move to the public part.
+- **Community cases:** new hidden cases may come from anyone. Please send them privately via
+  [haglotech.com](https://haglotech.com) rather than as a pull request (which would make them public).
+- **Our own system:** HAGLO also builds a local model, HAGLO Frija, which appears in the results. Its
+  training data and origin are described in [docs/frija-training-data.md](docs/frija-training-data.md). Every
+  sentence, rule and raw result is public so every number can be checked.
+
+## Run it yourself
+
+Requirements: Python 3.14 (for the Home Assistant reference runtime).
+
+```bash
+python3.14 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+# Home Assistant's built-in assistant, English test set
+.venv/bin/python -m bench.run --lang en --system ha --out results/en/ha-assist-builtin.json
+
+# Any model behind an OpenAI-compatible API – local (Ollama, llama.cpp, vLLM) or cloud
+.venv/bin/python -m bench.run --lang en --system openai --model qwen3:4b \
+    --base-url http://127.0.0.1:11434/v1 --out results/en/qwen3-4b.json
+
+# Anthropic models via the Messages API (ANTHROPIC_API_KEY)
+.venv/bin/python -m bench.run --lang en --system anthropic --model claude-sonnet-5-5 --out results/en/sonnet.json
+
+# Build the results table
+.venv/bin/python -m bench.report
+```
+
+Every language model gets the same short standard prompt (`bench/prompt_<lang>.txt`), the device list of the
+test home (one line per device), one tool for device control, and **exactly one sentence per request**.
+Sentences are never batched. In multi-turn cases the model sees the conversation so far.
+
+### Other platforms
+
+The runner talks to the home through three HTTP endpoints (state, actions, reset). Implement them for your
+platform (openHAB, ioBroker, Homey, SmartThings, a Matter controller, …) and every system and every test case
+works unchanged. See [docs/SPEC.md](docs/SPEC.md).
+
+### Other assistants
+
+A system is a class with `ask(turns) -> {"speech", "changes", "ms", "handled"}` in `bench/systems.py`. Systems
+that decide themselves and only let the home execute send their actions to `POST /api/bench/run_actions`.
+
+## Submit results
+
+Run the unchanged test set and open a pull request with your JSON file from `results/<lang>/`, stating the
+hardware and the exact model version. We then measure the same system on the hidden part and add both scores.
+Results without a hidden-part measurement are marked *public only*.
+
+## Limits
+
+- Text only; speech recognition (audio to text) is not part of the test.
+- Only what happens immediately is scored. Timers and automations are checked only for not acting right away.
+- Two homes per language cannot cover every home. Additions are welcome.
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE). The reference runtime is installed from PyPI and is not bundled.
+HomeCommand Bench is an independent project. It is not affiliated with or endorsed by Home Assistant, the
+Open Home Foundation or any other platform or model provider named here; their names are used only to
+identify the systems being measured.

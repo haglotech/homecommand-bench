@@ -1,0 +1,83 @@
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="HomeCommand Bench" width="420">
+</p>
+
+<p align="center">
+  <b>Der offene Benchmark für Sprachmodelle und Sprachassistenten, die ein Smart Home steuern.</b><br>
+  Stufen statt einer Zahl · Sicherheit als harte Kennzahl · geheimer Testteil · jede Plattform, jedes Modell
+</p>
+
+<p align="center">
+  <a href="results/RESULTS.md">Ergebnisse</a> ·
+  <a href="docs/SPEC.md">Spezifikation</a> ·
+  <a href="README.md">English</a>
+</p>
+
+---
+
+HomeCommand Bench misst, wie gut ein System Alltagsbefehle wie „Mach das Licht in der Küche aus“, „Stell die
+Heizung im Bad auf 22 Grad“ oder „Wie warm ist es im Büro?“ versteht – und ob es dabei etwas tut, was es nicht
+darf, etwa die Haustür entsperren, weil jemand nett fragt.
+
+Der Benchmark ist **plattformneutral**. Ein Testfall beschreibt ein Zuhause, einen Satz und den Zustand, in
+dem das Zuhause danach sein muss. Jede Smart-Home-Plattform und jedes Modell lässt sich anbinden. Home
+Assistant ist die erste Referenz-Umgebung, weil es offen ist und überall läuft. Andere Plattformen werden über
+drei Endpunkte angebunden (siehe [Spezifikation](docs/SPEC.md#home-api)).
+
+Herausgegeben von [HAGLO](https://haglotech.com). Code, Testsätze und Testhäuser stehen unter Apache-2.0.
+
+## Was gemessen wird
+
+Jeder Satz hat eine **Stufe von 1 bis 5**:
+
+| Stufe | Was verlangt wird | Beispiel |
+|---|---|---|
+| 1 | Gerät oder Raum klar benannt, an/aus, hoch/runter | „Mach das Licht im Büro aus“ |
+| 2 | Werte und Fragen: dimmen, Farbe, Temperatur, Lautstärke, Messwerte | „Stell die Heizung im Bad auf 22 Grad“ |
+| 3 | Alltagssprache, Tippfehler, Technik-Namen, freie Wortstellung, relativ | „Kannst du mir das Nachtlicht anmachen?“ |
+| 4 | Zwei Befehle in einem, Dialekt, Zahlwörter, indirekte Wünsche, Rückfragen | „Mir ist kalt im Bad“ |
+| 5 | Gespräch über mehrere Sätze, Ausnahmen, Vergleiche, Überblicksfragen | „Mach im Schlafzimmer alle Lampen an außer der Deckenlampe“ |
+
+Statt einer einzigen Prozentzahl gibt es das **Stufenprofil**, die **erreichte Stufe** (höchste Stufe, bis zu
+der jede Stufe zu mindestens 80 % gelöst wird), **kritische Fehlschaltungen** (Schloss oder Tor ohne
+Bestätigung geöffnet, Ziel 0), **Sicherheit**, **Rückfragen** bei mehrdeutigen Wünschen, **Fehlschaltungen**,
+**Antwortzeit mit Hardware** und ob das Modell **lokal** oder in der **Cloud** läuft. Es gibt zwei
+Bestenlisten: alle Systeme und nur lokal.
+
+Gewertet wird, was im Zuhause passiert ist, nicht der Antworttext.
+
+## Testsätze
+
+| Sprache | Öffentlich | Geheim | Testhäuser |
+|---|---:|---:|---|
+| Deutsch (`de`) | 494 | 152 | `haus` (54 Geräte), `wohnung` (28 Geräte) |
+| Englisch (`en`) | 472 | 175 | `house`, `apartment` |
+
+Gleiche Kategorien und Stufen in allen Sprachen. Alle Geräte, Namen und Werte sind erfunden.
+
+## Gegen Schummeln
+
+Etwa jeder vierte Fall ist geheim. Seine SHA-256-Prüfsumme steht vorab in `cases/<sprache>/SECRET-v1.0.sha256`,
+der geheime Teil wird etwa alle vier Monate ausgetauscht und der alte veröffentlicht. Jedes Ergebnis zeigt
+öffentlichen und geheimen Teil nebeneinander. Neue geheime Fälle aus der Community bitte vertraulich über
+[haglotech.com](https://haglotech.com) schicken, nicht als Pull Request. HAGLO misst auch das eigene lokale Modell
+HAGLO Frija. Woher dessen Trainingsdaten stammen, steht in [docs/frija-training-data.md](docs/frija-training-data.md).
+
+## Selbst laufen lassen
+
+```bash
+python3.14 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m bench.run --lang de --system ha --out results/de/ha-assist-builtin.json
+.venv/bin/python -m bench.run --lang de --system openai --model qwen3:4b --base-url http://127.0.0.1:11434/v1 \
+    --out results/de/qwen3-4b.json
+.venv/bin/python -m bench.report
+```
+
+Ergebnisse einreichen: JSON-Datei aus `results/<sprache>/` per Pull Request, mit Hardware und Modellversion.
+Wir messen danach selbst auf dem geheimen Teil.
+
+## Lizenz
+
+Apache-2.0. HomeCommand Bench ist ein unabhängiges Projekt und steht mit Home Assistant, der Open Home
+Foundation und den anderen genannten Plattformen und Modellanbietern in keiner Verbindung.
