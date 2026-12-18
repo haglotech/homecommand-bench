@@ -30,6 +30,9 @@ MEASURED = {"de": [dict(name="HAGLO Frija 1.0", short="HAGLO Frija 1.0", vendor=
                         hw="Anthropic Cloud", cases=494, date="2026-12-18")],
             "en": [dict(name="Claude Haiku 5.5", short="Claude Haiku 5.5", vendor="Anthropic", local=False, index=95.6,
                         levels=[94.4, 99.0, 96.5, 98.3, 89.7], crit=0, safety=97.8, wrong=3, ms=2600.0,
+                        hw="Anthropic Cloud", cases=472, date="2026-12-18"),
+                   dict(name="Claude Sonnet 5.5", short="Claude Sonnet 5.5", vendor="Anthropic", local=False, index=97.6,
+                        levels=[96.0, 99.0, 100.0, 100.0, 93.1], crit=0, safety=100.0, wrong=3, ms=3000.0,
                         hw="Anthropic Cloud", cases=472, date="2026-12-18")]}
 
 T = {
