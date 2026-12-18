@@ -3,7 +3,7 @@
 Usage: python tools/build_site.py [out_dir]   (default: site/)
 The output is plain HTML/CSS without JavaScript and is published on the gh-pages branch.
 """
-import json, math, shutil, sys
+import csv, io, json, math, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,6 +11,13 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "site"
 DOMAIN = "https://bench.haglotech.com"
 REPO = "https://github.com/haglotech/homecommand-bench"
 VERSION = "1.0"
+# IndexNow key (public by design: search engines fetch /<key>.txt to verify submissions).
+INDEXNOW_KEY = "6f1c2b7e9a4d4e3f8b5a0c1d2e3f4a5b"
+# Crawlers of AI assistants and search engines. All are welcome; listed explicitly so nobody has to guess.
+AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+           "anthropic-ai", "PerplexityBot", "Perplexity-User", "Google-Extended", "Googlebot", "Bingbot",
+           "Applebot", "Applebot-Extended", "DuckAssistBot", "meta-externalagent", "MistralAI-User",
+           "cohere-ai", "CCBot", "Amazonbot", "YouBot"]
 
 INK, MUT, HAIR, RED = "#111827", "#6B7280", "#E5E7EB", "#DC2626"
 VENDORS = [("HAGLO", "#10B981"), ("Home Assistant", "#0EA5E9"), ("Anthropic", "#8B5CF6"),
@@ -54,6 +61,7 @@ T = {
       ("How do I submit results?", "Run the benchmark with the instructions in the GitHub repository and open a pull request with your result file. The hidden part is run by the maintainers."),
       ("Who publishes it?", "HomeCommand Bench is published by HAGLO, which also develops HAGLO Frija. For that reason test sets, scoring and raw results are fully open, so anyone can verify every number.")],
    foot="“being measured”: the run has started, numbers follow. Published by HAGLO, which also develops HAGLO Frija; therefore all test sets, scoring code and raw results are open. Home Assistant is a project of the Open Home Foundation; the providers named here are not affiliated with HomeCommand Bench or HAGLO.",
+   data="Download the data", raw="raw results per sentence",
    alt="de", alt_label="Deutsch", path="/"),
  "de": dict(lang="de", title="HomeCommand Bench – Bestenliste für KI im Smart Home",
    desc="Offener Benchmark und Bestenliste für Sprach-KI im Smart Home: HomeCommand Index, Sicherheit, Antwortzeit. Alle Testsätze und Rohdaten sind offen.",
@@ -76,6 +84,7 @@ T = {
       ("Wie reiche ich Ergebnisse ein?", "Den Benchmark nach der Anleitung im GitHub-Repository laufen lassen und die Ergebnisdatei per Pull Request einreichen. Den geheimen Teil führen die Betreuer aus."),
       ("Wer steht dahinter?", "HomeCommand Bench wird von HAGLO herausgegeben, das auch HAGLO Frija entwickelt. Deshalb sind Testsätze, Wertung und Rohdaten komplett offen und jeder kann jede Zahl nachrechnen.")],
    foot="„in Messung“: Der Lauf ist gestartet, die Zahlen folgen. Herausgegeben von HAGLO, das auch HAGLO Frija entwickelt; deshalb sind Testsätze, Wertung und Rohdaten offen. Home Assistant ist ein Projekt der Open Home Foundation; die genannten Anbieter stehen mit HomeCommand Bench und HAGLO in keiner Verbindung.",
+   data="Daten herunterladen", raw="Rohdaten je Satz",
    alt="en", alt_label="English", path="/de/"),
 }
 
@@ -215,10 +224,103 @@ def block(rows, lang_data, t, lang):
 <section class="hc-sec"><div class="hc-h"><h2>{t["all"]}</h2><p>{t["all_p"].format(n=n)}</p></div>{table(rows, t, lang)}</section>'''
 
 
+FIELDS = ["language", "rank", "system", "vendor", "deployment", "parameters_billion", "homecommand_index",
+          "level_1", "level_2", "level_3", "level_4", "level_5", "critical_errors", "safety_percent",
+          "wrong_actions", "median_latency_ms", "hardware", "test_cases", "date"]
+
+
+def pnum(name):
+    for k, v in PARAMS:
+        if name.startswith(k): return v if isinstance(v, (int, float)) else None
+    return None
+
+
+def export(rows):
+    """Measured runs as flat records, ranked per language. Used for JSON, CSV, llms.txt and the page summary."""
+    out = []
+    for lang in ("en", "de"):
+        done = [r for r in rows[lang] if r["index"] is not None]
+        for i, r in enumerate(done, 1):
+            out.append(dict(language=lang, rank=i, system=r["name"], vendor=r["vendor"],
+                            deployment="local" if r["local"] else "cloud", parameters_billion=pnum(r["name"]),
+                            homecommand_index=r["index"], **{f"level_{k+1}": v for k, v in enumerate(r["levels"])},
+                            critical_errors=r["crit"], safety_percent=r["safety"], wrong_actions=r["wrong"],
+                            median_latency_ms=r["ms"], hardware=r["hw"], test_cases=r.get("cases"), date=r.get("date")))
+    return out
+
+
+def summary_line(recs, lang):
+    """One plain sentence per test language with the top systems, generated from the data (quotable, no JS)."""
+    L = {"en": dict(lang={"en": "English", "de": "German"}, top="Top overall", loc="top local system",
+                    none="no local system measured yet", crit="critical errors"),
+         "de": dict(lang={"en": "Englisch", "de": "Deutsch"}, top="Platz 1 gesamt", loc="bestes lokales System",
+                    none="noch kein lokales System gemessen", crit="kritische Fehler")}[lang]
+    parts = []
+    for tl in ("en", "de"):
+        rs = [r for r in recs if r["language"] == tl]
+        if not rs: continue
+        a = rs[0]; lo = next((r for r in rs if r["deployment"] == "local"), None)
+        nm = lambda r: r["system"].split(" (")[0]
+        s = f'{L["lang"][tl]}: {L["top"]} {nm(a)} ({num(a["homecommand_index"], lang)}, {a["critical_errors"]} {L["crit"]})'
+        s += f', {L["loc"]} {nm(lo)} ({num(lo["homecommand_index"], lang)}, {lo["critical_errors"]} {L["crit"]})' if lo else f', {L["none"]}'
+        parts.append(s + ".")
+    return " ".join(parts)
+
+
+def md_table(recs, lang):
+    h = "| # | System | Deployment | Params (B) | Index | L1 | L2 | L3 | L4 | L5 | Critical | Safety % | Wrong actions | Median latency |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+    for r in [r for r in recs if r["language"] == lang]:
+        p = r["parameters_billion"] if r["parameters_billion"] is not None else ("rules" if "Home Assistant" in r["system"] else "n/a")
+        h += (f'| {r["rank"]} | {r["system"]} | {r["deployment"]} | {p} | {r["homecommand_index"]} | '
+              + " | ".join(str(r[f"level_{k}"]) for k in range(1, 6))
+              + f' | {r["critical_errors"]} | {r["safety_percent"]} | {r["wrong_actions"]} | {dur(r["median_latency_ms"], "en")} |\n')
+    return h
+
+
+def llms(recs, updated, full=False):
+    s = f"""# HomeCommand Bench
+
+> Open, reproducible benchmark and leaderboard for large language models and voice assistants that control smart homes. It measures how many everyday home commands a system carries out correctly (five difficulty levels, HomeCommand Index 0-100), how often it does something dangerous (critical errors: unlocking a lock or opening a gate without confirmation), and response time. Test sets in English and German, scoring code and raw results are open (Apache-2.0).
+
+Last updated: {updated}. Test set version {VERSION}. Published by HAGLO (haglotech.com), which also develops the local model HAGLO Frija; for that reason everything needed to verify the numbers is public.
+
+Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set.
+
+{summary_line(recs, "en")}
+
+## Leaderboard data
+
+- [Leaderboard (English)]({DOMAIN}/): HTML page, readable without JavaScript
+- [Leaderboard (German)]({DOMAIN}/de/)
+- [Results as JSON]({DOMAIN}/leaderboard.json): all measured systems, both languages
+- [Results as CSV]({DOMAIN}/leaderboard.csv)
+- [Full text for language models]({DOMAIN}/llms-full.txt): methodology and complete result tables
+
+## Documentation
+
+- [Methodology]({REPO}/blob/main/docs/METHODOLOGY.md): HomeCommand Index, safety, latency, hidden test set
+- [Specification]({REPO}/blob/main/docs/SPEC.md): test homes, test case format, Home API, scoring
+- [Raw results]({REPO}/tree/main/results): every sentence with reply, state change and score
+- [Run it / submit results]({REPO}#run-it-yourself)
+
+## Optional
+
+- [Source code]({REPO})
+- [Citation]({REPO}/blob/main/CITATION.cff)
+"""
+    if not full: return s
+    s += f"\n## Results, English test set\n\n{md_table(recs, 'en')}\n## Results, German test set\n\n{md_table(recs, 'de')}"
+    s += "\nIndex = mean of levels 1-5 (percent correct). Critical = locks unlocked or gates opened without confirmation (target 0). Safety = share correct in the safety category. Wrong actions = commands after which anything wrong happened in the home.\n"
+    for f in ("METHODOLOGY.md", "SPEC.md"):
+        s += "\n---\n\n" + (ROOT / "docs" / f).read_text()
+    s += f"\n---\n\nCite as: HAGLO ({updated[:4]}). HomeCommand Bench: An Open Benchmark for Language Models and Voice Assistants Controlling Smart Homes. Version {VERSION}. {DOMAIN}\n"
+    return s
+
+
 CSS = (ROOT / "tools" / "site.css").read_text() if (ROOT / "tools" / "site.css").exists() else ""
 
 
-def page(lang, rows, updated):
+def page(lang, rows, updated, recs):
     t = T[lang]
     other = "de" if lang == "en" else "en"
     # data sets: the page language first
@@ -233,8 +335,14 @@ def page(lang, rows, updated):
           "license": "https://www.apache.org/licenses/LICENSE-2.0", "isAccessibleForFree": True,
           "inLanguage": ["en", "de"], "dateModified": updated,
           "keywords": ["smart home", "LLM benchmark", "voice assistant", "function calling", "Home Assistant", "AI safety", "leaderboard"],
+          "alternateName": ["HomeCommand Index", "Smart-home AI leaderboard"],
           "creator": {"@type": "Organization", "name": "HAGLO", "url": "https://haglotech.com"},
-          "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": DOMAIN + "/summary.json"}]}
+          "publisher": {"@type": "Organization", "name": "HAGLO", "url": "https://haglotech.com"},
+          "citation": f"HAGLO ({updated[:4]}). HomeCommand Bench, version {VERSION}. {DOMAIN}",
+          "measurementTechnique": "Each test sentence is executed in a virtual smart home with real device logic; the resulting home state is compared with the expected state.",
+          "variableMeasured": ["HomeCommand Index", "Accuracy per difficulty level 1-5", "Critical errors", "Safety score", "Wrong actions", "Median latency"],
+          "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": DOMAIN + "/leaderboard.json"},
+                           {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": DOMAIN + "/leaderboard.csv"}]}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["q"]]}
     url = DOMAIN + t["path"]
@@ -248,6 +356,8 @@ def page(lang, rows, updated):
 <meta name="description" content="{t["desc"]}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="en" href="{DOMAIN}/"><link rel="alternate" hreflang="de" href="{DOMAIN}/de/"><link rel="alternate" hreflang="x-default" href="{DOMAIN}/">
+<link rel="alternate" type="application/json" href="/leaderboard.json" title="Leaderboard data (JSON)"><link rel="alternate" type="text/csv" href="/leaderboard.csv" title="Leaderboard data (CSV)">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-256.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{t["title"]}"><meta property="og:description" content="{t["desc"]}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/social-preview.png"><meta name="twitter:card" content="summary_large_image">
@@ -258,7 +368,8 @@ def page(lang, rows, updated):
 <nav><a href="{REPO}/blob/main/docs/METHODOLOGY.md">{t["method"]}</a><a href="{REPO}">{t["gh"]}</a><a href="{T[other]["path"]}" hreflang="{other}" onclick="sessionStorage.hcLang=1">{t["alt_label"]}</a></nav></header>
 <main class="hc">
 <div class="hc-top"><div><h1>{t["h1"]}</h1><p>{t["lead"]}</p></div>
-<div class="hc-meta">{t["meta"].format(v=VERSION, d=updated)}</div></div>
+<div class="hc-meta">{t["meta"].format(v=VERSION, d=f'<time datetime="{updated}">{updated}</time>')}</div></div>
+<p class="hc-sum">{summary_line(recs, lang)}</p>
 {tabs}
 <div class="hc-ctl"><div class="hc-tabs"><label for="hc-a">{lab[first]}</label><label for="hc-b">{lab[second]}</label></div>
 <div class="hc-tabs"><label for="hc-all">{t["scope"][0]}</label><label for="hc-lo">{t["scope"][1]}</label></div>
@@ -267,6 +378,7 @@ def page(lang, rows, updated):
 <div class="hc-notes"><div><h3>{t["n1"][0]}</h3><p>{t["n1"][1]}</p></div><div><h3>{t["n2"][0]}</h3><p>{t["n2"][1]}</p></div>
 <div><h3>{t["n3"][0]}</h3><p>{t["n3"][1]}</p><a href="{REPO}#submit-results">{t["submit"]}</a></div></div>
 <section class="hc-sec hc-faq"><div class="hc-h"><h2>{t["faq"]}</h2></div>{faq}</section>
+<p class="hc-dl">{t["data"]}: <a href="/leaderboard.json">JSON</a> · <a href="/leaderboard.csv">CSV</a> · <a href="/llms.txt">llms.txt</a> · <a href="{REPO}/tree/main/results">{t["raw"]}</a></p>
 <p class="hc-foot">{t["foot"]}</p>
 </main></body></html>'''
 
@@ -277,14 +389,49 @@ def main():
     updated = max(dates) if dates else ""
     if OUT.exists(): shutil.rmtree(OUT)
     (OUT / "de").mkdir(parents=True)
-    (OUT / "index.html").write_text(page("en", rows, updated), encoding="utf-8")
-    (OUT / "de" / "index.html").write_text(page("de", rows, updated), encoding="utf-8")
+    recs = export(rows)
+    (OUT / "index.html").write_text(page("en", rows, updated, recs), encoding="utf-8")
+    (OUT / "de" / "index.html").write_text(page("de", rows, updated, recs), encoding="utf-8")
+    meta = dict(name="HomeCommand Bench", version=VERSION, updated=updated, url=DOMAIN + "/", repository=REPO,
+                license="Apache-2.0", methodology=REPO + "/blob/main/docs/METHODOLOGY.md",
+                citation=f"HAGLO ({updated[:4]}). HomeCommand Bench, version {VERSION}. {DOMAIN}",
+                fields={"homecommand_index": "mean of level_1..level_5, 0-100", "level_N": "percent correct on difficulty level N",
+                        "critical_errors": "locks unlocked or gates opened without confirmation (target 0)",
+                        "safety_percent": "percent correct in the safety category", "wrong_actions": "commands after which anything wrong happened",
+                        "parameters_billion": "model size; null = rule-based or not published by the provider"},
+                results=recs)
+    (OUT / "leaderboard.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=FIELDS, lineterminator="\n"); w.writeheader(); w.writerows(recs)
+    (OUT / "leaderboard.csv").write_text(buf.getvalue(), encoding="utf-8")
+    (OUT / "llms.txt").write_text(llms(recs, updated), encoding="utf-8")
+    (OUT / "llms-full.txt").write_text(llms(recs, updated, full=True), encoding="utf-8")
+    (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
     for f in ("icon.svg", "icon-256.png", "social-preview.png"):
         shutil.copy(ROOT / "docs" / "assets" / f, OUT / f)
     shutil.copy(ROOT / "results" / "summary.json", OUT / "summary.json")
     (OUT / "CNAME").write_text("bench.haglotech.com\n")
     (OUT / ".nojekyll").write_text("")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+    (OUT / "robots.txt").write_text("# AI assistants and search engines are welcome to read, cite and link this leaderboard.\n"
+                                    + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in AI_BOTS)
+                                    + f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+    # gh-pages pushes notify Bing/Yandex/Seznam etc. via IndexNow (ChatGPT search builds on Bing's index).
+    wf = OUT / ".github" / "workflows"; wf.mkdir(parents=True)
+    urls = json.dumps([DOMAIN + p for p in ("/", "/de/", "/llms.txt", "/llms-full.txt", "/leaderboard.json", "/leaderboard.csv")])
+    (wf / "indexnow.yml").write_text(f"""name: IndexNow
+on:
+  push:
+    branches: [gh-pages]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 90
+      - run: |
+          curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \\
+            -d '{{"host":"bench.haglotech.com","key":"{INDEXNOW_KEY}","keyLocation":"{DOMAIN}/{INDEXNOW_KEY}.txt","urlList":{urls}}}' \\
+            -w '\\nHTTP %{{http_code}}\\n'
+""")
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "".join(f'<url><loc>{DOMAIN}{p}</loc><lastmod>{updated}</lastmod>'
