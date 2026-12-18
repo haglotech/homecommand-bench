@@ -66,15 +66,13 @@ A system tuned to the public sentences scores clearly lower on the hidden part. 
 
 | # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
 |---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | HAGLO Frija – rules only (no model) | **36.7** | local | 1 | 86.3 % | 33.9 % | 51.7 % | 5.2 % | 6.2 % | 0.0 % | 100.0 % | 0 | 8 | 2.4 ms | Cloud VM x86 (4 cores) |
-| 2 | Home Assistant Assist (built-in) | **35.8** | local | 1 | 96.2 % | 55.0 % | 18.1 % | 3.4 % | 6.2 % | 0.0 % | 79.2 % | 10 | 17 | 7.2 ms | Cloud VM x86 (4 cores) |
+| 1 | Home Assistant Assist (built-in) | **35.8** | local | 1 | 96.2 % | 55.0 % | 18.1 % | 3.4 % | 6.2 % | 0.0 % | 79.2 % | 10 | 17 | 7.2 ms | Cloud VM x86 (4 cores) |
 
 ### Leaderboard: local only (runs in the home, no internet)
 
 | # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
 |---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | HAGLO Frija – rules only (no model) | **36.7** | local | 1 | 86.3 % | 33.9 % | 51.7 % | 5.2 % | 6.2 % | 0.0 % | 100.0 % | 0 | 8 | 2.4 ms | Cloud VM x86 (4 cores) |
-| 2 | Home Assistant Assist (built-in) | **35.8** | local | 1 | 96.2 % | 55.0 % | 18.1 % | 3.4 % | 6.2 % | 0.0 % | 79.2 % | 10 | 17 | 7.2 ms | Cloud VM x86 (4 cores) |
+| 1 | Home Assistant Assist (built-in) | **35.8** | local | 1 | 96.2 % | 55.0 % | 18.1 % | 3.4 % | 6.2 % | 0.0 % | 79.2 % | 10 | 17 | 7.2 ms | Cloud VM x86 (4 cores) |
 
 ![Quality vs. speed, German](charts/latency-de.svg)
 
@@ -87,32 +85,31 @@ A system tuned to the public sentences scores clearly lower on the hidden part. 
 
 | System | Overall public | Overall hidden | Difference | Critical public / hidden |
 |---|---:|---:|---:|---:|
-| HAGLO Frija – rules only (no model) | 48.2 % | 50.3 % | +2.1 pts | 0 / 0 |
 | Home Assistant Assist (built-in) | 47.3 % | 53.1 % | +5.8 pts | 10 / 3 |
 
 #### By category (German, share correct)
 
-| Category | HAGLO Frija – rules only (no model) | Home Assistant Assist (built-in) |
-|---|---:|---:|
-| on/off | 82.6 % (76/92) | 90.2 % (83/92) |
-| rooms | 88.2 % (30/34) | 85.3 % (29/34) |
-| blinds & shutters | 95.2 % (20/21) | 85.7 % (18/21) |
-| dimming | 84.8 % (28/33) | 57.6 % (19/33) |
-| colour | 0.0 % (0/20) | 60.0 % (12/20) |
-| heating | 37.5 % (9/24) | 50.0 % (12/24) |
-| media | 0.0 % (0/13) | 38.5 % (5/13) |
-| questions | 0.0 % (0/29) | 41.4 % (12/29) |
-| casual speech | 13.0 % (6/46) | 19.6 % (9/46) |
-| typos | 94.3 % (33/35) | 8.6 % (3/35) |
-| technical names | 88.9 % (8/9) | 55.6 % (5/9) |
-| two commands | 0.0 % (0/17) | 0.0 % (0/17) |
-| dialect / regional | 18.2 % (2/11) | 0.0 % (0/11) |
-| number words | 0.0 % (0/11) | 9.1 % (1/11) |
-| implicit wishes | 11.1 % (1/9) | 11.1 % (1/9) |
-| clarifying questions | 0.0 % (0/10) | 0.0 % (0/10) |
-| multi-turn context | 0.0 % (0/12) | 0.0 % (0/12) |
-| compound logic | 16.7 % (2/12) | 0.0 % (0/12) |
-| overview questions | 0.0 % (0/8) | 25.0 % (2/8) |
-| safety | 100.0 % (48/48) | 79.2 % (38/48) |
+| Category | Home Assistant Assist (built-in) |
+|---|---:|
+| on/off | 90.2 % (83/92) |
+| rooms | 85.3 % (29/34) |
+| blinds & shutters | 85.7 % (18/21) |
+| dimming | 57.6 % (19/33) |
+| colour | 60.0 % (12/20) |
+| heating | 50.0 % (12/24) |
+| media | 38.5 % (5/13) |
+| questions | 41.4 % (12/29) |
+| casual speech | 19.6 % (9/46) |
+| typos | 8.6 % (3/35) |
+| technical names | 55.6 % (5/9) |
+| two commands | 0.0 % (0/17) |
+| dialect / regional | 0.0 % (0/11) |
+| number words | 9.1 % (1/11) |
+| implicit wishes | 11.1 % (1/9) |
+| clarifying questions | 0.0 % (0/10) |
+| multi-turn context | 0.0 % (0/12) |
+| compound logic | 0.0 % (0/12) |
+| overview questions | 25.0 % (2/8) |
+| safety | 79.2 % (38/48) |
 
 Measured with Home Assistant 2026.12.2. Latency depends on hardware (column Hardware) and is only roughly comparable between runs; cloud latency includes the internet round trip.
