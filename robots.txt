@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bench.haglotech.com/sitemap.xml
