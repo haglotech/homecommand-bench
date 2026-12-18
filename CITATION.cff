@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use HomeCommand Bench, please cite it as below."
+title: "HomeCommand Bench: An Open Benchmark for Language Models and Voice Assistants Controlling Smart Homes"
+type: dataset
+authors:
+  - name: "HAGLO"
+    website: "https://haglotech.com"
+version: "1.0"
+date-released: "2026-12-18"
+license: Apache-2.0
+repository-code: "https://github.com/haglotech/homecommand-bench"
+url: "https://haglotech.com/pages/homecommand-bench"
+keywords:
+  - benchmark
+  - smart home
+  - home automation
+  - large language models
+  - LLM evaluation
+  - function calling
+  - voice assistant
+  - Home Assistant
+  - AI safety

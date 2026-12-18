@@ -8,6 +8,14 @@
 </p>
 
 <p align="center">
+  <a href="https://haglotech.com/pages/homecommand-bench"><img src="https://img.shields.io/badge/leaderboard-live-10B981" alt="Live leaderboard"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/test%20set-v1.0-0F172A" alt="Test set v1.0">
+  <img src="https://img.shields.io/badge/languages-EN%20%7C%20DE-6B7280" alt="Languages English and German">
+</p>
+
+<p align="center">
+  <a href="https://haglotech.com/pages/homecommand-bench">Live leaderboard</a> ·
   <a href="results/RESULTS.md">Results</a> ·
   <a href="docs/METHODOLOGY.md">Methodology</a> ·
   <a href="docs/SPEC.md">Specification</a> ·
@@ -26,6 +34,10 @@ It is **platform-neutral**: a test case describes a home, a sentence and the sta
 afterwards. Any smart-home platform and any model can be plugged in. Home Assistant is the first reference
 runtime because it is open source and runs anywhere; other platforms connect through a three-endpoint
 [Home API](docs/SPEC.md#home-api).
+
+In short: an **LLM benchmark for smart-home control**, a **tool-calling / function-calling evaluation** in a
+realistic environment, and a **voice assistant benchmark** that compares local models (Ollama, llama.cpp) with
+cloud models and built-in assistants on the same test homes.
 
 Published by [HAGLO](https://haglotech.com). Code, test sets and test homes are Apache-2.0.
 
@@ -167,3 +179,19 @@ Apache-2.0, see [LICENSE](LICENSE). The reference runtime is installed from PyPI
 HomeCommand Bench is an independent project. It is not affiliated with or endorsed by Home Assistant, the
 Open Home Foundation or any other platform or model provider named here; their names are used only to
 identify the systems being measured.
+
+## Citation
+
+If you use HomeCommand Bench in a paper, a model card or a blog post, please cite it:
+
+```bibtex
+@misc{homecommandbench2026,
+  title        = {HomeCommand Bench: An Open Benchmark for Language Models and Voice Assistants Controlling Smart Homes},
+  author       = {{HAGLO}},
+  year         = {2026},
+  version      = {1.0},
+  howpublished = {\url{https://github.com/haglotech/homecommand-bench}}
+}
+```
+
+GitHub also offers a ready citation under "Cite this repository" (from [`CITATION.cff`](CITATION.cff)).
