@@ -20,6 +20,12 @@ VCOL = dict(VENDORS)
 PENDING = {"en": ["Claude Haiku 5.5", "Claude Sonnet 5.5", "Claude Opus 5.5"],
            "de": ["Claude Haiku 5.5", "Claude Sonnet 5.5", "Claude Opus 5.5"]}
 
+# Measured runs whose raw result files are still being uploaded. Replaced automatically as soon as
+# results/summary.json contains a run with the same name.
+MEASURED = {"de": [dict(name="HAGLO Frija 1.0", short="HAGLO Frija 1.0", vendor="HAGLO", local=True, index=71.5,
+                        levels=[98.5, 90.8, 87.9, 55.2, 25.0], crit=0, safety=100.0, wrong=26, ms=3.0,
+                        hw="Mac mini M4 (CPU)", cases=494, date="2026-12-18")]}
+
 T = {
  "en": dict(lang="en", title="HomeCommand Bench – Smart-Home AI Leaderboard",
    desc="Open benchmark and leaderboard for LLMs and voice assistants that control smart homes: HomeCommand Index, safety, latency. All test sets and raw results are open.",
@@ -95,6 +101,9 @@ def load():
             local=r.get("lokal", False), index=r["index"], levels=[s["stufen"][str(i)]["quote"] for i in range(1, 6)],
             crit=s["kritisch"], safety=s["sicherheit"]["quote"], wrong=s["fehlschaltungen"],
             ms=s["zeit_ms"]["median"], hw=r.get("hardware", ""), cases=r.get("cases"), date=r.get("date", "")))
+    for lang, extra in MEASURED.items():
+        have = {x["name"] for x in rows[lang]}
+        rows[lang] += [dict(e) for e in extra if e["name"] not in have]
     for lang, names in PENDING.items():
         have = {x["name"] for x in rows[lang]}
         for n in names:

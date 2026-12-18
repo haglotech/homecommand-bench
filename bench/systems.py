@@ -24,6 +24,10 @@ def get(url: str) -> dict:
         return json.load(r)
 
 
+# Public model version, named like other model families (see docs/frija-training-data.md).
+FRIJA_NAME = "HAGLO Frija 1.0"
+
+
 class HomeAssistantAgent:
     """Home Assistant selbst: der eingebaute Assist-Agent (Satzvorlagen + home-assistant-intents) oder –
     mit agent_id – jeder andere in diesem HA eingerichtete Konversations-Agent (z. B. ein LLM über Ollama)."""
@@ -52,7 +56,7 @@ class HagloLocal:
         import server  # noqa: PLC0415
         self.local_ai, self.server = local_ai, server
         self.url, self.llm = url, llm
-        self.name = "HAGLO Frija" + (" (mit Modell)" if llm else " – nur Regeln (ohne Modell)")
+        self.name = FRIJA_NAME + ("" if llm else " (rules only)")
         self.loop = asyncio.new_event_loop()
         self.session = None
         self.ai = None

@@ -5,7 +5,8 @@ trustworthy, this page states what Frija is and what it was trained on.
 
 | | |
 |---|---|
-| Model | HAGLO Frija v1.0.2 (GGUF, Q8_0, 639 MB) |
+| Model | HAGLO Frija 1.0 (model ID `haglo-frija-1-0`, released 2026-12-18) |
+| File | GGUF, Q8_0, 639 MB, sha256 `94187aff…` (internal build 1.0.2) |
 | Base model | Qwen3-0.6B by the Qwen team (Apache-2.0), fine-tuned by HAGLO and merged into one model file |
 | Training data | 14,099 German smart-home commands with the intended device actions, plus 404 validation examples |
 | Language | German only (Frija is not measured on the English test set) |
@@ -17,4 +18,13 @@ of the training data. The public-vs-hidden comparison in the results table is th
 trained on the public sentences would score clearly lower on the hidden ones.
 
 **Rules plus model.** Frija combines fast rules for simple commands with the model for everything else.
-The results list both "rules only" and "with model", so the contribution of each part is visible.
+The leaderboard lists Frija as shipped, that is rules plus model.
+
+## Versions
+
+Frija is versioned like other model families: a public name with major and minor number, a model ID
+for configuration files and a release date. Each published result names the exact version it measured.
+
+| Name | Model ID | Released | Internal build | Notes |
+|---|---|---|---|---|
+| HAGLO Frija 1.0 | `haglo-frija-1-0` | 2026-12-18 | 1.0.2 | First public version, German |
