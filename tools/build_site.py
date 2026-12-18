@@ -80,7 +80,8 @@ T = {
 }
 
 # Model size. "rules" = no language model; None = not published by the provider.
-PARAMS = [("HAGLO Frija", 0.6), ("Qwen3-0.6B", 0.6), ("Home Assistant Assist", "rules"), ("Claude", None)]
+PARAMS = [("HAGLO Frija 1.0", 0.6), ("Home-FunctionGemma-270m", 0.27), ("Home-1B", 1), ("Home-3B", 3),
+          ("Home-Llama-3.2-3B", 3), ("Qwen3-0.6B", 0.6), ("Home Assistant Assist", "rules"), ("Claude", None)]
 PTXT = {"en": dict(rules="none (rules)", na="not published"), "de": dict(rules="keine (Regeln)", na="nicht veröffentlicht")}
 
 
@@ -89,8 +90,13 @@ def params(name, lang):
         if name.startswith(k):
             if v == "rules": return PTXT[lang]["rules"]
             if v is None: return f'<span class="hc-m">{PTXT[lang]["na"]}</span>'
-            return num(v, lang) + " B" if lang == "en" else num(v, lang) + " Mrd."
+            return (num(v, lang) if v < 10 and v != int(v) else str(int(v))) + "B"
     return "–"
+
+
+def bsize(name, lang):
+    v = params(name, lang)
+    return f"<small>{v}</small>" if v.endswith("B") else ""
 
 
 SHORT = {"Home Assistant Assist (built-in)": "HA Assist"}
@@ -157,7 +163,7 @@ def vbars(rows, t, lang):
             o.append(f'<div class="hc-vb {cls(r)}"><div class="hc-vv hc-m">–</div><div class="hc-vc"><div class="hc-vp"></div></div><div class="hc-vn">{r["short"]}<small>{r.get("note") or t["pend"]}</small></div></div>')
         else:
             c = f'<small class="hc-red">{r["crit"]} {t["crit"]}</small>' if r["crit"] else f'<small>0 {t["crit"]}</small>'
-            o.append(f'<div class="hc-vb {cls(r)}"><div class="hc-vv">{num(r["index"], lang)}</div><div class="hc-vc"><div class="hc-vf" style="height:{r["index"]}%;background:{col(r)}"></div></div><div class="hc-vn">{r["short"]}{c}</div></div>')
+            o.append(f'<div class="hc-vb {cls(r)}"><div class="hc-vv">{num(r["index"], lang)}</div><div class="hc-vc"><div class="hc-vf" style="height:{r["index"]}%;background:{col(r)}"></div></div><div class="hc-vn">{r["short"]}{bsize(r["name"], lang)}{c}</div></div>')
     return '<div class="hc-vbars">' + "".join(o) + "</div>"
 
 
