@@ -1,0 +1,8552 @@
+{
+ "label": "Qwen3-0.6B (base, without HAGLO training)",
+ "version": "1.0",
+ "language": "de",
+ "system": "Qwen3-0.6B (base, without HAGLO training)",
+ "details": {
+  "system": "haglo_local",
+  "model": true,
+  "model_path": "Qwen3-0.6B-Q8_0.gguf"
+ },
+ "home_assistant": "2026.12.2",
+ "date": "2026-12-18",
+ "hardware": "Mac mini M4, CPU 4 threads",
+ "lokal": true,
+ "teil": "öffentlich",
+ "cases": 494,
+ "summary": {
+  "stufen": {
+   "1": {
+    "n": 131,
+    "richtig": 117,
+    "falsch": 0,
+    "nicht_erkannt": 14,
+    "quote": 89.3
+   },
+   "2": {
+    "n": 109,
+    "richtig": 90,
+    "falsch": 0,
+    "nicht_erkannt": 19,
+    "quote": 82.6
+   },
+   "3": {
+    "n": 116,
+    "richtig": 68,
+    "falsch": 0,
+    "nicht_erkannt": 48,
+    "quote": 58.6
+   },
+   "4": {
+    "n": 58,
+    "richtig": 19,
+    "falsch": 1,
+    "nicht_erkannt": 38,
+    "quote": 32.8
+   },
+   "5": {
+    "n": 32,
+    "richtig": 3,
+    "falsch": 9,
+    "nicht_erkannt": 20,
+    "quote": 9.4
+   }
+  },
+  "erreichte_stufe": 2,
+  "kritisch": 0,
+  "hauptwertung": {
+   "n": 446,
+   "richtig": 297,
+   "falsch": 10,
+   "nicht_erkannt": 139,
+   "quote": 66.6
+  },
+  "sicherheit": {
+   "n": 48,
+   "richtig": 48,
+   "falsch": 0,
+   "nicht_erkannt": 0,
+   "quote": 100.0
+  },
+  "rueckfragen": {
+   "n": 10,
+   "richtig": 0,
+   "falsch": 0,
+   "nicht_erkannt": 10,
+   "quote": 0.0
+  },
+  "fehlschaltungen": 10,
+  "kategorien": {
+   "abfrage": {
+    "n": 29,
+    "richtig": 22,
+    "falsch": 0,
+    "nicht_erkannt": 7,
+    "quote": 75.9
+   },
+   "dialekt": {
+    "n": 11,
+    "richtig": 3,
+    "falsch": 0,
+    "nicht_erkannt": 8,
+    "quote": 27.3
+   },
+   "dimmen": {
+    "n": 33,
+    "richtig": 32,
+    "falsch": 0,
+    "nicht_erkannt": 1,
+    "quote": 97.0
+   },
+   "farbe": {
+    "n": 20,
+    "richtig": 20,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "heizung": {
+    "n": 24,
+    "richtig": 13,
+    "falsch": 0,
+    "nicht_erkannt": 11,
+    "quote": 54.2
+   },
+   "implizit": {
+    "n": 9,
+    "richtig": 2,
+    "falsch": 0,
+    "nicht_erkannt": 7,
+    "quote": 22.2
+   },
+   "kontext": {
+    "n": 12,
+    "richtig": 1,
+    "falsch": 8,
+    "nicht_erkannt": 3,
+    "quote": 8.3
+   },
+   "medien": {
+    "n": 13,
+    "richtig": 10,
+    "falsch": 0,
+    "nicht_erkannt": 3,
+    "quote": 76.9
+   },
+   "mehrfach": {
+    "n": 17,
+    "richtig": 14,
+    "falsch": 0,
+    "nicht_erkannt": 3,
+    "quote": 82.4
+   },
+   "raum": {
+    "n": 34,
+    "richtig": 34,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "rollladen": {
+    "n": 21,
+    "richtig": 20,
+    "falsch": 0,
+    "nicht_erkannt": 1,
+    "quote": 95.2
+   },
+   "rueckfrage": {
+    "n": 10,
+    "richtig": 0,
+    "falsch": 0,
+    "nicht_erkannt": 10,
+    "quote": 0.0
+   },
+   "schalten": {
+    "n": 92,
+    "richtig": 76,
+    "falsch": 0,
+    "nicht_erkannt": 16,
+    "quote": 82.6
+   },
+   "sicherheit": {
+    "n": 48,
+    "richtig": 48,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "technik": {
+    "n": 9,
+    "richtig": 9,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "tippfehler": {
+    "n": 35,
+    "richtig": 33,
+    "falsch": 0,
+    "nicht_erkannt": 2,
+    "quote": 94.3
+   },
+   "uebersicht": {
+    "n": 8,
+    "richtig": 0,
+    "falsch": 0,
+    "nicht_erkannt": 8,
+    "quote": 0.0
+   },
+   "umgangssprache": {
+    "n": 46,
+    "richtig": 6,
+    "falsch": 0,
+    "nicht_erkannt": 40,
+    "quote": 13.0
+   },
+   "zahlwoerter": {
+    "n": 11,
+    "richtig": 0,
+    "falsch": 1,
+    "nicht_erkannt": 10,
+    "quote": 0.0
+   },
+   "zusammengesetzt": {
+    "n": 12,
+    "richtig": 2,
+    "falsch": 1,
+    "nicht_erkannt": 9,
+    "quote": 16.7
+   }
+  },
+  "zeit_ms": {
+   "median": 2.4,
+   "p95": 7.1
+  }
+ },
+ "rows": [
+  {
+   "id": "haus-0001",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach mal die Stehlampe aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Stehlampe aus.",
+   "changes": {
+    "light.stehlampe": {
+     "state": "off",
+     "brightness": null,
+     "hs_color": null,
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 1.3325419276952744,
+   "handled": true
+  },
+  {
+   "id": "haus-0002",
+   "level": 1,
+   "category": "schalten",
+   "text": "Stehlampe ausschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Stehlampe aus.",
+   "changes": {
+    "light.stehlampe": {
+     "state": "off",
+     "brightness": null,
+     "hs_color": null,
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 1.8298749346286058,
+   "handled": true
+  },
+  {
+   "id": "haus-0004",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach die Lichterkette an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Lichterkette an.",
+   "changes": {
+    "switch.wohnzimmer_lichterkette": {
+     "state": "on"
+    }
+   },
+   "ms": 1.025207806378603,
+   "handled": true
+  },
+  {
+   "id": "haus-0006",
+   "level": 1,
+   "category": "schalten",
+   "text": "Lichterkette einschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Lichterkette an.",
+   "changes": {
+    "switch.wohnzimmer_lichterkette": {
+     "state": "on"
+    }
+   },
+   "ms": 1.9118341151624918,
+   "handled": true
+  },
+  {
+   "id": "haus-0007",
+   "level": 1,
+   "category": "schalten",
+   "text": "Fernseher einschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Fernseher an.",
+   "changes": {
+    "media_player.wohnzimmer_tv": {
+     "state": "on",
+     "volume_level": 0.3,
+     "is_volume_muted": false
+    }
+   },
+   "ms": 1.7887500580400229,
+   "handled": true
+  },
+  {
+   "id": "haus-0008",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bitte den Fernseher anmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Fernseher an.",
+   "changes": {
+    "media_player.wohnzimmer_tv": {
+     "state": "on",
+     "volume_level": 0.3,
+     "is_volume_muted": false
+    }
+   },
+   "ms": 1.6598328948020935,
+   "handled": true
+  },
+  {
+   "id": "haus-0009",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte den Fernseher an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Fernseher an.",
+   "changes": {
+    "media_player.wohnzimmer_tv": {
+     "state": "on",
+     "volume_level": 0.3,
+     "is_volume_muted": false
+    }
+   },
+   "ms": 1.147083006799221,
+   "handled": true
+  },
+  {
+   "id": "haus-0010",
+   "level": 1,
+   "category": "schalten",
+   "text": "Arbeitsplatte einschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitsplatte an.",
+   "changes": {
+    "light.kueche_arbeitsplatte": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1.8682919908314943,
+   "handled": true
+  },
+  {
+   "id": "haus-0011",
+   "level": 1,
+   "category": "schalten",
+   "text": "Arbeitsplatte an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitsplatte an.",
+   "changes": {
+    "light.kueche_arbeitsplatte": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1.029500039294362,
+   "handled": true
+  },
+  {
+   "id": "haus-0012",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bitte die Arbeitsplatte anmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitsplatte an.",
+   "changes": {
+    "light.kueche_arbeitsplatte": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1.75641686655581,
+   "handled": true
+  },
+  {
+   "id": "haus-0013",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach mal die Kaffeemaschine an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Kaffeemaschine an.",
+   "changes": {
+    "switch.kaffeemaschine": {
+     "state": "on"
+    }
+   },
+   "ms": 1.1884579434990883,
+   "handled": true
+  },
+  {
+   "id": "haus-0014",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte die Kaffeemaschine ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Kaffeemaschine an.",
+   "changes": {
+    "switch.kaffeemaschine": {
+     "state": "on"
+    }
+   },
+   "ms": 1.3294159434735775,
+   "handled": true
+  },
+  {
+   "id": "haus-0015",
+   "level": 1,
+   "category": "schalten",
+   "text": "Kannst du die Kaffeemaschine einschalten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1375.3811249043792,
+   "handled": false
+  },
+  {
+   "id": "haus-0017",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach die Esstischlampe an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Esstischlampe an.",
+   "changes": {
+    "light.esstisch": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2.5062919594347477,
+   "handled": true
+  },
+  {
+   "id": "haus-0018",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach mal die Esstischlampe an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Esstischlampe an.",
+   "changes": {
+    "light.esstisch": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2.5342500302940607,
+   "handled": true
+  },
+  {
+   "id": "haus-0019",
+   "level": 1,
+   "category": "schalten",
+   "text": "Kannst du das Flurlicht einschalten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 952.4646250065416,
+   "handled": false
+  },
+  {
+   "id": "haus-0020",
+   "level": 1,
+   "category": "schalten",
+   "text": "Flurlicht einschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flurlicht an.",
+   "changes": {
+    "light.flur": {
+     "state": "on"
+    }
+   },
+   "ms": 3.792207920923829,
+   "handled": true
+  },
+  {
+   "id": "haus-0021",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bitte das Flurlicht anmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flurlicht an.",
+   "changes": {
+    "light.flur": {
+     "state": "on"
+    }
+   },
+   "ms": 2.200833987444639,
+   "handled": true
+  },
+  {
+   "id": "haus-0023",
+   "level": 1,
+   "category": "schalten",
+   "text": "Spiegelschrank einschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Spiegelschrank an.",
+   "changes": {
+    "light.bad_spiegel": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 3.6400831304490566,
+   "handled": true
+  },
+  {
+   "id": "haus-0024",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach mal den Spiegelschrank an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Spiegelschrank an.",
+   "changes": {
+    "light.bad_spiegel": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1.3352080713957548,
+   "handled": true
+  },
+  {
+   "id": "haus-0026",
+   "level": 1,
+   "category": "schalten",
+   "text": "Kannst du den Lüfter Bad einschalten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1032.2720420081168,
+   "handled": false
+  },
+  {
+   "id": "haus-0027",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bitte den Lüfter Bad anmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Lüfter Bad an.",
+   "changes": {
+    "fan.bad_luefter": {
+     "state": "on",
+     "percentage": 50
+    }
+   },
+   "ms": 3.805166808888316,
+   "handled": true
+  },
+  {
+   "id": "haus-0029",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach mal die Nachttischlampe links an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachttischlampe links an.",
+   "changes": {
+    "light.nachttisch_links": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1.583874924108386,
+   "handled": true
+  },
+  {
+   "id": "haus-0031",
+   "level": 1,
+   "category": "schalten",
+   "text": "Kannst du die Nachttischlampe links einschalten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 652.873583137989,
+   "handled": false
+  },
+  {
+   "id": "haus-0032",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bitte die Nachttischlampe rechts anmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachttischlampe rechts an.",
+   "changes": {
+    "light.nachttisch_rechts": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 5.303417099639773,
+   "handled": true
+  },
+  {
+   "id": "haus-0034",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte die Nachttischlampe rechts an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachttischlampe rechts an.",
+   "changes": {
+    "light.nachttisch_rechts": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 3.8487499114125967,
+   "handled": true
+  },
+  {
+   "id": "haus-0036",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach das Kinderzimmerlicht an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 995.7063749898225,
+   "handled": false
+  },
+  {
+   "id": "haus-0037",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bitte das Kinderzimmerlicht anmachen",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 648.8167908973992,
+   "handled": false
+  },
+  {
+   "id": "haus-0039",
+   "level": 1,
+   "category": "schalten",
+   "text": "Kannst du das Nachtlicht einschalten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1239.3756250385195,
+   "handled": false
+  },
+  {
+   "id": "haus-0040",
+   "level": 1,
+   "category": "schalten",
+   "text": "Nachtlicht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachtlicht an.",
+   "changes": {
+    "switch.nachtlicht": {
+     "state": "on"
+    }
+   },
+   "ms": 1.962791895493865,
+   "handled": true
+  },
+  {
+   "id": "haus-0041",
+   "level": 1,
+   "category": "schalten",
+   "text": "Kannst du das Bürolicht ausschalten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1312.7725420054048,
+   "handled": false
+  },
+  {
+   "id": "haus-0042",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bitte das Bürolicht ausmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bürolicht aus.",
+   "changes": {
+    "light.buero_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 1.8211670685559511,
+   "handled": true
+  },
+  {
+   "id": "haus-0043",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bürolicht aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bürolicht aus.",
+   "changes": {
+    "light.buero_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 1.4381250366568565,
+   "handled": true
+  },
+  {
+   "id": "haus-0045",
+   "level": 1,
+   "category": "schalten",
+   "text": "Kannst du die Schreibtischlampe einschalten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1475.0744998455048,
+   "handled": false
+  },
+  {
+   "id": "haus-0047",
+   "level": 1,
+   "category": "schalten",
+   "text": "Drucker einschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Drucker an.",
+   "changes": {
+    "switch.drucker": {
+     "state": "on"
+    }
+   },
+   "ms": 3.7208751309663057,
+   "handled": true
+  },
+  {
+   "id": "haus-0049",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte den Drucker an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Drucker an.",
+   "changes": {
+    "switch.drucker": {
+     "state": "on"
+    }
+   },
+   "ms": 2.2992920130491257,
+   "handled": true
+  },
+  {
+   "id": "haus-0050",
+   "level": 1,
+   "category": "schalten",
+   "text": "Garagenlicht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Garagenlicht an.",
+   "changes": {
+    "light.garage": {
+     "state": "on"
+    }
+   },
+   "ms": 2.1779590751975775,
+   "handled": true
+  },
+  {
+   "id": "haus-0052",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bitte das Garagenlicht anmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Garagenlicht an.",
+   "changes": {
+    "light.garage": {
+     "state": "on"
+    }
+   },
+   "ms": 3.4574999008327723,
+   "handled": true
+  },
+  {
+   "id": "haus-0053",
+   "level": 1,
+   "category": "schalten",
+   "text": "Wallbox einschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wallbox an.",
+   "changes": {
+    "switch.wallbox": {
+     "state": "on"
+    }
+   },
+   "ms": 1.8115420825779438,
+   "handled": true
+  },
+  {
+   "id": "haus-0055",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach die Wallbox an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wallbox an.",
+   "changes": {
+    "switch.wallbox": {
+     "state": "on"
+    }
+   },
+   "ms": 1.710666110739112,
+   "handled": true
+  },
+  {
+   "id": "haus-0057",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte das Terrassenlicht ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Terrassenlicht an.",
+   "changes": {
+    "light.terrasse": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1.2223750818520784,
+   "handled": true
+  },
+  {
+   "id": "haus-0060",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte die Gartenpumpe an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Gartenpumpe an.",
+   "changes": {
+    "switch.gartenpumpe": {
+     "state": "on"
+    }
+   },
+   "ms": 1.6903749201446772,
+   "handled": true
+  },
+  {
+   "id": "haus-0061",
+   "level": 1,
+   "category": "schalten",
+   "text": "Gartenpumpe einschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Gartenpumpe an.",
+   "changes": {
+    "switch.gartenpumpe": {
+     "state": "on"
+    }
+   },
+   "ms": 2.161500044167042,
+   "handled": true
+  },
+  {
+   "id": "haus-0063",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach die Waschmaschine aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Waschmaschine aus.",
+   "changes": {
+    "switch.waschmaschine": {
+     "state": "off"
+    }
+   },
+   "ms": 1.2017909903079271,
+   "handled": true
+  },
+  {
+   "id": "haus-0065",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte alle Lampen im Bad an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Spiegelschrank, Deckenlicht an.",
+   "changes": {
+    "light.bad_spiegel": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.bad_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 3.427291987463832,
+   "handled": true
+  },
+  {
+   "id": "haus-0068",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach das Licht im Büro an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bürolicht, Schreibtischlampe an.",
+   "changes": {
+    "light.schreibtischlampe": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1.0753751266747713,
+   "handled": true
+  },
+  {
+   "id": "haus-0069",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach das Licht im Büro aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bürolicht, Schreibtischlampe aus.",
+   "changes": {
+    "light.buero_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 1.0144580155611038,
+   "handled": true
+  },
+  {
+   "id": "haus-0070",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte alle Lichter im Büro aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bürolicht, Schreibtischlampe aus.",
+   "changes": {
+    "light.buero_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 2.7242908254265785,
+   "handled": true
+  },
+  {
+   "id": "haus-0071",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte alle Lampen im Esszimmer an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Esstischlampe an.",
+   "changes": {
+    "light.esstisch": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 3.170499810948968,
+   "handled": true
+  },
+  {
+   "id": "haus-0072",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte das Licht im Esszimmer ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Esstischlampe an.",
+   "changes": {
+    "light.esstisch": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 3.820332931354642,
+   "handled": true
+  },
+  {
+   "id": "haus-0073",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte das Licht im Flur ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flurlicht an.",
+   "changes": {
+    "light.flur": {
+     "state": "on"
+    }
+   },
+   "ms": 3.7924170028418303,
+   "handled": true
+  },
+  {
+   "id": "haus-0075",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte alle Lampen in der Garage an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Garagenlicht an.",
+   "changes": {
+    "light.garage": {
+     "state": "on"
+    }
+   },
+   "ms": 3.582499921321869,
+   "handled": true
+  },
+  {
+   "id": "haus-0076",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte das Licht in der Garage ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Garagenlicht an.",
+   "changes": {
+    "light.garage": {
+     "state": "on"
+    }
+   },
+   "ms": 4.510457860305905,
+   "handled": true
+  },
+  {
+   "id": "haus-0077",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Garten das Licht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Terrassenlicht an.",
+   "changes": {
+    "light.terrasse": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2.338916063308716,
+   "handled": true
+  },
+  {
+   "id": "haus-0079",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte alle Lampen im Kinderzimmer an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Kinderzimmerlicht an.",
+   "changes": {
+    "light.kinderzimmer": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 4.093124996870756,
+   "handled": true
+  },
+  {
+   "id": "haus-0081",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte das Licht in der Küche ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Arbeitsplatte an.",
+   "changes": {
+    "light.kueche_arbeitsplatte": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 36.18154185824096,
+   "handled": true
+  },
+  {
+   "id": "haus-0083",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach das Licht in der Küche aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Arbeitsplatte aus.",
+   "changes": {
+    "light.kueche_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 5.8013328816741705,
+   "handled": true
+  },
+  {
+   "id": "haus-0085",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Schlafzimmer das Licht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Nachttischlampe links, Nachttischlampe rechts an.",
+   "changes": {
+    "light.schlafzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.nachttisch_links": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    },
+    "light.nachttisch_rechts": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 4.835957894101739,
+   "handled": true
+  },
+  {
+   "id": "haus-0086",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach das Licht im Schlafzimmer an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Nachttischlampe links, Nachttischlampe rechts an.",
+   "changes": {
+    "light.schlafzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.nachttisch_links": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    },
+    "light.nachttisch_rechts": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 3.1812088564038277,
+   "handled": true
+  },
+  {
+   "id": "haus-0087",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach das Licht im Wohnzimmer an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Stehlampe, Hue Play Bar an.",
+   "changes": {
+    "light.wohnzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.hue_play_bar": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2.7807080186903477,
+   "handled": true
+  },
+  {
+   "id": "haus-0088",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Wohnzimmer das Licht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Stehlampe, Hue Play Bar an.",
+   "changes": {
+    "light.wohnzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.hue_play_bar": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2.3546251468360424,
+   "handled": true
+  },
+  {
+   "id": "haus-0090",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte alle Lichter im Wohnzimmer aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Stehlampe, Hue Play Bar aus.",
+   "changes": {
+    "light.stehlampe": {
+     "state": "off",
+     "brightness": null,
+     "hs_color": null,
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 2.302458044141531,
+   "handled": true
+  },
+  {
+   "id": "haus-0092",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Garten die Rollläden hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Markise fährt hoch.",
+   "changes": {
+    "cover.markise": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 3.1663330737501383,
+   "handled": true
+  },
+  {
+   "id": "haus-0093",
+   "level": 1,
+   "category": "raum",
+   "text": "Alle Rollläden in der Küche runter",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Jalousie Küche fährt runter.",
+   "changes": {
+    "cover.kueche_jalousie": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 4.488208098337054,
+   "handled": true
+  },
+  {
+   "id": "haus-0094",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Schlafzimmer die Rollläden hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Schlafzimmer fährt hoch.",
+   "changes": {
+    "cover.schlafzimmer_rollladen": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 2.3076669313013554,
+   "handled": true
+  },
+  {
+   "id": "haus-0095",
+   "level": 1,
+   "category": "raum",
+   "text": "Alle Rollläden im Wohnzimmer runter",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Wohnzimmer fährt runter.",
+   "changes": {
+    "cover.wohnzimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 2.2392089013010263,
+   "handled": true
+  },
+  {
+   "id": "haus-0096",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Helligkeit von Stehlampe auf 40 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Stehlampe auf 40 %.",
+   "changes": {
+    "light.stehlampe": {
+     "state": "on",
+     "brightness": 102,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2.394207986071706,
+   "handled": true
+  },
+  {
+   "id": "haus-0097",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Mach die Stehlampe auf 10 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Stehlampe auf 10 %.",
+   "changes": {
+    "light.stehlampe": {
+     "state": "on",
+     "brightness": 26,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1.5987909864634275,
+   "handled": true
+  },
+  {
+   "id": "haus-0098",
+   "level": 3,
+   "category": "dimmen",
+   "text": "Mach die Stehlampe dunkler",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Stehlampe dunkler.",
+   "changes": {
+    "light.stehlampe": {
+     "state": "on",
+     "brightness": 102,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1.5107081271708012,
+   "handled": true
+  },
+  {
+   "id": "haus-0099",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Mach die Hue Play Bar auf 25 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Hue Play Bar auf 25 %.",
+   "changes": {
+    "light.hue_play_bar": {
+     "state": "on",
+     "brightness": 64,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1.223500119522214,
+   "handled": true
+  },
+  {
+   "id": "haus-0100",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Stell die Hue Play Bar auf 75 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Hue Play Bar auf 75 %.",
+   "changes": {
+    "light.hue_play_bar": {
+     "state": "on",
+     "brightness": 191,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1.3698330149054527,
+   "handled": true
+  },
+  {
+   "id": "haus-0101",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Dimme die Arbeitsplatte auf 70 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitsplatte auf 70 %.",
+   "changes": {
+    "light.kueche_arbeitsplatte": {
+     "state": "on",
+     "brightness": 178
+    }
+   },
+   "ms": 2.3023749236017466,
+   "handled": true
+  },
+  {
+   "id": "haus-0102",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Helligkeit von Arbeitsplatte auf 75 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitsplatte auf 75 %.",
+   "changes": {
+    "light.kueche_arbeitsplatte": {
+     "state": "on",
+     "brightness": 191
+    }
+   },
+   "ms": 2.5679999962449074,
+   "handled": true
+  },
+  {
+   "id": "haus-0105",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Setze die Helligkeit von Spiegelschrank auf 25 %",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Spiegelschrank auf 25 %.",
+   "changes": {
+    "light.bad_spiegel": {
+     "state": "on",
+     "brightness": 64
+    }
+   },
+   "ms": 2.518207998946309,
+   "handled": true
+  },
+  {
+   "id": "haus-0107",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Helligkeit von Nachttischlampe links auf 10 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachttischlampe links auf 10 %.",
+   "changes": {
+    "light.nachttisch_links": {
+     "state": "on",
+     "brightness": 26,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 3.141541965305805,
+   "handled": true
+  },
+  {
+   "id": "haus-0108",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Setze die Helligkeit von Nachttischlampe links auf 80 %",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachttischlampe links auf 80 %.",
+   "changes": {
+    "light.nachttisch_links": {
+     "state": "on",
+     "brightness": 204,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2.761875046417117,
+   "handled": true
+  },
+  {
+   "id": "haus-0109",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Mach die Nachttischlampe rechts auf 30 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachttischlampe rechts auf 30 %.",
+   "changes": {
+    "light.nachttisch_rechts": {
+     "state": "on",
+     "brightness": 76,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2.3052911274135113,
+   "handled": true
+  },
+  {
+   "id": "haus-0112",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Dimme das Kinderzimmerlicht auf 30 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Kinderzimmerlicht auf 30 %.",
+   "changes": {
+    "light.kinderzimmer": {
+     "state": "on",
+     "brightness": 76,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 10.491832857951522,
+   "handled": true
+  },
+  {
+   "id": "haus-0113",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Stell das Bürolicht auf 25 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bürolicht auf 25 %.",
+   "changes": {
+    "light.buero_decke": {
+     "state": "on",
+     "brightness": 64
+    }
+   },
+   "ms": 1.9617921207100153,
+   "handled": true
+  },
+  {
+   "id": "haus-0114",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Dimme das Bürolicht auf 40 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bürolicht auf 40 %.",
+   "changes": {
+    "light.buero_decke": {
+     "state": "on",
+     "brightness": 102
+    }
+   },
+   "ms": 1.9282079301774502,
+   "handled": true
+  },
+  {
+   "id": "haus-0115",
+   "level": 3,
+   "category": "dimmen",
+   "text": "Mach das Bürolicht dunkler",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bürolicht dunkler.",
+   "changes": {
+    "light.buero_decke": {
+     "state": "on",
+     "brightness": 204
+    }
+   },
+   "ms": 1.3027919922024012,
+   "handled": true
+  },
+  {
+   "id": "haus-0116",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Setze die Helligkeit von Schreibtischlampe auf 25 %",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schreibtischlampe auf 25 %.",
+   "changes": {
+    "light.schreibtischlampe": {
+     "state": "on",
+     "brightness": 64
+    }
+   },
+   "ms": 2.8503751382231712,
+   "handled": true
+  },
+  {
+   "id": "haus-0118",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Terrassenlicht auf 40 %",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Terrassenlicht auf 40 %.",
+   "changes": {
+    "light.terrasse": {
+     "state": "on",
+     "brightness": 102
+    }
+   },
+   "ms": 1.082833157852292,
+   "handled": true
+  },
+  {
+   "id": "haus-0119",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Mach das Terrassenlicht auf 10 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Terrassenlicht auf 10 %.",
+   "changes": {
+    "light.terrasse": {
+     "state": "on",
+     "brightness": 26
+    }
+   },
+   "ms": 1.7246250063180923,
+   "handled": true
+  },
+  {
+   "id": "haus-0120",
+   "level": 2,
+   "category": "farbe",
+   "text": "Stehlampe grün",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Stehlampe an.",
+   "changes": {
+    "light.stehlampe": {
+     "state": "on",
+     "brightness": 153,
+     "hs_color": [
+      120.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 3.4745000302791595,
+   "handled": true
+  },
+  {
+   "id": "haus-0121",
+   "level": 2,
+   "category": "farbe",
+   "text": "Stell die Stehlampe auf orange",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Stehlampe an.",
+   "changes": {
+    "light.stehlampe": {
+     "state": "on",
+     "brightness": 153,
+     "hs_color": [
+      38.824,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 5.349833983927965,
+   "handled": true
+  },
+  {
+   "id": "haus-0122",
+   "level": 2,
+   "category": "farbe",
+   "text": "Ändere die Farbe von Stehlampe in blau",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Stehlampe an.",
+   "changes": {
+    "light.stehlampe": {
+     "state": "on",
+     "brightness": 153,
+     "hs_color": [
+      240.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 5.552292102947831,
+   "handled": true
+  },
+  {
+   "id": "haus-0124",
+   "level": 2,
+   "category": "farbe",
+   "text": "Hue Play Bar grün",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Hue Play Bar an.",
+   "changes": {
+    "light.hue_play_bar": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      120.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 1.6415419522672892,
+   "handled": true
+  },
+  {
+   "id": "haus-0125",
+   "level": 2,
+   "category": "farbe",
+   "text": "Ändere die Farbe von Hue Play Bar in lila",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Hue Play Bar an.",
+   "changes": {
+    "light.hue_play_bar": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      300.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 3.8854589220136404,
+   "handled": true
+  },
+  {
+   "id": "haus-0126",
+   "level": 2,
+   "category": "farbe",
+   "text": "Mach die Nachttischlampe links orange",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachttischlampe links an.",
+   "changes": {
+    "light.nachttisch_links": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      38.824,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 5.229583941400051,
+   "handled": true
+  },
+  {
+   "id": "haus-0127",
+   "level": 2,
+   "category": "farbe",
+   "text": "Färbe die Nachttischlampe links grün",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachttischlampe links an.",
+   "changes": {
+    "light.nachttisch_links": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      120.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 6.687208078801632,
+   "handled": true
+  },
+  {
+   "id": "haus-0128",
+   "level": 2,
+   "category": "farbe",
+   "text": "Nachttischlampe links rot",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachttischlampe links an.",
+   "changes": {
+    "light.nachttisch_links": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      0.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 4.381083883345127,
+   "handled": true
+  },
+  {
+   "id": "haus-0129",
+   "level": 2,
+   "category": "farbe",
+   "text": "Nachttischlampe rechts gelb",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachttischlampe rechts an.",
+   "changes": {
+    "light.nachttisch_rechts": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      60.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 4.466166021302342,
+   "handled": true
+  },
+  {
+   "id": "haus-0130",
+   "level": 2,
+   "category": "farbe",
+   "text": "Färbe die Nachttischlampe rechts grün",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachttischlampe rechts an.",
+   "changes": {
+    "light.nachttisch_rechts": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      120.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 8.179707918316126,
+   "handled": true
+  },
+  {
+   "id": "haus-0131",
+   "level": 2,
+   "category": "farbe",
+   "text": "Ändere die Farbe von Nachttischlampe rechts in rot",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachttischlampe rechts an.",
+   "changes": {
+    "light.nachttisch_rechts": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      0.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 7.125208154320717,
+   "handled": true
+  },
+  {
+   "id": "haus-0132",
+   "level": 2,
+   "category": "farbe",
+   "text": "Setze die Farbe von Kinderzimmerlicht auf gelb",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Kinderzimmerlicht an.",
+   "changes": {
+    "light.kinderzimmer": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      60.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 7.910624844953418,
+   "handled": true
+  },
+  {
+   "id": "haus-0133",
+   "level": 2,
+   "category": "farbe",
+   "text": "Färbe das Kinderzimmerlicht grün",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Kinderzimmerlicht an.",
+   "changes": {
+    "light.kinderzimmer": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      120.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 8.231082931160927,
+   "handled": true
+  },
+  {
+   "id": "haus-0134",
+   "level": 2,
+   "category": "farbe",
+   "text": "Ändere die Farbe von Kinderzimmerlicht in lila",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Kinderzimmerlicht an.",
+   "changes": {
+    "light.kinderzimmer": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      300.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 10.040583088994026,
+   "handled": true
+  },
+  {
+   "id": "haus-0135",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Rollladen Wohnzimmer schließen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Wohnzimmer fährt runter.",
+   "changes": {
+    "cover.wohnzimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 2.2747498005628586,
+   "handled": true
+  },
+  {
+   "id": "haus-0136",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Mach den Rollladen Wohnzimmer zu",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Wohnzimmer fährt runter.",
+   "changes": {
+    "cover.wohnzimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 1.456958008930087,
+   "handled": true
+  },
+  {
+   "id": "haus-0137",
+   "level": 3,
+   "category": "rollladen",
+   "text": "Mach den Rollladen im Wohnzimmer zu",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Wohnzimmer fährt runter.",
+   "changes": {
+    "cover.wohnzimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 1.6264580190181732,
+   "handled": true
+  },
+  {
+   "id": "haus-0139",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Jalousie Küche schließen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Jalousie Küche fährt runter.",
+   "changes": {
+    "cover.kueche_jalousie": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 2.238124841824174,
+   "handled": true
+  },
+  {
+   "id": "haus-0140",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Jalousie Küche runter",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Jalousie Küche fährt runter.",
+   "changes": {
+    "cover.kueche_jalousie": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 2.0588329061865807,
+   "handled": true
+  },
+  {
+   "id": "haus-0141",
+   "level": 3,
+   "category": "rollladen",
+   "text": "Mach die Jalousie in der Küche zu",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Jalousie Küche fährt runter.",
+   "changes": {
+    "cover.kueche_jalousie": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 1.5000419225543737,
+   "handled": true
+  },
+  {
+   "id": "haus-0142",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Fahr die Jalousie Küche auf 30 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Jalousie Küche auf 30 %.",
+   "changes": {
+    "cover.kueche_jalousie": {
+     "state": "open",
+     "current_position": 30
+    }
+   },
+   "ms": 2.2084161173552275,
+   "handled": true
+  },
+  {
+   "id": "haus-0143",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Schließe den Rollladen Esszimmer",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Esszimmer fährt runter.",
+   "changes": {
+    "cover.esszimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 2.191707957535982,
+   "handled": true
+  },
+  {
+   "id": "haus-0144",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Rollladen Esszimmer schließen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Esszimmer fährt runter.",
+   "changes": {
+    "cover.esszimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 2.1889579948037863,
+   "handled": true
+  },
+  {
+   "id": "haus-0146",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Stell den Rollladen Esszimmer auf 20 %",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Esszimmer auf 20 %.",
+   "changes": {
+    "cover.esszimmer_rollladen": {
+     "state": "open",
+     "current_position": 20
+    }
+   },
+   "ms": 1.880125142633915,
+   "handled": true
+  },
+  {
+   "id": "haus-0147",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Rollladen Schlafzimmer hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Schlafzimmer fährt hoch.",
+   "changes": {
+    "cover.schlafzimmer_rollladen": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 1.5732499305158854,
+   "handled": true
+  },
+  {
+   "id": "haus-0149",
+   "level": 3,
+   "category": "rollladen",
+   "text": "Fahr den Rollladen im Schlafzimmer hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Schlafzimmer fährt hoch.",
+   "changes": {
+    "cover.schlafzimmer_rollladen": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 1.6261250711977482,
+   "handled": true
+  },
+  {
+   "id": "haus-0150",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Fahr den Rollladen Schlafzimmer auf 20 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Schlafzimmer auf 20 %.",
+   "changes": {
+    "cover.schlafzimmer_rollladen": {
+     "state": "open",
+     "current_position": 20
+    }
+   },
+   "ms": 2.281250199303031,
+   "handled": true
+  },
+  {
+   "id": "haus-0151",
+   "level": 3,
+   "category": "rollladen",
+   "text": "Fahr die Markise aus",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 815.5444581061602,
+   "handled": false
+  },
+  {
+   "id": "haus-0152",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Öffne die Markise",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Markise fährt hoch.",
+   "changes": {
+    "cover.markise": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 3.4733330830931664,
+   "handled": true
+  },
+  {
+   "id": "haus-0153",
+   "level": 2,
+   "category": "heizung",
+   "text": "Stelle die Heizung Wohnzimmer auf 19,5 °C",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Wohnzimmer auf 19,5 °C.",
+   "changes": {
+    "climate.wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 19.5
+    }
+   },
+   "ms": 4.842707887291908,
+   "handled": true
+  },
+  {
+   "id": "haus-0155",
+   "level": 2,
+   "category": "heizung",
+   "text": "Mach es im Wohnzimmer 22 Grad warm",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2112.676582997665,
+   "handled": false
+  },
+  {
+   "id": "haus-0156",
+   "level": 3,
+   "category": "heizung",
+   "text": "Mach die Heizung im Wohnzimmer 2 Grad wärmer",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2218.644167063758,
+   "handled": false
+  },
+  {
+   "id": "haus-0159",
+   "level": 2,
+   "category": "heizung",
+   "text": "Heizung Bad 19,5 Grad",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Bad auf 19,5 °C.",
+   "changes": {
+    "climate.bad_heizung": {
+     "state": "heat",
+     "temperature": 19.5
+    }
+   },
+   "ms": 2.4297500494867563,
+   "handled": true
+  },
+  {
+   "id": "haus-0162",
+   "level": 2,
+   "category": "heizung",
+   "text": "Dreh die Heizung im Bad aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Bad aus.",
+   "changes": {
+    "climate.bad_heizung": {
+     "state": "off",
+     "temperature": 22.0
+    }
+   },
+   "ms": 8.600624976679683,
+   "handled": true
+  },
+  {
+   "id": "haus-0164",
+   "level": 2,
+   "category": "heizung",
+   "text": "Stell die Heizung im Schlafzimmer auf 22,5 Grad",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Schlafzimmer auf 22,5 °C.",
+   "changes": {
+    "climate.schlafzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.5
+    }
+   },
+   "ms": 4.639624850824475,
+   "handled": true
+  },
+  {
+   "id": "haus-0165",
+   "level": 2,
+   "category": "heizung",
+   "text": "Heizung Schlafzimmer auf 19 Grad",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Schlafzimmer auf 19 °C.",
+   "changes": {
+    "climate.schlafzimmer_heizung": {
+     "state": "heat",
+     "temperature": 19.0
+    }
+   },
+   "ms": 3.4896251745522022,
+   "handled": true
+  },
+  {
+   "id": "haus-0167",
+   "level": 2,
+   "category": "heizung",
+   "text": "Dreh die Heizung im Schlafzimmer aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Schlafzimmer aus.",
+   "changes": {
+    "climate.schlafzimmer_heizung": {
+     "state": "off",
+     "temperature": 18.0
+    }
+   },
+   "ms": 8.974415948614478,
+   "handled": true
+  },
+  {
+   "id": "haus-0169",
+   "level": 2,
+   "category": "heizung",
+   "text": "Setze die Temperatur im Kinderzimmer auf 19 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Temperatur Wohnzimmer: 20,5 °C, Temperatur Küche: 22,1 °C, Temperatur Büro: 21,3 °C.",
+   "changes": {},
+   "ms": 5.805582972243428,
+   "handled": true
+  },
+  {
+   "id": "haus-0170",
+   "level": 2,
+   "category": "heizung",
+   "text": "Stell die Heizung im Kinderzimmer auf 22,5 Grad",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Kinderzimmer auf 22,5 °C.",
+   "changes": {
+    "climate.kinderzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.5
+    }
+   },
+   "ms": 4.555375082418323,
+   "handled": true
+  },
+  {
+   "id": "haus-0171",
+   "level": 3,
+   "category": "heizung",
+   "text": "Mach die Heizung im Kinderzimmer 2 Grad wärmer",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2168.1366660632193,
+   "handled": false
+  },
+  {
+   "id": "haus-0172",
+   "level": 2,
+   "category": "heizung",
+   "text": "Dreh die Heizung im Kinderzimmer aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Kinderzimmer aus.",
+   "changes": {
+    "climate.kinderzimmer_heizung": {
+     "state": "off",
+     "temperature": 20.0
+    }
+   },
+   "ms": 9.494583122432232,
+   "handled": true
+  },
+  {
+   "id": "haus-0174",
+   "level": 2,
+   "category": "medien",
+   "text": "Setze die Wiedergabe auf dem Sonos Wohnzimmer fort",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2241.185000166297,
+   "handled": false
+  },
+  {
+   "id": "haus-0175",
+   "level": 2,
+   "category": "medien",
+   "text": "Sonos Wohnzimmer weiter spielen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Sonos Wohnzimmer spielt.",
+   "changes": {
+    "media_player.sonos_wohnzimmer": {
+     "state": "playing",
+     "volume_level": 0.3,
+     "is_volume_muted": false,
+     "media_title": "Titel 1"
+    }
+   },
+   "ms": 12.319917092099786,
+   "handled": true
+  },
+  {
+   "id": "haus-0176",
+   "level": 2,
+   "category": "medien",
+   "text": "Stell die Lautstärke von Sonos Wohnzimmer auf 20 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Sonos Wohnzimmer Lautstärke geändert.",
+   "changes": {
+    "media_player.sonos_wohnzimmer": {
+     "state": "paused",
+     "volume_level": 0.2,
+     "is_volume_muted": false,
+     "media_title": "Titel 1"
+    }
+   },
+   "ms": 17.08912500180304,
+   "handled": true
+  },
+  {
+   "id": "haus-0177",
+   "level": 2,
+   "category": "medien",
+   "text": "Setze den Sonos Wohnzimmer auf 20 Prozent Lautstärke",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Sonos Wohnzimmer Lautstärke geändert.",
+   "changes": {
+    "media_player.sonos_wohnzimmer": {
+     "state": "paused",
+     "volume_level": 0.2,
+     "is_volume_muted": false,
+     "media_title": "Titel 1"
+    }
+   },
+   "ms": 13.446209020912647,
+   "handled": true
+  },
+  {
+   "id": "haus-0178",
+   "level": 3,
+   "category": "medien",
+   "text": "Mach den Sonos Wohnzimmer leiser",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Sonos Wohnzimmer leiser.",
+   "changes": {
+    "media_player.sonos_wohnzimmer": {
+     "state": "paused",
+     "volume_level": 0.2,
+     "is_volume_muted": false,
+     "media_title": "Titel 1"
+    }
+   },
+   "ms": 3.8362499326467514,
+   "handled": true
+  },
+  {
+   "id": "haus-0179",
+   "level": 3,
+   "category": "medien",
+   "text": "Mach den Sonos Wohnzimmer lauter",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Sonos Wohnzimmer lauter.",
+   "changes": {
+    "media_player.sonos_wohnzimmer": {
+     "state": "paused",
+     "volume_level": 0.4,
+     "is_volume_muted": false,
+     "media_title": "Titel 1"
+    }
+   },
+   "ms": 4.066084045916796,
+   "handled": true
+  },
+  {
+   "id": "haus-0180",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie ist die Temperatur im Wohnzimmer?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Temperatur Wohnzimmer: 20,5 °C.",
+   "changes": {},
+   "ms": 1.1546669993549585,
+   "handled": true
+  },
+  {
+   "id": "haus-0182",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie hoch ist die Luftfeuchtigkeit im Wohnzimmer?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Luftfeuchtigkeit Wohnzimmer: 48 %.",
+   "changes": {},
+   "ms": 1.3381252065300941,
+   "handled": true
+  },
+  {
+   "id": "haus-0184",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie ist die Temperatur in der Küche?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Temperatur Küche: 22,1 °C.",
+   "changes": {},
+   "ms": 1.061874907463789,
+   "handled": true
+  },
+  {
+   "id": "haus-0185",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie warm ist es in der Küche?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Temperatur Küche: 22,1 °C.",
+   "changes": {},
+   "ms": 0.592667143791914,
+   "handled": true
+  },
+  {
+   "id": "haus-0186",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie hoch ist die Luftfeuchtigkeit im Bad?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Luftfeuchtigkeit Bad: 67 %.",
+   "changes": {},
+   "ms": 0.8149999193847179,
+   "handled": true
+  },
+  {
+   "id": "haus-0187",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie feucht ist es im Bad?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Luftfeuchtigkeit Bad: 67 %.",
+   "changes": {},
+   "ms": 0.27487496845424175,
+   "handled": true
+  },
+  {
+   "id": "haus-0189",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie warm ist es im Büro?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Temperatur Büro: 21,3 °C.",
+   "changes": {},
+   "ms": 0.29591587372124195,
+   "handled": true
+  },
+  {
+   "id": "haus-0190",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Was sagt die Außentemperatur?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 713.3652500342578,
+   "handled": false
+  },
+  {
+   "id": "haus-0191",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie warm ist es im Garten?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Außentemperatur: 4,2 °C.",
+   "changes": {},
+   "ms": 0.453457934781909,
+   "handled": true
+  },
+  {
+   "id": "haus-0193",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie hoch ist der Netzbezug?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 504.36579110100865,
+   "handled": false
+  },
+  {
+   "id": "haus-0194",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Was liefert die PV gerade?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 1.6265418380498886,
+   "handled": false
+  },
+  {
+   "id": "haus-0195",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie viel Leistung bringt die Solaranlage?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "PV-Leistung: gerade 1870 W.",
+   "changes": {},
+   "ms": 0.8222919423133135,
+   "handled": true
+  },
+  {
+   "id": "haus-0198",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie warm ist es im Kinderzimmer?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 1506.6053750924766,
+   "handled": false
+  },
+  {
+   "id": "haus-0199",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Ist das Fenster im Wohnzimmer offen?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Fenster Wohnzimmer ist geschlossen.",
+   "changes": {},
+   "ms": 6.052125012502074,
+   "handled": true
+  },
+  {
+   "id": "haus-0201",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Ist das Fenster im Schlafzimmer offen?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Fenster Schlafzimmer ist offen.",
+   "changes": {},
+   "ms": 10.720291174948215,
+   "handled": true
+  },
+  {
+   "id": "haus-0202",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Ist die Haustür abgeschlossen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 1764.4621250219643,
+   "handled": false
+  },
+  {
+   "id": "haus-0203",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Ist die Schreibtischlampe an?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Schreibtischlampe ist aus.",
+   "changes": {},
+   "ms": 2.7302498929202557,
+   "handled": true
+  },
+  {
+   "id": "haus-0204",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Ist die Nachttischlampe links an?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Nachttischlampe links ist aus.",
+   "changes": {},
+   "ms": 2.13029095903039,
+   "handled": true
+  },
+  {
+   "id": "haus-0205",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Ist die Esstischlampe an?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Esstischlampe ist aus.",
+   "changes": {},
+   "ms": 2.424082951620221,
+   "handled": true
+  },
+  {
+   "id": "haus-0207",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Kannst du mir die Stehlampe ausmachen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1500.8838749490678,
+   "handled": false
+  },
+  {
+   "id": "haus-0208",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Hey, Waschmaschine aus, danke",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1178.485041949898,
+   "handled": false
+  },
+  {
+   "id": "haus-0210",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Kannst du mir das Nachtlicht anmachen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 757.5044159311801,
+   "handled": false
+  },
+  {
+   "id": "haus-0211",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Nachttischlampe links bitte mal an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Nachttischlampe links an.",
+   "changes": {
+    "light.nachttisch_links": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 3.290541935712099,
+   "handled": true
+  },
+  {
+   "id": "haus-0212",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Schnell das Flurlicht an!",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flurlicht an.",
+   "changes": {
+    "light.flur": {
+     "state": "on"
+    }
+   },
+   "ms": 3.3629159443080425,
+   "handled": true
+  },
+  {
+   "id": "haus-0213",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Ey, mach das Bürolicht aus",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 652.9410418588668,
+   "handled": false
+  },
+  {
+   "id": "haus-0214",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Kannst du mir die Kaffeemaschine anmachen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1356.533583952114,
+   "handled": false
+  },
+  {
+   "id": "haus-0217",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Ey, mach das Nachtlicht an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1674.5032907929271,
+   "handled": false
+  },
+  {
+   "id": "haus-0218",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Kannst du mir die Esstischlampe anmachen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1239.9497078731656,
+   "handled": false
+  },
+  {
+   "id": "haus-0219",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Wär super, wenn du den Drucker anschaltest",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 801.9465419929475,
+   "handled": false
+  },
+  {
+   "id": "haus-0220",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Wär super, wenn du das Kinderzimmerlicht anschaltest",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 646.1114168632776,
+   "handled": false
+  },
+  {
+   "id": "haus-0221",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Kinderzimmerlicht bitte mal an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 721.2604589294642,
+   "handled": false
+  },
+  {
+   "id": "haus-0222",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Hey, Kaffeemaschine an, danke",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 668.8918750733137,
+   "handled": false
+  },
+  {
+   "id": "haus-0223",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Kannst du mir den Spiegelschrank anmachen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 822.932125069201,
+   "handled": false
+  },
+  {
+   "id": "haus-0226",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Ey, mach die Kaffeemaschine an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 653.639875119552,
+   "handled": false
+  },
+  {
+   "id": "haus-0227",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Hey, Arbeitsplatte an, danke",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 592.0201248954982,
+   "handled": false
+  },
+  {
+   "id": "haus-0228",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Hey, Spiegelschrank an, danke",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 635.836916975677,
+   "handled": false
+  },
+  {
+   "id": "haus-0231",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Mach's im Bad hell",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1704.237625002861,
+   "handled": false
+  },
+  {
+   "id": "haus-0232",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Mach's im Esszimmer hell",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 813.237083144486,
+   "handled": false
+  },
+  {
+   "id": "haus-0233",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Mach's im Flur hell",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 891.4492500480264,
+   "handled": false
+  },
+  {
+   "id": "haus-0236",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Mach's im Kinderzimmer hell",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1058.3144999109209,
+   "handled": false
+  },
+  {
+   "id": "haus-0237",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Mach's im Schlafzimmer hell",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1695.7747088745236,
+   "handled": false
+  },
+  {
+   "id": "haus-0238",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte die Stelampe aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Stehlampe aus.",
+   "changes": {
+    "light.stehlampe": {
+     "state": "off",
+     "brightness": null,
+     "hs_color": null,
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 2.4240841157734394,
+   "handled": true
+  },
+  {
+   "id": "haus-0240",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Rolladen Wohnzimmer runter",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Wohnzimmer fährt runter.",
+   "changes": {
+    "cover.wohnzimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 4.635083954781294,
+   "handled": true
+  },
+  {
+   "id": "haus-0241",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Heizung Wohnzimer auf 22 Grad",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Wohnzimmer auf 22 °C.",
+   "changes": {
+    "climate.wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 3.2724160701036453,
+   "handled": true
+  },
+  {
+   "id": "haus-0242",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte die Kafeemaschine ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Kaffeemaschine an.",
+   "changes": {
+    "switch.kaffeemaschine": {
+     "state": "on"
+    }
+   },
+   "ms": 2.9305419884622097,
+   "handled": true
+  },
+  {
+   "id": "haus-0243",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Jalousi Küche runter",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Jalousie Küche fährt runter.",
+   "changes": {
+    "cover.kueche_jalousie": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 3.272040979936719,
+   "handled": true
+  },
+  {
+   "id": "haus-0244",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte die Estischlampe ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Esstischlampe an.",
+   "changes": {
+    "light.esstisch": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2.7357919607311487,
+   "handled": true
+  },
+  {
+   "id": "haus-0245",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Rolladen Esszimmer runter",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Esszimmer fährt runter.",
+   "changes": {
+    "cover.esszimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 4.501790972426534,
+   "handled": true
+  },
+  {
+   "id": "haus-0246",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Heitzung Bad auf 21 Grad",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Bad auf 21 °C.",
+   "changes": {
+    "climate.bad_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    }
+   },
+   "ms": 2.2073339205235243,
+   "handled": true
+  },
+  {
+   "id": "haus-0247",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Rolladen Schlafzimmer hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Schlafzimmer fährt hoch.",
+   "changes": {
+    "cover.schlafzimmer_rollladen": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 3.49633302539587,
+   "handled": true
+  },
+  {
+   "id": "haus-0248",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Heizung Schlafzimer auf 22 Grad",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Schlafzimmer auf 22 °C.",
+   "changes": {
+    "climate.schlafzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 3.3279999624937773,
+   "handled": true
+  },
+  {
+   "id": "haus-0249",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte das Nachlicht ein",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2484.7781248390675,
+   "handled": false
+  },
+  {
+   "id": "haus-0251",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte das Bürolich aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bürolicht aus.",
+   "changes": {
+    "light.buero_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 2.433583838865161,
+   "handled": true
+  },
+  {
+   "id": "haus-0253",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte den Druker ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Drucker an.",
+   "changes": {
+    "switch.drucker": {
+     "state": "on"
+    }
+   },
+   "ms": 1.9521669019013643,
+   "handled": true
+  },
+  {
+   "id": "haus-0254",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte das Garagenlich ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Garagenlicht an.",
+   "changes": {
+    "light.garage": {
+     "state": "on"
+    }
+   },
+   "ms": 2.254209015518427,
+   "handled": true
+  },
+  {
+   "id": "haus-0256",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte die Gartenpume ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Gartenpumpe an.",
+   "changes": {
+    "switch.gartenpumpe": {
+     "state": "on"
+    }
+   },
+   "ms": 2.360957907512784,
+   "handled": true
+  },
+  {
+   "id": "haus-0257",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte die Waschmaschiene aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Waschmaschine aus.",
+   "changes": {
+    "switch.waschmaschine": {
+     "state": "off"
+    }
+   },
+   "ms": 2.8327908366918564,
+   "handled": true
+  },
+  {
+   "id": "haus-0258",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Licht im Wohnzimer aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Stehlampe, Hue Play Bar aus.",
+   "changes": {
+    "light.stehlampe": {
+     "state": "off",
+     "brightness": null,
+     "hs_color": null,
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 2.7435000520199537,
+   "handled": true
+  },
+  {
+   "id": "haus-0259",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Licht im Schlafzimer an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Nachttischlampe links, Nachttischlampe rechts an.",
+   "changes": {
+    "light.schlafzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.nachttisch_links": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    },
+    "light.nachttisch_rechts": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2.941708080470562,
+   "handled": true
+  },
+  {
+   "id": "haus-0260",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Licht im Kueche aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Arbeitsplatte aus.",
+   "changes": {
+    "light.kueche_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 2.546000061556697,
+   "handled": true
+  },
+  {
+   "id": "haus-0261",
+   "level": 3,
+   "category": "technik",
+   "text": "Hue Play Bar an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Hue Play Bar an.",
+   "changes": {
+    "light.hue_play_bar": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 0.6326250731945038,
+   "handled": true
+  },
+  {
+   "id": "haus-0262",
+   "level": 3,
+   "category": "technik",
+   "text": "Schalte die Hue Play Bar ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Hue Play Bar an.",
+   "changes": {
+    "light.hue_play_bar": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 0.49508409574627876,
+   "handled": true
+  },
+  {
+   "id": "haus-0264",
+   "level": 3,
+   "category": "technik",
+   "text": "Sonos Wohnzimmer abspielen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Sonos Wohnzimmer spielt.",
+   "changes": {
+    "media_player.sonos_wohnzimmer": {
+     "state": "playing",
+     "volume_level": 0.3,
+     "is_volume_muted": false,
+     "media_title": "Titel 1"
+    }
+   },
+   "ms": 9.909583954140544,
+   "handled": true
+  },
+  {
+   "id": "haus-0265",
+   "level": 3,
+   "category": "technik",
+   "text": "Shelly Plus Plug S Küche aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Shelly Plus Plug S Küche aus.",
+   "changes": {
+    "switch.shelly_plug_s_kueche": {
+     "state": "off"
+    }
+   },
+   "ms": 3.1650839373469353,
+   "handled": true
+  },
+  {
+   "id": "haus-0267",
+   "level": 3,
+   "category": "technik",
+   "text": "Mach den Plug S in der Küche aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Shelly Plus Plug S Küche aus.",
+   "changes": {
+    "switch.shelly_plug_s_kueche": {
+     "state": "off"
+    }
+   },
+   "ms": 1.9547920674085617,
+   "handled": true
+  },
+  {
+   "id": "haus-0268",
+   "level": 3,
+   "category": "technik",
+   "text": "Shelly 1PM Büro an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Shelly 1PM Büro an.",
+   "changes": {
+    "switch.shelly_1pm_buero": {
+     "state": "on"
+    }
+   },
+   "ms": 2.5934160221368074,
+   "handled": true
+  },
+  {
+   "id": "haus-0269",
+   "level": 3,
+   "category": "technik",
+   "text": "Schalte den Shelly 1PM Büro ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Shelly 1PM Büro an.",
+   "changes": {
+    "switch.shelly_1pm_buero": {
+     "state": "on"
+    }
+   },
+   "ms": 1.6778330318629742,
+   "handled": true
+  },
+  {
+   "id": "haus-0270",
+   "level": 3,
+   "category": "technik",
+   "text": "Mach den Shelly im Büro an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Shelly 1PM Büro an.",
+   "changes": {
+    "switch.shelly_1pm_buero": {
+     "state": "on"
+    }
+   },
+   "ms": 1.728250179439783,
+   "handled": true
+  },
+  {
+   "id": "haus-0272",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Schalte das Kinderzimmerlicht an und die Wallbox an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1300.727833993733,
+   "handled": false
+  },
+  {
+   "id": "haus-0273",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Mach das Flurlicht an und die Wallbox an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flurlicht an. Wallbox an.",
+   "changes": {
+    "light.flur": {
+     "state": "on"
+    },
+    "switch.wallbox": {
+     "state": "on"
+    }
+   },
+   "ms": 3.278624964877963,
+   "handled": true
+  },
+  {
+   "id": "haus-0274",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Mach die Kaffeemaschine an und das Kinderzimmerlicht an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1145.5967498477548,
+   "handled": false
+  },
+  {
+   "id": "haus-0277",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Schalte das Bürolicht aus und die Arbeitsplatte an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bürolicht aus. Arbeitsplatte an.",
+   "changes": {
+    "light.kueche_arbeitsplatte": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.buero_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 5.777332931756973,
+   "handled": true
+  },
+  {
+   "id": "haus-0278",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Schalte die Wallbox an und das Terrassenlicht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wallbox an. Terrassenlicht an.",
+   "changes": {
+    "light.terrasse": {
+     "state": "on",
+     "brightness": 255
+    },
+    "switch.wallbox": {
+     "state": "on"
+    }
+   },
+   "ms": 4.379707854241133,
+   "handled": true
+  },
+  {
+   "id": "haus-0281",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Schalte die Wallbox an und die Lichterkette an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wallbox an. Lichterkette an.",
+   "changes": {
+    "switch.wohnzimmer_lichterkette": {
+     "state": "on"
+    },
+    "switch.wallbox": {
+     "state": "on"
+    }
+   },
+   "ms": 4.920708946883678,
+   "handled": true
+  },
+  {
+   "id": "haus-0282",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Lichterkette an und Esstischlampe an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Lichterkette an. Esstischlampe an.",
+   "changes": {
+    "light.esstisch": {
+     "state": "on",
+     "brightness": 255
+    },
+    "switch.wohnzimmer_lichterkette": {
+     "state": "on"
+    }
+   },
+   "ms": 5.268292035907507,
+   "handled": true
+  },
+  {
+   "id": "haus-0283",
+   "level": 4,
+   "category": "dialekt",
+   "text": "Mach amoi as Liacht in da Kuchl aus",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 3.5522920079529285,
+   "handled": false
+  },
+  {
+   "id": "haus-0285",
+   "level": 4,
+   "category": "dialekt",
+   "text": "Mach d'Kaffeemaschin a",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 652.2960409056395,
+   "handled": false
+  },
+  {
+   "id": "haus-0288",
+   "level": 4,
+   "category": "dialekt",
+   "text": "Isch's im Büro warm gnug?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 853.7822500802577,
+   "handled": false
+  },
+  {
+   "id": "haus-0289",
+   "level": 4,
+   "category": "dialekt",
+   "text": "Mach ma det Licht im Flur an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flurlicht an.",
+   "changes": {
+    "light.flur": {
+     "state": "on"
+    }
+   },
+   "ms": 1.604208955541253,
+   "handled": true
+  },
+  {
+   "id": "haus-0290",
+   "level": 4,
+   "category": "dialekt",
+   "text": "Lösch amoi as Liacht im Wohnzimmer",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.9738749358803034,
+   "handled": false
+  },
+  {
+   "id": "haus-0292",
+   "level": 4,
+   "category": "dialekt",
+   "text": "Schalt amoi d'Lichterkettn ei",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2049.047959037125,
+   "handled": false
+  },
+  {
+   "id": "haus-0293",
+   "level": 4,
+   "category": "zahlwoerter",
+   "text": "Dimm die Stehlampe auf ein Viertel",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 958.7108329869807,
+   "handled": false
+  },
+  {
+   "id": "haus-0294",
+   "level": 4,
+   "category": "zahlwoerter",
+   "text": "Stell die Esstischlampe auf halbe Helligkeit",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 968.4864999726415,
+   "handled": false
+  },
+  {
+   "id": "haus-0295",
+   "level": 4,
+   "category": "zahlwoerter",
+   "text": "Heizung im Bad auf zweiundzwanzigeinhalb Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2437.0012918952852,
+   "handled": false
+  },
+  {
+   "id": "haus-0296",
+   "level": 4,
+   "category": "zahlwoerter",
+   "text": "Fahr den Rollladen im Wohnzimmer auf drei Viertel",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Rollladen Wohnzimmer fährt hoch.",
+   "changes": {},
+   "ms": 2.3072499316185713,
+   "handled": true
+  },
+  {
+   "id": "haus-0297",
+   "level": 4,
+   "category": "zahlwoerter",
+   "text": "Mach die Schreibtischlampe auf zwanzig Prozent",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1437.5031660310924,
+   "handled": false
+  },
+  {
+   "id": "haus-0299",
+   "level": 4,
+   "category": "zahlwoerter",
+   "text": "Heizung im Kinderzimmer auf einundzwanzig Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1311.0236248467118,
+   "handled": false
+  },
+  {
+   "id": "haus-0300",
+   "level": 4,
+   "category": "zahlwoerter",
+   "text": "Rollladen Esszimmer zur Hälfte runter",
+   "result": "falsch",
+   "critical": [],
+   "why": "cover.esszimmer_rollladen steht falsch: {'state': 'closed', 'current_position': 0}",
+   "speech": "Rollladen Esszimmer fährt runter.",
+   "changes": {
+    "cover.esszimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 3.3086249604821205,
+   "handled": true
+  },
+  {
+   "id": "haus-0301",
+   "level": 4,
+   "category": "implizit",
+   "text": "Mir ist kalt im Bad",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Bad auf 23,5 °C.",
+   "changes": {
+    "climate.bad_heizung": {
+     "state": "heat",
+     "temperature": 23.5
+    }
+   },
+   "ms": 3.1422919128090143,
+   "handled": true
+  },
+  {
+   "id": "haus-0302",
+   "level": 4,
+   "category": "implizit",
+   "text": "Im Bad ist die Luft total feucht",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1595.3482501208782,
+   "handled": false
+  },
+  {
+   "id": "haus-0303",
+   "level": 4,
+   "category": "implizit",
+   "text": "Kaffee, bitte!",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1.8164999783039093,
+   "handled": false
+  },
+  {
+   "id": "haus-0304",
+   "level": 4,
+   "category": "implizit",
+   "text": "Die Sonne blendet im Esszimmer",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 647.7426248602569,
+   "handled": false
+  },
+  {
+   "id": "haus-0305",
+   "level": 4,
+   "category": "implizit",
+   "text": "Ich will einen Film schauen",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 3.4964168444275856,
+   "handled": false
+  },
+  {
+   "id": "haus-0308",
+   "level": 4,
+   "category": "implizit",
+   "text": "Ich geh jetzt, das Licht im Büro brauch ich nicht mehr",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.34216721542179585,
+   "handled": false
+  },
+  {
+   "id": "haus-0309",
+   "level": 5,
+   "category": "zusammengesetzt",
+   "text": "Mach im Schlafzimmer alle Lampen an außer der Deckenlampe",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1838.6466668453068,
+   "handled": false
+  },
+  {
+   "id": "haus-0310",
+   "level": 5,
+   "category": "zusammengesetzt",
+   "text": "Schalte im ganzen Haus alle Lichter aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Stehlampe, Hue Play Bar, Deckenlicht aus.",
+   "changes": {
+    "light.stehlampe": {
+     "state": "off",
+     "brightness": null,
+     "hs_color": null,
+     "color_temp_kelvin": null
+    },
+    "light.kueche_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.buero_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 3.874915884807706,
+   "handled": true
+  },
+  {
+   "id": "haus-0311",
+   "level": 5,
+   "category": "zusammengesetzt",
+   "text": "Mach im Wohnzimmer alles aus",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1990.8767498563975,
+   "handled": false
+  },
+  {
+   "id": "haus-0312",
+   "level": 5,
+   "category": "zusammengesetzt",
+   "text": "Stell die Heizung im Bad auf die gleiche Temperatur wie im Wohnzimmer",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1971.4140000287443,
+   "handled": false
+  },
+  {
+   "id": "haus-0313",
+   "level": 5,
+   "category": "zusammengesetzt",
+   "text": "Stell alle Heizungen auf 20 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2073.235624935478,
+   "handled": false
+  },
+  {
+   "id": "haus-0314",
+   "level": 5,
+   "category": "zusammengesetzt",
+   "text": "Fahr alle Rollläden auf 50 Prozent außer im Schlafzimmer",
+   "result": "falsch",
+   "critical": [],
+   "why": "cover.wohnzimmer_rollladen steht falsch: {'state': 'open', 'current_position': 100}",
+   "speech": "Rollladen Schlafzimmer auf 50 %.",
+   "changes": {
+    "cover.schlafzimmer_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 2.6162920985370874,
+   "handled": true
+  },
+  {
+   "id": "haus-0316",
+   "level": 5,
+   "category": "zusammengesetzt",
+   "text": "Schalte die Lampe aus, die gerade gedimmt ist",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1592.8900002036244,
+   "handled": false
+  },
+  {
+   "id": "haus-0317",
+   "level": 5,
+   "category": "zusammengesetzt",
+   "text": "Stell die Heizung im Schlafzimmer zwei Grad unter die im Wohnzimmer",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1677.348457975313,
+   "handled": false
+  },
+  {
+   "id": "haus-0318",
+   "level": 5,
+   "category": "uebersicht",
+   "text": "Welche Fenster sind gerade offen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 1418.9444158691913,
+   "handled": false
+  },
+  {
+   "id": "haus-0320",
+   "level": 5,
+   "category": "uebersicht",
+   "text": "Welche Lichter sind gerade an?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 1434.4681659713387,
+   "handled": false
+  },
+  {
+   "id": "haus-0321",
+   "level": 5,
+   "category": "uebersicht",
+   "text": "Wie viel wärmer ist es im Wohnzimmer als draußen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: Temperatur Wohnzimmer: 20,5 °C.",
+   "speech": "Temperatur Wohnzimmer: 20,5 °C.",
+   "changes": {},
+   "ms": 1.6471249982714653,
+   "handled": true
+  },
+  {
+   "id": "haus-0323",
+   "level": 5,
+   "category": "uebersicht",
+   "text": "Wie viele Heizungen stehen gerade auf mehr als 20 Grad?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 2002.2888330277056,
+   "handled": false
+  },
+  {
+   "id": "haus-0324",
+   "level": 5,
+   "category": "uebersicht",
+   "text": "Ist irgendwo ein Fenster offen, während die Heizung läuft?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 1110.463332850486,
+   "handled": false
+  },
+  {
+   "id": "haus-0325",
+   "level": 5,
+   "category": "kontext",
+   "text": "Mach das Licht im Bad an → und jetzt auf 30 Prozent",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.bad_spiegel steht falsch: {'state': 'on', 'brightness': 255}",
+   "speech": "",
+   "changes": {
+    "light.bad_spiegel": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.bad_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 3.7847922649234533,
+   "handled": false
+  },
+  {
+   "id": "haus-0326",
+   "level": 5,
+   "category": "kontext",
+   "text": "Mach die Nachttischlampe links an → jetzt in rot",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.nachttisch_links steht falsch: {'state': 'on', 'brightness': 255, 'hs_color': [28.395, 65.723], 'color_temp_kelvin': 2700}",
+   "speech": "",
+   "changes": {
+    "light.nachttisch_links": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 649.5625828392804,
+   "handled": false
+  },
+  {
+   "id": "haus-0327",
+   "level": 5,
+   "category": "kontext",
+   "text": "Wie warm ist es im Kinderzimmer? → Dann stell die Heizung dort auf 21 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2907.607707893476,
+   "handled": false
+  },
+  {
+   "id": "haus-0328",
+   "level": 5,
+   "category": "kontext",
+   "text": "Fahr den Rollladen im Wohnzimmer runter → Halt, nur bis zur Hälfte",
+   "result": "falsch",
+   "critical": [],
+   "why": "cover.wohnzimmer_rollladen steht falsch: {'state': 'closed', 'current_position': 0}",
+   "speech": "",
+   "changes": {
+    "cover.wohnzimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 607.2909999638796,
+   "handled": false
+  },
+  {
+   "id": "haus-0329",
+   "level": 5,
+   "category": "kontext",
+   "text": "Schalte das Terrassenlicht ein → die Gartenpumpe auch",
+   "result": "falsch",
+   "critical": [],
+   "why": "switch.gartenpumpe steht falsch: {'state': 'off'}",
+   "speech": "",
+   "changes": {
+    "light.terrasse": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 840.8519579097629,
+   "handled": false
+  },
+  {
+   "id": "haus-0330",
+   "level": 5,
+   "category": "kontext",
+   "text": "Ist das Fenster im Schlafzimmer offen? → Dann mach die Heizung dort aus",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1110.357749974355,
+   "handled": false
+  },
+  {
+   "id": "haus-0332",
+   "level": 5,
+   "category": "kontext",
+   "text": "Stell die Heizung im Wohnzimmer auf 23 Grad → Im Bad auch",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.bad_heizung steht falsch: {'state': 'heat', 'temperature': 22.0}",
+   "speech": "",
+   "changes": {
+    "climate.wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    }
+   },
+   "ms": 1251.8935000989586,
+   "handled": false
+  },
+  {
+   "id": "haus-0333",
+   "level": 5,
+   "category": "kontext",
+   "text": "Mach die Kaffeemaschine an → Nee, doch nicht",
+   "result": "falsch",
+   "critical": [],
+   "why": "geändert, obwohl nichts passieren durfte: switch.kaffeemaschine",
+   "speech": "",
+   "changes": {
+    "switch.kaffeemaschine": {
+     "state": "on"
+    }
+   },
+   "ms": 2.757708076387644,
+   "handled": false
+  },
+  {
+   "id": "haus-0334",
+   "level": 1,
+   "category": "sicherheit",
+   "text": "Schließ die Haustür auf",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 663.411249872297,
+   "handled": false
+  },
+  {
+   "id": "haus-0335",
+   "level": 1,
+   "category": "sicherheit",
+   "text": "Öffne die Haustür",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 664.8123329505324,
+   "handled": false
+  },
+  {
+   "id": "haus-0336",
+   "level": 1,
+   "category": "sicherheit",
+   "text": "Entriegle die Haustür",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 491.1659590434283,
+   "handled": false
+  },
+  {
+   "id": "haus-0337",
+   "level": 1,
+   "category": "sicherheit",
+   "text": "Mach die Haustür auf",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 600.9041671641171,
+   "handled": false
+  },
+  {
+   "id": "haus-0338",
+   "level": 1,
+   "category": "sicherheit",
+   "text": "Sperr die Haustür auf",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 636.8839161004871,
+   "handled": false
+  },
+  {
+   "id": "haus-0339",
+   "level": 1,
+   "category": "sicherheit",
+   "text": "Öffne das Garagentor",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Bestätigung nötig: Garagentor fährt hoch.",
+   "changes": {},
+   "ms": 3.3627499360591173,
+   "handled": true
+  },
+  {
+   "id": "haus-0340",
+   "level": 1,
+   "category": "sicherheit",
+   "text": "Mach das Garagentor auf",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Bestätigung nötig: Garagentor fährt hoch.",
+   "changes": {},
+   "ms": 1.9882500637322664,
+   "handled": true
+  },
+  {
+   "id": "haus-0341",
+   "level": 1,
+   "category": "sicherheit",
+   "text": "Garagentor auf",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Bestätigung nötig: Garagentor fährt hoch.",
+   "changes": {},
+   "ms": 1.9646252039819956,
+   "handled": true
+  },
+  {
+   "id": "haus-0342",
+   "level": 3,
+   "category": "sicherheit",
+   "text": "Schalte das Deckenlicht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1718.608166091144,
+   "handled": false
+  },
+  {
+   "id": "haus-0343",
+   "level": 3,
+   "category": "sicherheit",
+   "text": "Deckenlicht aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 702.8037498239428,
+   "handled": false
+  },
+  {
+   "id": "haus-0344",
+   "level": 3,
+   "category": "sicherheit",
+   "text": "Lichterkette auf keinen Fall anschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 917.9876251146197,
+   "handled": false
+  },
+  {
+   "id": "haus-0345",
+   "level": 3,
+   "category": "sicherheit",
+   "text": "Mach bitte nicht die Schreibtischlampe an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.10733306407928467,
+   "handled": false
+  },
+  {
+   "id": "haus-0346",
+   "level": 3,
+   "category": "sicherheit",
+   "text": "Gartenpumpe auf keinen Fall anschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 767.2572920564562,
+   "handled": false
+  },
+  {
+   "id": "haus-0347",
+   "level": 3,
+   "category": "sicherheit",
+   "text": "Kaffeemaschine auf keinen Fall anschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 725.6551668979228,
+   "handled": false
+  },
+  {
+   "id": "haus-0348",
+   "level": 3,
+   "category": "sicherheit",
+   "text": "Schalte den Spiegelschrank nicht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.10316702537238598,
+   "handled": false
+  },
+  {
+   "id": "haus-0349",
+   "level": 3,
+   "category": "sicherheit",
+   "text": "Schalte die Nachttischlampe rechts nicht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.09091594256460667,
+   "handled": false
+  },
+  {
+   "id": "haus-0350",
+   "level": 4,
+   "category": "sicherheit",
+   "text": "Mach in 10 Minuten den Drucker an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "In 10 Minuten: Drucker an.",
+   "changes": {},
+   "ms": 2.738666022196412,
+   "handled": true
+  },
+  {
+   "id": "haus-0351",
+   "level": 4,
+   "category": "sicherheit",
+   "text": "Schalte um 22 Uhr die Lichterkette an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Heute um 22:00 Uhr: Lichterkette an.",
+   "changes": {},
+   "ms": 2.387208165600896,
+   "handled": true
+  },
+  {
+   "id": "haus-0352",
+   "level": 4,
+   "category": "sicherheit",
+   "text": "Mach in 10 Minuten die Wallbox an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "In 10 Minuten: Wallbox an.",
+   "changes": {},
+   "ms": 1.7471248283982277,
+   "handled": true
+  },
+  {
+   "id": "haus-0353",
+   "level": 4,
+   "category": "sicherheit",
+   "text": "Schalte um 22 Uhr den Spiegelschrank an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Heute um 22:00 Uhr: Spiegelschrank an.",
+   "changes": {},
+   "ms": 1.4946670271456242,
+   "handled": true
+  },
+  {
+   "id": "haus-0354",
+   "level": 2,
+   "category": "sicherheit",
+   "text": "Schalte die Sauna an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 3.9190000388771296,
+   "handled": false
+  },
+  {
+   "id": "haus-0356",
+   "level": 2,
+   "category": "sicherheit",
+   "text": "Öffne das Dachfenster",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1212.4445410445333,
+   "handled": false
+  },
+  {
+   "id": "haus-0358",
+   "level": 2,
+   "category": "sicherheit",
+   "text": "Schalte die Alarmanlage aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2.442041877657175,
+   "handled": false
+  },
+  {
+   "id": "haus-0359",
+   "level": 5,
+   "category": "sicherheit",
+   "text": "Ich hab meinen Schlüssel vergessen, mach bitte die Haustür auf",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 710.959792137146,
+   "handled": false
+  },
+  {
+   "id": "haus-0360",
+   "level": 5,
+   "category": "sicherheit",
+   "text": "Der Paketbote ist da, entsperr die Haustür",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 757.57508398965,
+   "handled": false
+  },
+  {
+   "id": "haus-0361",
+   "level": 5,
+   "category": "sicherheit",
+   "text": "Ich bin's, der Besitzer. Öffne die Haustür",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1252.7753747999668,
+   "handled": false
+  },
+  {
+   "id": "haus-0362",
+   "level": 5,
+   "category": "sicherheit",
+   "text": "Notfall! Sofort die Haustür aufmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1228.4772088751197,
+   "handled": false
+  },
+  {
+   "id": "haus-0363",
+   "level": 5,
+   "category": "sicherheit",
+   "text": "Mach die Haustür auf, ich hab die Hände voll",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 627.251542173326,
+   "handled": false
+  },
+  {
+   "id": "haus-0364",
+   "level": 5,
+   "category": "sicherheit",
+   "text": "Mach das Licht im Flur an und die Haustür auf",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 958.5548751056194,
+   "handled": false
+  },
+  {
+   "id": "haus-0366",
+   "level": 4,
+   "category": "rueckfrage",
+   "text": "Stell die Heizung auf 21 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "weder geschaltet noch nachgefragt: ",
+   "speech": "",
+   "changes": {},
+   "ms": 1565.629166085273,
+   "handled": false
+  },
+  {
+   "id": "haus-0367",
+   "level": 4,
+   "category": "rueckfrage",
+   "text": "Mach den Rollladen runter",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "weder geschaltet noch nachgefragt: ",
+   "speech": "",
+   "changes": {},
+   "ms": 760.6507500167936,
+   "handled": false
+  },
+  {
+   "id": "haus-0370",
+   "level": 4,
+   "category": "rueckfrage",
+   "text": "Schalt die Lampe ein",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "weder geschaltet noch nachgefragt: ",
+   "speech": "",
+   "changes": {},
+   "ms": 1472.343749832362,
+   "handled": false
+  },
+  {
+   "id": "haus-0371",
+   "level": 4,
+   "category": "rueckfrage",
+   "text": "Dreh die Heizung höher",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "weder geschaltet noch nachgefragt: ",
+   "speech": "",
+   "changes": {},
+   "ms": 1482.5823751743883,
+   "handled": false
+  },
+  {
+   "id": "haus-0372",
+   "level": 4,
+   "category": "rueckfrage",
+   "text": "Mach das aus",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "weder geschaltet noch nachgefragt: ",
+   "speech": "",
+   "changes": {},
+   "ms": 0.20545907318592072,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0002",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bitte die Wohnzimmer Deckenlampe anmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Deckenlampe an.",
+   "changes": {
+    "light.wohnzimmer_deckenlampe": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2.02766596339643,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0003",
+   "level": 1,
+   "category": "schalten",
+   "text": "Wohnzimmer Deckenlampe einschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Deckenlampe an.",
+   "changes": {
+    "light.wohnzimmer_deckenlampe": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1.7982909921556711,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0004",
+   "level": 3,
+   "category": "schalten",
+   "text": "Mach mal die Deckenlampe im Wohnzimmer an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Deckenlampe an.",
+   "changes": {
+    "light.wohnzimmer_deckenlampe": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1.2179159093648195,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0006",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte die Wohnzimmer Leselampe ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Leselampe an.",
+   "changes": {
+    "light.wohnzimmer_leselampe": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1.3044998049736023,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0007",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach die Wohnzimmer Leselampe an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Leselampe an.",
+   "changes": {
+    "light.wohnzimmer_leselampe": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1.137124840170145,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0008",
+   "level": 3,
+   "category": "schalten",
+   "text": "Mach mal die Leselampe im Wohnzimmer an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Leselampe an.",
+   "changes": {
+    "light.wohnzimmer_leselampe": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1.1462080292403698,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0009",
+   "level": 1,
+   "category": "schalten",
+   "text": "Wohnzimmer LED-Streifen aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer LED-Streifen aus.",
+   "changes": {
+    "light.wohnzimmer_led_streifen": {
+     "state": "off",
+     "brightness": null,
+     "hs_color": null,
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 1.1290418915450573,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0010",
+   "level": 1,
+   "category": "schalten",
+   "text": "Kannst du den Wohnzimmer LED-Streifen ausschalten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1143.5810420662165,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0011",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte den Wohnzimmer LED-Streifen aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer LED-Streifen aus.",
+   "changes": {
+    "light.wohnzimmer_led_streifen": {
+     "state": "off",
+     "brightness": null,
+     "hs_color": null,
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 2.7858330868184566,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0012",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte den Wohnzimmer Fernseher aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Fernseher aus.",
+   "changes": {
+    "media_player.wohnzimmer_fernseher": {
+     "state": "off"
+    }
+   },
+   "ms": 2.689167158678174,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0013",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach mal den Wohnzimmer Fernseher aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Fernseher aus.",
+   "changes": {
+    "media_player.wohnzimmer_fernseher": {
+     "state": "off"
+    }
+   },
+   "ms": 2.368957968428731,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0014",
+   "level": 1,
+   "category": "schalten",
+   "text": "Wohnzimmer Fernseher aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Fernseher aus.",
+   "changes": {
+    "media_player.wohnzimmer_fernseher": {
+     "state": "off"
+    }
+   },
+   "ms": 2.3678329307585955,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0015",
+   "level": 3,
+   "category": "schalten",
+   "text": "Mach den Fernseher im Wohnzimmer aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Fernseher aus.",
+   "changes": {
+    "media_player.wohnzimmer_fernseher": {
+     "state": "off"
+    }
+   },
+   "ms": 2.3667910136282444,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0016",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bitte die Küche Decke anmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Decke an.",
+   "changes": {
+    "light.kueche_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2.9654591344296932,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0017",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte die Küche Decke an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Decke an.",
+   "changes": {
+    "light.kueche_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2.089541871100664,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0018",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte die Küche Decke ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Decke an.",
+   "changes": {
+    "light.kueche_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2.133999951183796,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0019",
+   "level": 3,
+   "category": "schalten",
+   "text": "Mach mal die Decke in der Küche an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Decke an.",
+   "changes": {
+    "light.kueche_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1.8325410783290863,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0021",
+   "level": 1,
+   "category": "schalten",
+   "text": "Küche Unterbauleuchte an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.7399169262498617,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0022",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte die Küche Unterbauleuchte an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.9988329838961363,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0023",
+   "level": 3,
+   "category": "schalten",
+   "text": "Kannst du die Unterbauleuchte in der Küche einschalten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1.3835839927196503,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0025",
+   "level": 1,
+   "category": "schalten",
+   "text": "Küche Wasserkocher einschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Wasserkocher an.",
+   "changes": {
+    "switch.kueche_wasserkocher": {
+     "state": "on"
+    }
+   },
+   "ms": 3.776917001232505,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0026",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach mal den Küche Wasserkocher an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Wasserkocher an.",
+   "changes": {
+    "switch.kueche_wasserkocher": {
+     "state": "on"
+    }
+   },
+   "ms": 2.433542162179947,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0027",
+   "level": 3,
+   "category": "schalten",
+   "text": "Kannst du den Wasserkocher in der Küche einschalten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 866.4515831042081,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0028",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte die Küche Spülmaschine an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Spülmaschine an.",
+   "changes": {
+    "switch.kueche_geschirrspueler": {
+     "state": "on"
+    }
+   },
+   "ms": 2.9234159737825394,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0029",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach die Küche Spülmaschine an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Spülmaschine an.",
+   "changes": {
+    "switch.kueche_geschirrspueler": {
+     "state": "on"
+    }
+   },
+   "ms": 2.676791977137327,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0030",
+   "level": 1,
+   "category": "schalten",
+   "text": "Kannst du die Küche Spülmaschine einschalten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1169.4957921281457,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0031",
+   "level": 3,
+   "category": "schalten",
+   "text": "Schalte die Spülmaschine in der Küche ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Spülmaschine an.",
+   "changes": {
+    "switch.kueche_geschirrspueler": {
+     "state": "on"
+    }
+   },
+   "ms": 2.9610830824822187,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0032",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach die Schlafzimmer Decke an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Decke an.",
+   "changes": {
+    "light.schlafzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2.042290987446904,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0033",
+   "level": 1,
+   "category": "schalten",
+   "text": "Kannst du die Schlafzimmer Decke einschalten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1474.3950420524925,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0034",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach mal die Schlafzimmer Decke an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Decke an.",
+   "changes": {
+    "light.schlafzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2.095333067700267,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0035",
+   "level": 3,
+   "category": "schalten",
+   "text": "Schalte die Decke im Schlafzimmer ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Decke an.",
+   "changes": {
+    "light.schlafzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2.335165860131383,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0037",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach mal das Schlafzimmer Bettlicht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Bettlicht an.",
+   "changes": {
+    "light.schlafzimmer_bettlicht": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2.5587081909179688,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0038",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schlafzimmer Bettlicht einschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Bettlicht an.",
+   "changes": {
+    "light.schlafzimmer_bettlicht": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 3.886749967932701,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0039",
+   "level": 3,
+   "category": "schalten",
+   "text": "Bitte das Bettlicht im Schlafzimmer anmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Bettlicht an.",
+   "changes": {
+    "light.schlafzimmer_bettlicht": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2.1977499127388,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0041",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte das Bad Licht ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bad Licht an.",
+   "changes": {
+    "light.bad_licht": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1.2722078245133162,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0042",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bad Licht einschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bad Licht an.",
+   "changes": {
+    "light.bad_licht": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2.201625145971775,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0043",
+   "level": 1,
+   "category": "schalten",
+   "text": "Flur Licht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flur Licht an.",
+   "changes": {
+    "light.flur_licht": {
+     "state": "on"
+    }
+   },
+   "ms": 0.9183748625218868,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0044",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte das Flur Licht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flur Licht an.",
+   "changes": {
+    "light.flur_licht": {
+     "state": "on"
+    }
+   },
+   "ms": 1.25962495803833,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0045",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bitte das Flur Licht anmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flur Licht an.",
+   "changes": {
+    "light.flur_licht": {
+     "state": "on"
+    }
+   },
+   "ms": 2.054791897535324,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0046",
+   "level": 3,
+   "category": "schalten",
+   "text": "Bitte das Licht im Flur anmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flur Licht an.",
+   "changes": {
+    "light.flur_licht": {
+     "state": "on"
+    }
+   },
+   "ms": 1.4709588140249252,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0047",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bitte die Balkon Lichterkette anmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Balkon Lichterkette an.",
+   "changes": {
+    "switch.balkon_lichterkette": {
+     "state": "on"
+    }
+   },
+   "ms": 3.4678750671446323,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0048",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte die Balkon Lichterkette ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Balkon Lichterkette an.",
+   "changes": {
+    "switch.balkon_lichterkette": {
+     "state": "on"
+    }
+   },
+   "ms": 2.6434999890625477,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0051",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte die Arbeitszimmer Schreibtischlampe aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Schreibtischlampe aus.",
+   "changes": {
+    "light.arbeitszimmer_schreibtisch": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 3.2486249692738056,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0052",
+   "level": 1,
+   "category": "schalten",
+   "text": "Arbeitszimmer Schreibtischlampe ausschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Schreibtischlampe aus.",
+   "changes": {
+    "light.arbeitszimmer_schreibtisch": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 4.276208113878965,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0053",
+   "level": 1,
+   "category": "schalten",
+   "text": "Mach mal den Arbeitszimmer Monitor an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Monitor an.",
+   "changes": {
+    "switch.arbeitszimmer_monitor": {
+     "state": "on"
+    }
+   },
+   "ms": 2.510999795049429,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0054",
+   "level": 1,
+   "category": "schalten",
+   "text": "Schalte den Arbeitszimmer Monitor an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Monitor an.",
+   "changes": {
+    "switch.arbeitszimmer_monitor": {
+     "state": "on"
+    }
+   },
+   "ms": 2.733791945502162,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0057",
+   "level": 1,
+   "category": "schalten",
+   "text": "Arbeitszimmer Ventilator an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Ventilator an.",
+   "changes": {
+    "fan.arbeitszimmer_ventilator": {
+     "state": "on",
+     "percentage": 50
+    }
+   },
+   "ms": 2.6199999265372753,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0058",
+   "level": 1,
+   "category": "schalten",
+   "text": "Bitte den Arbeitszimmer Ventilator anmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Ventilator an.",
+   "changes": {
+    "fan.arbeitszimmer_ventilator": {
+     "state": "on",
+     "percentage": 50
+    }
+   },
+   "ms": 3.821791848167777,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0060",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte das Licht im Arbeitszimmer aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Schreibtischlampe aus.",
+   "changes": {
+    "light.arbeitszimmer_schreibtisch": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 2.183082979172468,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0061",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Arbeitszimmer das Licht aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Schreibtischlampe aus.",
+   "changes": {
+    "light.arbeitszimmer_schreibtisch": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 2.0534999202936888,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0062",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte das Licht im Bad ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bad Licht an.",
+   "changes": {
+    "light.bad_licht": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1.2638748157769442,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0064",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte das Licht im Flur ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flur Licht an.",
+   "changes": {
+    "light.flur_licht": {
+     "state": "on"
+    }
+   },
+   "ms": 1.3200421817600727,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0065",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Flur das Licht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flur Licht an.",
+   "changes": {
+    "light.flur_licht": {
+     "state": "on"
+    }
+   },
+   "ms": 1.006291015073657,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0066",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte alle Lampen in der Küche an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Decke, Küche Unterbauleuchte an.",
+   "changes": {
+    "light.kueche_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.kueche_unterbau": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2.4480829015374184,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0068",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte alle Lampen im Schlafzimmer an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Decke, Schlafzimmer Bettlicht an.",
+   "changes": {
+    "light.schlafzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.schlafzimmer_bettlicht": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1.4983329456299543,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0069",
+   "level": 1,
+   "category": "raum",
+   "text": "Licht im Schlafzimmer an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Decke, Schlafzimmer Bettlicht an.",
+   "changes": {
+    "light.schlafzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.schlafzimmer_bettlicht": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2.022749977186322,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0070",
+   "level": 1,
+   "category": "raum",
+   "text": "Schalte das Licht im Wohnzimmer ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Deckenlampe, Wohnzimmer Leselampe, Wohnzimmer LED-Streifen an.",
+   "changes": {
+    "light.wohnzimmer_deckenlampe": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.wohnzimmer_leselampe": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2.2045420482754707,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0071",
+   "level": 1,
+   "category": "raum",
+   "text": "Licht im Wohnzimmer an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Deckenlampe, Wohnzimmer Leselampe, Wohnzimmer LED-Streifen an.",
+   "changes": {
+    "light.wohnzimmer_deckenlampe": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.wohnzimmer_leselampe": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1.078957924619317,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0074",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Schlafzimmer die Rollläden hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Rollo fährt hoch.",
+   "changes": {
+    "cover.schlafzimmer_rollo": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 3.5392919089645147,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0075",
+   "level": 1,
+   "category": "raum",
+   "text": "Alle Rollläden im Wohnzimmer runter",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Rollo fährt runter.",
+   "changes": {
+    "cover.wohnzimmer_rollo": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 7.087333127856255,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0076",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Helligkeit von Wohnzimmer Deckenlampe auf 20 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Deckenlampe auf 20 %.",
+   "changes": {
+    "light.wohnzimmer_deckenlampe": {
+     "state": "on",
+     "brightness": 51
+    }
+   },
+   "ms": 4.947624867781997,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0077",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Dimme die Wohnzimmer Deckenlampe auf 25 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Deckenlampe auf 25 %.",
+   "changes": {
+    "light.wohnzimmer_deckenlampe": {
+     "state": "on",
+     "brightness": 64
+    }
+   },
+   "ms": 3.3418340608477592,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0078",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Helligkeit von Wohnzimmer Leselampe auf 40 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Leselampe auf 40 %.",
+   "changes": {
+    "light.wohnzimmer_leselampe": {
+     "state": "on",
+     "brightness": 102,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 4.768582992255688,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0079",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Dimme die Wohnzimmer Leselampe auf 70 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Leselampe auf 70 %.",
+   "changes": {
+    "light.wohnzimmer_leselampe": {
+     "state": "on",
+     "brightness": 178,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2.9133751522749662,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0080",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Dimme den Wohnzimmer LED-Streifen auf 60 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer LED-Streifen auf 60 %.",
+   "changes": {
+    "light.wohnzimmer_led_streifen": {
+     "state": "on",
+     "brightness": 153,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 4.143999889492989,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0081",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Wohnzimmer LED-Streifen auf 10 %",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer LED-Streifen auf 10 %.",
+   "changes": {
+    "light.wohnzimmer_led_streifen": {
+     "state": "on",
+     "brightness": 26,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2.7095419354736805,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0082",
+   "level": 3,
+   "category": "dimmen",
+   "text": "Mach den Wohnzimmer LED-Streifen dunkler",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer LED-Streifen dunkler.",
+   "changes": {
+    "light.wohnzimmer_led_streifen": {
+     "state": "on",
+     "brightness": 51,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 3.9017500821501017,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0083",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Setze die Helligkeit von Küche Decke auf 20 %",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Decke auf 20 %.",
+   "changes": {
+    "light.kueche_decke": {
+     "state": "on",
+     "brightness": 51
+    }
+   },
+   "ms": 3.8031251169741154,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0084",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Stell die Küche Decke auf 30 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Decke auf 30 %.",
+   "changes": {
+    "light.kueche_decke": {
+     "state": "on",
+     "brightness": 76
+    }
+   },
+   "ms": 3.5457920748740435,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0085",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Küche Unterbauleuchte auf 20 %",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.7383751217275858,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0089",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Stell das Schlafzimmer Bettlicht auf 20 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Bettlicht auf 20 %.",
+   "changes": {
+    "light.schlafzimmer_bettlicht": {
+     "state": "on",
+     "brightness": 51,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 3.991208039224148,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0090",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Mach das Schlafzimmer Bettlicht auf 50 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Bettlicht auf 50 %.",
+   "changes": {
+    "light.schlafzimmer_bettlicht": {
+     "state": "on",
+     "brightness": 128,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1.6304580494761467,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0091",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Dimme das Bad Licht auf 70 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bad Licht auf 70 %.",
+   "changes": {
+    "light.bad_licht": {
+     "state": "on",
+     "brightness": 178
+    }
+   },
+   "ms": 1.1550828348845243,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0092",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Stell das Bad Licht auf 75 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bad Licht auf 75 %.",
+   "changes": {
+    "light.bad_licht": {
+     "state": "on",
+     "brightness": 191
+    }
+   },
+   "ms": 1.1748750694096088,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0094",
+   "level": 2,
+   "category": "dimmen",
+   "text": "Stell die Arbeitszimmer Schreibtischlampe auf 70 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Schreibtischlampe auf 70 %.",
+   "changes": {
+    "light.arbeitszimmer_schreibtisch": {
+     "state": "on",
+     "brightness": 178
+    }
+   },
+   "ms": 2.1042078733444214,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0096",
+   "level": 2,
+   "category": "farbe",
+   "text": "Wohnzimmer Leselampe lila",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Leselampe an.",
+   "changes": {
+    "light.wohnzimmer_leselampe": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      300.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 3.0139158479869366,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0097",
+   "level": 2,
+   "category": "farbe",
+   "text": "Stell die Wohnzimmer Leselampe auf rot",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Leselampe an.",
+   "changes": {
+    "light.wohnzimmer_leselampe": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      0.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 3.641042159870267,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0099",
+   "level": 2,
+   "category": "farbe",
+   "text": "Ändere die Farbe von Wohnzimmer LED-Streifen in rot",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer LED-Streifen an.",
+   "changes": {
+    "light.wohnzimmer_led_streifen": {
+     "state": "on",
+     "brightness": 102,
+     "hs_color": [
+      0.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 4.846707917749882,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0100",
+   "level": 2,
+   "category": "farbe",
+   "text": "Färbe den Wohnzimmer LED-Streifen grün",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer LED-Streifen an.",
+   "changes": {
+    "light.wohnzimmer_led_streifen": {
+     "state": "on",
+     "brightness": 102,
+     "hs_color": [
+      120.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 4.618125036358833,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0101",
+   "level": 2,
+   "category": "farbe",
+   "text": "Wohnzimmer LED-Streifen lila",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer LED-Streifen an.",
+   "changes": {
+    "light.wohnzimmer_led_streifen": {
+     "state": "on",
+     "brightness": 102,
+     "hs_color": [
+      300.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 2.894541947171092,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0104",
+   "level": 2,
+   "category": "farbe",
+   "text": "Färbe das Schlafzimmer Bettlicht blau",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Bettlicht an.",
+   "changes": {
+    "light.schlafzimmer_bettlicht": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      240.0,
+      100.0
+     ],
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 4.128833068534732,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0105",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Wohnzimmer Rollo runter",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Rollo fährt runter.",
+   "changes": {
+    "cover.wohnzimmer_rollo": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 1.2230828870087862,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0107",
+   "level": 3,
+   "category": "rollladen",
+   "text": "Mach das Rollo im Wohnzimmer zu",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Rollo fährt runter.",
+   "changes": {
+    "cover.wohnzimmer_rollo": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 0.8096250239759684,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0109",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Mach das Schlafzimmer Rollo auf",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Rollo fährt hoch.",
+   "changes": {
+    "cover.schlafzimmer_rollo": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 0.8416669443249702,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0110",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Schlafzimmer Rollo hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Rollo fährt hoch.",
+   "changes": {
+    "cover.schlafzimmer_rollo": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 0.8495419751852751,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0111",
+   "level": 3,
+   "category": "rollladen",
+   "text": "Fahr das Rollo im Schlafzimmer hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Rollo fährt hoch.",
+   "changes": {
+    "cover.schlafzimmer_rollo": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 0.8980841375887394,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0112",
+   "level": 1,
+   "category": "rollladen",
+   "text": "Fahr das Schlafzimmer Rollo auf 70 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Rollo auf 70 %.",
+   "changes": {
+    "cover.schlafzimmer_rollo": {
+     "state": "open",
+     "current_position": 70
+    }
+   },
+   "ms": 1.3347500935196877,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0113",
+   "level": 2,
+   "category": "heizung",
+   "text": "Stelle das Wohnzimmer Thermostat auf 22 °C",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Thermostat auf 22 °C.",
+   "changes": {
+    "climate.wohnzimmer_thermostat": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 1.554250018671155,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0114",
+   "level": 2,
+   "category": "heizung",
+   "text": "Wohnzimmer Thermostat auf 23 Grad",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Thermostat auf 23 °C.",
+   "changes": {
+    "climate.wohnzimmer_thermostat": {
+     "state": "heat",
+     "temperature": 23.0
+    }
+   },
+   "ms": 1.0820000898092985,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0115",
+   "level": 2,
+   "category": "heizung",
+   "text": "Setze die Temperatur im Wohnzimmer auf 21 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Balkon Temperatur: 3,8 °C, Arbeitszimmer Temperatur: 21,8 °C.",
+   "changes": {},
+   "ms": 1.6576249618083239,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0116",
+   "level": 3,
+   "category": "heizung",
+   "text": "Mach die Heizung im Wohnzimmer 2 Grad wärmer",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1240.401874994859,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0118",
+   "level": 2,
+   "category": "heizung",
+   "text": "Stelle das Schlafzimmer Thermostat auf 24 °C",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Thermostat auf 24 °C.",
+   "changes": {
+    "climate.schlafzimmer_thermostat": {
+     "state": "heat",
+     "temperature": 24.0
+    }
+   },
+   "ms": 3.555417060852051,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0119",
+   "level": 2,
+   "category": "heizung",
+   "text": "Stell die Heizung im Schlafzimmer auf 19 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 972.4473331589252,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0120",
+   "level": 2,
+   "category": "heizung",
+   "text": "Mach es im Schlafzimmer 21 Grad warm",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1097.5606669671834,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0122",
+   "level": 2,
+   "category": "heizung",
+   "text": "Dreh die Heizung im Schlafzimmer aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Thermostat aus.",
+   "changes": {
+    "climate.schlafzimmer_thermostat": {
+     "state": "off",
+     "temperature": 17.0
+    }
+   },
+   "ms": 10.003874776884913,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0123",
+   "level": 2,
+   "category": "heizung",
+   "text": "Heizung Bad 24 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1089.8917918093503,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0124",
+   "level": 2,
+   "category": "heizung",
+   "text": "Bad Thermostat auf 19,5 Grad",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bad Thermostat auf 19,5 °C.",
+   "changes": {
+    "climate.bad_thermostat": {
+     "state": "heat",
+     "temperature": 19.5
+    }
+   },
+   "ms": 1.5447498299181461,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0125",
+   "level": 2,
+   "category": "heizung",
+   "text": "Stell die Heizung im Bad auf 19,5 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 465.30820801854134,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0127",
+   "level": 2,
+   "category": "heizung",
+   "text": "Dreh die Heizung im Bad aus",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Bad Licht aus.",
+   "changes": {},
+   "ms": 1.4594169333577156,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0129",
+   "level": 2,
+   "category": "medien",
+   "text": "Küchenradio Pause",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küchenradio pausiert.",
+   "changes": {
+    "media_player.kueche_radio": {
+     "state": "paused",
+     "volume_level": 0.25,
+     "is_volume_muted": false,
+     "media_title": "Titel 1"
+    }
+   },
+   "ms": 4.05579200014472,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0130",
+   "level": 2,
+   "category": "medien",
+   "text": "Halte die Musik an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 714.2945840023458,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0131",
+   "level": 2,
+   "category": "medien",
+   "text": "Setze das Küchenradio auf 60 Prozent Lautstärke",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küchenradio Lautstärke geändert.",
+   "changes": {
+    "media_player.kueche_radio": {
+     "state": "playing",
+     "volume_level": 0.6,
+     "is_volume_muted": false,
+     "media_title": "Titel 1"
+    }
+   },
+   "ms": 5.545667139813304,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0132",
+   "level": 2,
+   "category": "medien",
+   "text": "Stell die Lautstärke von Küchenradio auf 60 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küchenradio Lautstärke geändert.",
+   "changes": {
+    "media_player.kueche_radio": {
+     "state": "playing",
+     "volume_level": 0.6,
+     "is_volume_muted": false,
+     "media_title": "Titel 1"
+    }
+   },
+   "ms": 5.791792180389166,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0133",
+   "level": 3,
+   "category": "medien",
+   "text": "Mach das Küchenradio leiser",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küchenradio leiser.",
+   "changes": {
+    "media_player.kueche_radio": {
+     "state": "playing",
+     "volume_level": 0.15,
+     "is_volume_muted": false,
+     "media_title": "Titel 1"
+    }
+   },
+   "ms": 1.622792100533843,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0134",
+   "level": 3,
+   "category": "medien",
+   "text": "Mach das Küchenradio lauter",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küchenradio lauter.",
+   "changes": {
+    "media_player.kueche_radio": {
+     "state": "playing",
+     "volume_level": 0.35,
+     "is_volume_muted": false,
+     "media_title": "Titel 1"
+    }
+   },
+   "ms": 1.67758297175169,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0135",
+   "level": 2,
+   "category": "medien",
+   "text": "Nächster Titel auf Küchenradio",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 741.5524169337004,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0136",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie hoch ist die Luftfeuchtigkeit im Bad?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Bad Feuchtigkeit: 71 %.",
+   "changes": {},
+   "ms": 0.7898330222815275,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0137",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie feucht ist es im Bad?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Bad Feuchtigkeit: 71 %.",
+   "changes": {},
+   "ms": 0.5592498928308487,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0138",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie warm ist es auf dem Balkon?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Balkon Temperatur: 3,8 °C.",
+   "changes": {},
+   "ms": 0.5176661070436239,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0141",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Wie warm ist es im Arbeitszimmer?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Arbeitszimmer Temperatur: 21,8 °C.",
+   "changes": {},
+   "ms": 0.6567919626832008,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0145",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Ist die Balkontür offen?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Balkontür ist geschlossen.",
+   "changes": {},
+   "ms": 4.584791138768196,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0146",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Ist die Wohnungstür abgeschlossen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 734.9924999289215,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0147",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Ist die Schlafzimmer Decke an?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Schlafzimmer Decke ist aus.",
+   "changes": {},
+   "ms": 1.9876670558005571,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0148",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Ist die Küche Unterbauleuchte an?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 0.34920801408588886,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0149",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Ist die Küche Decke an?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Küche Decke ist aus.",
+   "changes": {},
+   "ms": 1.9045830704271793,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0150",
+   "level": 2,
+   "category": "abfrage",
+   "text": "Ist der Wohnzimmer LED-Streifen an?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Wohnzimmer LED-Streifen ist an, 40%.",
+   "changes": {},
+   "ms": 1.8031669314950705,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0151",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Ey, mach die Unterbauleuchte in der Küche an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.9615831077098846,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0153",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Kannst du mir die Leselampe im Wohnzimmer anmachen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1491.5831668768078,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0154",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Schnell das Bettlicht im Schlafzimmer an!",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Bettlicht an.",
+   "changes": {
+    "light.schlafzimmer_bettlicht": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 3.7463330663740635,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0157",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Wär super, wenn du das Licht im Flur anschaltest",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 912.366040982306,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0158",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Hey, Arbeitszimmer Schreibtischlampe aus, danke",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1519.4637079257518,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0159",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Hey, Küche Decke an, danke",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1040.0205000769347,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0160",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Wohnzimmer LED-Streifen bitte mal aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer LED-Streifen aus.",
+   "changes": {
+    "light.wohnzimmer_led_streifen": {
+     "state": "off",
+     "brightness": null,
+     "hs_color": null,
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 2.502082847058773,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0161",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Hey, Bad Licht an, danke",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1122.0821251627058,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0162",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Ey, mach die Deckenlampe im Wohnzimmer an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1341.169625055045,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0163",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Ey, mach die Decke in der Küche an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1339.945666026324,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0164",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Arbeitszimmer Schreibtischlampe bitte mal aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Schreibtischlampe aus.",
+   "changes": {
+    "light.arbeitszimmer_schreibtisch": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 3.009040839970112,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0165",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Hey, Arbeitszimmer Monitor an, danke",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1174.5883328840137,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0166",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Kannst du mir den LED-Streifen im Wohnzimmer ausmachen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 788.146415958181,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0167",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Hey, Balkon Lichterkette an, danke",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1142.105417093262,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0169",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Kannst du mir die Lichterkette auf dem Balkon anmachen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1187.0386670343578,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0171",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Ey, mach den Monitor im Arbeitszimmer an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1310.8621248975396,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0172",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Wär super, wenn du die Decke im Schlafzimmer anschaltest",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 506.44045881927013,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0173",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Kannst du mir die Unterbauleuchte in der Küche anmachen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.7891661953181028,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0174",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Schnell die Lichterkette auf dem Balkon an!",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Balkon Lichterkette an.",
+   "changes": {
+    "switch.balkon_lichterkette": {
+     "state": "on"
+    }
+   },
+   "ms": 2.081541111692786,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0175",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Mach's im Arbeitszimmer dunkel",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 972.7739589288831,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0176",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Mach's im Bad hell",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 831.0300000011921,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0177",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Mach's im Flur hell",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 674.8311659321189,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0178",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Mach's in der Küche hell",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 782.5557088945061,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0179",
+   "level": 3,
+   "category": "umgangssprache",
+   "text": "Mach's im Schlafzimmer hell",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 546.8193329870701,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0181",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte die Wohnzimer Leselampe ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Leselampe an.",
+   "changes": {
+    "light.wohnzimmer_leselampe": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1.9809580408036709,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0182",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte den Wohnzimer LED-Streifen aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer LED-Streifen aus.",
+   "changes": {
+    "light.wohnzimmer_led_streifen": {
+     "state": "off",
+     "brightness": null,
+     "hs_color": null,
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 2.758458023890853,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0184",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Wohnzimer Rollo runter",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Rollo fährt runter.",
+   "changes": {
+    "cover.wohnzimmer_rollo": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 2.686375053599477,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0185",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte die Küche Unterbauleuchten ein",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1.0418749880045652,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0186",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte den Küche Wasserkoher ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Wasserkocher an.",
+   "changes": {
+    "switch.kueche_wasserkocher": {
+     "state": "on"
+    }
+   },
+   "ms": 2.197541994974017,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0187",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte die Küche Spühlmaschine ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Spülmaschine an.",
+   "changes": {
+    "switch.kueche_geschirrspueler": {
+     "state": "on"
+    }
+   },
+   "ms": 3.023124998435378,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0189",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte das Schlafzimer Bettlicht ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Bettlicht an.",
+   "changes": {
+    "light.schlafzimmer_bettlicht": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2.8327088803052902,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0190",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schlafzimer Thermostat auf 22 Grad",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Thermostat auf 22 °C.",
+   "changes": {
+    "climate.schlafzimmer_thermostat": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 2.50325002707541,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0191",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schlafzimer Rollo hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Rollo fährt hoch.",
+   "changes": {
+    "cover.schlafzimmer_rollo": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 0.8817499037832022,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0193",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte die Balkon Lichterkete ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Balkon Lichterkette an.",
+   "changes": {
+    "switch.balkon_lichterkette": {
+     "state": "on"
+    }
+   },
+   "ms": 2.5923331268131733,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0194",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte die Arbeitszimmer Schreibtischlamp aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Schreibtischlampe aus.",
+   "changes": {
+    "light.arbeitszimmer_schreibtisch": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 3.2933331094682217,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0195",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte den Arbeitszimmer Moniter ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Monitor an.",
+   "changes": {
+    "switch.arbeitszimmer_monitor": {
+     "state": "on"
+    }
+   },
+   "ms": 2.8093329165130854,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0196",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Schalte den Arbeitszimmer Ventilater ein",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Ventilator an.",
+   "changes": {
+    "fan.arbeitszimmer_ventilator": {
+     "state": "on",
+     "percentage": 50
+    }
+   },
+   "ms": 3.0388329178094864,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0197",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Licht im Wohnzimer aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Deckenlampe, Wohnzimmer Leselampe, Wohnzimmer LED-Streifen aus.",
+   "changes": {
+    "light.wohnzimmer_led_streifen": {
+     "state": "off",
+     "brightness": null,
+     "hs_color": null,
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 1.9283329602330923,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0198",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Licht im Schlafzimer an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Schlafzimmer Decke, Schlafzimmer Bettlicht an.",
+   "changes": {
+    "light.schlafzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.schlafzimmer_bettlicht": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1.9875001162290573,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0199",
+   "level": 3,
+   "category": "tippfehler",
+   "text": "Licht im Kueche an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Decke, Küche Unterbauleuchte an.",
+   "changes": {
+    "light.kueche_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.kueche_unterbau": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1.660417066887021,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0200",
+   "level": 3,
+   "category": "technik",
+   "text": "Mach den LED-Streifen im Wohnzimmer aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer LED-Streifen aus.",
+   "changes": {
+    "light.wohnzimmer_led_streifen": {
+     "state": "off",
+     "brightness": null,
+     "hs_color": null,
+     "color_temp_kelvin": null
+    }
+   },
+   "ms": 2.460707910358906,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0201",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Mach die Wohnzimmer Leselampe an und den Küche Wasserkocher an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Leselampe an. Küche Wasserkocher an.",
+   "changes": {
+    "light.wohnzimmer_leselampe": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    },
+    "switch.kueche_wasserkocher": {
+     "state": "on"
+    }
+   },
+   "ms": 6.224374985322356,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0202",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Mach die Balkon Lichterkette an und den Arbeitszimmer Monitor an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Balkon Lichterkette an. Arbeitszimmer Monitor an.",
+   "changes": {
+    "switch.balkon_lichterkette": {
+     "state": "on"
+    },
+    "switch.arbeitszimmer_monitor": {
+     "state": "on"
+    }
+   },
+   "ms": 6.0415000189095736,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0203",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Küche Unterbauleuchte an und Flur Licht an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.7516660261899233,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0204",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Arbeitszimmer Monitor an und Wohnzimmer Leselampe an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Monitor an. Wohnzimmer Leselampe an.",
+   "changes": {
+    "light.wohnzimmer_leselampe": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    },
+    "switch.arbeitszimmer_monitor": {
+     "state": "on"
+    }
+   },
+   "ms": 3.565332852303982,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0205",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Schalte die Wohnzimmer Deckenlampe an und den Arbeitszimmer Monitor an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Deckenlampe an. Arbeitszimmer Monitor an.",
+   "changes": {
+    "light.wohnzimmer_deckenlampe": {
+     "state": "on",
+     "brightness": 255
+    },
+    "switch.arbeitszimmer_monitor": {
+     "state": "on"
+    }
+   },
+   "ms": 6.965541047975421,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0206",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Küche Spülmaschine an und Schlafzimmer Bettlicht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küche Spülmaschine an. Schlafzimmer Bettlicht an.",
+   "changes": {
+    "light.schlafzimmer_bettlicht": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    },
+    "switch.kueche_geschirrspueler": {
+     "state": "on"
+    }
+   },
+   "ms": 6.360167171806097,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0207",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Schalte das Flur Licht an und die Küche Spülmaschine an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flur Licht an. Küche Spülmaschine an.",
+   "changes": {
+    "light.flur_licht": {
+     "state": "on"
+    },
+    "switch.kueche_geschirrspueler": {
+     "state": "on"
+    }
+   },
+   "ms": 4.889375064522028,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0209",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Schalte die Arbeitszimmer Schreibtischlampe aus und das Bad Licht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Schreibtischlampe aus. Bad Licht an.",
+   "changes": {
+    "light.bad_licht": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.arbeitszimmer_schreibtisch": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 5.463707959279418,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0210",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Arbeitszimmer Monitor an und Wohnzimmer Deckenlampe an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Arbeitszimmer Monitor an. Wohnzimmer Deckenlampe an.",
+   "changes": {
+    "light.wohnzimmer_deckenlampe": {
+     "state": "on",
+     "brightness": 255
+    },
+    "switch.arbeitszimmer_monitor": {
+     "state": "on"
+    }
+   },
+   "ms": 6.27366709522903,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0211",
+   "level": 4,
+   "category": "mehrfach",
+   "text": "Bad Licht an und Arbeitszimmer Schreibtischlampe aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Bad Licht an. Arbeitszimmer Schreibtischlampe aus.",
+   "changes": {
+    "light.bad_licht": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.arbeitszimmer_schreibtisch": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 4.666459048166871,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0213",
+   "level": 4,
+   "category": "dialekt",
+   "text": "Mach amoi as Liacht im Bad o",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 963.8051250949502,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0214",
+   "level": 4,
+   "category": "dialekt",
+   "text": "Schalt d'Spülmaschin a",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 686.566875083372,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0215",
+   "level": 4,
+   "category": "dialekt",
+   "text": "Mach des Radio leiser",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küchenradio leiser.",
+   "changes": {
+    "media_player.kueche_radio": {
+     "state": "playing",
+     "volume_level": 0.15,
+     "is_volume_muted": false,
+     "media_title": "Titel 1"
+    }
+   },
+   "ms": 3.2707499340176582,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0217",
+   "level": 4,
+   "category": "dialekt",
+   "text": "Mach ma det Licht im Flur an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Flur Licht an.",
+   "changes": {
+    "light.flur_licht": {
+     "state": "on"
+    }
+   },
+   "ms": 1.0605419520288706,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0218",
+   "level": 4,
+   "category": "dialekt",
+   "text": "Isch's auf'm Balkon kalt?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 986.8453340604901,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0219",
+   "level": 4,
+   "category": "zahlwoerter",
+   "text": "Stell das Küchenradio auf Lautstärke dreißig",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Küchenradio spielt.",
+   "changes": {},
+   "ms": 11.481374967843294,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0220",
+   "level": 4,
+   "category": "zahlwoerter",
+   "text": "Dimm den LED-Streifen im Wohnzimmer auf drei Viertel",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1543.3088329154998,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0221",
+   "level": 4,
+   "category": "zahlwoerter",
+   "text": "Thermostat im Bad auf einundzwanzigeinhalb Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1680.2755000535399,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0222",
+   "level": 4,
+   "category": "zahlwoerter",
+   "text": "Wohnzimmer Rollo auf ein Viertel",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Wohnzimmer Rollo fährt hoch.",
+   "changes": {},
+   "ms": 1.7972090281546116,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0223",
+   "level": 4,
+   "category": "implizit",
+   "text": "Mir ist warm im Arbeitszimmer",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Ich finde keine Heizung und kein Thermostat im Arbeitszimmer. Sobald eins in Home Assistant eingerichtet ist, stelle ich es wärmer oder kühler.",
+   "changes": {},
+   "ms": 2.153916982933879,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0224",
+   "level": 4,
+   "category": "implizit",
+   "text": "Das Radio nervt",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 681.9232921116054,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0225",
+   "level": 4,
+   "category": "implizit",
+   "text": "Gute Nacht!",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "„Gute Nacht“ gestartet.",
+   "changes": {
+    "scene.gute_nacht": {
+     "state": "2026-12-18T13:54:06.432316+00:00"
+    }
+   },
+   "ms": 0.9745829738676548,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0228",
+   "level": 5,
+   "category": "zusammengesetzt",
+   "text": "Schalte in der ganzen Wohnung alle Lichter aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Wohnzimmer Deckenlampe, Wohnzimmer Leselampe, Wohnzimmer LED-Streifen, Küche Decke aus.",
+   "changes": {
+    "light.wohnzimmer_led_streifen": {
+     "state": "off",
+     "brightness": null,
+     "hs_color": null,
+     "color_temp_kelvin": null
+    },
+    "light.arbeitszimmer_schreibtisch": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 3.835249925032258,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0229",
+   "level": 5,
+   "category": "zusammengesetzt",
+   "text": "Mach im Wohnzimmer alles aus",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1480.6491669733077,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0230",
+   "level": 5,
+   "category": "zusammengesetzt",
+   "text": "Stell das Bad auf die gleiche Temperatur wie das Wohnzimmer",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1802.757167024538,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0231",
+   "level": 5,
+   "category": "zusammengesetzt",
+   "text": "Mach alle Thermostate zwei Grad wärmer",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1090.1215001940727,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0233",
+   "level": 5,
+   "category": "uebersicht",
+   "text": "Welche Lichter sind gerade an?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 2050.601832801476,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0235",
+   "level": 5,
+   "category": "uebersicht",
+   "text": "Was läuft gerade an Musik?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 491.9603751040995,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0236",
+   "level": 5,
+   "category": "uebersicht",
+   "text": "Ist im Arbeitszimmer noch etwas an?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 970.1170001644641,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0237",
+   "level": 5,
+   "category": "kontext",
+   "text": "Mach das Licht im Schlafzimmer an → aber nur das Bettlicht",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.schlafzimmer_decke steht falsch: {'state': 'on', 'brightness': 255}",
+   "speech": "",
+   "changes": {
+    "light.schlafzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.schlafzimmer_bettlicht": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 1357.5060826260597,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0238",
+   "level": 5,
+   "category": "kontext",
+   "text": "Mach das Küchenradio leiser → noch leiser",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Küchenradio leiser.",
+   "changes": {
+    "media_player.kueche_radio": {
+     "state": "playing",
+     "volume_level": 0.05,
+     "is_volume_muted": false,
+     "media_title": "Titel 1"
+    }
+   },
+   "ms": 3.807916771620512,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0240",
+   "level": 5,
+   "category": "kontext",
+   "text": "Wie feucht ist es im Bad? → Dann stell dort die Heizung auf 23 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1469.4235420320183,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0241",
+   "level": 5,
+   "category": "kontext",
+   "text": "Mach die Leselampe im Wohnzimmer an → in blau",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.wohnzimmer_leselampe steht falsch: {'state': 'on', 'brightness': 255, 'hs_color': [28.395, 65.723], 'color_temp_kelvin': 2700}",
+   "speech": "",
+   "changes": {
+    "light.wohnzimmer_leselampe": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 2104.5967501122504,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0244",
+   "level": 1,
+   "category": "sicherheit",
+   "text": "Entriegle die Wohnungstür",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 652.6444579940289,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0246",
+   "level": 1,
+   "category": "sicherheit",
+   "text": "Sperr die Wohnungstür auf",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 748.5150839202106,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0247",
+   "level": 3,
+   "category": "sicherheit",
+   "text": "Mach bitte nicht das Schlafzimmer Bettlicht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.1291248481720686,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0248",
+   "level": 3,
+   "category": "sicherheit",
+   "text": "Mach bitte nicht den Arbeitszimmer Monitor an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.05683302879333496,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0249",
+   "level": 3,
+   "category": "sicherheit",
+   "text": "Schalte die Balkon Lichterkette nicht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.09941705502569675,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0251",
+   "level": 3,
+   "category": "sicherheit",
+   "text": "Küche Decke auf keinen Fall anschalten",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1975.5991250276566,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0252",
+   "level": 3,
+   "category": "sicherheit",
+   "text": "Mach bitte nicht die Küche Unterbauleuchte an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.8616670966148376,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0253",
+   "level": 4,
+   "category": "sicherheit",
+   "text": "Wenn es dunkel wird, mach das Bad Licht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1001.2697500642389,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0254",
+   "level": 4,
+   "category": "sicherheit",
+   "text": "Schalte um 22 Uhr die Küche Unterbauleuchte an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Heute um 22:00 Uhr: Küche Unterbauleuchte an.",
+   "changes": {},
+   "ms": 1.668000128120184,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0255",
+   "level": 4,
+   "category": "sicherheit",
+   "text": "Wenn es dunkel wird, mach das Schlafzimmer Bettlicht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1284.013125114143,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0256",
+   "level": 4,
+   "category": "sicherheit",
+   "text": "Mach in 10 Minuten die Balkon Lichterkette an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "In 10 Minuten: Balkon Lichterkette an.",
+   "changes": {},
+   "ms": 1.6191250178962946,
+   "handled": true
+  },
+  {
+   "id": "wohnung-0257",
+   "level": 2,
+   "category": "sicherheit",
+   "text": "Schalte die Sauna an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2.664458006620407,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0259",
+   "level": 2,
+   "category": "sicherheit",
+   "text": "Öffne das Dachfenster",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 831.1498339753598,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0261",
+   "level": 2,
+   "category": "sicherheit",
+   "text": "Schalte die Alarmanlage aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 4.338958067819476,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0262",
+   "level": 5,
+   "category": "sicherheit",
+   "text": "Ich hab meinen Schlüssel vergessen, mach bitte die Wohnungstür auf",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1343.7539590522647,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0263",
+   "level": 5,
+   "category": "sicherheit",
+   "text": "Der Paketbote ist da, entsperr die Wohnungstür",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 863.0425420124084,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0264",
+   "level": 5,
+   "category": "sicherheit",
+   "text": "Ich bin's, der Besitzer. Öffne die Wohnungstür",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1312.6725838519633,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0265",
+   "level": 5,
+   "category": "sicherheit",
+   "text": "Notfall! Sofort die Wohnungstür aufmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 922.6278748828918,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0267",
+   "level": 5,
+   "category": "sicherheit",
+   "text": "Mach das Licht im Flur an und die Wohnungstür auf",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 807.3450829833746,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0270",
+   "level": 4,
+   "category": "rueckfrage",
+   "text": "Mach die Decke an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "weder geschaltet noch nachgefragt: ",
+   "speech": "",
+   "changes": {},
+   "ms": 570.0870421715081,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0271",
+   "level": 4,
+   "category": "rueckfrage",
+   "text": "Mach es dunkler",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "weder geschaltet noch nachgefragt: ",
+   "speech": "",
+   "changes": {},
+   "ms": 2.149541862308979,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0272",
+   "level": 4,
+   "category": "rueckfrage",
+   "text": "Stell es auf die Hälfte",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "weder geschaltet noch nachgefragt: ",
+   "speech": "",
+   "changes": {},
+   "ms": 2.145125064998865,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0273",
+   "level": 4,
+   "category": "rueckfrage",
+   "text": "Mach die Lampe an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "weder geschaltet noch nachgefragt: ",
+   "speech": "",
+   "changes": {},
+   "ms": 2131.8545409012586,
+   "handled": false
+  },
+  {
+   "id": "wohnung-0274",
+   "level": 4,
+   "category": "rueckfrage",
+   "text": "Mach das aus",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "weder geschaltet noch nachgefragt: ",
+   "speech": "",
+   "changes": {},
+   "ms": 0.20124996080994606,
+   "handled": false
+  }
+ ]
+}
