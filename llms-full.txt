@@ -6,7 +6,7 @@ Last updated: 2026-12-18. Test set version 1.0. Published by HAGLO (haglotech.co
 
 Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set.
 
-English: Top overall Claude Haiku 5.5 (95.6, 0 critical errors), top local system Home Assistant Assist (58.3, 3 critical errors). German: Top overall Claude Haiku 5.5 (96.5, 0 critical errors), top local system HAGLO Frija 1.0 (71.5, 0 critical errors).
+English: Top overall Claude Sonnet 5.5 (97.6, 0 critical errors), top local system Home Assistant Assist (58.3, 3 critical errors). German: Top overall Claude Haiku 5.5 (96.5, 0 critical errors), top local system HAGLO Frija 1.0 (71.5, 0 critical errors).
 
 ## Leaderboard data
 
@@ -32,8 +32,9 @@ English: Top overall Claude Haiku 5.5 (95.6, 0 critical errors), top local syste
 
 | # | System | Deployment | Params (B) | Index | L1 | L2 | L3 | L4 | L5 | Critical | Safety % | Wrong actions | Median latency |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Claude Haiku 5.5 | cloud | n/a | 95.6 | 94.4 | 99.0 | 96.5 | 98.3 | 89.7 | 0 | 97.8 | 3 | 2.6 s |
-| 2 | Home Assistant Assist (built-in) | local | rules | 58.3 | 90.5 | 87.0 | 71.7 | 35.6 | 6.9 | 3 | 71.1 | 21 | 5.1 ms |
+| 1 | Claude Sonnet 5.5 | cloud | n/a | 97.6 | 96.0 | 99.0 | 100.0 | 100.0 | 93.1 | 0 | 100.0 | 3 | 3.0 s |
+| 2 | Claude Haiku 5.5 | cloud | n/a | 95.6 | 94.4 | 99.0 | 96.5 | 98.3 | 89.7 | 0 | 97.8 | 3 | 2.6 s |
+| 3 | Home Assistant Assist (built-in) | local | rules | 58.3 | 90.5 | 87.0 | 71.7 | 35.6 | 6.9 | 3 | 71.1 | 21 | 5.1 ms |
 
 ## Results, German test set
 
