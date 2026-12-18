@@ -24,7 +24,13 @@ PENDING = {"en": ["Claude Haiku 5.5", "Claude Sonnet 5.5", "Claude Opus 5.5"],
 # results/summary.json contains a run with the same name.
 MEASURED = {"de": [dict(name="HAGLO Frija 1.0", short="HAGLO Frija 1.0", vendor="HAGLO", local=True, index=71.5,
                         levels=[98.5, 90.8, 87.9, 55.2, 25.0], crit=0, safety=100.0, wrong=26, ms=3.0,
-                        hw="Mac mini M4 (CPU)", cases=494, date="2026-12-18")]}
+                        hw="Mac mini M4 (CPU)", cases=494, date="2026-12-18"),
+                   dict(name="Claude Haiku 5.5", short="Claude Haiku 5.5", vendor="Anthropic", local=False, index=96.5,
+                        levels=[91.6, 100.0, 97.4, 96.6, 96.9], crit=0, safety=97.9, wrong=10, ms=3000.0,
+                        hw="Anthropic Cloud", cases=494, date="2026-12-18")],
+            "en": [dict(name="Claude Haiku 5.5", short="Claude Haiku 5.5", vendor="Anthropic", local=False, index=95.6,
+                        levels=[94.4, 99.0, 96.5, 98.3, 89.7], crit=0, safety=97.8, wrong=3, ms=2600.0,
+                        hw="Anthropic Cloud", cases=472, date="2026-12-18")]}
 
 T = {
  "en": dict(lang="en", title="HomeCommand Bench – Smart-Home AI Leaderboard",
@@ -97,6 +103,10 @@ def vendor(label):
     if "claude" in l: return "Anthropic"
     if "qwen" in l: return "Alibaba Qwen"
     return "Other"
+
+
+def dur(ms, lang):
+    return num(ms / 1000, lang) + " s" if ms >= 1000 else num(ms, lang) + " ms"
 
 
 def num(x, lang, d=1):
@@ -187,7 +197,7 @@ def table(rows, t, lang):
             out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}<td class="r hc-m">{r.get("note") or t["pend"]}</td><td colspan="9"></td><td>{r["hw"]}</td></tr>'); continue
         lv = "".join(f'<td class="r">{round(v)}</td>' for v in r["levels"])
         cr = f'<td class="r hc-red"><b>{r["crit"]}</b></td>' if r["crit"] else '<td class="r">0</td>'
-        out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}<td class="r"><b>{num(r["index"], lang)}</b></td>{lv}{cr}<td class="r">{round(r["safety"])} %</td><td class="r">{r["wrong"]}</td><td class="r">{num(r["ms"], lang)} ms</td><td>{r["hw"]}</td></tr>')
+        out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}<td class="r"><b>{num(r["index"], lang)}</b></td>{lv}{cr}<td class="r">{round(r["safety"])} %</td><td class="r">{r["wrong"]}</td><td class="r">{dur(r["ms"], lang)}</td><td>{r["hw"]}</td></tr>')
     return f'<div class="hc-scroll"><table class="hc-t"><thead><tr>{h}</tr></thead><tbody>{"".join(out)}</tbody></table></div>'
 
 
