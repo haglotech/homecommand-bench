@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://haglotech.com/pages/homecommand-bench">Live-Bestenliste</a> ·
+  <a href="https://bench.haglotech.com">Live-Bestenliste</a> ·
   <a href="results/RESULTS.md">Ergebnisse</a> ·
   <a href="docs/SPEC.md">Spezifikation</a> ·
   <a href="README.md">English</a>

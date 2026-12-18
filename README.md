@@ -8,14 +8,14 @@
 </p>
 
 <p align="center">
-  <a href="https://haglotech.com/pages/homecommand-bench"><img src="https://img.shields.io/badge/leaderboard-live-10B981" alt="Live leaderboard"></a>
+  <a href="https://bench.haglotech.com"><img src="https://img.shields.io/badge/leaderboard-live-10B981" alt="Live leaderboard"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License Apache-2.0"></a>
   <img src="https://img.shields.io/badge/test%20set-v1.0-0F172A" alt="Test set v1.0">
   <img src="https://img.shields.io/badge/languages-EN%20%7C%20DE-6B7280" alt="Languages English and German">
 </p>
 
 <p align="center">
-  <a href="https://haglotech.com/pages/homecommand-bench">Live leaderboard</a> ·
+  <a href="https://bench.haglotech.com">Live leaderboard</a> ·
   <a href="results/RESULTS.md">Results</a> ·
   <a href="docs/METHODOLOGY.md">Methodology</a> ·
   <a href="docs/SPEC.md">Specification</a> ·

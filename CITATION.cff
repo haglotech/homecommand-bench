@@ -9,7 +9,7 @@ version: "1.0"
 date-released: "2026-12-18"
 license: Apache-2.0
 repository-code: "https://github.com/haglotech/homecommand-bench"
-url: "https://haglotech.com/pages/homecommand-bench"
+url: "https://bench.haglotech.com"
 keywords:
   - benchmark
   - smart home
