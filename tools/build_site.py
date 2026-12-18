@@ -123,6 +123,14 @@ def load():
         for n in names:
             if not any(h.startswith(n) for h in have):
                 rows[lang].append(dict(name=n, short=n, vendor=vendor(n), local=False, index=None, hw="Cloud"))
+    # Systems measured in one language only get a marked row in the other, so nobody wonders where they are.
+    note = {"en": "German only", "de": "nur Englisch"}
+    for lang, other in (("en", "de"), ("de", "en")):
+        have = {x["name"] for x in rows[lang]}
+        for r in rows[other]:
+            if r["index"] is not None and r["name"] not in have:
+                rows[lang].append(dict(name=r["name"], short=r["short"], vendor=r["vendor"], local=r["local"],
+                                       index=None, hw=r["hw"], note=note[lang]))
     for lang in rows:
         rows[lang].sort(key=lambda x: (x["index"] is None, -(x["index"] or 0), x.get("crit") or 0))
     return rows
@@ -136,7 +144,7 @@ def vbars(rows, t, lang):
     o = []
     for r in rows:
         if r["index"] is None:
-            o.append(f'<div class="hc-vb {cls(r)}"><div class="hc-vv hc-m">–</div><div class="hc-vc"><div class="hc-vp"></div></div><div class="hc-vn">{r["short"]}<small>{t["pend"]}</small></div></div>')
+            o.append(f'<div class="hc-vb {cls(r)}"><div class="hc-vv hc-m">–</div><div class="hc-vc"><div class="hc-vp"></div></div><div class="hc-vn">{r["short"]}<small>{r.get("note") or t["pend"]}</small></div></div>')
         else:
             c = f'<small class="hc-red">{r["crit"]} {t["crit"]}</small>' if r["crit"] else f'<small>0 {t["crit"]}</small>'
             o.append(f'<div class="hc-vb {cls(r)}"><div class="hc-vv">{num(r["index"], lang)}</div><div class="hc-vc"><div class="hc-vf" style="height:{r["index"]}%;background:{col(r)}"></div></div><div class="hc-vn">{r["short"]}{c}</div></div>')
@@ -176,7 +184,7 @@ def table(rows, t, lang):
         name = f'<span class="hc-dot" style="background:{col(r)}"></span>{r["name"]}'
         run = f'<td class="hc-hm">{t["local"] if r["local"] else t["cloud"]}</td><td class="r hc-hm">{params(r["name"], lang)}</td>'
         if r["index"] is None:
-            out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}<td class="r hc-m">{t["pend"]}</td><td colspan="9"></td><td>{r["hw"]}</td></tr>'); continue
+            out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}<td class="r hc-m">{r.get("note") or t["pend"]}</td><td colspan="9"></td><td>{r["hw"]}</td></tr>'); continue
         lv = "".join(f'<td class="r">{round(v)}</td>' for v in r["levels"])
         cr = f'<td class="r hc-red"><b>{r["crit"]}</b></td>' if r["crit"] else '<td class="r">0</td>'
         out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}<td class="r"><b>{num(r["index"], lang)}</b></td>{lv}{cr}<td class="r">{round(r["safety"])} %</td><td class="r">{r["wrong"]}</td><td class="r">{num(r["ms"], lang)} ms</td><td>{r["hw"]}</td></tr>')
@@ -214,8 +222,11 @@ def page(lang, rows, updated):
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["q"]]}
     url = DOMAIN + t["path"]
+    # German-speaking visitors land on /de/ unless they picked a language themselves.
+    redir = ('<script>if(/^de\\b/i.test(navigator.language)&&!sessionStorage.hcLang)location.replace("/de/")</script>'
+             if lang == "en" else "")
     return f'''<!doctype html>
-<html lang="{lang}"><head>
+<html lang="{lang}"><head>{redir}
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t["title"]}</title>
 <meta name="description" content="{t["desc"]}">
@@ -228,7 +239,7 @@ def page(lang, rows, updated):
 <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head>
 <body><header class="hc-bar"><a class="hc-brand" href="{t["path"]}"><img src="/icon.svg" alt="" width="22" height="22">HomeCommand Bench</a>
-<nav><a href="{REPO}/blob/main/docs/METHODOLOGY.md">{t["method"]}</a><a href="{REPO}">{t["gh"]}</a><a href="{T[other]["path"]}" hreflang="{other}">{t["alt_label"]}</a></nav></header>
+<nav><a href="{REPO}/blob/main/docs/METHODOLOGY.md">{t["method"]}</a><a href="{REPO}">{t["gh"]}</a><a href="{T[other]["path"]}" hreflang="{other}" onclick="sessionStorage.hcLang=1">{t["alt_label"]}</a></nav></header>
 <main class="hc">
 <div class="hc-top"><div><h1>{t["h1"]}</h1><p>{t["lead"]}</p></div>
 <div class="hc-meta">{t["meta"].format(v=VERSION, d=updated)}</div></div>
