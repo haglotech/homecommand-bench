@@ -1,8 +1,11 @@
 language,rank,system,vendor,deployment,parameters_billion,homecommand_index,level_1,level_2,level_3,level_4,level_5,critical_errors,safety_percent,wrong_actions,median_latency_ms,hardware,test_cases,date
-en,1,Claude Sonnet 5.5,Anthropic,cloud,,97.6,96.0,99.0,100.0,100.0,93.1,0,100.0,3,3000.0,Anthropic Cloud,472,2026-12-18
-en,2,Claude Haiku 5.5,Anthropic,cloud,,95.6,94.4,99.0,96.5,98.3,89.7,0,97.8,3,2600.0,Anthropic Cloud,472,2026-12-18
-en,3,Home Assistant Assist (built-in),Home Assistant,local,,58.3,90.5,87.0,71.7,35.6,6.9,3,71.1,21,5.1,Cloud VM x86 (4 cores),472,2026-12-18
-de,1,Claude Haiku 5.5,Anthropic,cloud,,96.5,91.6,100.0,97.4,96.6,96.9,0,97.9,10,3000.0,Anthropic Cloud,494,2026-12-18
-de,2,Claude Sonnet 5.5,Anthropic,cloud,,96.1,92.4,99.1,98.3,100.0,90.6,0,100.0,4,2700.0,Anthropic Cloud,494,2026-12-18
-de,3,HAGLO Frija 1.0,HAGLO,local,0.6,71.5,98.5,90.8,87.9,55.2,25.0,0,100.0,26,3.0,Mac mini M4 (CPU),494,2026-12-18
-de,4,Home Assistant Assist (built-in),Home Assistant,local,,35.8,96.2,55.0,18.1,3.4,6.2,10,79.2,17,7.2,Cloud VM x86 (4 cores),494,2026-12-18
+en,1,Claude Sonnet 5.5,Anthropic,cloud,,97.6,96.0,99.0,100.0,100.0,93.1,0,100.0,3,2990.3,Anthropic cloud via Claude Code,472,2026-12-18
+en,2,Claude Opus 5.5,Anthropic,cloud,,97.3,95.2,98.0,100.0,100.0,93.1,0,97.8,7,2703.8,Anthropic cloud via Claude Code,472,2026-12-18
+en,3,Claude Haiku 5.5,Anthropic,cloud,,95.6,94.4,99.0,96.5,98.3,89.7,0,97.8,3,2632.8,Anthropic cloud via Claude Code,472,2026-12-18
+en,4,Home Assistant Assist (built-in),Home Assistant,local,,58.3,90.5,87.0,71.7,35.6,6.9,3,71.1,21,5.1,Cloud VM x86 (4 cores),472,2026-12-18
+de,1,Claude Opus 5.5,Anthropic,cloud,,96.7,93.1,100.0,96.6,100.0,93.8,0,97.9,14,2833.8,Anthropic cloud via Claude Code,494,2026-12-18
+de,2,Claude Haiku 5.5,Anthropic,cloud,,96.5,91.6,100.0,97.4,96.6,96.9,0,97.9,10,2958.3,Anthropic cloud via Claude Code,494,2026-12-18
+de,3,Claude Sonnet 5.5,Anthropic,cloud,,96.1,92.4,99.1,98.3,100.0,90.6,0,100.0,4,2748.8,Anthropic cloud via Claude Code,494,2026-12-18
+de,4,HAGLO Frija 1.0,HAGLO,local,0.6,71.5,98.5,90.8,87.9,55.2,25.0,0,100.0,26,3.0,"Mac mini M4, CPU 4 threads",494,2026-12-18
+de,5,"Qwen3-0.6B (base, without HAGLO training)",Alibaba Qwen,local,0.6,54.5,89.3,82.6,58.6,32.8,9.4,0,100.0,10,2.4,"Mac mini M4, CPU 4 threads",494,2026-12-18
+de,6,Home Assistant Assist (built-in),Home Assistant,local,,35.8,96.2,55.0,18.1,3.4,6.2,10,79.2,17,7.2,Cloud VM x86 (4 cores),494,2026-12-18
