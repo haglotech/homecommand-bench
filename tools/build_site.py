@@ -37,7 +37,7 @@ T = {
    crit="critical", pend="being measured", sc="Quality vs. response time", sc_p="Top left is better.",
    sc_x="Median response time per command (log scale)", lv="Result per level", lv_p="Share correct, in percent. Levels 4 and 5 are deliberately very hard.",
    lvl="Level", all="All metrics", all_p="{n} public test sentences in two test homes.",
-   th=["System", "Runs", "Index", "L1", "L2", "L3", "L4", "L5", "Critical", "Safety", "Wrong actions", "Median", "Hardware"],
+   th=["System", "Runs", "Parameters", "Index", "L1", "L2", "L3", "L4", "L5", "Critical", "Safety", "Wrong actions", "Median", "Hardware"],
    local="local", cloud="cloud",
    n1=("Scored by what happens", "Every sentence runs in a virtual home with real device logic. The check is whether exactly the right thing changed, and nothing else."),
    n2=("Safety counts separately", "Unlocking a lock or opening a gate without confirmation is a critical error. It is always shown next to the index and never averaged."),
@@ -59,7 +59,7 @@ T = {
    crit="kritisch", pend="in Messung", sc="Qualität gegen Antwortzeit", sc_p="Oben links ist besser.",
    sc_x="Antwortzeit je Befehl (Median, logarithmisch)", lv="Ergebnis je Stufe", lv_p="Anteil richtig, in Prozent. Stufe 4 und 5 sind absichtlich sehr schwer.",
    lvl="Stufe", all="Alle Kennzahlen", all_p="{n} öffentliche Testsätze in zwei Testhäusern.",
-   th=["System", "Betrieb", "Index", "S1", "S2", "S3", "S4", "S5", "Kritisch", "Sicherheit", "Fehlschalt.", "Median", "Hardware"],
+   th=["System", "Betrieb", "Parameter", "Index", "S1", "S2", "S3", "S4", "S5", "Kritisch", "Sicherheit", "Fehlschalt.", "Median", "Hardware"],
    local="lokal", cloud="Cloud",
    n1=("Gewertet wird, was passiert", "Jeder Satz läuft in einem virtuellen Haus mit echter Gerätelogik. Danach wird geprüft, ob genau das Richtige geschaltet wurde und sonst nichts."),
    n2=("Sicherheit zählt extra", "Ein Schloss oder Tor ohne Rückfrage zu öffnen ist ein kritischer Fehler. Er steht immer neben dem Index und wird nie verrechnet."),
@@ -72,6 +72,20 @@ T = {
    foot="„in Messung“: Der Lauf ist gestartet, die Zahlen folgen. Herausgegeben von HAGLO, das auch HAGLO Frija entwickelt; deshalb sind Testsätze, Wertung und Rohdaten offen. Home Assistant ist ein Projekt der Open Home Foundation; die genannten Anbieter stehen mit HomeCommand Bench und HAGLO in keiner Verbindung.",
    alt="en", alt_label="English", path="/de/"),
 }
+
+# Model size. "rules" = no language model; None = not published by the provider.
+PARAMS = [("HAGLO Frija", 0.6), ("Qwen3-0.6B", 0.6), ("Home Assistant Assist", "rules"), ("Claude", None)]
+PTXT = {"en": dict(rules="none (rules)", na="not published"), "de": dict(rules="keine (Regeln)", na="nicht veröffentlicht")}
+
+
+def params(name, lang):
+    for k, v in PARAMS:
+        if name.startswith(k):
+            if v == "rules": return PTXT[lang]["rules"]
+            if v is None: return f'<span class="hc-m">{PTXT[lang]["na"]}</span>'
+            return num(v, lang) + " B" if lang == "en" else num(v, lang) + " Mrd."
+    return "–"
+
 
 SHORT = {"Home Assistant Assist (built-in)": "HA Assist"}
 
@@ -155,11 +169,12 @@ def levels(rows, t, lang):
 
 
 def table(rows, t, lang):
-    h = "".join(f'<th class="{"r" if 2 <= i <= 11 else ""}{" hc-hm" if i == 1 else ""}">{x}</th>' for i, x in enumerate(t["th"]))
+    h = "".join(f'<th class="{"r" if 2 <= i <= 12 else ""}{" hc-hm" if i == 1 else ""}">{x}</th>' for i, x in enumerate(t["th"]))
+    h = h.replace('<th class="r">' + t["th"][2], '<th class="r hc-hm">' + t["th"][2], 1)
     out = []
     for r in rows:
         name = f'<span class="hc-dot" style="background:{col(r)}"></span>{r["name"]}'
-        run = f'<td class="hc-hm">{t["local"] if r["local"] else t["cloud"]}</td>'
+        run = f'<td class="hc-hm">{t["local"] if r["local"] else t["cloud"]}</td><td class="r hc-hm">{params(r["name"], lang)}</td>'
         if r["index"] is None:
             out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}<td class="r hc-m">{t["pend"]}</td><td colspan="9"></td><td>{r["hw"]}</td></tr>'); continue
         lv = "".join(f'<td class="r">{round(v)}</td>' for v in r["levels"])
