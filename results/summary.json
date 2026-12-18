@@ -1,6 +1,7 @@
 [
  {
   "file": "ha-assist-builtin.json",
+  "index": 58.3,
   "lokal": true,
   "label": "Home Assistant Assist (built-in)",
   "system": "Home Assistant Assist (built-in)",
@@ -434,6 +435,7 @@
  },
  {
   "file": "frija-rules-only.json",
+  "index": 36.7,
   "lokal": true,
   "label": "HAGLO Frija – rules only (no model)",
   "system": "HAGLO Frija – rules only (no model)",
@@ -867,6 +869,7 @@
  },
  {
   "file": "ha-assist-builtin.json",
+  "index": 35.8,
   "lokal": true,
   "label": "Home Assistant Assist (built-in)",
   "system": "Home Assistant Assist (built-in)",

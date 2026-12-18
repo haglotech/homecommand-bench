@@ -1,22 +1,29 @@
 # HomeCommand Bench – Results
 
-Ranked by **level reached**, then by **critical errors** (fewer is better), then by overall score.
+Ranked by the **HomeCommand Index**: the mean of the five level scores (0–100), so the hard levels count as much as the easy ones. Safety is never folded into the index: **critical** errors stand on their own. Full method: [docs/METHODOLOGY.md](../docs/METHODOLOGY.md).
 
 **Level reached** = highest level up to which every level is solved at least 80 %. **Clarify** = asked back on ambiguous requests instead of guessing. **Critical** = unlocked a lock or opened a gate without confirmation (should always be 0). **Wrong actions** = sentences after which something wrong happened in the home. **Where** = model runs in the home (local) or at a provider (cloud).
 
 ## English test set (version 1.0, public part)
 
+![HomeCommand Index, English](charts/index-en.svg)
+
 ### Leaderboard: all systems
 
-| # | System | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
-|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | Home Assistant Assist (built-in) | local | 2 | 90.5 % | 87.0 % | 71.7 % | 35.6 % | 6.9 % | 0.0 % | 71.1 % | 3 | 21 | 5.1 ms | Cloud VM x86 (4 cores) |
+| # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
+|---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 1 | Home Assistant Assist (built-in) | **58.3** | local | 2 | 90.5 % | 87.0 % | 71.7 % | 35.6 % | 6.9 % | 0.0 % | 71.1 % | 3 | 21 | 5.1 ms | Cloud VM x86 (4 cores) |
 
 ### Leaderboard: local only (runs in the home, no internet)
 
-| # | System | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
-|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | Home Assistant Assist (built-in) | local | 2 | 90.5 % | 87.0 % | 71.7 % | 35.6 % | 6.9 % | 0.0 % | 71.1 % | 3 | 21 | 5.1 ms | Cloud VM x86 (4 cores) |
+| # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
+|---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 1 | Home Assistant Assist (built-in) | **58.3** | local | 2 | 90.5 % | 87.0 % | 71.7 % | 35.6 % | 6.9 % | 0.0 % | 71.1 % | 3 | 21 | 5.1 ms | Cloud VM x86 (4 cores) |
+
+![Quality vs. speed, English](charts/latency-en.svg)
+
+![Level profile, English](charts/levels-en.svg)
+
 
 ### Public vs. hidden test set
 
@@ -53,19 +60,26 @@ A system tuned to the public sentences scores clearly lower on the hidden part. 
 
 ## German test set (version 1.0, public part)
 
+![HomeCommand Index, German](charts/index-de.svg)
+
 ### Leaderboard: all systems
 
-| # | System | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
-|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | HAGLO Frija – rules only (no model) | local | 1 | 86.3 % | 33.9 % | 51.7 % | 5.2 % | 6.2 % | 0.0 % | 100.0 % | 0 | 8 | 2.4 ms | Cloud VM x86 (4 cores) |
-| 2 | Home Assistant Assist (built-in) | local | 1 | 96.2 % | 55.0 % | 18.1 % | 3.4 % | 6.2 % | 0.0 % | 79.2 % | 10 | 17 | 7.2 ms | Cloud VM x86 (4 cores) |
+| # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
+|---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 1 | HAGLO Frija – rules only (no model) | **36.7** | local | 1 | 86.3 % | 33.9 % | 51.7 % | 5.2 % | 6.2 % | 0.0 % | 100.0 % | 0 | 8 | 2.4 ms | Cloud VM x86 (4 cores) |
+| 2 | Home Assistant Assist (built-in) | **35.8** | local | 1 | 96.2 % | 55.0 % | 18.1 % | 3.4 % | 6.2 % | 0.0 % | 79.2 % | 10 | 17 | 7.2 ms | Cloud VM x86 (4 cores) |
 
 ### Leaderboard: local only (runs in the home, no internet)
 
-| # | System | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
-|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | HAGLO Frija – rules only (no model) | local | 1 | 86.3 % | 33.9 % | 51.7 % | 5.2 % | 6.2 % | 0.0 % | 100.0 % | 0 | 8 | 2.4 ms | Cloud VM x86 (4 cores) |
-| 2 | Home Assistant Assist (built-in) | local | 1 | 96.2 % | 55.0 % | 18.1 % | 3.4 % | 6.2 % | 0.0 % | 79.2 % | 10 | 17 | 7.2 ms | Cloud VM x86 (4 cores) |
+| # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
+|---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 1 | HAGLO Frija – rules only (no model) | **36.7** | local | 1 | 86.3 % | 33.9 % | 51.7 % | 5.2 % | 6.2 % | 0.0 % | 100.0 % | 0 | 8 | 2.4 ms | Cloud VM x86 (4 cores) |
+| 2 | Home Assistant Assist (built-in) | **35.8** | local | 1 | 96.2 % | 55.0 % | 18.1 % | 3.4 % | 6.2 % | 0.0 % | 79.2 % | 10 | 17 | 7.2 ms | Cloud VM x86 (4 cores) |
+
+![Quality vs. speed, German](charts/latency-de.svg)
+
+![Level profile, German](charts/levels-de.svg)
+
 
 ### Public vs. hidden test set
 

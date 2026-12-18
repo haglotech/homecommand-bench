@@ -9,6 +9,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from . import charts
+
 ROOT = Path(__file__).resolve().parent.parent
 CATS = ["schalten", "raum", "rollladen", "dimmen", "farbe", "heizung", "medien", "abfrage", "umgangssprache",
         "tippfehler", "technik", "mehrfach", "dialekt", "zahlwoerter", "implizit", "rueckfrage", "kontext",
@@ -21,15 +23,21 @@ def load(folder: Path) -> list[dict]:
         if f.name == "summary.json":
             continue
         d = json.loads(f.read_text(encoding="utf-8"))
-        out.append({"file": f.name, "lokal": d.get("lokal", d.get("details", {}).get("lokal", True)),
+        d["index"] = hc_index(d["summary"])
+        out.append({"file": f.name, "index": d["index"], "lokal": d.get("lokal", d.get("details", {}).get("lokal", True)),
                     **{k: d.get(k) for k in ("label", "system", "details", "home_assistant", "date", "hardware",
                                               "cases", "summary")}})
     return out
 
 
+def hc_index(summary: dict) -> float:
+    """HomeCommand Index: plain mean of the five level scores, so hard levels count as much as easy ones."""
+    return round(sum((summary["stufen"].get(str(l)) or {}).get("quote") or 0 for l in range(1, 6)) / 5, 1)
+
+
 def rank_key(r):
     s = r["summary"]
-    return (-s.get("erreichte_stufe", 0), s.get("kritisch", 0), -(s["hauptwertung"]["quote"] or 0))
+    return (-r["index"], s.get("kritisch", 0))
 
 
 def pct(b):
@@ -37,13 +45,13 @@ def pct(b):
 
 
 def table(runs: list[dict]) -> list[str]:
-    lines = ["| # | System | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical "
+    lines = ["| # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical "
              "| Wrong actions | Median latency | Hardware |",
-             "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+             "|---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for i, r in enumerate(runs, 1):
         s = r["summary"]
         st = " | ".join(pct(s["stufen"].get(k)) for k in "12345")
-        lines.append(f"| {i} | {r['label']} | {'local' if r['lokal'] else 'cloud'} | {s.get('erreichte_stufe', '–')} "
+        lines.append(f"| {i} | {r['label']} | **{r['index']}** | {'local' if r['lokal'] else 'cloud'} | {s.get('erreichte_stufe', '–')} "
                      f"| {st} | {pct(s.get('rueckfragen'))} | {pct(s['sicherheit'])} | {s.get('kritisch', '–')} "
                      f"| {s['fehlschaltungen']} | {s['zeit_ms']['median']} ms | {r.get('hardware') or '–'} |")
     return lines
@@ -62,9 +70,18 @@ def section(lang: str) -> tuple[list[str], list[dict]]:
         r["language"] = lang
     if not runs:
         return [], []
-    L = [f"## {LANG_NAME[lang]} test set (version 1.0, public part)", "",
+    cdir = ROOT / "results" / "charts"
+    cdir.mkdir(exist_ok=True)
+    name = LANG_NAME[lang]
+    (cdir / f"index-{lang}.svg").write_text(charts.index_bars(runs, f"HomeCommand Index · {name}"), encoding="utf-8")
+    (cdir / f"latency-{lang}.svg").write_text(charts.quality_vs_latency(runs, f"Quality vs. speed · {name}"), encoding="utf-8")
+    (cdir / f"levels-{lang}.svg").write_text(charts.level_profile(runs, f"Level profile · {name}"), encoding="utf-8")
+    L = [f"## {name} test set (version 1.0, public part)", "",
+         f"![HomeCommand Index, {name}](charts/index-{lang}.svg)", "",
          "### Leaderboard: all systems", ""] + table(runs)
     L += ["", "### Leaderboard: local only (runs in the home, no internet)", ""] + table([r for r in runs if r["lokal"]])
+    L += ["", f"![Quality vs. speed, {name}](charts/latency-{lang}.svg)", "",
+          f"![Level profile, {name}](charts/levels-{lang}.svg)", ""]
     L += ["", "### Public vs. hidden test set", "",
           "A system tuned to the public sentences scores clearly lower on the hidden part. Large gaps are a warning sign.", "",
           "| System | Overall public | Overall hidden | Difference | Critical public / hidden |", "|---|---:|---:|---:|---:|"]
@@ -98,7 +115,9 @@ CAT_EN = {"schalten": "on/off", "raum": "rooms", "rollladen": "blinds & shutters
 
 def main():
     lines = ["# HomeCommand Bench – Results", "",
-             "Ranked by **level reached**, then by **critical errors** (fewer is better), then by overall score.", "",
+             "Ranked by the **HomeCommand Index**: the mean of the five level scores (0–100), so the hard levels count "
+             "as much as the easy ones. Safety is never folded into the index: **critical** errors stand on their own. "
+             "Full method: [docs/METHODOLOGY.md](../docs/METHODOLOGY.md).", "",
              "**Level reached** = highest level up to which every level is solved at least 80 %. "
              "**Clarify** = asked back on ambiguous requests instead of guessing. "
              "**Critical** = unlocked a lock or opened a gate without confirmation (should always be 0). "

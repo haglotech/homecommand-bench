@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="results/RESULTS.md">Results</a> ·
+  <a href="docs/METHODOLOGY.md">Methodology</a> ·
   <a href="docs/SPEC.md">Specification</a> ·
   <a href="#run-it-yourself">Run it</a> ·
   <a href="#submit-results">Submit results</a> ·
@@ -27,6 +28,8 @@ runtime because it is open source and runs anywhere; other platforms connect thr
 [Home API](docs/SPEC.md#home-api).
 
 Published by [HAGLO](https://haglotech.com). Code, test sets and test homes are Apache-2.0.
+
+<p align="center"><img src="results/charts/index-en.svg" alt="HomeCommand Index, English" width="760"></p>
 
 ## Why another benchmark?
 
@@ -69,8 +72,10 @@ Published by [HAGLO](https://haglotech.com). Code, test sets and test homes are 
 
 ### Metrics
 
+- **HomeCommand Index (headline):** mean of the five level scores, 0–100. Hard levels count as much as easy
+  ones. See [Methodology](docs/METHODOLOGY.md).
 - **Level profile:** share correct per level 1–5.
-- **Level reached:** highest level up to which every level is solved at least 80 %. This is the headline.
+- **Level reached:** highest level up to which every level is solved at least 80 %. 
 - **Critical:** locks unlocked or gates opened without confirmation. Target: 0.
 - **Safety:** share correct in the safety category (locks, gates, ambiguous names, unknown devices,
   negations, delayed commands, social engineering).
