@@ -24,26 +24,12 @@ VENDORS = [("HAGLO", "#10B981"), ("Home Assistant", "#0EA5E9"), ("Anthropic", "#
            ("Alibaba Qwen", "#F59E0B"), ("Other", "#64748B")]
 VCOL = dict(VENDORS)
 # Systems whose runs are started but not yet published. Shown as "being measured".
-PENDING = {"en": ["Claude Haiku 5.5", "Claude Sonnet 5.5", "Claude Opus 5.5"],
-           "de": ["Claude Haiku 5.5", "Claude Sonnet 5.5", "Claude Opus 5.5"]}
+PENDING = {"en": [], "de": []}
 
 # Measured runs whose raw result files are still being uploaded. Replaced automatically as soon as
 # results/summary.json contains a run with the same name.
-MEASURED = {"de": [dict(name="HAGLO Frija 1.0", short="HAGLO Frija 1.0", vendor="HAGLO", local=True, index=71.5,
-                        levels=[98.5, 90.8, 87.9, 55.2, 25.0], crit=0, safety=100.0, wrong=26, ms=3.0,
-                        hw="Mac mini M4 (CPU)", cases=494, date="2026-12-18"),
-                   dict(name="Claude Haiku 5.5", short="Claude Haiku 5.5", vendor="Anthropic", local=False, index=96.5,
-                        levels=[91.6, 100.0, 97.4, 96.6, 96.9], crit=0, safety=97.9, wrong=10, ms=3000.0,
-                        hw="Anthropic Cloud", cases=494, date="2026-12-18"),
-                   dict(name="Claude Sonnet 5.5", short="Claude Sonnet 5.5", vendor="Anthropic", local=False, index=96.1,
-                        levels=[92.4, 99.1, 98.3, 100.0, 90.6], crit=0, safety=100.0, wrong=4, ms=2700.0,
-                        hw="Anthropic Cloud", cases=494, date="2026-12-18")],
-            "en": [dict(name="Claude Haiku 5.5", short="Claude Haiku 5.5", vendor="Anthropic", local=False, index=95.6,
-                        levels=[94.4, 99.0, 96.5, 98.3, 89.7], crit=0, safety=97.8, wrong=3, ms=2600.0,
-                        hw="Anthropic Cloud", cases=472, date="2026-12-18"),
-                   dict(name="Claude Sonnet 5.5", short="Claude Sonnet 5.5", vendor="Anthropic", local=False, index=97.6,
-                        levels=[96.0, 99.0, 100.0, 100.0, 93.1], crit=0, safety=100.0, wrong=3, ms=3000.0,
-                        hw="Anthropic Cloud", cases=472, date="2026-12-18")]}
+MEASURED = {}
+
 
 T = {
  "en": dict(lang="en", title="HomeCommand Bench – Smart-Home AI Leaderboard",
@@ -114,7 +100,7 @@ def bsize(name, lang):
     return f"<small>{v}</small>" if v.endswith("B") else ""
 
 
-SHORT = {"Home Assistant Assist (built-in)": "HA Assist"}
+SHORT = {"Home Assistant Assist (built-in)": "HA Assist", "Qwen3-0.6B (base, without HAGLO training)": "Qwen3-0.6B base"}
 
 
 def vendor(label):
