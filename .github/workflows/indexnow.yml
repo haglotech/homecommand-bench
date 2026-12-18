@@ -1,0 +1,14 @@
+name: IndexNow
+on:
+  push:
+    branches: [gh-pages]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 90
+      - run: |
+          curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
+            -d '{"host":"bench.haglotech.com","key":"6f1c2b7e9a4d4e3f8b5a0c1d2e3f4a5b","keyLocation":"https://bench.haglotech.com/6f1c2b7e9a4d4e3f8b5a0c1d2e3f4a5b.txt","urlList":["https://bench.haglotech.com/", "https://bench.haglotech.com/de/", "https://bench.haglotech.com/llms.txt", "https://bench.haglotech.com/llms-full.txt", "https://bench.haglotech.com/leaderboard.json", "https://bench.haglotech.com/leaderboard.csv"]}' \
+            -w '\nHTTP %{http_code}\n'
