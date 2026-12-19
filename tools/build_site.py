@@ -88,10 +88,10 @@ PTXT = {"en": dict(rules="none (rules)", na="not published"), "de": dict(rules="
 
 def params(name, lang):
     for k, v in PARAMS:
-        if name.startswith(k):
+        if k in name:
             if v == "rules": return PTXT[lang]["rules"]
             if v is None: return f'<span class="hc-m">{PTXT[lang]["na"]}</span>'
-            return (num(v, lang) if v < 10 and v != int(v) else str(int(v))) + "B"
+            return (num(v, lang, 2 if round(v, 1) != v else 1) if v < 10 and v != int(v) else str(int(v))) + "B"
     return "–"
 
 
@@ -109,6 +109,7 @@ def vendor(label):
     if "home assistant" in l: return "Home Assistant"
     if "claude" in l: return "Anthropic"
     if "qwen" in l: return "Alibaba Qwen"
+    if "acon96" in l: return "acon96 (home-llm)"
     return "Other"
 
 
@@ -223,7 +224,7 @@ FIELDS = ["language", "rank", "system", "vendor", "deployment", "parameters_bill
 
 def pnum(name):
     for k, v in PARAMS:
-        if name.startswith(k): return v if isinstance(v, (int, float)) else None
+        if k in name: return v if isinstance(v, (int, float)) else None
     return None
 
 
