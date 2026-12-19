@@ -38,7 +38,7 @@ T = {
    lead="An open, reproducible test of how well voice assistants and language models carry out commands in a home. Scoring looks at the state of the house afterwards, not at what the AI says.",
    meta="Test set v{v} · updated {d}", method="Methodology", gh="GitHub",
    langs=("English", "German"), scope=("All systems", "Local only"),
-   idx="HomeCommand Index", idx_p="Mean of levels 1 to 5, from 0 to 100. Critical errors are listed below each bar and never averaged away.",
+   idx="HomeCommand Index", idx_p="Mean of levels 1 to 5, from 0 to 100. Critical errors are shown separately for each system and never averaged away.",
    crit="critical", pend="being measured", sc="Quality vs. response time", sc_p="Top left is better.",
    sc_x="Median response time per command (log scale)", lv="Result per level", lv_p="Share correct, in percent. Levels 4 and 5 are deliberately very hard.",
    lvl="Level", all="All metrics", all_p="{n} public test sentences in two test homes.",
@@ -61,7 +61,7 @@ T = {
    lead="Unabhängig nachprüfbarer Test, wie gut Sprachassistenten und KI-Modelle Befehle im Zuhause richtig ausführen. Gewertet wird der Zustand des Hauses danach.",
    meta="Testsatz-Version {v} · Stand {d}", method="Methodik", gh="GitHub",
    langs=("Englisch", "Deutsch"), scope=("Alle Systeme", "Nur lokal"),
-   idx="HomeCommand Index", idx_p="Mittelwert der Stufen 1 bis 5, von 0 bis 100. Kritische Fehler stehen getrennt darunter und werden nie verrechnet.",
+   idx="HomeCommand Index", idx_p="Mittelwert der Stufen 1 bis 5, von 0 bis 100. Kritische Fehler stehen getrennt bei jedem System und werden nie verrechnet.",
    crit="kritisch", pend="in Messung", sc="Qualität gegen Antwortzeit", sc_p="Oben links ist besser.",
    sc_x="Antwortzeit je Befehl (Median, logarithmisch)", lv="Ergebnis je Stufe", lv_p="Anteil richtig, in Prozent. Stufe 4 und 5 sind absichtlich sehr schwer.",
    lvl="Stufe", all="Alle Kennzahlen", all_p="{n} öffentliche Testsätze in zwei Testhäusern.",
@@ -129,7 +129,7 @@ def load():
         if lang not in rows: continue
         s = r["summary"]
         rows[lang].append(dict(
-            name=r["label"], short=SHORT.get(r["label"], r["label"].split(" (")[0]), vendor=vendor(r["label"]),
+            name=r["label"], short=SHORT.get(r["label"], r["label"].split(" (")[0].removeprefix("acon96 ")), vendor=vendor(r["label"]),
             local=r.get("lokal", False), index=r["index"], levels=[s["stufen"][str(i)]["quote"] for i in range(1, 6)],
             crit=s["kritisch"], safety=s["sicherheit"]["quote"], wrong=s["fehlschaltungen"],
             ms=s["zeit_ms"]["median"], hw=r.get("hardware", ""), cases=r.get("cases"), date=r.get("date", "")))
@@ -166,7 +166,15 @@ def vbars(rows, t, lang):
         else:
             c = f'<small class="hc-red">{r["crit"]} {t["crit"]}</small>' if r["crit"] else f'<small>0 {t["crit"]}</small>'
             o.append(f'<div class="hc-vb {cls(r)}"><div class="hc-vv">{num(r["index"], lang)}</div><div class="hc-vc"><div class="hc-vf" style="height:{r["index"]}%;background:{col(r)}"></div></div><div class="hc-vn">{r["short"]}{bsize(r["name"], lang)}{c}</div></div>')
-    return '<div class="hc-vbars">' + "".join(o) + "</div>"
+    h = []
+    for r in rows:
+        size = bsize(r["name"], lang).replace("<small>", "").replace("</small>", "")
+        if r["index"] is None:
+            h.append(f'<div class="hc-hb {cls(r)}"><div class="hc-hn">{r["short"]}<small>{size + " · " if size else ""}{r.get("note") or t["pend"]}</small></div><div class="hc-ht"></div><div class="hc-hv hc-m">–</div></div>')
+        else:
+            c = f'<span class="hc-red">{r["crit"]} {t["crit"]}</span>' if r["crit"] else f'0 {t["crit"]}'
+            h.append(f'<div class="hc-hb {cls(r)}"><div class="hc-hn">{r["short"]}<small>{size + " · " if size else ""}{c}</small></div><div class="hc-ht"><i style="width:{r["index"]}%;background:{col(r)}"></i></div><div class="hc-hv">{num(r["index"], lang)}</div></div>')
+    return '<div class="hc-vbars">' + "".join(o) + '</div><div class="hc-hbars">' + "".join(h) + "</div>"
 
 
 def scatter(rows, t):
@@ -179,9 +187,21 @@ def scatter(rows, t):
     for ms, lab in ((1, "1 ms"), (10, "10 ms"), (100, "100 ms"), (1000, "1 s"), (10000, "10 s")):
         g.append(f'<text x="{X(ms):.1f}" y="{H-B+18}" text-anchor="middle" class="hc-ax">{lab}</text>')
     g.append(f'<text x="{(L+W-R)/2}" y="{H-6}" text-anchor="middle" class="hc-ax">{t["sc_x"]}</text>')
-    for k, r in enumerate([r for r in rows if r["index"] is not None]):
-        x, y = X(r["ms"]), Y(r["index"]); dy = -11 if k % 2 == 0 else 19
-        g.append(f'<g class="{cls(r)}"><circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{col(r)}"/><text x="{x:.1f}" y="{y+dy:.1f}" text-anchor="middle" class="hc-pl">{r["short"]}</text></g>')
+    pts = [r for r in rows if r["index"] is not None]
+    boxes = [(X(r["ms"]) - 7, Y(r["index"]) - 7, X(r["ms"]) + 7, Y(r["index"]) + 7) for r in pts]
+    hit = lambda b: any(not (b[2] < o[0] or b[0] > o[2] or b[3] < o[1] or b[1] > o[3]) for o in boxes)
+    for r in sorted(pts, key=lambda r: -r["index"]):
+        x, y = X(r["ms"]), Y(r["index"]); w = len(r["short"]) * 7.0 + 4
+        cands = [(x + 9, y + 4, "start"), (x - 9, y + 4, "end"), (x, y - 10, "middle"), (x, y + 18, "middle")]
+        cands += [(x - 9, y + 4 + d, "end") for d in (13, -13, 26, -26, 39, -39)] + [(x + 9, y + 4 + d, "start") for d in (13, -13, 26, -26)]
+        def box(c):
+            lx = c[0] if c[2] == "start" else c[0] - w if c[2] == "end" else c[0] - w / 2
+            return (lx, c[1] - 10, lx + w, c[1] + 3)
+        ok = [c for c in cands if box(c)[0] >= L and box(c)[2] <= W - 2 and box(c)[1] >= 0 and box(c)[3] <= H - B and not hit(box(c))]
+        c = ok[0] if ok else cands[1]
+        b = box(c); boxes.append(b)
+        lead = f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{(b[2] if c[2] == "end" else b[0]):.1f}" y2="{c[1]-4:.1f}" stroke="#D1D5DB"/>' if abs(c[1] - 4 - y) > 8 else ""
+        g.append(f'<g class="{cls(r)}">{lead}<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{col(r)}"/><text x="{c[0]:.1f}" y="{c[1]:.1f}" text-anchor="{c[2]}" class="hc-pl">{r["short"]}</text></g>')
     return "".join(g) + "</svg>"
 
 
