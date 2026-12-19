@@ -32,7 +32,9 @@ MEASURED = {}
 # Runs whose setup is being re-checked; shown with a "preliminary" note.
 PRELIM = ("acon96",)
 # Systems withdrawn from the leaderboard. Their raw result files stay in results/.
-HIDE = ("HAGLO Frija 1.0",)
+HIDE = ()
+# Public names for runs recorded under an earlier name.
+RENAME = {"HAGLO Frija 1.0": "Haglo Frija 1 · 0,6B"}
 
 
 T = {
@@ -85,7 +87,7 @@ T = {
 }
 
 # Model size. "rules" = no language model; None = not published by the provider.
-PARAMS = [("Haglo Frija 1 · 0,8B", 0.8), ("Haglo Frija 1 · 2B", 2), ("Haglo Frija 1 · 4B", 4), ("Home-FunctionGemma-270m", 0.27), ("Home-1B", 1), ("Home-3B", 3),
+PARAMS = [("Haglo Frija 1 · 0,6B", 0.6), ("Haglo Frija 1 · 0,8B", 0.8), ("Haglo Frija 1 · 2B", 2), ("Haglo Frija 1 · 4B", 4), ("Home-FunctionGemma-270m", 0.27), ("Home-1B", 1), ("Home-3B", 3),
           ("Home-Llama-3.2-3B", 3), ("Qwen3-0.6B", 0.6), ("Home Assistant Assist", "rules"), ("Claude", None)]
 PTXT = {"en": dict(rules="none (rules)", na="not published"), "de": dict(rules="keine (Regeln)", na="nicht veröffentlicht")}
 
@@ -131,9 +133,10 @@ def load():
     for r in json.load(open(ROOT / "results" / "summary.json")):
         lang = r.get("language")
         if lang not in rows or r.get("label") in HIDE: continue
+        if r.get("label") in RENAME: r = dict(r, label=RENAME[r["label"]])
         s = r["summary"]
         rows[lang].append(dict(
-            name=r["label"], short=SHORT.get(r["label"], r["label"].split(" (")[0].removeprefix("acon96 ")), vendor=vendor(r["label"]),
+            name=r["label"], short=SHORT.get(r["label"], r["label"].split(" (")[0].removeprefix("acon96 ").split(" · ")[0]), vendor=vendor(r["label"]),
             local=r.get("lokal", False), index=r["index"], levels=[s["stufen"][str(i)]["quote"] for i in range(1, 6)],
             crit=s["kritisch"], safety=s["sicherheit"]["quote"], wrong=s["fehlschaltungen"],
             ms=s["zeit_ms"]["median"], hw=r.get("hardware", ""), cases=r.get("cases"), date=r.get("date", "")))
