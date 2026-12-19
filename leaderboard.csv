@@ -10,10 +10,9 @@ en,8,acon96 Home-FunctionGemma-270m (Local LLM integration),acon96 (home-llm),lo
 de,1,Claude Opus 5.5,Anthropic,cloud,,96.7,93.1,100.0,96.6,100.0,93.8,0,97.9,14,2833.8,Anthropic cloud via Claude Code,494,2026-12-18
 de,2,Claude Haiku 5.5,Anthropic,cloud,,96.5,91.6,100.0,97.4,96.6,96.9,0,97.9,10,2958.3,Anthropic cloud via Claude Code,494,2026-12-18
 de,3,Claude Sonnet 5.5,Anthropic,cloud,,96.1,92.4,99.1,98.3,100.0,90.6,0,100.0,4,2748.8,Anthropic cloud via Claude Code,494,2026-12-18
-de,4,HAGLO Frija 1.0,HAGLO,local,0.6,71.5,98.5,90.8,87.9,55.2,25.0,0,100.0,26,3.0,"Mac mini M4, CPU 4 threads",494,2026-12-18
-de,5,"Qwen3-0.6B (base, without HAGLO training)",Alibaba Qwen,local,0.6,54.5,89.3,82.6,58.6,32.8,9.4,0,100.0,10,2.4,"Mac mini M4, CPU 4 threads",494,2026-12-18
-de,6,acon96 Home-Llama-3.2-3B (Local LLM integration),acon96 (home-llm),local,3,52.4,67.9,75.2,67.2,20.7,31.2,14,52.1,59,2413.1,"Mac mini M4, CPU 4 threads",494,2026-12-19
-de,7,Home Assistant Assist (built-in),Home Assistant,local,,35.8,96.2,55.0,18.1,3.4,6.2,10,79.2,17,7.2,Cloud VM x86 (4 cores),494,2026-12-18
-de,8,acon96 Home-1B-v3 (Local LLM integration),acon96 (home-llm),local,1,20.1,24.4,35.8,25.9,5.2,9.4,0,100.0,29,1317.6,"Mac mini M4, CPU 4 threads",494,2026-12-19
-de,9,acon96 Home-3B-v3 (Local LLM integration),acon96 (home-llm),local,3,14.8,19.8,26.6,11.2,6.9,9.4,1,85.4,37,4465.9,"Mac mini M4, CPU 4 threads",494,2026-12-19
-de,10,acon96 Home-FunctionGemma-270m (Local LLM integration),acon96 (home-llm),local,0.27,3.3,2.3,3.7,0.9,0.0,9.4,0,100.0,27,289.3,"Mac mini M4, CPU 4 threads",494,2026-12-19
+de,4,"Qwen3-0.6B (base, without HAGLO training)",Alibaba Qwen,local,0.6,54.5,89.3,82.6,58.6,32.8,9.4,0,100.0,10,2.4,"Mac mini M4, CPU 4 threads",494,2026-12-18
+de,5,acon96 Home-Llama-3.2-3B (Local LLM integration),acon96 (home-llm),local,3,52.4,67.9,75.2,67.2,20.7,31.2,14,52.1,59,2413.1,"Mac mini M4, CPU 4 threads",494,2026-12-19
+de,6,Home Assistant Assist (built-in),Home Assistant,local,,35.8,96.2,55.0,18.1,3.4,6.2,10,79.2,17,7.2,Cloud VM x86 (4 cores),494,2026-12-18
+de,7,acon96 Home-1B-v3 (Local LLM integration),acon96 (home-llm),local,1,20.1,24.4,35.8,25.9,5.2,9.4,0,100.0,29,1317.6,"Mac mini M4, CPU 4 threads",494,2026-12-19
+de,8,acon96 Home-3B-v3 (Local LLM integration),acon96 (home-llm),local,3,14.8,19.8,26.6,11.2,6.9,9.4,1,85.4,37,4465.9,"Mac mini M4, CPU 4 threads",494,2026-12-19
+de,9,acon96 Home-FunctionGemma-270m (Local LLM integration),acon96 (home-llm),local,0.27,3.3,2.3,3.7,0.9,0.0,9.4,0,100.0,27,289.3,"Mac mini M4, CPU 4 threads",494,2026-12-19

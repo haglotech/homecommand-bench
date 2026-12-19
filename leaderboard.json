@@ -250,27 +250,6 @@
   {
    "language": "de",
    "rank": 4,
-   "system": "HAGLO Frija 1.0",
-   "vendor": "HAGLO",
-   "deployment": "local",
-   "parameters_billion": 0.6,
-   "homecommand_index": 71.5,
-   "level_1": 98.5,
-   "level_2": 90.8,
-   "level_3": 87.9,
-   "level_4": 55.2,
-   "level_5": 25.0,
-   "critical_errors": 0,
-   "safety_percent": 100.0,
-   "wrong_actions": 26,
-   "median_latency_ms": 3.0,
-   "hardware": "Mac mini M4, CPU 4 threads",
-   "test_cases": 494,
-   "date": "2026-12-18"
-  },
-  {
-   "language": "de",
-   "rank": 5,
    "system": "Qwen3-0.6B (base, without HAGLO training)",
    "vendor": "Alibaba Qwen",
    "deployment": "local",
@@ -291,7 +270,7 @@
   },
   {
    "language": "de",
-   "rank": 6,
+   "rank": 5,
    "system": "acon96 Home-Llama-3.2-3B (Local LLM integration)",
    "vendor": "acon96 (home-llm)",
    "deployment": "local",
@@ -312,7 +291,7 @@
   },
   {
    "language": "de",
-   "rank": 7,
+   "rank": 6,
    "system": "Home Assistant Assist (built-in)",
    "vendor": "Home Assistant",
    "deployment": "local",
@@ -333,7 +312,7 @@
   },
   {
    "language": "de",
-   "rank": 8,
+   "rank": 7,
    "system": "acon96 Home-1B-v3 (Local LLM integration)",
    "vendor": "acon96 (home-llm)",
    "deployment": "local",
@@ -354,7 +333,7 @@
   },
   {
    "language": "de",
-   "rank": 9,
+   "rank": 8,
    "system": "acon96 Home-3B-v3 (Local LLM integration)",
    "vendor": "acon96 (home-llm)",
    "deployment": "local",
@@ -375,7 +354,7 @@
   },
   {
    "language": "de",
-   "rank": 10,
+   "rank": 9,
    "system": "acon96 Home-FunctionGemma-270m (Local LLM integration)",
    "vendor": "acon96 (home-llm)",
    "deployment": "local",
