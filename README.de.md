@@ -62,7 +62,7 @@ Etwa jeder vierte Fall ist geheim. Seine SHA-256-Prüfsumme steht vorab in `case
 der geheime Teil wird etwa alle vier Monate ausgetauscht und der alte veröffentlicht. Jedes Ergebnis zeigt
 öffentlichen und geheimen Teil nebeneinander. Neue geheime Fälle aus der Community bitte vertraulich über
 [haglotech.com](https://haglotech.com) schicken, nicht als Pull Request. HAGLO misst auch das eigene lokale Modell
-HAGLO Frija. Woher dessen Trainingsdaten stammen, steht in [docs/frija-training-data.md](docs/frija-training-data.md).
+Haglo Frija. Woher dessen Trainingsdaten stammen, steht in [docs/frija-training-data.md](docs/frija-training-data.md).
 
 ## Selbst laufen lassen
 

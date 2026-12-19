@@ -120,7 +120,7 @@ included.
   are published and move to the public part.
 - **Community cases:** new hidden cases may come from anyone. Please send them privately via
   [haglotech.com](https://haglotech.com) rather than as a pull request (which would make them public).
-- **Our own system:** HAGLO also builds a local model, HAGLO Frija, which appears in the results. Its
+- **Our own system:** HAGLO also builds a local model, Haglo Frija, which is measured like every other system. Its
   training data and origin are described in [docs/frija-training-data.md](docs/frija-training-data.md). Every
   sentence, rule and raw result is public so every number can be checked.
 

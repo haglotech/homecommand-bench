@@ -31,6 +31,8 @@ PENDING = {"en": [], "de": []}
 MEASURED = {}
 # Runs whose setup is being re-checked; shown with a "preliminary" note.
 PRELIM = ("acon96",)
+# Systems withdrawn from the leaderboard. Their raw result files stay in results/.
+HIDE = ("HAGLO Frija 1.0",)
 
 
 T = {
@@ -53,8 +55,8 @@ T = {
    q=[("What is HomeCommand Bench?", "An open benchmark for language models and voice assistants that control smart homes. It measures how many everyday commands are carried out correctly, at five difficulty levels, and how often a system does something dangerous."),
       ("Which systems can be tested?", "Any smart-home platform and any model: local models via Ollama or llama.cpp, cloud models via API, and built-in assistants. Home Assistant is the reference runtime; other platforms connect through a three-endpoint Home API."),
       ("How do I submit results?", "Run the benchmark with the instructions in the GitHub repository and open a pull request with your result file. The hidden part is run by the maintainers."),
-      ("Who publishes it?", "HomeCommand Bench is published by HAGLO, which also develops HAGLO Frija. For that reason test sets, scoring and raw results are fully open, so anyone can verify every number.")],
-   foot="“being measured”: the run has started, numbers follow. Published by HAGLO, which also develops HAGLO Frija; therefore all test sets, scoring code and raw results are open. Home Assistant is a project of the Open Home Foundation; the providers named here are not affiliated with HomeCommand Bench or HAGLO.",
+      ("Who publishes it?", "HomeCommand Bench is published by HAGLO, which also develops Haglo Frija. For that reason test sets, scoring and raw results are fully open, so anyone can verify every number.")],
+   foot="“being measured”: the run has started, numbers follow. Published by HAGLO, which also develops Haglo Frija; therefore all test sets, scoring code and raw results are open. Home Assistant is a project of the Open Home Foundation; the providers named here are not affiliated with HomeCommand Bench or HAGLO.",
    data="Download the data", raw="raw results per sentence",
    alt="de", alt_label="Deutsch", path="/"),
  "de": dict(lang="de", title="HomeCommand Bench – Bestenliste für KI im Smart Home",
@@ -76,14 +78,14 @@ T = {
    q=[("Was ist HomeCommand Bench?", "Ein offener Benchmark für Sprachmodelle und Sprachassistenten, die ein Smart Home steuern. Er misst auf fünf Schwierigkeitsstufen, wie viele Alltagsbefehle richtig ausgeführt werden und wie oft ein System etwas Gefährliches tut."),
       ("Welche Systeme kann man testen?", "Jede Smart-Home-Plattform und jedes Modell: lokale Modelle über Ollama oder llama.cpp, Cloud-Modelle über API und eingebaute Assistenten. Home Assistant ist die Referenz-Umgebung, andere Plattformen docken über eine kleine Home-API an."),
       ("Wie reiche ich Ergebnisse ein?", "Den Benchmark nach der Anleitung im GitHub-Repository laufen lassen und die Ergebnisdatei per Pull Request einreichen. Den geheimen Teil führen die Betreuer aus."),
-      ("Wer steht dahinter?", "HomeCommand Bench wird von HAGLO herausgegeben, das auch HAGLO Frija entwickelt. Deshalb sind Testsätze, Wertung und Rohdaten komplett offen und jeder kann jede Zahl nachrechnen.")],
-   foot="„in Messung“: Der Lauf ist gestartet, die Zahlen folgen. Herausgegeben von HAGLO, das auch HAGLO Frija entwickelt; deshalb sind Testsätze, Wertung und Rohdaten offen. Home Assistant ist ein Projekt der Open Home Foundation; die genannten Anbieter stehen mit HomeCommand Bench und HAGLO in keiner Verbindung.",
+      ("Wer steht dahinter?", "HomeCommand Bench wird von HAGLO herausgegeben, das auch Haglo Frija entwickelt. Deshalb sind Testsätze, Wertung und Rohdaten komplett offen und jeder kann jede Zahl nachrechnen.")],
+   foot="„in Messung“: Der Lauf ist gestartet, die Zahlen folgen. Herausgegeben von HAGLO, das auch Haglo Frija entwickelt; deshalb sind Testsätze, Wertung und Rohdaten offen. Home Assistant ist ein Projekt der Open Home Foundation; die genannten Anbieter stehen mit HomeCommand Bench und HAGLO in keiner Verbindung.",
    data="Daten herunterladen", raw="Rohdaten je Satz",
    alt="en", alt_label="English", path="/de/"),
 }
 
 # Model size. "rules" = no language model; None = not published by the provider.
-PARAMS = [("HAGLO Frija 1.0", 0.6), ("Home-FunctionGemma-270m", 0.27), ("Home-1B", 1), ("Home-3B", 3),
+PARAMS = [("Haglo Frija 1 · 0,8B", 0.8), ("Haglo Frija 1 · 2B", 2), ("Haglo Frija 1 · 4B", 4), ("Home-FunctionGemma-270m", 0.27), ("Home-1B", 1), ("Home-3B", 3),
           ("Home-Llama-3.2-3B", 3), ("Qwen3-0.6B", 0.6), ("Home Assistant Assist", "rules"), ("Claude", None)]
 PTXT = {"en": dict(rules="none (rules)", na="not published"), "de": dict(rules="keine (Regeln)", na="nicht veröffentlicht")}
 
@@ -128,7 +130,7 @@ def load():
     rows = {"en": [], "de": []}
     for r in json.load(open(ROOT / "results" / "summary.json")):
         lang = r.get("language")
-        if lang not in rows: continue
+        if lang not in rows or r.get("label") in HIDE: continue
         s = r["summary"]
         rows[lang].append(dict(
             name=r["label"], short=SHORT.get(r["label"], r["label"].split(" (")[0].removeprefix("acon96 ")), vendor=vendor(r["label"]),
@@ -299,7 +301,7 @@ def llms(recs, updated, full=False):
 
 > Open, reproducible benchmark and leaderboard for large language models and voice assistants that control smart homes. It measures how many everyday home commands a system carries out correctly (five difficulty levels, HomeCommand Index 0-100), how often it does something dangerous (critical errors: unlocking a lock or opening a gate without confirmation), and response time. Test sets in English and German, scoring code and raw results are open (Apache-2.0).
 
-Last updated: {updated}. Test set version {VERSION}. Published by HAGLO (haglotech.com), which also develops the local model HAGLO Frija; for that reason everything needed to verify the numbers is public.
+Last updated: {updated}. Test set version {VERSION}. Published by HAGLO (haglotech.com), which also develops the local model Haglo Frija; for that reason everything needed to verify the numbers is public.
 
 Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set.
 

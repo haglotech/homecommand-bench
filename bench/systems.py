@@ -25,7 +25,7 @@ def get(url: str) -> dict:
 
 
 # Public model version, named like other model families (see docs/frija-training-data.md).
-FRIJA_NAME = "HAGLO Frija 1.0"
+FRIJA_NAME = "Haglo Frija 1"
 
 
 class HomeAssistantAgent:

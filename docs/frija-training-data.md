@@ -1,11 +1,11 @@
-# HAGLO Frija – where the training data comes from
+# Haglo Frija – where the training data comes from
 
 HAGLO publishes HomeCommand Bench and also measures its own local model in it. To make that comparison
 trustworthy, this page states what Frija is and what it was trained on.
 
 | | |
 |---|---|
-| Model | HAGLO Frija 1.0 (model ID `haglo-frija-1-0`, released 2026-12-18) |
+| Model | HAGLO Frija 1.0, preview (model ID `haglo-frija-1-0`, released 2026-12-18) |
 | File | GGUF, Q8_0, 639 MB, sha256 `94187aff…` (internal build 1.0.2) |
 | Base model | Qwen3-0.6B by the Qwen team (Apache-2.0), fine-tuned by HAGLO and merged into one model file |
 | Training data | 14,099 German smart-home commands with the intended device actions, plus 404 validation examples |
@@ -27,4 +27,5 @@ for configuration files and a release date. Each published result names the exac
 
 | Name | Model ID | Released | Internal build | Notes |
 |---|---|---|---|---|
-| HAGLO Frija 1.0 | `haglo-frija-1-0` | 2026-12-18 | 1.0.2 | First public version, German |
+| Haglo Frija 1 | `haglo-frija-1-0.8b`, `-2b`, `-4b` | upcoming | – | Sizes 0.8B, 2B and 4B, German and English. Results are added when measured |
+| HAGLO Frija 1.0 | `haglo-frija-1-0` | 2026-12-18 | 1.0.2 | Preview, German only, 0.6B. Withdrawn from the leaderboard on 2026-12-19; its raw results stay in `results/de/` |
