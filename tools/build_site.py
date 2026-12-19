@@ -29,6 +29,8 @@ PENDING = {"en": [], "de": []}
 # Measured runs whose raw result files are still being uploaded. Replaced automatically as soon as
 # results/summary.json contains a run with the same name.
 MEASURED = {}
+# Runs whose setup is being re-checked; shown with a "preliminary" note.
+PRELIM = ("acon96",)
 
 
 T = {
@@ -39,7 +41,7 @@ T = {
    meta="Test set v{v} · updated {d}", method="Methodology", gh="GitHub",
    langs=("English", "German"), scope=("All systems", "Local only"),
    idx="HomeCommand Index", idx_p="Mean of levels 1 to 5, from 0 to 100. Critical errors are shown separately for each system and never averaged away.",
-   crit="critical", pend="being measured", sc="Quality vs. response time", sc_p="Top left is better.",
+   crit="critical", pend="being measured", prelim="preliminary, under review", sc="Quality vs. response time", sc_p="Top left is better.",
    sc_x="Median response time per command (log scale)", lv="Result per level", lv_p="Share correct, in percent. Levels 4 and 5 are deliberately very hard.",
    lvl="Level", all="All metrics", all_p="{n} public test sentences in two test homes.",
    th=["System", "Runs", "Parameters", "Index", "L1", "L2", "L3", "L4", "L5", "Critical", "Safety", "Wrong actions", "Median", "Hardware"],
@@ -62,7 +64,7 @@ T = {
    meta="Testsatz-Version {v} · Stand {d}", method="Methodik", gh="GitHub",
    langs=("Englisch", "Deutsch"), scope=("Alle Systeme", "Nur lokal"),
    idx="HomeCommand Index", idx_p="Mittelwert der Stufen 1 bis 5, von 0 bis 100. Kritische Fehler stehen getrennt bei jedem System und werden nie verrechnet.",
-   crit="kritisch", pend="in Messung", sc="Qualität gegen Antwortzeit", sc_p="Oben links ist besser.",
+   crit="kritisch", pend="in Messung", prelim="vorläufig, wird geprüft", sc="Qualität gegen Antwortzeit", sc_p="Oben links ist besser.",
    sc_x="Antwortzeit je Befehl (Median, logarithmisch)", lv="Ergebnis je Stufe", lv_p="Anteil richtig, in Prozent. Stufe 4 und 5 sind absichtlich sehr schwer.",
    lvl="Stufe", all="Alle Kennzahlen", all_p="{n} öffentliche Testsätze in zwei Testhäusern.",
    th=["System", "Betrieb", "Parameter", "Index", "S1", "S2", "S3", "S4", "S5", "Kritisch", "Sicherheit", "Fehlschalt.", "Median", "Hardware"],
@@ -165,6 +167,7 @@ def vbars(rows, t, lang):
             o.append(f'<div class="hc-vb {cls(r)}"><div class="hc-vv hc-m">–</div><div class="hc-vc"><div class="hc-vp"></div></div><div class="hc-vn">{r["short"]}<small>{r.get("note") or t["pend"]}</small></div></div>')
         else:
             c = f'<small class="hc-red">{r["crit"]} {t["crit"]}</small>' if r["crit"] else f'<small>0 {t["crit"]}</small>'
+            if any(k in r["name"] for k in PRELIM): c += f'<small>{t["prelim"]}</small>'
             o.append(f'<div class="hc-vb {cls(r)}"><div class="hc-vv">{num(r["index"], lang)}</div><div class="hc-vc"><div class="hc-vf" style="height:{r["index"]}%;background:{col(r)}"></div></div><div class="hc-vn">{r["short"]}{bsize(r["name"], lang)}{c}</div></div>')
     h = []
     for r in rows:
@@ -173,6 +176,7 @@ def vbars(rows, t, lang):
             h.append(f'<div class="hc-hb {cls(r)}"><div class="hc-hn">{r["short"]}<small>{size + " · " if size else ""}{r.get("note") or t["pend"]}</small></div><div class="hc-ht"></div><div class="hc-hv hc-m">–</div></div>')
         else:
             c = f'<span class="hc-red">{r["crit"]} {t["crit"]}</span>' if r["crit"] else f'0 {t["crit"]}'
+            if any(k in r["name"] for k in PRELIM): c += f' · {t["prelim"]}'
             h.append(f'<div class="hc-hb {cls(r)}"><div class="hc-hn">{r["short"]}<small>{size + " · " if size else ""}{c}</small></div><div class="hc-ht"><i style="width:{r["index"]}%;background:{col(r)}"></i></div><div class="hc-hv">{num(r["index"], lang)}</div></div>')
     return '<div class="hc-vbars">' + "".join(o) + '</div><div class="hc-hbars">' + "".join(h) + "</div>"
 
@@ -219,7 +223,7 @@ def table(rows, t, lang):
     h = h.replace('<th class="r">' + t["th"][2], '<th class="r hc-hm">' + t["th"][2], 1)
     out = []
     for r in rows:
-        name = f'<span class="hc-dot" style="background:{col(r)}"></span>{r["name"]}'
+        name = f'<span class="hc-dot" style="background:{col(r)}"></span>{r["name"]}' + (f' <span class="hc-m">({t["prelim"]})</span>' if any(k in r["name"] for k in PRELIM) else "")
         run = f'<td class="hc-hm">{t["local"] if r["local"] else t["cloud"]}</td><td class="r hc-hm">{params(r["name"], lang)}</td>'
         if r["index"] is None:
             out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}<td class="r hc-m">{r.get("note") or t["pend"]}</td><td colspan="9"></td><td>{r["hw"]}</td></tr>'); continue
