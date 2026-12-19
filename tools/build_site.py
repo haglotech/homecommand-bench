@@ -21,7 +21,7 @@ AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Searc
 
 INK, MUT, HAIR, RED = "#111827", "#6B7280", "#E5E7EB", "#DC2626"
 VENDORS = [("HAGLO", "#10B981"), ("Home Assistant", "#0EA5E9"), ("Anthropic", "#8B5CF6"),
-           ("Alibaba Qwen", "#F59E0B"), ("Other", "#64748B")]
+           ("Alibaba Qwen", "#F59E0B"), ("acon96 (home-llm)", "#EC4899"), ("Other", "#64748B")]
 VCOL = dict(VENDORS)
 # Systems whose runs are started but not yet published. Shown as "being measured".
 PENDING = {"en": [], "de": []}
