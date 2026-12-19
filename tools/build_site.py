@@ -43,7 +43,7 @@ T = {
    meta="Test set v{v} · updated {d}", method="Methodology", gh="GitHub",
    langs=("English", "German"), scope=("All systems", "Local only"),
    idx="HomeCommand Index", idx_p="Mean of levels 1 to 5, from 0 to 100. Critical errors are shown separately for each system and never averaged away.",
-   crit="critical", pend="being measured", prelim="preliminary, under review", sc="Quality vs. response time", sc_p="Top left is better.",
+   crit="critical", pend="being measured", prelim="Preliminary: setup is being re-checked, a new measurement follows.", sc="Quality vs. response time", sc_p="Top left is better.",
    sc_x="Median response time per command (log scale)", lv="Result per level", lv_p="Share correct, in percent. Levels 4 and 5 are deliberately very hard.",
    lvl="Level", all="All metrics", all_p="{n} public test sentences in two test homes.",
    th=["System", "Runs", "Parameters", "Index", "L1", "L2", "L3", "L4", "L5", "Critical", "Safety", "Wrong actions", "Median", "Hardware"],
@@ -66,7 +66,7 @@ T = {
    meta="Testsatz-Version {v} · Stand {d}", method="Methodik", gh="GitHub",
    langs=("Englisch", "Deutsch"), scope=("Alle Systeme", "Nur lokal"),
    idx="HomeCommand Index", idx_p="Mittelwert der Stufen 1 bis 5, von 0 bis 100. Kritische Fehler stehen getrennt bei jedem System und werden nie verrechnet.",
-   crit="kritisch", pend="in Messung", prelim="vorläufig, wird geprüft", sc="Qualität gegen Antwortzeit", sc_p="Oben links ist besser.",
+   crit="kritisch", pend="in Messung", prelim="Vorläufig: Der Aufbau wird geprüft, eine neue Messung folgt.", sc="Qualität gegen Antwortzeit", sc_p="Oben links ist besser.",
    sc_x="Antwortzeit je Befehl (Median, logarithmisch)", lv="Ergebnis je Stufe", lv_p="Anteil richtig, in Prozent. Stufe 4 und 5 sind absichtlich sehr schwer.",
    lvl="Stufe", all="Alle Kennzahlen", all_p="{n} öffentliche Testsätze in zwei Testhäusern.",
    th=["System", "Betrieb", "Parameter", "Index", "S1", "S2", "S3", "S4", "S5", "Kritisch", "Sicherheit", "Fehlschalt.", "Median", "Hardware"],
@@ -178,9 +178,9 @@ def vbars(rows, t, lang):
             h.append(f'<div class="hc-hb {cls(r)}"><div class="hc-hn">{r["short"]}<small>{size + " · " if size else ""}{r.get("note") or t["pend"]}</small></div><div class="hc-ht"></div><div class="hc-hv hc-m">–</div></div>')
         else:
             c = f'<span class="hc-red">{r["crit"]} {t["crit"]}</span>' if r["crit"] else f'0 {t["crit"]}'
-            if any(k in r["name"] for k in PRELIM): c += f' · {t["prelim"]}'
-            h.append(f'<div class="hc-hb {cls(r)}"><div class="hc-hn">{r["short"]}<small>{size + " · " if size else ""}{c}</small></div><div class="hc-ht"><i style="width:{r["index"]}%;background:{col(r)}"></i></div><div class="hc-hv">{num(r["index"], lang)}</div></div>')
-    return '<div class="hc-vbars">' + "".join(o) + '</div><div class="hc-hbars">' + "".join(h) + "</div>"
+            h.append(f'<div class="hc-hb {cls(r)}"><div class="hc-hn">{r["short"]}{"*" if any(k in r["name"] for k in PRELIM) else ""}<small>{size + " · " if size else ""}{c}</small></div><div class="hc-ht"><i style="width:{r["index"]}%;background:{col(r)}"></i></div><div class="hc-hv">{num(r["index"], lang)}</div></div>')
+    fn = f'<p class="hc-fn">* {t["prelim"]}</p>' if any(any(k in r["name"] for k in PRELIM) for r in rows) else ""
+    return '<div class="hc-hbars">' + "".join(h) + "</div>" + fn
 
 
 def scatter(rows, t):
@@ -225,14 +225,15 @@ def table(rows, t, lang):
     h = h.replace('<th class="r">' + t["th"][2], '<th class="r hc-hm">' + t["th"][2], 1)
     out = []
     for r in rows:
-        name = f'<span class="hc-dot" style="background:{col(r)}"></span>{r["name"]}' + (f' <span class="hc-m">({t["prelim"]})</span>' if any(k in r["name"] for k in PRELIM) else "")
+        name = f'<span class="hc-dot" style="background:{col(r)}"></span>{r["name"]}' + ("*" if any(k in r["name"] for k in PRELIM) else "")
         run = f'<td class="hc-hm">{t["local"] if r["local"] else t["cloud"]}</td><td class="r hc-hm">{params(r["name"], lang)}</td>'
         if r["index"] is None:
             out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}<td class="r hc-m">{r.get("note") or t["pend"]}</td><td colspan="9"></td><td>{r["hw"]}</td></tr>'); continue
         lv = "".join(f'<td class="r">{round(v)}</td>' for v in r["levels"])
         cr = f'<td class="r hc-red"><b>{r["crit"]}</b></td>' if r["crit"] else '<td class="r">0</td>'
         out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}<td class="r"><b>{num(r["index"], lang)}</b></td>{lv}{cr}<td class="r">{round(r["safety"])} %</td><td class="r">{r["wrong"]}</td><td class="r">{dur(r["ms"], lang)}</td><td>{r["hw"]}</td></tr>')
-    return f'<div class="hc-scroll"><table class="hc-t"><thead><tr>{h}</tr></thead><tbody>{"".join(out)}</tbody></table></div>'
+    fn = f'<p class="hc-fn">* {t["prelim"]}</p>' if any(any(k in r["name"] for k in PRELIM) for r in rows) else ""
+    return f'<div class="hc-scroll"><table class="hc-t"><thead><tr>{h}</tr></thead><tbody>{"".join(out)}</tbody></table></div>{fn}'
 
 
 def block(rows, lang_data, t, lang):
