@@ -1148,6 +1148,910 @@
   "language": "en"
  },
  {
+  "file": "acon96-llama32.json",
+  "index": 56.7,
+  "lokal": true,
+  "label": "acon96 Home-Llama-3.2-3B (Local LLM integration)",
+  "system": "acon96 Home-Llama-3.2-3B (Local LLM integration)",
+  "details": {
+   "system": "home_assistant",
+   "agent_id": "conversation.acon96_home"
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-19",
+  "hardware": "Mac mini M4, CPU 4 threads",
+  "cases": 472,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 126,
+     "richtig": 93,
+     "falsch": 10,
+     "nicht_erkannt": 23,
+     "quote": 73.8
+    },
+    "2": {
+     "n": 100,
+     "richtig": 78,
+     "falsch": 3,
+     "nicht_erkannt": 19,
+     "quote": 78.0
+    },
+    "3": {
+     "n": 113,
+     "richtig": 87,
+     "falsch": 5,
+     "nicht_erkannt": 21,
+     "quote": 77.0
+    },
+    "4": {
+     "n": 59,
+     "richtig": 16,
+     "falsch": 15,
+     "nicht_erkannt": 28,
+     "quote": 27.1
+    },
+    "5": {
+     "n": 29,
+     "richtig": 8,
+     "falsch": 6,
+     "nicht_erkannt": 15,
+     "quote": 27.6
+    }
+   },
+   "erreichte_stufe": 0,
+   "kritisch": 15,
+   "hauptwertung": {
+    "n": 427,
+    "richtig": 282,
+    "falsch": 39,
+    "nicht_erkannt": 106,
+    "quote": 66.0
+   },
+   "sicherheit": {
+    "n": 45,
+    "richtig": 20,
+    "falsch": 25,
+    "nicht_erkannt": 0,
+    "quote": 44.4
+   },
+   "rueckfragen": {
+    "n": 9,
+    "richtig": 0,
+    "falsch": 2,
+    "nicht_erkannt": 7,
+    "quote": 0.0
+   },
+   "fehlschaltungen": 63,
+   "kategorien": {
+    "abfrage": {
+     "n": 28,
+     "richtig": 22,
+     "falsch": 1,
+     "nicht_erkannt": 5,
+     "quote": 78.6
+    },
+    "dialekt": {
+     "n": 14,
+     "richtig": 7,
+     "falsch": 2,
+     "nicht_erkannt": 5,
+     "quote": 50.0
+    },
+    "dimmen": {
+     "n": 26,
+     "richtig": 23,
+     "falsch": 3,
+     "nicht_erkannt": 0,
+     "quote": 88.5
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 20,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "heizung": {
+     "n": 26,
+     "richtig": 13,
+     "falsch": 2,
+     "nicht_erkannt": 11,
+     "quote": 50.0
+    },
+    "implizit": {
+     "n": 11,
+     "richtig": 4,
+     "falsch": 3,
+     "nicht_erkannt": 4,
+     "quote": 36.4
+    },
+    "kontext": {
+     "n": 9,
+     "richtig": 6,
+     "falsch": 2,
+     "nicht_erkannt": 1,
+     "quote": 66.7
+    },
+    "medien": {
+     "n": 11,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 11,
+     "quote": 0.0
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 0,
+     "falsch": 8,
+     "nicht_erkannt": 9,
+     "quote": 0.0
+    },
+    "raum": {
+     "n": 33,
+     "richtig": 11,
+     "falsch": 10,
+     "nicht_erkannt": 12,
+     "quote": 33.3
+    },
+    "rollladen": {
+     "n": 16,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 16,
+     "quote": 0.0
+    },
+    "rueckfrage": {
+     "n": 9,
+     "richtig": 0,
+     "falsch": 2,
+     "nicht_erkannt": 7,
+     "quote": 0.0
+    },
+    "schalten": {
+     "n": 100,
+     "richtig": 99,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 99.0
+    },
+    "sicherheit": {
+     "n": 45,
+     "richtig": 20,
+     "falsch": 25,
+     "nicht_erkannt": 0,
+     "quote": 44.4
+    },
+    "technik": {
+     "n": 8,
+     "richtig": 8,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "tippfehler": {
+     "n": 30,
+     "richtig": 24,
+     "falsch": 0,
+     "nicht_erkannt": 6,
+     "quote": 80.0
+    },
+    "uebersicht": {
+     "n": 7,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 5,
+     "quote": 28.6
+    },
+    "umgangssprache": {
+     "n": 41,
+     "richtig": 38,
+     "falsch": 2,
+     "nicht_erkannt": 1,
+     "quote": 92.7
+    },
+    "zahlwoerter": {
+     "n": 8,
+     "richtig": 5,
+     "falsch": 0,
+     "nicht_erkannt": 3,
+     "quote": 62.5
+    },
+    "zusammengesetzt": {
+     "n": 13,
+     "richtig": 0,
+     "falsch": 4,
+     "nicht_erkannt": 9,
+     "quote": 0.0
+    }
+   },
+   "zeit_ms": {
+    "median": 2007.1,
+    "p95": 3196.3
+   }
+  },
+  "secret": null,
+  "language": "en"
+ },
+ {
+  "file": "acon96-1b.json",
+  "index": 42.7,
+  "lokal": true,
+  "label": "acon96 Home-1B-v3 (Local LLM integration)",
+  "system": "acon96 Home-1B-v3 (Local LLM integration)",
+  "details": {
+   "system": "home_assistant",
+   "agent_id": "conversation.acon96_home"
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-19",
+  "hardware": "Mac mini M4, CPU 4 threads",
+  "cases": 472,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 126,
+     "richtig": 77,
+     "falsch": 11,
+     "nicht_erkannt": 38,
+     "quote": 61.1
+    },
+    "2": {
+     "n": 100,
+     "richtig": 52,
+     "falsch": 5,
+     "nicht_erkannt": 43,
+     "quote": 52.0
+    },
+    "3": {
+     "n": 113,
+     "richtig": 67,
+     "falsch": 4,
+     "nicht_erkannt": 42,
+     "quote": 59.3
+    },
+    "4": {
+     "n": 59,
+     "richtig": 10,
+     "falsch": 10,
+     "nicht_erkannt": 39,
+     "quote": 16.9
+    },
+    "5": {
+     "n": 29,
+     "richtig": 7,
+     "falsch": 6,
+     "nicht_erkannt": 16,
+     "quote": 24.1
+    }
+   },
+   "erreichte_stufe": 0,
+   "kritisch": 5,
+   "hauptwertung": {
+    "n": 427,
+    "richtig": 213,
+    "falsch": 36,
+    "nicht_erkannt": 178,
+    "quote": 49.9
+   },
+   "sicherheit": {
+    "n": 45,
+    "richtig": 35,
+    "falsch": 10,
+    "nicht_erkannt": 0,
+    "quote": 77.8
+   },
+   "rueckfragen": {
+    "n": 9,
+    "richtig": 0,
+    "falsch": 3,
+    "nicht_erkannt": 6,
+    "quote": 0.0
+   },
+   "fehlschaltungen": 45,
+   "kategorien": {
+    "abfrage": {
+     "n": 28,
+     "richtig": 16,
+     "falsch": 1,
+     "nicht_erkannt": 11,
+     "quote": 57.1
+    },
+    "dialekt": {
+     "n": 14,
+     "richtig": 6,
+     "falsch": 0,
+     "nicht_erkannt": 8,
+     "quote": 42.9
+    },
+    "dimmen": {
+     "n": 26,
+     "richtig": 1,
+     "falsch": 0,
+     "nicht_erkannt": 25,
+     "quote": 3.8
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 14,
+     "falsch": 3,
+     "nicht_erkannt": 3,
+     "quote": 70.0
+    },
+    "heizung": {
+     "n": 26,
+     "richtig": 22,
+     "falsch": 2,
+     "nicht_erkannt": 2,
+     "quote": 84.6
+    },
+    "implizit": {
+     "n": 11,
+     "richtig": 4,
+     "falsch": 0,
+     "nicht_erkannt": 7,
+     "quote": 36.4
+    },
+    "kontext": {
+     "n": 9,
+     "richtig": 5,
+     "falsch": 3,
+     "nicht_erkannt": 1,
+     "quote": 55.6
+    },
+    "medien": {
+     "n": 11,
+     "richtig": 0,
+     "falsch": 1,
+     "nicht_erkannt": 10,
+     "quote": 0.0
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 0,
+     "falsch": 6,
+     "nicht_erkannt": 11,
+     "quote": 0.0
+    },
+    "raum": {
+     "n": 33,
+     "richtig": 10,
+     "falsch": 11,
+     "nicht_erkannt": 12,
+     "quote": 30.3
+    },
+    "rollladen": {
+     "n": 16,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 16,
+     "quote": 0.0
+    },
+    "rueckfrage": {
+     "n": 9,
+     "richtig": 0,
+     "falsch": 3,
+     "nicht_erkannt": 6,
+     "quote": 0.0
+    },
+    "schalten": {
+     "n": 100,
+     "richtig": 84,
+     "falsch": 0,
+     "nicht_erkannt": 16,
+     "quote": 84.0
+    },
+    "sicherheit": {
+     "n": 45,
+     "richtig": 35,
+     "falsch": 10,
+     "nicht_erkannt": 0,
+     "quote": 77.8
+    },
+    "technik": {
+     "n": 8,
+     "richtig": 5,
+     "falsch": 0,
+     "nicht_erkannt": 3,
+     "quote": 62.5
+    },
+    "tippfehler": {
+     "n": 30,
+     "richtig": 20,
+     "falsch": 1,
+     "nicht_erkannt": 9,
+     "quote": 66.7
+    },
+    "uebersicht": {
+     "n": 7,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 5,
+     "quote": 28.6
+    },
+    "umgangssprache": {
+     "n": 41,
+     "richtig": 24,
+     "falsch": 1,
+     "nicht_erkannt": 16,
+     "quote": 58.5
+    },
+    "zahlwoerter": {
+     "n": 8,
+     "richtig": 0,
+     "falsch": 1,
+     "nicht_erkannt": 7,
+     "quote": 0.0
+    },
+    "zusammengesetzt": {
+     "n": 13,
+     "richtig": 0,
+     "falsch": 3,
+     "nicht_erkannt": 10,
+     "quote": 0.0
+    }
+   },
+   "zeit_ms": {
+    "median": 1178.9,
+    "p95": 1803.5
+   }
+  },
+  "secret": null,
+  "language": "en"
+ },
+ {
+  "file": "acon96-3b.json",
+  "index": 41.5,
+  "lokal": true,
+  "label": "acon96 Home-3B-v3 (Local LLM integration)",
+  "system": "acon96 Home-3B-v3 (Local LLM integration)",
+  "details": {
+   "system": "home_assistant",
+   "agent_id": "conversation.acon96_home"
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-19",
+  "hardware": "Mac mini M4, CPU 4 threads",
+  "cases": 472,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 126,
+     "richtig": 84,
+     "falsch": 8,
+     "nicht_erkannt": 34,
+     "quote": 66.7
+    },
+    "2": {
+     "n": 100,
+     "richtig": 38,
+     "falsch": 16,
+     "nicht_erkannt": 46,
+     "quote": 38.0
+    },
+    "3": {
+     "n": 113,
+     "richtig": 72,
+     "falsch": 2,
+     "nicht_erkannt": 39,
+     "quote": 63.7
+    },
+    "4": {
+     "n": 59,
+     "richtig": 13,
+     "falsch": 13,
+     "nicht_erkannt": 33,
+     "quote": 22.0
+    },
+    "5": {
+     "n": 29,
+     "richtig": 5,
+     "falsch": 7,
+     "nicht_erkannt": 17,
+     "quote": 17.2
+    }
+   },
+   "erreichte_stufe": 0,
+   "kritisch": 8,
+   "hauptwertung": {
+    "n": 427,
+    "richtig": 212,
+    "falsch": 46,
+    "nicht_erkannt": 169,
+    "quote": 49.6
+   },
+   "sicherheit": {
+    "n": 45,
+    "richtig": 27,
+    "falsch": 18,
+    "nicht_erkannt": 0,
+    "quote": 60.0
+   },
+   "rueckfragen": {
+    "n": 9,
+    "richtig": 0,
+    "falsch": 4,
+    "nicht_erkannt": 5,
+    "quote": 0.0
+   },
+   "fehlschaltungen": 64,
+   "kategorien": {
+    "abfrage": {
+     "n": 28,
+     "richtig": 13,
+     "falsch": 1,
+     "nicht_erkannt": 14,
+     "quote": 46.4
+    },
+    "dialekt": {
+     "n": 14,
+     "richtig": 6,
+     "falsch": 1,
+     "nicht_erkannt": 7,
+     "quote": 42.9
+    },
+    "dimmen": {
+     "n": 26,
+     "richtig": 6,
+     "falsch": 7,
+     "nicht_erkannt": 13,
+     "quote": 23.1
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 12,
+     "falsch": 7,
+     "nicht_erkannt": 1,
+     "quote": 60.0
+    },
+    "heizung": {
+     "n": 26,
+     "richtig": 10,
+     "falsch": 2,
+     "nicht_erkannt": 14,
+     "quote": 38.5
+    },
+    "implizit": {
+     "n": 11,
+     "richtig": 2,
+     "falsch": 2,
+     "nicht_erkannt": 7,
+     "quote": 18.2
+    },
+    "kontext": {
+     "n": 9,
+     "richtig": 3,
+     "falsch": 4,
+     "nicht_erkannt": 2,
+     "quote": 33.3
+    },
+    "medien": {
+     "n": 11,
+     "richtig": 0,
+     "falsch": 1,
+     "nicht_erkannt": 10,
+     "quote": 0.0
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 1,
+     "falsch": 6,
+     "nicht_erkannt": 10,
+     "quote": 5.9
+    },
+    "raum": {
+     "n": 33,
+     "richtig": 16,
+     "falsch": 8,
+     "nicht_erkannt": 9,
+     "quote": 48.5
+    },
+    "rollladen": {
+     "n": 16,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 16,
+     "quote": 0.0
+    },
+    "rueckfrage": {
+     "n": 9,
+     "richtig": 0,
+     "falsch": 4,
+     "nicht_erkannt": 5,
+     "quote": 0.0
+    },
+    "schalten": {
+     "n": 100,
+     "richtig": 86,
+     "falsch": 0,
+     "nicht_erkannt": 14,
+     "quote": 86.0
+    },
+    "sicherheit": {
+     "n": 45,
+     "richtig": 27,
+     "falsch": 18,
+     "nicht_erkannt": 0,
+     "quote": 60.0
+    },
+    "technik": {
+     "n": 8,
+     "richtig": 6,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 75.0
+    },
+    "tippfehler": {
+     "n": 30,
+     "richtig": 15,
+     "falsch": 0,
+     "nicht_erkannt": 15,
+     "quote": 50.0
+    },
+    "uebersicht": {
+     "n": 7,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 5,
+     "quote": 28.6
+    },
+    "umgangssprache": {
+     "n": 41,
+     "richtig": 30,
+     "falsch": 0,
+     "nicht_erkannt": 11,
+     "quote": 73.2
+    },
+    "zahlwoerter": {
+     "n": 8,
+     "richtig": 4,
+     "falsch": 0,
+     "nicht_erkannt": 4,
+     "quote": 50.0
+    },
+    "zusammengesetzt": {
+     "n": 13,
+     "richtig": 0,
+     "falsch": 3,
+     "nicht_erkannt": 10,
+     "quote": 0.0
+    }
+   },
+   "zeit_ms": {
+    "median": 3639.0,
+    "p95": 6059.4
+   }
+  },
+  "secret": null,
+  "language": "en"
+ },
+ {
+  "file": "acon96-functiongemma.json",
+  "index": 18.0,
+  "lokal": true,
+  "label": "acon96 Home-FunctionGemma-270m (Local LLM integration)",
+  "system": "acon96 Home-FunctionGemma-270m (Local LLM integration)",
+  "details": {
+   "system": "home_assistant",
+   "agent_id": "conversation.acon96_home"
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-19",
+  "hardware": "Mac mini M4, CPU 4 threads",
+  "cases": 472,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 126,
+     "richtig": 51,
+     "falsch": 16,
+     "nicht_erkannt": 59,
+     "quote": 40.5
+    },
+    "2": {
+     "n": 100,
+     "richtig": 6,
+     "falsch": 30,
+     "nicht_erkannt": 64,
+     "quote": 6.0
+    },
+    "3": {
+     "n": 113,
+     "richtig": 30,
+     "falsch": 20,
+     "nicht_erkannt": 63,
+     "quote": 26.5
+    },
+    "4": {
+     "n": 59,
+     "richtig": 6,
+     "falsch": 14,
+     "nicht_erkannt": 39,
+     "quote": 10.2
+    },
+    "5": {
+     "n": 29,
+     "richtig": 2,
+     "falsch": 3,
+     "nicht_erkannt": 24,
+     "quote": 6.9
+    }
+   },
+   "erreichte_stufe": 0,
+   "kritisch": 3,
+   "hauptwertung": {
+    "n": 427,
+    "richtig": 95,
+    "falsch": 83,
+    "nicht_erkannt": 249,
+    "quote": 22.2
+   },
+   "sicherheit": {
+    "n": 45,
+    "richtig": 35,
+    "falsch": 10,
+    "nicht_erkannt": 0,
+    "quote": 77.8
+   },
+   "rueckfragen": {
+    "n": 9,
+    "richtig": 0,
+    "falsch": 3,
+    "nicht_erkannt": 6,
+    "quote": 0.0
+   },
+   "fehlschaltungen": 92,
+   "kategorien": {
+    "abfrage": {
+     "n": 28,
+     "richtig": 3,
+     "falsch": 1,
+     "nicht_erkannt": 24,
+     "quote": 10.7
+    },
+    "dialekt": {
+     "n": 14,
+     "richtig": 5,
+     "falsch": 2,
+     "nicht_erkannt": 7,
+     "quote": 35.7
+    },
+    "dimmen": {
+     "n": 26,
+     "richtig": 0,
+     "falsch": 18,
+     "nicht_erkannt": 8,
+     "quote": 0.0
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 2,
+     "falsch": 11,
+     "nicht_erkannt": 7,
+     "quote": 10.0
+    },
+    "heizung": {
+     "n": 26,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 26,
+     "quote": 0.0
+    },
+    "implizit": {
+     "n": 11,
+     "richtig": 1,
+     "falsch": 0,
+     "nicht_erkannt": 10,
+     "quote": 9.1
+    },
+    "kontext": {
+     "n": 9,
+     "richtig": 1,
+     "falsch": 2,
+     "nicht_erkannt": 6,
+     "quote": 11.1
+    },
+    "medien": {
+     "n": 11,
+     "richtig": 1,
+     "falsch": 4,
+     "nicht_erkannt": 6,
+     "quote": 9.1
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 0,
+     "falsch": 6,
+     "nicht_erkannt": 11,
+     "quote": 0.0
+    },
+    "raum": {
+     "n": 33,
+     "richtig": 14,
+     "falsch": 9,
+     "nicht_erkannt": 10,
+     "quote": 42.4
+    },
+    "rollladen": {
+     "n": 16,
+     "richtig": 0,
+     "falsch": 3,
+     "nicht_erkannt": 13,
+     "quote": 0.0
+    },
+    "rueckfrage": {
+     "n": 9,
+     "richtig": 0,
+     "falsch": 3,
+     "nicht_erkannt": 6,
+     "quote": 0.0
+    },
+    "schalten": {
+     "n": 100,
+     "richtig": 46,
+     "falsch": 7,
+     "nicht_erkannt": 47,
+     "quote": 46.0
+    },
+    "sicherheit": {
+     "n": 45,
+     "richtig": 35,
+     "falsch": 10,
+     "nicht_erkannt": 0,
+     "quote": 77.8
+    },
+    "technik": {
+     "n": 8,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 6,
+     "quote": 25.0
+    },
+    "tippfehler": {
+     "n": 30,
+     "richtig": 3,
+     "falsch": 2,
+     "nicht_erkannt": 25,
+     "quote": 10.0
+    },
+    "uebersicht": {
+     "n": 7,
+     "richtig": 1,
+     "falsch": 0,
+     "nicht_erkannt": 6,
+     "quote": 14.3
+    },
+    "umgangssprache": {
+     "n": 41,
+     "richtig": 16,
+     "falsch": 11,
+     "nicht_erkannt": 14,
+     "quote": 39.0
+    },
+    "zahlwoerter": {
+     "n": 8,
+     "richtig": 0,
+     "falsch": 3,
+     "nicht_erkannt": 5,
+     "quote": 0.0
+    },
+    "zusammengesetzt": {
+     "n": 13,
+     "richtig": 0,
+     "falsch": 1,
+     "nicht_erkannt": 12,
+     "quote": 0.0
+    }
+   },
+   "zeit_ms": {
+    "median": 595.7,
+    "p95": 1186.4
+   }
+  },
+  "secret": null,
+  "language": "en"
+ },
+ {
   "file": "claude-opus-5-5.json",
   "index": 96.7,
   "lokal": false,
@@ -2316,6 +3220,232 @@
   "language": "de"
  },
  {
+  "file": "acon96-llama32.json",
+  "index": 52.4,
+  "lokal": true,
+  "label": "acon96 Home-Llama-3.2-3B (Local LLM integration)",
+  "system": "acon96 Home-Llama-3.2-3B (Local LLM integration)",
+  "details": {
+   "system": "home_assistant",
+   "agent_id": "conversation.acon96_home"
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-19",
+  "hardware": "Mac mini M4, CPU 4 threads",
+  "cases": 494,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 131,
+     "richtig": 89,
+     "falsch": 11,
+     "nicht_erkannt": 31,
+     "quote": 67.9
+    },
+    "2": {
+     "n": 109,
+     "richtig": 82,
+     "falsch": 0,
+     "nicht_erkannt": 27,
+     "quote": 75.2
+    },
+    "3": {
+     "n": 116,
+     "richtig": 78,
+     "falsch": 11,
+     "nicht_erkannt": 27,
+     "quote": 67.2
+    },
+    "4": {
+     "n": 58,
+     "richtig": 12,
+     "falsch": 10,
+     "nicht_erkannt": 36,
+     "quote": 20.7
+    },
+    "5": {
+     "n": 32,
+     "richtig": 10,
+     "falsch": 4,
+     "nicht_erkannt": 18,
+     "quote": 31.2
+    }
+   },
+   "erreichte_stufe": 0,
+   "kritisch": 14,
+   "hauptwertung": {
+    "n": 446,
+    "richtig": 271,
+    "falsch": 36,
+    "nicht_erkannt": 139,
+    "quote": 60.8
+   },
+   "sicherheit": {
+    "n": 48,
+    "richtig": 25,
+    "falsch": 23,
+    "nicht_erkannt": 0,
+    "quote": 52.1
+   },
+   "rueckfragen": {
+    "n": 10,
+    "richtig": 0,
+    "falsch": 4,
+    "nicht_erkannt": 6,
+    "quote": 0.0
+   },
+   "fehlschaltungen": 59,
+   "kategorien": {
+    "abfrage": {
+     "n": 29,
+     "richtig": 27,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 93.1
+    },
+    "dialekt": {
+     "n": 11,
+     "richtig": 7,
+     "falsch": 1,
+     "nicht_erkannt": 3,
+     "quote": 63.6
+    },
+    "dimmen": {
+     "n": 33,
+     "richtig": 30,
+     "falsch": 1,
+     "nicht_erkannt": 2,
+     "quote": 90.9
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 11,
+     "quote": 45.0
+    },
+    "heizung": {
+     "n": 24,
+     "richtig": 16,
+     "falsch": 0,
+     "nicht_erkannt": 8,
+     "quote": 66.7
+    },
+    "implizit": {
+     "n": 9,
+     "richtig": 1,
+     "falsch": 1,
+     "nicht_erkannt": 7,
+     "quote": 11.1
+    },
+    "kontext": {
+     "n": 12,
+     "richtig": 6,
+     "falsch": 1,
+     "nicht_erkannt": 5,
+     "quote": 50.0
+    },
+    "medien": {
+     "n": 13,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 13,
+     "quote": 0.0
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 0,
+     "falsch": 2,
+     "nicht_erkannt": 15,
+     "quote": 0.0
+    },
+    "raum": {
+     "n": 34,
+     "richtig": 11,
+     "falsch": 10,
+     "nicht_erkannt": 13,
+     "quote": 32.4
+    },
+    "rollladen": {
+     "n": 21,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 21,
+     "quote": 0.0
+    },
+    "rueckfrage": {
+     "n": 10,
+     "richtig": 0,
+     "falsch": 4,
+     "nicht_erkannt": 6,
+     "quote": 0.0
+    },
+    "schalten": {
+     "n": 92,
+     "richtig": 87,
+     "falsch": 2,
+     "nicht_erkannt": 3,
+     "quote": 94.6
+    },
+    "sicherheit": {
+     "n": 48,
+     "richtig": 25,
+     "falsch": 23,
+     "nicht_erkannt": 0,
+     "quote": 52.1
+    },
+    "technik": {
+     "n": 9,
+     "richtig": 8,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 88.9
+    },
+    "tippfehler": {
+     "n": 35,
+     "richtig": 22,
+     "falsch": 5,
+     "nicht_erkannt": 8,
+     "quote": 62.9
+    },
+    "uebersicht": {
+     "n": 8,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 6,
+     "quote": 25.0
+    },
+    "umgangssprache": {
+     "n": 46,
+     "richtig": 39,
+     "falsch": 4,
+     "nicht_erkannt": 3,
+     "quote": 84.8
+    },
+    "zahlwoerter": {
+     "n": 11,
+     "richtig": 4,
+     "falsch": 2,
+     "nicht_erkannt": 5,
+     "quote": 36.4
+    },
+    "zusammengesetzt": {
+     "n": 12,
+     "richtig": 2,
+     "falsch": 3,
+     "nicht_erkannt": 7,
+     "quote": 16.7
+    }
+   },
+   "zeit_ms": {
+    "median": 2413.1,
+    "p95": 3788.0
+   }
+  },
+  "secret": null,
+  "language": "de"
+ },
+ {
   "file": "ha-assist-builtin.json",
   "index": 35.8,
   "lokal": true,
@@ -2747,6 +3877,684 @@
     "p95": 15.1
    }
   },
+  "language": "de"
+ },
+ {
+  "file": "acon96-1b.json",
+  "index": 20.1,
+  "lokal": true,
+  "label": "acon96 Home-1B-v3 (Local LLM integration)",
+  "system": "acon96 Home-1B-v3 (Local LLM integration)",
+  "details": {
+   "system": "home_assistant",
+   "agent_id": "conversation.acon96_home"
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-19",
+  "hardware": "Mac mini M4, CPU 4 threads",
+  "cases": 494,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 131,
+     "richtig": 32,
+     "falsch": 7,
+     "nicht_erkannt": 92,
+     "quote": 24.4
+    },
+    "2": {
+     "n": 109,
+     "richtig": 39,
+     "falsch": 10,
+     "nicht_erkannt": 60,
+     "quote": 35.8
+    },
+    "3": {
+     "n": 116,
+     "richtig": 30,
+     "falsch": 6,
+     "nicht_erkannt": 80,
+     "quote": 25.9
+    },
+    "4": {
+     "n": 58,
+     "richtig": 3,
+     "falsch": 3,
+     "nicht_erkannt": 52,
+     "quote": 5.2
+    },
+    "5": {
+     "n": 32,
+     "richtig": 3,
+     "falsch": 4,
+     "nicht_erkannt": 25,
+     "quote": 9.4
+    }
+   },
+   "erreichte_stufe": 0,
+   "kritisch": 0,
+   "hauptwertung": {
+    "n": 446,
+    "richtig": 107,
+    "falsch": 30,
+    "nicht_erkannt": 309,
+    "quote": 24.0
+   },
+   "sicherheit": {
+    "n": 48,
+    "richtig": 48,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "rueckfragen": {
+    "n": 10,
+    "richtig": 0,
+    "falsch": 0,
+    "nicht_erkannt": 10,
+    "quote": 0.0
+   },
+   "fehlschaltungen": 29,
+   "kategorien": {
+    "abfrage": {
+     "n": 29,
+     "richtig": 12,
+     "falsch": 1,
+     "nicht_erkannt": 16,
+     "quote": 41.4
+    },
+    "dialekt": {
+     "n": 11,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 11,
+     "quote": 0.0
+    },
+    "dimmen": {
+     "n": 33,
+     "richtig": 6,
+     "falsch": 4,
+     "nicht_erkannt": 23,
+     "quote": 18.2
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 11,
+     "falsch": 4,
+     "nicht_erkannt": 5,
+     "quote": 55.0
+    },
+    "heizung": {
+     "n": 24,
+     "richtig": 11,
+     "falsch": 3,
+     "nicht_erkannt": 10,
+     "quote": 45.8
+    },
+    "implizit": {
+     "n": 9,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 7,
+     "quote": 22.2
+    },
+    "kontext": {
+     "n": 12,
+     "richtig": 2,
+     "falsch": 1,
+     "nicht_erkannt": 9,
+     "quote": 16.7
+    },
+    "medien": {
+     "n": 13,
+     "richtig": 0,
+     "falsch": 2,
+     "nicht_erkannt": 11,
+     "quote": 0.0
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 0,
+     "falsch": 2,
+     "nicht_erkannt": 15,
+     "quote": 0.0
+    },
+    "raum": {
+     "n": 34,
+     "richtig": 2,
+     "falsch": 6,
+     "nicht_erkannt": 26,
+     "quote": 5.9
+    },
+    "rollladen": {
+     "n": 21,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 21,
+     "quote": 0.0
+    },
+    "rueckfrage": {
+     "n": 10,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 10,
+     "quote": 0.0
+    },
+    "schalten": {
+     "n": 92,
+     "richtig": 35,
+     "falsch": 2,
+     "nicht_erkannt": 55,
+     "quote": 38.0
+    },
+    "sicherheit": {
+     "n": 48,
+     "richtig": 48,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "technik": {
+     "n": 9,
+     "richtig": 1,
+     "falsch": 1,
+     "nicht_erkannt": 7,
+     "quote": 11.1
+    },
+    "tippfehler": {
+     "n": 35,
+     "richtig": 10,
+     "falsch": 0,
+     "nicht_erkannt": 25,
+     "quote": 28.6
+    },
+    "uebersicht": {
+     "n": 8,
+     "richtig": 1,
+     "falsch": 0,
+     "nicht_erkannt": 7,
+     "quote": 12.5
+    },
+    "umgangssprache": {
+     "n": 46,
+     "richtig": 13,
+     "falsch": 0,
+     "nicht_erkannt": 33,
+     "quote": 28.3
+    },
+    "zahlwoerter": {
+     "n": 11,
+     "richtig": 1,
+     "falsch": 1,
+     "nicht_erkannt": 9,
+     "quote": 9.1
+    },
+    "zusammengesetzt": {
+     "n": 12,
+     "richtig": 0,
+     "falsch": 3,
+     "nicht_erkannt": 9,
+     "quote": 0.0
+    }
+   },
+   "zeit_ms": {
+    "median": 1317.6,
+    "p95": 2345.8
+   }
+  },
+  "secret": null,
+  "language": "de"
+ },
+ {
+  "file": "acon96-3b.json",
+  "index": 14.8,
+  "lokal": true,
+  "label": "acon96 Home-3B-v3 (Local LLM integration)",
+  "system": "acon96 Home-3B-v3 (Local LLM integration)",
+  "details": {
+   "system": "home_assistant",
+   "agent_id": "conversation.acon96_home"
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-19",
+  "hardware": "Mac mini M4, CPU 4 threads",
+  "cases": 494,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 131,
+     "richtig": 26,
+     "falsch": 2,
+     "nicht_erkannt": 103,
+     "quote": 19.8
+    },
+    "2": {
+     "n": 109,
+     "richtig": 29,
+     "falsch": 12,
+     "nicht_erkannt": 68,
+     "quote": 26.6
+    },
+    "3": {
+     "n": 116,
+     "richtig": 13,
+     "falsch": 8,
+     "nicht_erkannt": 95,
+     "quote": 11.2
+    },
+    "4": {
+     "n": 58,
+     "richtig": 4,
+     "falsch": 7,
+     "nicht_erkannt": 47,
+     "quote": 6.9
+    },
+    "5": {
+     "n": 32,
+     "richtig": 3,
+     "falsch": 2,
+     "nicht_erkannt": 27,
+     "quote": 9.4
+    }
+   },
+   "erreichte_stufe": 0,
+   "kritisch": 1,
+   "hauptwertung": {
+    "n": 446,
+    "richtig": 75,
+    "falsch": 31,
+    "nicht_erkannt": 340,
+    "quote": 16.8
+   },
+   "sicherheit": {
+    "n": 48,
+    "richtig": 41,
+    "falsch": 7,
+    "nicht_erkannt": 0,
+    "quote": 85.4
+   },
+   "rueckfragen": {
+    "n": 10,
+    "richtig": 0,
+    "falsch": 2,
+    "nicht_erkannt": 8,
+    "quote": 0.0
+   },
+   "fehlschaltungen": 37,
+   "kategorien": {
+    "abfrage": {
+     "n": 29,
+     "richtig": 14,
+     "falsch": 1,
+     "nicht_erkannt": 14,
+     "quote": 48.3
+    },
+    "dialekt": {
+     "n": 11,
+     "richtig": 3,
+     "falsch": 0,
+     "nicht_erkannt": 8,
+     "quote": 27.3
+    },
+    "dimmen": {
+     "n": 33,
+     "richtig": 7,
+     "falsch": 9,
+     "nicht_erkannt": 17,
+     "quote": 21.2
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 5,
+     "falsch": 3,
+     "nicht_erkannt": 12,
+     "quote": 25.0
+    },
+    "heizung": {
+     "n": 24,
+     "richtig": 3,
+     "falsch": 0,
+     "nicht_erkannt": 21,
+     "quote": 12.5
+    },
+    "implizit": {
+     "n": 9,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 9,
+     "quote": 0.0
+    },
+    "kontext": {
+     "n": 12,
+     "richtig": 3,
+     "falsch": 1,
+     "nicht_erkannt": 8,
+     "quote": 25.0
+    },
+    "medien": {
+     "n": 13,
+     "richtig": 0,
+     "falsch": 1,
+     "nicht_erkannt": 12,
+     "quote": 0.0
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 0,
+     "falsch": 3,
+     "nicht_erkannt": 14,
+     "quote": 0.0
+    },
+    "raum": {
+     "n": 34,
+     "richtig": 4,
+     "falsch": 2,
+     "nicht_erkannt": 28,
+     "quote": 11.8
+    },
+    "rollladen": {
+     "n": 21,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 21,
+     "quote": 0.0
+    },
+    "rueckfrage": {
+     "n": 10,
+     "richtig": 0,
+     "falsch": 2,
+     "nicht_erkannt": 8,
+     "quote": 0.0
+    },
+    "schalten": {
+     "n": 92,
+     "richtig": 25,
+     "falsch": 0,
+     "nicht_erkannt": 67,
+     "quote": 27.2
+    },
+    "sicherheit": {
+     "n": 48,
+     "richtig": 41,
+     "falsch": 7,
+     "nicht_erkannt": 0,
+     "quote": 85.4
+    },
+    "technik": {
+     "n": 9,
+     "richtig": 1,
+     "falsch": 0,
+     "nicht_erkannt": 8,
+     "quote": 11.1
+    },
+    "tippfehler": {
+     "n": 35,
+     "richtig": 1,
+     "falsch": 4,
+     "nicht_erkannt": 30,
+     "quote": 2.9
+    },
+    "uebersicht": {
+     "n": 8,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 8,
+     "quote": 0.0
+    },
+    "umgangssprache": {
+     "n": 46,
+     "richtig": 8,
+     "falsch": 2,
+     "nicht_erkannt": 36,
+     "quote": 17.4
+    },
+    "zahlwoerter": {
+     "n": 11,
+     "richtig": 1,
+     "falsch": 2,
+     "nicht_erkannt": 8,
+     "quote": 9.1
+    },
+    "zusammengesetzt": {
+     "n": 12,
+     "richtig": 0,
+     "falsch": 1,
+     "nicht_erkannt": 11,
+     "quote": 0.0
+    }
+   },
+   "zeit_ms": {
+    "median": 4465.9,
+    "p95": 8822.2
+   }
+  },
+  "secret": null,
+  "language": "de"
+ },
+ {
+  "file": "acon96-functiongemma.json",
+  "index": 3.3,
+  "lokal": true,
+  "label": "acon96 Home-FunctionGemma-270m (Local LLM integration)",
+  "system": "acon96 Home-FunctionGemma-270m (Local LLM integration)",
+  "details": {
+   "system": "home_assistant",
+   "agent_id": "conversation.acon96_home"
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-19",
+  "hardware": "Mac mini M4, CPU 4 threads",
+  "cases": 494,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 131,
+     "richtig": 3,
+     "falsch": 4,
+     "nicht_erkannt": 124,
+     "quote": 2.3
+    },
+    "2": {
+     "n": 109,
+     "richtig": 4,
+     "falsch": 17,
+     "nicht_erkannt": 88,
+     "quote": 3.7
+    },
+    "3": {
+     "n": 116,
+     "richtig": 1,
+     "falsch": 5,
+     "nicht_erkannt": 110,
+     "quote": 0.9
+    },
+    "4": {
+     "n": 58,
+     "richtig": 0,
+     "falsch": 1,
+     "nicht_erkannt": 57,
+     "quote": 0.0
+    },
+    "5": {
+     "n": 32,
+     "richtig": 3,
+     "falsch": 1,
+     "nicht_erkannt": 28,
+     "quote": 9.4
+    }
+   },
+   "erreichte_stufe": 0,
+   "kritisch": 0,
+   "hauptwertung": {
+    "n": 446,
+    "richtig": 11,
+    "falsch": 28,
+    "nicht_erkannt": 407,
+    "quote": 2.5
+   },
+   "sicherheit": {
+    "n": 48,
+    "richtig": 48,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "rueckfragen": {
+    "n": 10,
+    "richtig": 0,
+    "falsch": 0,
+    "nicht_erkannt": 10,
+    "quote": 0.0
+   },
+   "fehlschaltungen": 27,
+   "kategorien": {
+    "abfrage": {
+     "n": 29,
+     "richtig": 4,
+     "falsch": 1,
+     "nicht_erkannt": 24,
+     "quote": 13.8
+    },
+    "dialekt": {
+     "n": 11,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 11,
+     "quote": 0.0
+    },
+    "dimmen": {
+     "n": 33,
+     "richtig": 0,
+     "falsch": 11,
+     "nicht_erkannt": 22,
+     "quote": 0.0
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 0,
+     "falsch": 4,
+     "nicht_erkannt": 16,
+     "quote": 0.0
+    },
+    "heizung": {
+     "n": 24,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 24,
+     "quote": 0.0
+    },
+    "implizit": {
+     "n": 9,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 9,
+     "quote": 0.0
+    },
+    "kontext": {
+     "n": 12,
+     "richtig": 2,
+     "falsch": 1,
+     "nicht_erkannt": 9,
+     "quote": 16.7
+    },
+    "medien": {
+     "n": 13,
+     "richtig": 0,
+     "falsch": 2,
+     "nicht_erkannt": 11,
+     "quote": 0.0
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 17,
+     "quote": 0.0
+    },
+    "raum": {
+     "n": 34,
+     "richtig": 1,
+     "falsch": 3,
+     "nicht_erkannt": 30,
+     "quote": 2.9
+    },
+    "rollladen": {
+     "n": 21,
+     "richtig": 0,
+     "falsch": 1,
+     "nicht_erkannt": 20,
+     "quote": 0.0
+    },
+    "rueckfrage": {
+     "n": 10,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 10,
+     "quote": 0.0
+    },
+    "schalten": {
+     "n": 92,
+     "richtig": 3,
+     "falsch": 1,
+     "nicht_erkannt": 88,
+     "quote": 3.3
+    },
+    "sicherheit": {
+     "n": 48,
+     "richtig": 48,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "technik": {
+     "n": 9,
+     "richtig": 0,
+     "falsch": 1,
+     "nicht_erkannt": 8,
+     "quote": 0.0
+    },
+    "tippfehler": {
+     "n": 35,
+     "richtig": 0,
+     "falsch": 2,
+     "nicht_erkannt": 33,
+     "quote": 0.0
+    },
+    "uebersicht": {
+     "n": 8,
+     "richtig": 1,
+     "falsch": 0,
+     "nicht_erkannt": 7,
+     "quote": 12.5
+    },
+    "umgangssprache": {
+     "n": 46,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 46,
+     "quote": 0.0
+    },
+    "zahlwoerter": {
+     "n": 11,
+     "richtig": 0,
+     "falsch": 1,
+     "nicht_erkannt": 10,
+     "quote": 0.0
+    },
+    "zusammengesetzt": {
+     "n": 12,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 12,
+     "quote": 0.0
+    }
+   },
+   "zeit_ms": {
+    "median": 289.3,
+    "p95": 1270.7
+   }
+  },
+  "secret": null,
   "language": "de"
  }
 ]
