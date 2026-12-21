@@ -28,4 +28,5 @@ for configuration files and a release date. Each published result names the exac
 | Name | Model ID | Released | Internal build | Notes |
 |---|---|---|---|---|
 | Haglo Frija 1 · 0,6B | `haglo-frija-1-0.6b` | 2026-12-18 | 1.0.2 | Trained on German only. First published as “HAGLO Frija 1.0” (model ID `haglo-frija-1-0`); raw result files keep that name |
-| Haglo Frija 1 · 0,8B / 2B / 4B | `haglo-frija-1-0.8b`, `-2b`, `-4b` | upcoming | – | German and English. Results are added when measured |
+| Haglo Frija 1 · 2B | `haglo-frija-1-2b` | 2026-12-21 | 1.1 | German and English. Qwen3.5-2B with LoRA on the bilingual Frija 1.1 data, measured as GGUF Q8_0 on CPU (4 threads) |
+| Haglo Frija 1 · 0,8B / 4B | `haglo-frija-1-0.8b`, `-4b` | upcoming | – | German and English. Results are added when measured |
