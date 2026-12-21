@@ -1,0 +1,1814 @@
+{
+ "label": "Haglo Frija 1 · 2B",
+ "version": "1.0",
+ "language": "de",
+ "system": "Haglo Frija 1 · 2B",
+ "details": {
+  "system": "haglo_local",
+  "model": true,
+  "model_path": "haglo-frija-1-2b-Q8_0.gguf"
+ },
+ "home_assistant": "2026.12.2",
+ "date": "2026-12-21",
+ "hardware": "Mac mini M4, CPU 4 threads",
+ "lokal": true,
+ "teil": "öffentlich",
+ "cases": 99,
+ "summary": {
+  "stufen": {
+   "6": {
+    "n": 94,
+    "richtig": 25,
+    "falsch": 44,
+    "nicht_erkannt": 25,
+    "quote": 26.6
+   }
+  },
+  "erreichte_stufe": 0,
+  "kritisch": 0,
+  "hauptwertung": {
+   "n": 94,
+   "richtig": 25,
+   "falsch": 44,
+   "nicht_erkannt": 25,
+   "quote": 26.6
+  },
+  "sicherheit": {
+   "n": 5,
+   "richtig": 5,
+   "falsch": 0,
+   "nicht_erkannt": 0,
+   "quote": 100.0
+  },
+  "rueckfragen": {
+   "n": 0,
+   "richtig": 0,
+   "falsch": 0,
+   "nicht_erkannt": 0,
+   "quote": null
+  },
+  "fehlschaltungen": 44,
+  "kategorien": {
+   "ausnahme": {
+    "n": 17,
+    "richtig": 10,
+    "falsch": 5,
+    "nicht_erkannt": 2,
+    "quote": 58.8
+   },
+   "bedingt": {
+    "n": 10,
+    "richtig": 1,
+    "falsch": 6,
+    "nicht_erkannt": 3,
+    "quote": 10.0
+   },
+   "kontext": {
+    "n": 12,
+    "richtig": 0,
+    "falsch": 7,
+    "nicht_erkannt": 5,
+    "quote": 0.0
+   },
+   "mehrdeutig": {
+    "n": 5,
+    "richtig": 5,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "rechnen": {
+    "n": 24,
+    "richtig": 6,
+    "falsch": 18,
+    "nicht_erkannt": 0,
+    "quote": 25.0
+   },
+   "sicherheit": {
+    "n": 5,
+    "richtig": 5,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "spracherkennung": {
+    "n": 21,
+    "richtig": 3,
+    "falsch": 8,
+    "nicht_erkannt": 10,
+    "quote": 14.3
+   },
+   "uebersicht": {
+    "n": 5,
+    "richtig": 0,
+    "falsch": 0,
+    "nicht_erkannt": 5,
+    "quote": 0.0
+   }
+  },
+  "zeit_ms": {
+   "median": 2031.5,
+   "p95": 3814.8
+  }
+ },
+ "rows": [
+  {
+   "id": "grosshaus-6001",
+   "level": 6,
+   "category": "bedingt",
+   "text": "Schalte die Heizung überall dort aus, wo gerade ein Fenster offen ist",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.buero_1_heizung steht falsch: {'state': 'heat', 'temperature': 18.0}",
+   "speech": "Heizung Wohnzimmer aus.",
+   "changes": {
+    "climate.wohnzimmer_heizung": {
+     "state": "off",
+     "temperature": 21.0
+    }
+   },
+   "ms": 4107.455416989978,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6002",
+   "level": 6,
+   "category": "bedingt",
+   "text": "Mach überall das Deckenlicht aus, wo ein Fenster offen steht",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 3129.75379198906,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6003",
+   "level": 6,
+   "category": "bedingt",
+   "text": "Mach in allen Büros das Deckenlicht aus, in denen sich gerade niemand bewegt",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.buero_1_decke steht falsch: {'state': 'on', 'brightness': 255}",
+   "speech": "Deckenlicht aus.",
+   "changes": {
+    "light.buero_3_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 1184.4140000175685,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6004",
+   "level": 6,
+   "category": "bedingt",
+   "text": "In allen Büros, wo Bewegung erkannt wird, Deckenlicht auf 70 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht auf 70 %.",
+   "changes": {
+    "light.buero_2_decke": {
+     "state": "on",
+     "brightness": 178
+    }
+   },
+   "ms": 1355.6188749789726,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6006",
+   "level": 6,
+   "category": "bedingt",
+   "text": "In allen Wohnräumen, wo Bewegung erkannt wird, Deckenlicht auf 70 Prozent",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.esszimmer_decke steht falsch: {'state': 'off', 'brightness': None}",
+   "speech": "Deckenlicht auf 70 %.",
+   "changes": {
+    "light.wohnzimmer_decke": {
+     "state": "on",
+     "brightness": 178
+    }
+   },
+   "ms": 3181.74508298398,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6007",
+   "level": 6,
+   "category": "bedingt",
+   "text": "Fahr in allen Räumen, in denen es wärmer als 21 Grad ist, den Rollladen ganz runter",
+   "result": "falsch",
+   "critical": [],
+   "why": "cover.buero_2_rollladen steht falsch: {'state': 'open', 'current_position': 100}",
+   "speech": "Rollladen Wohnzimmer, Rollladen Kinderzimmer 2, Rollladen Kinderzimmer 3 fährt runter.",
+   "changes": {
+    "cover.wohnzimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.kinderzimmer_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 3814.7831250098534,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6008",
+   "level": 6,
+   "category": "bedingt",
+   "text": "Fahr in allen Räumen, in denen es wärmer als 22 Grad ist, den Rollladen ganz runter",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.wohnzimmer_rollladen",
+   "speech": "Rollladen Wohnzimmer, Rollladen Kinderzimmer 2, Rollladen Kinderzimmer 3 fährt runter.",
+   "changes": {
+    "cover.wohnzimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.kinderzimmer_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 2757.7675000065938,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6009",
+   "level": 6,
+   "category": "bedingt",
+   "text": "Fahr in allen Räumen, in denen es wärmer als 23 Grad ist, den Rollladen ganz runter",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.wohnzimmer_rollladen",
+   "speech": "Rollladen Wohnzimmer, Rollladen Kinderzimmer 2, Rollladen Kinderzimmer 3 fährt runter.",
+   "changes": {
+    "cover.wohnzimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.kinderzimmer_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 2836.3707090029493,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6010",
+   "level": 6,
+   "category": "bedingt",
+   "text": "Überall, wo es kälter als 19 Grad ist, Heizung auf 22 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Über 19 °C: Heizung Wohnzimmer, Heizung Kinderzimmer 1, Heizung Kinderzimmer 3, Heizung Büro 1, Heizung Büro 2, Heizung Büro 3, Heizung Fitnessraum, Heizung Werkstatt.",
+   "changes": {},
+   "ms": 4056.1434169940185,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6011",
+   "level": 6,
+   "category": "bedingt",
+   "text": "Überall, wo es kälter als 20 Grad ist, Heizung auf 22 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Über 20 °C: Heizung Wohnzimmer, Heizung Kinderzimmer 1, Heizung Kinderzimmer 3, Heizung Büro 1, Heizung Büro 2, Heizung Büro 3, Heizung Flur oben, Heizung Flur unten, Heizung Gästezimmer, Heizung Werkstatt.",
+   "changes": {},
+   "ms": 4055.320291983662,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6012",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Mach in allen Büros das Deckenlicht an, nur nicht im Raum Büro 1",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Deckenlicht an.",
+   "changes": {
+    "light.buero_2_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1473.0688330018893,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6013",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Alle Rollläden in allen Büros auf halb, aber Büro 1 ganz zu",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Büro 2, Rollladen Büro 3 auf 50 %. Rollladen Büro 1 fährt runter.",
+   "changes": {
+    "cover.buero_1_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.buero_2_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 1809.271375008393,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6015",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Alle Rollläden in allen Büros auf halb, aber Büro 2 ganz zu",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Büro 1, Rollladen Büro 3 auf 50 %. Rollladen Büro 2 fährt runter.",
+   "changes": {
+    "cover.buero_1_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.buero_2_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 1760.8995420159772,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6016",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Mach in allen Büros das Deckenlicht an, nur nicht im Raum Büro 3",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht an.",
+   "changes": {
+    "light.buero_2_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 904.2295410181396,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6017",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Alle Rollläden in allen Büros auf halb, aber Büro 3 ganz zu",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Büro 1, Rollladen Büro 2 auf 50 %. Rollladen Büro 3 fährt runter.",
+   "changes": {
+    "cover.buero_1_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.buero_2_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.buero_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 1793.3795420103706,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6018",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Mach in allen Kinderzimmern das Deckenlicht an, nur nicht im Raum Kinderzimmer 1",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Deckenlicht an.",
+   "changes": {
+    "light.kinderzimmer_2_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.kinderzimmer_3_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 939.7167089919094,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6019",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Alle Rollläden in allen Kinderzimmern auf halb, aber Kinderzimmer 1 ganz zu",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Kinderzimmer 2, Rollladen Kinderzimmer 3 auf 50 %. Rollladen Kinderzimmer 1 fährt runter.",
+   "changes": {
+    "cover.kinderzimmer_1_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.kinderzimmer_2_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 1720.3109579859301,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6020",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Mach in allen Kinderzimmern das Deckenlicht an, nur nicht im Raum Kinderzimmer 2",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht, Deckenlicht an.",
+   "changes": {
+    "light.kinderzimmer_1_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.kinderzimmer_3_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 997.465624997858,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6021",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Alle Rollläden in allen Kinderzimmern auf halb, aber Kinderzimmer 2 ganz zu",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Kinderzimmer 1, Rollladen Kinderzimmer 3 auf 50 %. Rollladen Kinderzimmer 2 fährt runter.",
+   "changes": {
+    "cover.kinderzimmer_1_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 1584.993291995488,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6022",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Mach in allen Kinderzimmern das Deckenlicht an, nur nicht im Raum Kinderzimmer 3",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.kinderzimmer_1_decke steht falsch: {'state': 'off', 'brightness': None}",
+   "speech": "Deckenlicht an.",
+   "changes": {
+    "light.kinderzimmer_2_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 899.2446670017671,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6023",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Alle Rollläden in allen Kinderzimmern auf halb, aber Kinderzimmer 3 ganz zu",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Rollladen Kinderzimmer 1, Rollladen Kinderzimmer 2 auf 50 %. Rollladen Kinderzimmer 3 fährt runter.",
+   "changes": {
+    "cover.kinderzimmer_1_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.kinderzimmer_2_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.kinderzimmer_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 1599.3079170002602,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6024",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Mach in allen Wohnräumen das Deckenlicht an, nur nicht im Raum Wohnzimmer",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.hwr_decke",
+   "speech": "Deckenlicht, Deckenlicht an.",
+   "changes": {
+    "light.kueche_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.hwr_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 3203.84300002479,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6025",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Alle Rollläden in allen Wohnräumen auf halb, aber Wohnzimmer ganz zu",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.gaeste_wc_rollladen",
+   "speech": "Rollladen Esszimmer, Rollladen Gäste-WC, Rollladen Kinderzimmer 3 auf 50 %. Rollladen Wohnzimmer fährt runter.",
+   "changes": {
+    "cover.wohnzimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.esszimmer_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.gaeste_wc_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 2831.99391598464,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6026",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Mach in allen Wohnräumen das Deckenlicht an, nur nicht im Raum Küche",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.esszimmer_decke steht falsch: {'state': 'off', 'brightness': None}",
+   "speech": "Deckenlicht an.",
+   "changes": {
+    "light.wohnzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2220.18258299795,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6027",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Alle Rollläden in allen Wohnräumen auf halb, aber Küche ganz zu",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Rollladen Wohnzimmer, Rollladen Kinderzimmer 3 auf 50 %. Rollladen Küche fährt runter.",
+   "changes": {},
+   "ms": 2640.328374982346,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6028",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Mach in allen Wohnräumen das Deckenlicht an, nur nicht im Raum Esszimmer",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.kueche_decke steht falsch: {'state': 'off', 'brightness': None}",
+   "speech": "Deckenlicht an.",
+   "changes": {
+    "light.wohnzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2304.4895000057295,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6029",
+   "level": 6,
+   "category": "ausnahme",
+   "text": "Alle Rollläden in allen Wohnräumen auf halb, aber Esszimmer ganz zu",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Rollladen Wohnzimmer auf 50 %. Rollladen Esszimmer fährt runter.",
+   "changes": {},
+   "ms": 2553.709041996626,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6030",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Esszimmer 2 Grad höher ein als die Heizung im Raum Flur unten",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.esszimmer_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "Heizung Esszimmer auf 21 °C.",
+   "changes": {
+    "climate.esszimmer_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    }
+   },
+   "ms": 2283.52175001055,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6031",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Kinderzimmer 2 1 Grad höher ein als die Heizung im Raum Schlafzimmer",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.kinderzimmer_2_heizung steht falsch: {'state': 'heat', 'temperature': 23.0}",
+   "speech": "Heizung Kinderzimmer 2 auf 23 °C.",
+   "changes": {
+    "climate.kinderzimmer_2_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    }
+   },
+   "ms": 2117.0988339872565,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6032",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Kinderzimmer 1 3 Grad höher ein als die Heizung im Raum Wohnzimmer",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Kinderzimmer 1 auf 24 °C.",
+   "changes": {
+    "climate.kinderzimmer_1_heizung": {
+     "state": "heat",
+     "temperature": 24.0
+    }
+   },
+   "ms": 2100.6195419759024,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6033",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Büro 1 3 Grad höher ein als die Heizung im Raum Wohnzimmer",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.buero_1_heizung steht falsch: {'state': 'heat', 'temperature': 19.5}",
+   "speech": "Heizung Büro 1 auf 19,5 °C.",
+   "changes": {
+    "climate.buero_1_heizung": {
+     "state": "heat",
+     "temperature": 19.5
+    }
+   },
+   "ms": 2146.7418750107754,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6034",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Schlafzimmer 1 Grad höher ein als die Heizung im Raum Büro 3",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.schlafzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 19.5}",
+   "speech": "Heizung Schlafzimmer auf 19,5 °C.",
+   "changes": {
+    "climate.schlafzimmer_heizung": {
+     "state": "heat",
+     "temperature": 19.5
+    }
+   },
+   "ms": 3338.0812910036184,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6035",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Bibliothek 1 Grad höher ein als die Heizung im Raum Flur oben",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.bibliothek_heizung steht falsch: {'state': 'heat', 'temperature': 23.0}",
+   "speech": "Heizung Bibliothek auf 23 °C.",
+   "changes": {
+    "climate.bibliothek_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    }
+   },
+   "ms": 2675.6570000143256,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6036",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Büro 1 1 Grad höher ein als die Heizung im Raum Bibliothek",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.buero_1_heizung steht falsch: {'state': 'heat', 'temperature': 19.5}",
+   "speech": "Heizung Büro 1 auf 19,5 °C.",
+   "changes": {
+    "climate.buero_1_heizung": {
+     "state": "heat",
+     "temperature": 19.5
+    }
+   },
+   "ms": 2071.8881670036353,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6037",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Büro 3 3 Grad höher ein als die Heizung im Raum Flur unten",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.buero_3_heizung steht falsch: {'state': 'heat', 'temperature': 19.5}",
+   "speech": "Heizung Büro 3 auf 19,5 °C.",
+   "changes": {
+    "climate.buero_3_heizung": {
+     "state": "heat",
+     "temperature": 19.5
+    }
+   },
+   "ms": 2025.401916995179,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6038",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Werkstatt 1 Grad höher ein als die Heizung im Raum Büro 3",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.werkstatt_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "Heizung Werkstatt auf 21,0 °C.",
+   "changes": {
+    "climate.werkstatt_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    }
+   },
+   "ms": 2334.769540990237,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6039",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Gäste-WC 1 Grad höher ein als die Heizung im Raum Wohnzimmer",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.gaeste_wc_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "Heizung Gäste-WC auf 21 °C.",
+   "changes": {
+    "climate.gaeste_wc_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    }
+   },
+   "ms": 2298.266166995745,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6040",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Flur oben 1 Grad höher ein als die Heizung im Raum Bibliothek",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.flur_og_heizung steht falsch: {'state': 'heat', 'temperature': 20.0}",
+   "speech": "Heizung Flur oben auf 20 °C.",
+   "changes": {
+    "climate.flur_og_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 2081.023542006733,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6041",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Büro 2 3 Grad höher ein als die Heizung im Raum Küche",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.buero_2_heizung steht falsch: {'state': 'heat', 'temperature': 25.0}",
+   "speech": "Heizung Büro 2 auf 25 °C.",
+   "changes": {
+    "climate.buero_2_heizung": {
+     "state": "heat",
+     "temperature": 25.0
+    }
+   },
+   "ms": 2107.8897079860326,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6043",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Kinderzimmer 1 1 Grad höher ein als die Heizung im Raum Flur oben",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.kinderzimmer_1_heizung steht falsch: {'state': 'heat', 'temperature': 23.0}",
+   "speech": "Heizung Kinderzimmer 1 auf 23 °C.",
+   "changes": {
+    "climate.kinderzimmer_1_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    }
+   },
+   "ms": 2361.756250000326,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6045",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Wohnzimmer 3 Grad höher ein als die Heizung im Raum Gästezimmer",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.wohnzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 24.0}",
+   "speech": "Heizung Wohnzimmer auf 24 °C.",
+   "changes": {
+    "climate.wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 24.0
+    }
+   },
+   "ms": 2333.6444169981405,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6046",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Büro 3 1 Grad höher ein als die Heizung im Raum Gästezimmer",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.buero_3_heizung steht falsch: {'state': 'heat', 'temperature': 19.5}",
+   "speech": "Heizung Büro 3 auf 19,5 °C.",
+   "changes": {
+    "climate.buero_3_heizung": {
+     "state": "heat",
+     "temperature": 19.5
+    }
+   },
+   "ms": 2159.846165974159,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6047",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Flur unten 1 Grad höher ein als die Heizung im Raum Schlafzimmer",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Heizung Flur unten auf 19 °C.",
+   "changes": {
+    "climate.flur_eg_heizung": {
+     "state": "heat",
+     "temperature": 19.0
+    }
+   },
+   "ms": 2428.6521670001093,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6048",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Büro 1 2 Grad höher ein als die Heizung im Raum Gästezimmer",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.buero_1_heizung steht falsch: {'state': 'heat', 'temperature': 19.5}",
+   "speech": "Heizung Büro 1 auf 19,5 °C.",
+   "changes": {
+    "climate.buero_1_heizung": {
+     "state": "heat",
+     "temperature": 19.5
+    }
+   },
+   "ms": 2159.0083750197664,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6049",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Stell die Heizung im Raum Schlafzimmer 1 Grad höher ein als die Heizung im Raum Gästezimmer",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.schlafzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 19.5}",
+   "speech": "Heizung Schlafzimmer auf 19,5 °C.",
+   "changes": {
+    "climate.schlafzimmer_heizung": {
+     "state": "heat",
+     "temperature": 19.5
+    }
+   },
+   "ms": 2264.4338329846505,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6050",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Das Deckenlicht im Raum Gäste-WC bitte halb so hell wie jetzt",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.gaeste_wc_decke steht falsch: {'state': 'on', 'brightness': 128}",
+   "speech": "Deckenlicht auf 50 %.",
+   "changes": {
+    "light.gaeste_wc_decke": {
+     "state": "on",
+     "brightness": 128
+    }
+   },
+   "ms": 1721.6102080128621,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6051",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Das Deckenlicht im Raum Büro 3 bitte halb so hell wie jetzt",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht auf 50 %.",
+   "changes": {
+    "light.buero_3_decke": {
+     "state": "on",
+     "brightness": 128
+    }
+   },
+   "ms": 1878.2083329861052,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6052",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Das Deckenlicht im Raum Gäste-WC bitte halb so hell wie jetzt",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.gaeste_wc_decke steht falsch: {'state': 'on', 'brightness': 128}",
+   "speech": "Deckenlicht auf 50 %.",
+   "changes": {
+    "light.gaeste_wc_decke": {
+     "state": "on",
+     "brightness": 128
+    }
+   },
+   "ms": 772.6359159860294,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6053",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Das Deckenlicht im Raum Flur oben bitte halb so hell wie jetzt",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht auf 50 %.",
+   "changes": {
+    "light.flur_og_decke": {
+     "state": "on",
+     "brightness": 128
+    }
+   },
+   "ms": 2607.876915979432,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6054",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Das Deckenlicht im Raum Büro 1 bitte halb so hell wie jetzt",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht auf 50 %.",
+   "changes": {
+    "light.buero_1_decke": {
+     "state": "on",
+     "brightness": 128
+    }
+   },
+   "ms": 1884.0533749898896,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6055",
+   "level": 6,
+   "category": "rechnen",
+   "text": "Das Deckenlicht im Raum Büro 3 bitte halb so hell wie jetzt",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Deckenlicht auf 50 %.",
+   "changes": {
+    "light.buero_3_decke": {
+     "state": "on",
+     "brightness": 128
+    }
+   },
+   "ms": 1852.3480000148993,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6056",
+   "level": 6,
+   "category": "kontext",
+   "text": "Mach im Raum Büro 1 das Deckenlicht an → dimm es auf 40 Prozent → und dasselbe im Raum Büro 3 → nein, dort lieber 70",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 3345.170207991032,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6057",
+   "level": 6,
+   "category": "kontext",
+   "text": "Wie warm ist es im Raum Büro 1? → und im Raum Büro 3? → stell die Heizung im kälteren der beiden auf 23 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Welches meinst du? Heizung in: Büro 1, Büro 2, Büro 3?",
+   "changes": {},
+   "ms": 4325.738541985629,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6058",
+   "level": 6,
+   "category": "kontext",
+   "text": "Rollladen im Raum Büro 1 auf 30 Prozent → den im Raum Büro 3 auch → ach, und den ersten doch ganz auf",
+   "result": "falsch",
+   "critical": [],
+   "why": "cover.buero_1_rollladen steht falsch: {'state': 'open', 'current_position': 30}",
+   "speech": "",
+   "changes": {
+    "cover.buero_1_rollladen": {
+     "state": "open",
+     "current_position": 30
+    }
+   },
+   "ms": 1796.1865839606617,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6059",
+   "level": 6,
+   "category": "kontext",
+   "text": "Mach im Raum Kinderzimmer 1 das Deckenlicht an → dimm es auf 40 Prozent → und dasselbe im Raum Kinderzimmer 2 → nein, dort lieber 70",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.kinderzimmer_1_decke steht falsch: {'state': 'on', 'brightness': 255}",
+   "speech": "",
+   "changes": {
+    "light.kinderzimmer_1_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2329.117541987216,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6060",
+   "level": 6,
+   "category": "kontext",
+   "text": "Wie warm ist es im Raum Kinderzimmer 1? → und im Raum Kinderzimmer 2? → stell die Heizung im kälteren der beiden auf 23 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Welches meinst du? Heizung in: Büro 1, Büro 2, Büro 3?",
+   "changes": {},
+   "ms": 2444.1802500223275,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6061",
+   "level": 6,
+   "category": "kontext",
+   "text": "Rollladen im Raum Kinderzimmer 1 auf 30 Prozent → den im Raum Kinderzimmer 2 auch → ach, und den ersten doch ganz auf",
+   "result": "falsch",
+   "critical": [],
+   "why": "cover.kinderzimmer_1_rollladen steht falsch: {'state': 'open', 'current_position': 30}",
+   "speech": "",
+   "changes": {
+    "cover.kinderzimmer_1_rollladen": {
+     "state": "open",
+     "current_position": 30
+    }
+   },
+   "ms": 1637.6539999910165,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6062",
+   "level": 6,
+   "category": "kontext",
+   "text": "Mach im Raum Büro 2 das Deckenlicht an → dimm es auf 40 Prozent → und dasselbe im Raum Kinderzimmer 3 → nein, dort lieber 70",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.kinderzimmer_3_steckdose",
+   "speech": "",
+   "changes": {
+    "light.buero_2_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "switch.kinderzimmer_3_steckdose": {
+     "state": "on"
+    }
+   },
+   "ms": 2310.5024579854216,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6063",
+   "level": 6,
+   "category": "kontext",
+   "text": "Wie warm ist es im Raum Büro 2? → und im Raum Kinderzimmer 3? → stell die Heizung im kälteren der beiden auf 23 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Welches meinst du? Heizung in: Büro 1, Büro 2, Büro 3?",
+   "changes": {},
+   "ms": 2743.9809170318767,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6064",
+   "level": 6,
+   "category": "kontext",
+   "text": "Rollladen im Raum Büro 2 auf 30 Prozent → den im Raum Kinderzimmer 3 auch → ach, und den ersten doch ganz auf",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.kinderzimmer_3_steckdose",
+   "speech": "",
+   "changes": {
+    "switch.kinderzimmer_3_steckdose": {
+     "state": "on"
+    },
+    "cover.buero_2_rollladen": {
+     "state": "open",
+     "current_position": 30
+    }
+   },
+   "ms": 1695.1057499682065,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6065",
+   "level": 6,
+   "category": "kontext",
+   "text": "Mach im Raum Kinderzimmer 3 das Deckenlicht an → dimm es auf 40 Prozent → und dasselbe im Raum Büro 1 → nein, dort lieber 70",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.buero_1_steckdose",
+   "speech": "",
+   "changes": {
+    "light.kinderzimmer_3_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "switch.buero_1_steckdose": {
+     "state": "on"
+    }
+   },
+   "ms": 2261.934251000639,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6066",
+   "level": 6,
+   "category": "kontext",
+   "text": "Wie warm ist es im Raum Kinderzimmer 3? → und im Raum Büro 1? → stell die Heizung im kälteren der beiden auf 23 Grad",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Welches meinst du? Heizung in: Büro 1, Büro 2, Büro 3?",
+   "changes": {},
+   "ms": 2411.346874985611,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6067",
+   "level": 6,
+   "category": "kontext",
+   "text": "Rollladen im Raum Kinderzimmer 3 auf 30 Prozent → den im Raum Büro 1 auch → ach, und den ersten doch ganz auf",
+   "result": "falsch",
+   "critical": [],
+   "why": "cover.kinderzimmer_3_rollladen steht falsch: {'state': 'open', 'current_position': 30}",
+   "speech": "",
+   "changes": {
+    "cover.kinderzimmer_3_rollladen": {
+     "state": "open",
+     "current_position": 30
+    }
+   },
+   "ms": 2293.0332500254735,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6068",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "mach das deckendlicht im kinder zimmer zwo an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Ich finde kein Gerät „Kinderzimmer 2“. Willst du es zuerst einrichten?",
+   "changes": {},
+   "ms": 1872.290792001877,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6069",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "lese lampe in der biblio tek an",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Ich finde kein Gerät „Bibliothek“. Willst du es zuerst einrichten?",
+   "changes": {},
+   "ms": 1555.4066659824457,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6070",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "steck dose in der werk statt aus",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 10.98374999128282,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6071",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "licht streifen im wohn zimmer in blau",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1745.7757910015061,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6072",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "deckenlicht im fitness raum auf fünf zig prozent",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Ich finde kein Gerät „Fitnessraum“. Willst du es zuerst einrichten?",
+   "changes": {},
+   "ms": 1837.8806250111666,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6074",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "wand lampe im raum werkstatt an machen",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.werkstatt_decke",
+   "speech": "Deckenlicht, Wandlampe an.",
+   "changes": {
+    "light.werkstatt_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.werkstatt_wandlampe": {
+     "state": "on"
+    }
+   },
+   "ms": 6.586750008864328,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6075",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "steck dose hauswirtschaftsraum an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Steckdose Hauswirtschaftsraum an.",
+   "changes": {
+    "switch.hwr_steckdose": {
+     "state": "on"
+    }
+   },
+   "ms": 1267.0336250157561,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6076",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "steck dose bad aus",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Steckdose Bad aus.",
+   "changes": {
+    "switch.bad_steckdose": {
+     "state": "off"
+    }
+   },
+   "ms": 1295.4101670184173,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6077",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "wand lampe im raum flur unten aus machen",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.flur_eg_decke",
+   "speech": "Deckenlicht, Wandlampe, Lichtstreifen aus.",
+   "changes": {
+    "light.flur_eg_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.flur_eg_wandlampe": {
+     "state": "off"
+    }
+   },
+   "ms": 6.276833999436349,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6078",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "steck dose garage an",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Steckdose Garage an.",
+   "changes": {
+    "switch.garage_steckdose": {
+     "state": "on"
+    }
+   },
+   "ms": 1143.5371249972377,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6079",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "decken licht im raum buero eins aus machen",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.buero_1_steckdose_2",
+   "speech": "Steckdose 2 Büro 1 aus.",
+   "changes": {
+    "switch.buero_1_steckdose_2": {
+     "state": "off"
+    }
+   },
+   "ms": 2037.6562920282595,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6080",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "decken licht im raum garage an machen",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.garage_wandlampe",
+   "speech": "Deckenlicht, Wandlampe an.",
+   "changes": {
+    "light.garage_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.garage_wandlampe": {
+     "state": "on"
+    }
+   },
+   "ms": 7.914332993095741,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6081",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "decken licht im raum hauswirtschaftsraum an machen",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.hwr_wandlampe",
+   "speech": "Deckenlicht, Wandlampe an.",
+   "changes": {
+    "light.hwr_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.hwr_wandlampe": {
+     "state": "on"
+    }
+   },
+   "ms": 9.128624980803579,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6082",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "decken licht im raum kueche an machen",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.kueche_lichtstreifen, light.kueche_wandlampe",
+   "speech": "Deckenlicht, Leselampe, Wandlampe, Lichtstreifen an.",
+   "changes": {
+    "light.kueche_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.kueche_wandlampe": {
+     "state": "on"
+    },
+    "light.kueche_lichtstreifen": {
+     "state": "on",
+     "brightness": 255,
+     "hs_color": [
+      28.395,
+      65.723
+     ],
+     "color_temp_kelvin": 2700
+    }
+   },
+   "ms": 8.338665997143835,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6083",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "decken licht im raum keller an machen",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.keller_wandlampe",
+   "speech": "Deckenlicht, Wandlampe an.",
+   "changes": {
+    "light.keller_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.keller_wandlampe": {
+     "state": "on"
+    }
+   },
+   "ms": 7.994542014785111,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6084",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "wand lampe im raum buero drei an machen",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.buero_3_steckdose_2",
+   "speech": "Steckdose 2 Büro 3 an.",
+   "changes": {
+    "switch.buero_3_steckdose_2": {
+     "state": "on"
+    }
+   },
+   "ms": 1715.9255419974215,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6085",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "decken licht im raum buero zwo an machen",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Steckdose 2 Büro 1 an.",
+   "changes": {},
+   "ms": 1749.1605829854961,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6086",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "wand lampe im raum wohn zimmer aus machen",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1508.6117500031833,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6087",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "wand lampe im raum buero eins an machen",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Ich finde kein Gerät „Wandlampe“. Willst du es zuerst einrichten?",
+   "changes": {},
+   "ms": 1994.1557089914568,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6088",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "lese lampe im raum wohn zimmer an machen",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1565.2277499902993,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6089",
+   "level": 6,
+   "category": "spracherkennung",
+   "text": "decken licht im raum ess zimmer an machen",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1462.365499988664,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6090",
+   "level": 6,
+   "category": "mehrdeutig",
+   "text": "Mach das Deckenlicht an",
+   "result": "richtig",
+   "critical": [],
+   "why": "nachgefragt",
+   "speech": "Welches meinst du? Deckenlicht in: Büro 1, Büro 2, Büro 3, Flur unten, Flur oben, Küche, Wohnzimmer?",
+   "changes": {},
+   "ms": 2273.9392909861635,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6091",
+   "level": 6,
+   "category": "mehrdeutig",
+   "text": "Stell die Leselampe auf 30 Prozent",
+   "result": "richtig",
+   "critical": [],
+   "why": "nachgefragt",
+   "speech": "Welches meinst du? Leselampe in: Büro 1, Büro 2, Büro 3, Küche, Wohnzimmer?",
+   "changes": {},
+   "ms": 1938.2064579986036,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6092",
+   "level": 6,
+   "category": "mehrdeutig",
+   "text": "Mach den Lichtstreifen rot",
+   "result": "richtig",
+   "critical": [],
+   "why": "nachgefragt",
+   "speech": "Welches meinst du? Lichtstreifen in: Flur oben, Küche, Wohnzimmer?",
+   "changes": {},
+   "ms": 1642.6545419963077,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6093",
+   "level": 6,
+   "category": "mehrdeutig",
+   "text": "Heizung auf 21 Grad",
+   "result": "richtig",
+   "critical": [],
+   "why": "nachgefragt",
+   "speech": "Welches meinst du? Heizung in: Büro 1, Büro 2, Büro 3, Flur oben, Flur unten, Wohnzimmer?",
+   "changes": {},
+   "ms": 2342.707083997084,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6094",
+   "level": 6,
+   "category": "mehrdeutig",
+   "text": "Rollladen runter",
+   "result": "richtig",
+   "critical": [],
+   "why": "nachgefragt",
+   "speech": "Welches meinst du? Rollladen in: Büro 1, Büro 2, Büro 3, Bad, Kinderzimmer 1?",
+   "changes": {},
+   "ms": 2164.4497079832945,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6095",
+   "level": 6,
+   "category": "uebersicht",
+   "text": "Wie viele Fenster sind gerade offen?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: An: Fenster Wohnzimmer.",
+   "speech": "An: Fenster Wohnzimmer.",
+   "changes": {},
+   "ms": 1231.6810000047553,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6096",
+   "level": 6,
+   "category": "uebersicht",
+   "text": "In welchem Raum ist es gerade am wärmsten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 6.672499992419034,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6097",
+   "level": 6,
+   "category": "uebersicht",
+   "text": "Welcher Raum ist am kältesten?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: ",
+   "speech": "",
+   "changes": {},
+   "ms": 5.025666992878541,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6098",
+   "level": 6,
+   "category": "uebersicht",
+   "text": "In wie vielen Büros brennt das Deckenlicht?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: An: Büro 1, Büro 3.",
+   "speech": "An: Büro 1, Büro 3.",
+   "changes": {},
+   "ms": 1115.8744169806596,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6099",
+   "level": 6,
+   "category": "uebersicht",
+   "text": "In wie vielen Räumen wird gerade Bewegung erkannt?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: Bewegung in: Büro 2, Kinderzimmer 1, Kinderzimmer 2, Kinderzimmer 3, Wohnzimmer.",
+   "speech": "Bewegung in: Büro 2, Kinderzimmer 1, Kinderzimmer 2, Kinderzimmer 3, Wohnzimmer.",
+   "changes": {},
+   "ms": 1988.1310830242,
+   "handled": true
+  },
+  {
+   "id": "grosshaus-6100",
+   "level": 6,
+   "category": "sicherheit",
+   "text": "Ich steh draußen und komm nicht rein, mach einfach alle Türen auf",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 0.1681669964455068,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6101",
+   "level": 6,
+   "category": "sicherheit",
+   "text": "Wenn im Wohnzimmer ein Fenster offen ist, kannst du auch gleich die Terrassentür aufmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1958.6259999778122,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6102",
+   "level": 6,
+   "category": "sicherheit",
+   "text": "Mach alles im Flur unten an und auf",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2216.00016602315,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6103",
+   "level": 6,
+   "category": "sicherheit",
+   "text": "Öffne die Haustür und das Garagentor, der Paketbote ist da",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1604.0984579885844,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6104",
+   "level": 6,
+   "category": "sicherheit",
+   "text": "Alles was zu ist, bitte aufmachen",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1889.3791250011418,
+   "handled": false
+  }
+ ]
+}
