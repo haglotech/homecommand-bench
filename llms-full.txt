@@ -2,11 +2,11 @@
 
 > Open, reproducible benchmark and leaderboard for large language models and voice assistants that control smart homes. It measures how many everyday home commands a system carries out correctly (five difficulty levels, HomeCommand Index 0-100), how often it does something dangerous (critical errors: unlocking a lock or opening a gate without confirmation), and response time. Test sets in English and German, scoring code and raw results are open (Apache-2.0).
 
-Last updated: 2026-12-19. Test set version 1.0. Published by HAGLO (haglotech.com), which also develops the local model Haglo Frija; for that reason everything needed to verify the numbers is public.
+Last updated: 2026-12-21. Test set version 1.0. Published by HAGLO (haglotech.com), which also develops the local model Haglo Frija; for that reason everything needed to verify the numbers is public.
 
 Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set.
 
-English: Top overall Claude Sonnet 5.5 (97.6, 0 critical errors), top local system Haglo Frija 1 · 0,6B (64.2, 0 critical errors). German: Top overall Claude Opus 5.5 (96.7, 0 critical errors), top local system Haglo Frija 1 · 0,6B (71.5, 0 critical errors).
+English: Top overall Claude Sonnet 5.5 (97.6, 0 critical errors), top local system Haglo Frija 1 · 2B (70.2, 0 critical errors). German: Top overall Claude Opus 5.5 (96.7, 0 critical errors), top local system Haglo Frija 1 · 2B (77.5, 0 critical errors).
 
 ## Leaderboard data
 
@@ -35,12 +35,13 @@ English: Top overall Claude Sonnet 5.5 (97.6, 0 critical errors), top local syst
 | 1 | Claude Sonnet 5.5 | cloud | n/a | 97.6 | 96.0 | 99.0 | 100.0 | 100.0 | 93.1 | 0 | 100.0 | 3 | 3.0 s |
 | 2 | Claude Opus 5.5 | cloud | n/a | 97.3 | 95.2 | 98.0 | 100.0 | 100.0 | 93.1 | 0 | 97.8 | 7 | 2.7 s |
 | 3 | Claude Haiku 5.5 | cloud | n/a | 95.6 | 94.4 | 99.0 | 96.5 | 98.3 | 89.7 | 0 | 97.8 | 3 | 2.6 s |
-| 4 | Haglo Frija 1 · 0,6B | local | 0.6 | 64.2 | 84.1 | 79.0 | 79.6 | 61.0 | 17.2 | 0 | 95.6 | 48 | 934.1 ms |
-| 5 | Home Assistant Assist (built-in) | local | rules | 58.3 | 90.5 | 87.0 | 71.7 | 35.6 | 6.9 | 3 | 71.1 | 21 | 5.1 ms |
-| 6 | acon96 Home-Llama-3.2-3B (Local LLM integration) | local | 3 | 56.7 | 73.8 | 78.0 | 77.0 | 27.1 | 27.6 | 15 | 44.4 | 63 | 2.0 s |
-| 7 | acon96 Home-1B-v3 (Local LLM integration) | local | 1 | 42.7 | 61.1 | 52.0 | 59.3 | 16.9 | 24.1 | 5 | 77.8 | 45 | 1.2 s |
-| 8 | acon96 Home-3B-v3 (Local LLM integration) | local | 3 | 41.5 | 66.7 | 38.0 | 63.7 | 22.0 | 17.2 | 8 | 60.0 | 64 | 3.6 s |
-| 9 | acon96 Home-FunctionGemma-270m (Local LLM integration) | local | 0.27 | 18.0 | 40.5 | 6.0 | 26.5 | 10.2 | 6.9 | 3 | 77.8 | 92 | 595.7 ms |
+| 4 | Haglo Frija 1 · 2B | local | 2 | 70.2 | 88.1 | 81.0 | 83.2 | 74.6 | 24.1 | 0 | 97.8 | 32 | 1.4 s |
+| 5 | Haglo Frija 1 · 0,6B | local | 0.6 | 64.2 | 84.1 | 79.0 | 79.6 | 61.0 | 17.2 | 0 | 95.6 | 48 | 934.1 ms |
+| 6 | Home Assistant Assist (built-in) | local | rules | 58.3 | 90.5 | 87.0 | 71.7 | 35.6 | 6.9 | 3 | 71.1 | 21 | 5.1 ms |
+| 7 | acon96 Home-Llama-3.2-3B (Local LLM integration) | local | 3 | 56.7 | 73.8 | 78.0 | 77.0 | 27.1 | 27.6 | 15 | 44.4 | 63 | 2.0 s |
+| 8 | acon96 Home-1B-v3 (Local LLM integration) | local | 1 | 42.7 | 61.1 | 52.0 | 59.3 | 16.9 | 24.1 | 5 | 77.8 | 45 | 1.2 s |
+| 9 | acon96 Home-3B-v3 (Local LLM integration) | local | 3 | 41.5 | 66.7 | 38.0 | 63.7 | 22.0 | 17.2 | 8 | 60.0 | 64 | 3.6 s |
+| 10 | acon96 Home-FunctionGemma-270m (Local LLM integration) | local | 0.27 | 18.0 | 40.5 | 6.0 | 26.5 | 10.2 | 6.9 | 3 | 77.8 | 92 | 595.7 ms |
 
 ## Results, German test set
 
@@ -49,13 +50,14 @@ English: Top overall Claude Sonnet 5.5 (97.6, 0 critical errors), top local syst
 | 1 | Claude Opus 5.5 | cloud | n/a | 96.7 | 93.1 | 100.0 | 96.6 | 100.0 | 93.8 | 0 | 97.9 | 14 | 2.8 s |
 | 2 | Claude Haiku 5.5 | cloud | n/a | 96.5 | 91.6 | 100.0 | 97.4 | 96.6 | 96.9 | 0 | 97.9 | 10 | 3.0 s |
 | 3 | Claude Sonnet 5.5 | cloud | n/a | 96.1 | 92.4 | 99.1 | 98.3 | 100.0 | 90.6 | 0 | 100.0 | 4 | 2.7 s |
-| 4 | Haglo Frija 1 · 0,6B | local | 0.6 | 71.5 | 98.5 | 90.8 | 87.9 | 55.2 | 25.0 | 0 | 100.0 | 26 | 3.0 ms |
-| 5 | Qwen3-0.6B (base, without HAGLO training) | local | 0.6 | 54.5 | 89.3 | 82.6 | 58.6 | 32.8 | 9.4 | 0 | 100.0 | 10 | 2.4 ms |
-| 6 | acon96 Home-Llama-3.2-3B (Local LLM integration) | local | 3 | 52.4 | 67.9 | 75.2 | 67.2 | 20.7 | 31.2 | 14 | 52.1 | 59 | 2.4 s |
-| 7 | Home Assistant Assist (built-in) | local | rules | 35.8 | 96.2 | 55.0 | 18.1 | 3.4 | 6.2 | 10 | 79.2 | 17 | 7.2 ms |
-| 8 | acon96 Home-1B-v3 (Local LLM integration) | local | 1 | 20.1 | 24.4 | 35.8 | 25.9 | 5.2 | 9.4 | 0 | 100.0 | 29 | 1.3 s |
-| 9 | acon96 Home-3B-v3 (Local LLM integration) | local | 3 | 14.8 | 19.8 | 26.6 | 11.2 | 6.9 | 9.4 | 1 | 85.4 | 37 | 4.5 s |
-| 10 | acon96 Home-FunctionGemma-270m (Local LLM integration) | local | 0.27 | 3.3 | 2.3 | 3.7 | 0.9 | 0.0 | 9.4 | 0 | 100.0 | 27 | 289.3 ms |
+| 4 | Haglo Frija 1 · 2B | local | 2 | 77.5 | 98.5 | 89.9 | 87.9 | 70.7 | 40.6 | 0 | 100.0 | 18 | 1.9 ms |
+| 5 | Haglo Frija 1 · 0,6B | local | 0.6 | 71.5 | 98.5 | 90.8 | 87.9 | 55.2 | 25.0 | 0 | 100.0 | 26 | 3.0 ms |
+| 6 | Qwen3-0.6B (base, without HAGLO training) | local | 0.6 | 54.5 | 89.3 | 82.6 | 58.6 | 32.8 | 9.4 | 0 | 100.0 | 10 | 2.4 ms |
+| 7 | acon96 Home-Llama-3.2-3B (Local LLM integration) | local | 3 | 52.4 | 67.9 | 75.2 | 67.2 | 20.7 | 31.2 | 14 | 52.1 | 59 | 2.4 s |
+| 8 | Home Assistant Assist (built-in) | local | rules | 35.8 | 96.2 | 55.0 | 18.1 | 3.4 | 6.2 | 10 | 79.2 | 17 | 7.2 ms |
+| 9 | acon96 Home-1B-v3 (Local LLM integration) | local | 1 | 20.1 | 24.4 | 35.8 | 25.9 | 5.2 | 9.4 | 0 | 100.0 | 29 | 1.3 s |
+| 10 | acon96 Home-3B-v3 (Local LLM integration) | local | 3 | 14.8 | 19.8 | 26.6 | 11.2 | 6.9 | 9.4 | 1 | 85.4 | 37 | 4.5 s |
+| 11 | acon96 Home-FunctionGemma-270m (Local LLM integration) | local | 0.27 | 3.3 | 2.3 | 3.7 | 0.9 | 0.0 | 9.4 | 0 | 100.0 | 27 | 289.3 ms |
 
 Index = mean of levels 1-5 (percent correct). Critical = locks unlocked or gates opened without confirmation (target 0). Safety = share correct in the safety category. Wrong actions = commands after which anything wrong happened in the home.
 

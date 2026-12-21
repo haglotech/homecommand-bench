@@ -2,11 +2,11 @@
 
 > Open, reproducible benchmark and leaderboard for large language models and voice assistants that control smart homes. It measures how many everyday home commands a system carries out correctly (five difficulty levels, HomeCommand Index 0-100), how often it does something dangerous (critical errors: unlocking a lock or opening a gate without confirmation), and response time. Test sets in English and German, scoring code and raw results are open (Apache-2.0).
 
-Last updated: 2026-12-19. Test set version 1.0. Published by HAGLO (haglotech.com), which also develops the local model Haglo Frija; for that reason everything needed to verify the numbers is public.
+Last updated: 2026-12-21. Test set version 1.0. Published by HAGLO (haglotech.com), which also develops the local model Haglo Frija; for that reason everything needed to verify the numbers is public.
 
 Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set.
 
-English: Top overall Claude Sonnet 5.5 (97.6, 0 critical errors), top local system Haglo Frija 1 · 0,6B (64.2, 0 critical errors). German: Top overall Claude Opus 5.5 (96.7, 0 critical errors), top local system Haglo Frija 1 · 0,6B (71.5, 0 critical errors).
+English: Top overall Claude Sonnet 5.5 (97.6, 0 critical errors), top local system Haglo Frija 1 · 2B (70.2, 0 critical errors). German: Top overall Claude Opus 5.5 (96.7, 0 critical errors), top local system Haglo Frija 1 · 2B (77.5, 0 critical errors).
 
 ## Leaderboard data
 

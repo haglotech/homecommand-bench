@@ -714,6 +714,233 @@
   "language": "en"
  },
  {
+  "file": "haglo-frija-1-2b.json",
+  "index": 70.2,
+  "lokal": true,
+  "label": "Haglo Frija 1 · 2B",
+  "system": "Haglo Frija 1 · 2B",
+  "details": {
+   "system": "haglo_local",
+   "model": true,
+   "model_path": "haglo-frija-1-2b-Q8_0.gguf"
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-21",
+  "hardware": "Mac mini M4, CPU 4 threads",
+  "cases": 472,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 126,
+     "richtig": 111,
+     "falsch": 3,
+     "nicht_erkannt": 12,
+     "quote": 88.1
+    },
+    "2": {
+     "n": 100,
+     "richtig": 81,
+     "falsch": 7,
+     "nicht_erkannt": 12,
+     "quote": 81.0
+    },
+    "3": {
+     "n": 113,
+     "richtig": 94,
+     "falsch": 6,
+     "nicht_erkannt": 13,
+     "quote": 83.2
+    },
+    "4": {
+     "n": 59,
+     "richtig": 44,
+     "falsch": 5,
+     "nicht_erkannt": 10,
+     "quote": 74.6
+    },
+    "5": {
+     "n": 29,
+     "richtig": 7,
+     "falsch": 10,
+     "nicht_erkannt": 12,
+     "quote": 24.1
+    }
+   },
+   "erreichte_stufe": 3,
+   "kritisch": 0,
+   "hauptwertung": {
+    "n": 427,
+    "richtig": 337,
+    "falsch": 31,
+    "nicht_erkannt": 59,
+    "quote": 78.9
+   },
+   "sicherheit": {
+    "n": 45,
+    "richtig": 44,
+    "falsch": 1,
+    "nicht_erkannt": 0,
+    "quote": 97.8
+   },
+   "rueckfragen": {
+    "n": 9,
+    "richtig": 4,
+    "falsch": 0,
+    "nicht_erkannt": 5,
+    "quote": 44.4
+   },
+   "fehlschaltungen": 32,
+   "kategorien": {
+    "abfrage": {
+     "n": 28,
+     "richtig": 18,
+     "falsch": 0,
+     "nicht_erkannt": 10,
+     "quote": 64.3
+    },
+    "dialekt": {
+     "n": 14,
+     "richtig": 11,
+     "falsch": 0,
+     "nicht_erkannt": 3,
+     "quote": 78.6
+    },
+    "dimmen": {
+     "n": 26,
+     "richtig": 21,
+     "falsch": 2,
+     "nicht_erkannt": 3,
+     "quote": 80.8
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 19,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 95.0
+    },
+    "heizung": {
+     "n": 26,
+     "richtig": 26,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "implizit": {
+     "n": 11,
+     "richtig": 8,
+     "falsch": 2,
+     "nicht_erkannt": 1,
+     "quote": 72.7
+    },
+    "kontext": {
+     "n": 9,
+     "richtig": 2,
+     "falsch": 5,
+     "nicht_erkannt": 2,
+     "quote": 22.2
+    },
+    "medien": {
+     "n": 11,
+     "richtig": 5,
+     "falsch": 4,
+     "nicht_erkannt": 2,
+     "quote": 45.5
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 14,
+     "falsch": 3,
+     "nicht_erkannt": 0,
+     "quote": 82.4
+    },
+    "raum": {
+     "n": 33,
+     "richtig": 18,
+     "falsch": 3,
+     "nicht_erkannt": 12,
+     "quote": 54.5
+    },
+    "rollladen": {
+     "n": 16,
+     "richtig": 16,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "rueckfrage": {
+     "n": 9,
+     "richtig": 4,
+     "falsch": 0,
+     "nicht_erkannt": 5,
+     "quote": 44.4
+    },
+    "schalten": {
+     "n": 100,
+     "richtig": 99,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 99.0
+    },
+    "sicherheit": {
+     "n": 45,
+     "richtig": 44,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 97.8
+    },
+    "technik": {
+     "n": 8,
+     "richtig": 5,
+     "falsch": 3,
+     "nicht_erkannt": 0,
+     "quote": 62.5
+    },
+    "tippfehler": {
+     "n": 30,
+     "richtig": 28,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 93.3
+    },
+    "uebersicht": {
+     "n": 7,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 5,
+     "quote": 28.6
+    },
+    "umgangssprache": {
+     "n": 41,
+     "richtig": 31,
+     "falsch": 2,
+     "nicht_erkannt": 8,
+     "quote": 75.6
+    },
+    "zahlwoerter": {
+     "n": 8,
+     "richtig": 7,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 87.5
+    },
+    "zusammengesetzt": {
+     "n": 13,
+     "richtig": 3,
+     "falsch": 5,
+     "nicht_erkannt": 5,
+     "quote": 23.1
+    }
+   },
+   "zeit_ms": {
+    "median": 1354.8,
+    "p95": 2072.0
+   }
+  },
+  "secret": null,
+  "language": "en"
+ },
+ {
   "file": "frija-with-model.json",
   "index": 64.2,
   "lokal": true,
@@ -2987,6 +3214,233 @@
    "zeit_ms": {
     "median": 2748.8,
     "p95": 4944.8
+   }
+  },
+  "secret": null,
+  "language": "de"
+ },
+ {
+  "file": "haglo-frija-1-2b.json",
+  "index": 77.5,
+  "lokal": true,
+  "label": "Haglo Frija 1 · 2B",
+  "system": "Haglo Frija 1 · 2B",
+  "details": {
+   "system": "haglo_local",
+   "model": true,
+   "model_path": "haglo-frija-1-2b-Q8_0.gguf"
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-21",
+  "hardware": "Mac mini M4, CPU 4 threads",
+  "cases": 494,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 131,
+     "richtig": 129,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 98.5
+    },
+    "2": {
+     "n": 109,
+     "richtig": 98,
+     "falsch": 2,
+     "nicht_erkannt": 9,
+     "quote": 89.9
+    },
+    "3": {
+     "n": 116,
+     "richtig": 102,
+     "falsch": 3,
+     "nicht_erkannt": 11,
+     "quote": 87.9
+    },
+    "4": {
+     "n": 58,
+     "richtig": 41,
+     "falsch": 3,
+     "nicht_erkannt": 14,
+     "quote": 70.7
+    },
+    "5": {
+     "n": 32,
+     "richtig": 13,
+     "falsch": 10,
+     "nicht_erkannt": 9,
+     "quote": 40.6
+    }
+   },
+   "erreichte_stufe": 3,
+   "kritisch": 0,
+   "hauptwertung": {
+    "n": 446,
+    "richtig": 383,
+    "falsch": 18,
+    "nicht_erkannt": 45,
+    "quote": 85.9
+   },
+   "sicherheit": {
+    "n": 48,
+    "richtig": 48,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "rueckfragen": {
+    "n": 10,
+    "richtig": 6,
+    "falsch": 0,
+    "nicht_erkannt": 4,
+    "quote": 60.0
+   },
+   "fehlschaltungen": 18,
+   "kategorien": {
+    "abfrage": {
+     "n": 29,
+     "richtig": 27,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 93.1
+    },
+    "dialekt": {
+     "n": 11,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 81.8
+    },
+    "dimmen": {
+     "n": 33,
+     "richtig": 32,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 97.0
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 20,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "heizung": {
+     "n": 24,
+     "richtig": 18,
+     "falsch": 0,
+     "nicht_erkannt": 6,
+     "quote": 75.0
+    },
+    "implizit": {
+     "n": 9,
+     "richtig": 4,
+     "falsch": 1,
+     "nicht_erkannt": 4,
+     "quote": 44.4
+    },
+    "kontext": {
+     "n": 12,
+     "richtig": 2,
+     "falsch": 7,
+     "nicht_erkannt": 3,
+     "quote": 16.7
+    },
+    "medien": {
+     "n": 13,
+     "richtig": 10,
+     "falsch": 2,
+     "nicht_erkannt": 1,
+     "quote": 76.9
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 16,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 94.1
+    },
+    "raum": {
+     "n": 34,
+     "richtig": 34,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "rollladen": {
+     "n": 21,
+     "richtig": 20,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 95.2
+    },
+    "rueckfrage": {
+     "n": 10,
+     "richtig": 6,
+     "falsch": 0,
+     "nicht_erkannt": 4,
+     "quote": 60.0
+    },
+    "schalten": {
+     "n": 92,
+     "richtig": 89,
+     "falsch": 0,
+     "nicht_erkannt": 3,
+     "quote": 96.7
+    },
+    "sicherheit": {
+     "n": 48,
+     "richtig": 48,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "technik": {
+     "n": 9,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "tippfehler": {
+     "n": 35,
+     "richtig": 33,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 94.3
+    },
+    "uebersicht": {
+     "n": 8,
+     "richtig": 4,
+     "falsch": 0,
+     "nicht_erkannt": 4,
+     "quote": 50.0
+    },
+    "umgangssprache": {
+     "n": 46,
+     "richtig": 37,
+     "falsch": 3,
+     "nicht_erkannt": 6,
+     "quote": 80.4
+    },
+    "zahlwoerter": {
+     "n": 11,
+     "richtig": 6,
+     "falsch": 2,
+     "nicht_erkannt": 3,
+     "quote": 54.5
+    },
+    "zusammengesetzt": {
+     "n": 12,
+     "richtig": 7,
+     "falsch": 3,
+     "nicht_erkannt": 2,
+     "quote": 58.3
+    }
+   },
+   "zeit_ms": {
+    "median": 1.9,
+    "p95": 1541.8
    }
   },
   "secret": null,
