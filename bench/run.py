@@ -70,7 +70,7 @@ def make_system(args, url):
     if args.system == "openai":
         return OpenAICompatAgent(url, args.model, args.base_url, lang=args.lang)
     if args.system == "claude-code":
-        return ClaudeCodeAgent(url, args.model, args.effort, lang=args.lang)
+        return ClaudeCodeAgent(url, args.model, args.effort, lang=args.lang, raw_log=args.raw_log)
     if args.system == "anthropic":
         return ClaudeAgent(url, args.model, args.effort, lang=args.lang)
     if args.system == "ha":
@@ -87,7 +87,9 @@ def run_home(args, home: str, url: str, ha_version: str) -> list[dict]:
         cases = [c for c in cases if c["category"] in args.only.split(",")]
     if args.level:
         cases = [c for c in cases if str(c["level"]) in args.level.split(",")]
-    if args.update:  # only new cases and cases whose wording or expectation has changed since that run
+    if args.ids:
+        cases = [c for c in cases if c["id"] in args.ids.split(",")]
+    elif args.update:  # only new cases and cases whose wording or expectation has changed since that run
         old = {r["id"]: r for r in json.loads(Path(args.out).read_text(encoding="utf-8"))["rows"]}
         cases = [c for c in cases if c["id"] not in old or outdated(old[c["id"]], c)]
         print(f"{home}: {len(cases)} cases to measure", file=sys.stderr)
@@ -162,6 +164,8 @@ def main():
     ap.add_argument("--only", help="nur diese Kategorien (Komma-getrennt)")
     ap.add_argument("--level", help="only these levels (comma-separated)")
     ap.add_argument("--update", action="store_true", help="measure only new and changed cases and merge them into the existing --out file")
+    ap.add_argument("--ids", help="only these cases (comma-separated); with --update their old results are replaced")
+    ap.add_argument("--raw-log", help="--system claude-code: append the complete output of every request to this file")
     ap.add_argument("--rescore", action="store_true", help="no run: score stored replies to questions in --out again after an expectation has changed")
     ap.add_argument("--cases", help="anderer Ordner mit Testsätzen (z. B. der geheime Teil)")
     ap.add_argument("--keep-rows", action="store_true", help="bei --cases die einzelnen Sätze mit speichern")

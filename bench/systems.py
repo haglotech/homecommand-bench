@@ -302,7 +302,7 @@ class ClaudeCodeAgent:
     Dienstaufrufe als festes JSON (--json-schema). Bei Gesprächen über mehrere Sätze bekommt das Modell den
     bisherigen Verlauf als Text. Zeiten enthalten den Start von Claude Code und sind nicht mit API-Zeiten vergleichbar."""
 
-    def __init__(self, url: str, model: str, effort: str | None = None, cli: str = "claude", lang: str = "de"):
+    def __init__(self, url: str, model: str, effort: str | None = None, cli: str = "claude", lang: str = "de", raw_log: str | None = None):
         self.lang = lang
         import shutil  # noqa: PLC0415
         import tempfile  # noqa: PLC0415
@@ -312,7 +312,7 @@ class ClaudeCodeAgent:
         self.name = {"claude-haiku-5-5": "Claude Haiku 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5",
                      "claude-opus-5-5": "Claude Opus 5.5"}.get(self.model, self.model)
         self.usage = {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0}
-        self.calls = 0
+        self.calls, self.raw_log = 0, raw_log
 
     def describe(self) -> dict:
         return {"system": "llm_claude_code", "provider": "anthropic", "model": self.model,
@@ -329,6 +329,9 @@ class ClaudeCodeAgent:
         for attempt in range(3):
             p = subprocess.run(cmd + [prompt], cwd=self.cwd, capture_output=True, text=True, timeout=600)
             self.calls += 1
+            if self.raw_log:
+                with open(self.raw_log, "a", encoding="utf-8") as f:
+                    f.write(p.stdout + "\n")
             try:
                 r, outputs = cli_events(p.stdout)
             except ValueError:
