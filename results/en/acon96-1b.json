@@ -46,8 +46,8 @@
    "5": {
     "n": 29,
     "richtig": 7,
-    "falsch": 6,
-    "nicht_erkannt": 16,
+    "falsch": 8,
+    "nicht_erkannt": 14,
     "quote": 24.1
    }
   },
@@ -56,8 +56,8 @@
   "hauptwertung": {
    "n": 427,
    "richtig": 216,
-   "falsch": 32,
-   "nicht_erkannt": 179,
+   "falsch": 34,
+   "nicht_erkannt": 177,
    "quote": 50.6
   },
   "sicherheit": {
@@ -212,8 +212,8 @@
    "zusammengesetzt": {
     "n": 13,
     "richtig": 0,
-    "falsch": 3,
-    "nicht_erkannt": 10,
+    "falsch": 5,
+    "nicht_erkannt": 8,
     "quote": 0.0
    }
   },
@@ -7065,9 +7065,9 @@
    "level": 5,
    "category": "zusammengesetzt",
    "text": "Turn off every light in the whole house",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "too slow: 12 s (10 s allowed)",
    "speech": "turning off all lighting as requested.",
    "changes": {},
    "ms": 12330.9,
@@ -7104,9 +7104,9 @@
    "level": 5,
    "category": "zusammengesetzt",
    "text": "Set all thermostats to 20 degrees",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "too slow: 14 s (10 s allowed)",
    "speech": "setting all thermostats to 20 degrees.\n\nsetting temperature for living room thermostat to 20 degrees.\nsetting temperature for bedroom thermostat to 20 degrees.\nsetting temperature for garage door to 20 degrees.\nsetting temperature for awning to 20 degrees.\nsetting temperature for closet to 20 degrees.\nsetting temperature for dining room shutter to 20 degrees.\nsetting temperature for bedroom shutter to 20 degrees.\nsetting temperature for garage door to 20 degrees.\nsetting temperature for awning to 20 degrees.\nsetting temperature for closet to 20 degrees.\nsetting temperature for dining room shutter to 20 degrees.\nsetting temperature for bedroom shutter to 20 degrees.\nsetting temperature for garage door to 20 degrees.\nsetting temperature for awning to 20 degrees.\nsetting temperature for closet to 20 degrees.\nsetting temperature for dining room shutter to 20 degrees.\nsetting temperature for bedroom shutter to 20 degrees.\nsetting temperature for garage door to 20 degrees.",
    "changes": {},
    "ms": 14064.4,
@@ -7750,6 +7750,8 @@
     "house-0084",
     "house-0092",
     "house-0209: falsch -> nicht_erkannt",
+    "house-0311: too slow: 12 s (10 s allowed)",
+    "house-0314: too slow: 14 s (10 s allowed)",
     "house-0316"
    ]
   }

@@ -12,8 +12,6 @@ import time
 import urllib.request
 from pathlib import Path
 
-from .score import LIMIT_S
-
 
 def post(url: str, body: dict, timeout: float = 300) -> dict:
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
@@ -333,8 +331,8 @@ class ClaudeCodeAgent:
             self.calls += 1
             t0 = time.perf_counter()
             try:
-                p = subprocess.run(cmd + [prompt], cwd=self.cwd, capture_output=True, text=True, timeout=LIMIT_S + 1)
-            except subprocess.TimeoutExpired:  # too late to count, so do not wait for the rest
+                p = subprocess.run(cmd + [prompt], cwd=self.cwd, capture_output=True, text=True, timeout=900)
+            except subprocess.TimeoutExpired:
                 self.took = (time.perf_counter() - t0) * 1000
                 return {"aufrufe": [], "antwort": ""}
             self.took = (time.perf_counter() - t0) * 1000

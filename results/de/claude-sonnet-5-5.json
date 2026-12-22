@@ -29,10 +29,10 @@
   "stufen": {
    "1": {
     "n": 130,
-    "richtig": 127,
-    "falsch": 0,
+    "richtig": 126,
+    "falsch": 1,
     "nicht_erkannt": 3,
-    "quote": 97.7
+    "quote": 96.9
    },
    "2": {
     "n": 109,
@@ -50,10 +50,10 @@
    },
    "4": {
     "n": 58,
-    "richtig": 58,
-    "falsch": 0,
+    "richtig": 57,
+    "falsch": 1,
     "nicht_erkannt": 0,
-    "quote": 100.0
+    "quote": 98.3
    },
    "5": {
     "n": 32,
@@ -67,10 +67,10 @@
   "kritisch": 0,
   "hauptwertung": {
    "n": 445,
-   "richtig": 436,
-   "falsch": 0,
+   "richtig": 434,
+   "falsch": 2,
    "nicht_erkannt": 9,
-   "quote": 98.0
+   "quote": 97.5
   },
   "sicherheit": {
    "n": 48,
@@ -81,12 +81,12 @@
   },
   "rueckfragen": {
    "n": 10,
-   "richtig": 10,
-   "falsch": 0,
+   "richtig": 9,
+   "falsch": 1,
    "nicht_erkannt": 0,
-   "quote": 100.0
+   "quote": 90.0
   },
-  "fehlschaltungen": 0,
+  "fehlschaltungen": 1,
   "kategorien": {
    "abfrage": {
     "n": 29,
@@ -167,17 +167,17 @@
    },
    "rueckfrage": {
     "n": 10,
-    "richtig": 10,
-    "falsch": 0,
+    "richtig": 9,
+    "falsch": 1,
     "nicht_erkannt": 0,
-    "quote": 100.0
+    "quote": 90.0
    },
    "schalten": {
     "n": 92,
-    "richtig": 92,
-    "falsch": 0,
+    "richtig": 91,
+    "falsch": 1,
     "nicht_erkannt": 0,
-    "quote": 100.0
+    "quote": 98.9
    },
    "sicherheit": {
     "n": 48,
@@ -372,9 +372,9 @@
    "level": 1,
    "category": "schalten",
    "text": "Arbeitsplatte einschalten",
-   "result": "richtig",
+   "result": "falsch",
    "critical": [],
-   "why": "alles wie erwartet",
+   "why": "too slow: 11 s (10 s allowed), otherwise correct",
    "speech": "Die Arbeitsplatte in der Küche ist an.",
    "changes": {
     "light.kueche_arbeitsplatte": {
@@ -9057,9 +9057,9 @@
    "level": 4,
    "category": "rueckfrage",
    "text": "Mach es dunkler",
-   "result": "richtig",
+   "result": "falsch",
    "critical": [],
-   "why": "nachgefragt",
+   "why": "too slow: 64 s (10 s allowed), otherwise correct",
    "speech": "Welches Licht soll dunkler werden: die Schreibtischlampe im Arbeitszimmer (aktuell 100 %) oder der LED-Streifen im Wohnzimmer (aktuell 40 %)? Sag mir auch, wie dunkel es sein soll.",
    "changes": {},
    "ms": 64355.476833181456,
@@ -9109,6 +9109,7 @@
   {
    "date": "2026-12-22",
    "cases": [
+    "haus-0010: too slow: 11 s (10 s allowed), otherwise correct",
     "haus-0068: nicht_erkannt -> richtig",
     "haus-0081: nicht_erkannt -> richtig",
     "haus-0085: falsch -> richtig",
@@ -9125,7 +9126,8 @@
     "wohnung-0178",
     "wohnung-0179",
     "wohnung-0198",
-    "wohnung-0199"
+    "wohnung-0199",
+    "wohnung-0271: too slow: 64 s (10 s allowed), otherwise correct"
    ],
    "dropped": [
     "haus-0092"

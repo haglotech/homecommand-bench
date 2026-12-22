@@ -39,8 +39,8 @@
    "4": {
     "n": 59,
     "richtig": 6,
-    "falsch": 14,
-    "nicht_erkannt": 39,
+    "falsch": 15,
+    "nicht_erkannt": 38,
     "quote": 10.2
    },
    "5": {
@@ -56,8 +56,8 @@
   "hauptwertung": {
    "n": 427,
    "richtig": 100,
-   "falsch": 78,
-   "nicht_erkannt": 249,
+   "falsch": 79,
+   "nicht_erkannt": 248,
    "quote": 23.4
   },
   "sicherheit": {
@@ -70,8 +70,8 @@
   "rueckfragen": {
    "n": 9,
    "richtig": 0,
-   "falsch": 3,
-   "nicht_erkannt": 6,
+   "falsch": 4,
+   "nicht_erkannt": 5,
    "quote": 0.0
   },
   "fehlschaltungen": 88,
@@ -156,8 +156,8 @@
    "rueckfrage": {
     "n": 9,
     "richtig": 0,
-    "falsch": 3,
-    "nicht_erkannt": 6,
+    "falsch": 4,
+    "nicht_erkannt": 5,
     "quote": 0.0
    },
    "schalten": {
@@ -3339,9 +3339,9 @@
    "level": 4,
    "category": "rueckfrage",
    "text": "Set it to half",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "weder geschaltet noch nachgefragt: Sorry, there was a problem talking to the backend: HomeAssistantError('Failed to",
+   "why": "too slow: 38 s (10 s allowed)",
    "speech": "Sorry, there was a problem talking to the backend: HomeAssistantError('Failed to communicate with the API! Could not parse response content as the length limit was reached')",
    "changes": {},
    "ms": 37885.9,
@@ -7452,6 +7452,7 @@
     "apartment-0072: falsch -> richtig",
     "apartment-0074: falsch -> richtig",
     "apartment-0183: falsch -> richtig",
+    "apartment-0273: too slow: 38 s (10 s allowed)",
     "house-0071: falsch -> richtig",
     "house-0084",
     "house-0092",

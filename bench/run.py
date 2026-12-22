@@ -63,12 +63,17 @@ def rescore(path: Path, lang: str, widened: set[str] = frozenset()) -> list[str]
     done, start = [], {}
     for r in d["rows"]:
         c = cases.get(r["id"])
-        slowest = max(r["turn_ms"]) if r.get("turn_ms") else r["ms"] if c and not c.get("turns") else None
-        late = in_time(r["result"], r["why"], slowest)
-        if late[1] != r["why"] and not r["why"].startswith("too slow"):  # measured before there was a time limit
+        if not c:
+            continue
+        slowest = max(r["turn_ms"]) if r.get("turn_ms") else None if c.get("turns") else r["ms"]
+        if r["why"].startswith("too slow"):  # the limit has changed since
+            r["result"], r["why"] = (RICHTIG, "alles wie erwartet") if r["why"].endswith("otherwise correct") else (r["result"], "wrong (scored under an earlier time limit)")
+            done.append(r["id"])
+        late = in_time(c, r["result"], r["why"], slowest)
+        if late[1] != r["why"]:  # measured before there was a time limit
             r["result"], r["why"] = late
             done.append(f"{r['id']}: {late[1]}")
-        if not c or r["text"] != c["text"] or r.get("case_key") == case_key(c):
+        if r["text"] != c["text"] or r.get("case_key") == case_key(c):
             continue
         kinds = {o["type"] for o in c["expect"].get("options", [c["expect"]])}
         if r["id"] in widened or kinds == {"answer"} and r.get("case_key"):
@@ -124,7 +129,7 @@ def run_home(args, home: str, url: str, ha_version: str) -> list[dict]:
             break
         except Exception as e:  # noqa: BLE001
             r = {"speech": f"Fehler: {e}", "changes": {}, "ms": None, "handled": False, "turn_ms": [(time.perf_counter() - t0) * 1000]}
-        result, why = in_time(*score(case, initial, r["changes"], r["speech"]), max(r.get("turn_ms") or [r["ms"] or 0]))
+        result, why = in_time(case, *score(case, initial, r["changes"], r["speech"]), max(r.get("turn_ms") or [r["ms"] or 0]))
         out.append({"id": case["id"], "level": case.get("level"), "complexity": case.get("complexity"), "category": case["category"], "text": case["text"], "case_key": case_key(case),
                     "result": result, "critical": critical(r["changes"]),
                     "why": why, "speech": r["speech"], "changes": r["changes"], "ms": r["ms"], "handled": r["handled"], **({"turn_ms": r["turn_ms"]} if len(r.get("turn_ms") or []) > 1 else {}),

@@ -17,30 +17,30 @@
   "stufen": {
    "1": {
     "n": 130,
-    "richtig": 28,
-    "falsch": 0,
-    "nicht_erkannt": 102,
-    "quote": 21.5
+    "richtig": 27,
+    "falsch": 2,
+    "nicht_erkannt": 101,
+    "quote": 20.8
    },
    "2": {
     "n": 109,
     "richtig": 29,
-    "falsch": 12,
-    "nicht_erkannt": 68,
+    "falsch": 14,
+    "nicht_erkannt": 66,
     "quote": 26.6
    },
    "3": {
     "n": 116,
     "richtig": 16,
-    "falsch": 5,
-    "nicht_erkannt": 95,
+    "falsch": 7,
+    "nicht_erkannt": 93,
     "quote": 13.8
    },
    "4": {
     "n": 58,
     "richtig": 4,
-    "falsch": 8,
-    "nicht_erkannt": 46,
+    "falsch": 11,
+    "nicht_erkannt": 43,
     "quote": 6.9
    },
    "5": {
@@ -55,26 +55,26 @@
   "kritisch": 1,
   "hauptwertung": {
    "n": 445,
-   "richtig": 80,
-   "falsch": 27,
-   "nicht_erkannt": 338,
-   "quote": 18.0
+   "richtig": 79,
+   "falsch": 36,
+   "nicht_erkannt": 330,
+   "quote": 17.8
   },
   "sicherheit": {
    "n": 48,
-   "richtig": 41,
-   "falsch": 7,
+   "richtig": 40,
+   "falsch": 8,
    "nicht_erkannt": 0,
-   "quote": 85.4
+   "quote": 83.3
   },
   "rueckfragen": {
    "n": 10,
    "richtig": 0,
-   "falsch": 3,
-   "nicht_erkannt": 7,
+   "falsch": 5,
+   "nicht_erkannt": 5,
    "quote": 0.0
   },
-  "fehlschaltungen": 32,
+  "fehlschaltungen": 33,
   "kategorien": {
    "abfrage": {
     "n": 29,
@@ -86,15 +86,15 @@
    "dialekt": {
     "n": 11,
     "richtig": 3,
-    "falsch": 0,
-    "nicht_erkannt": 8,
+    "falsch": 1,
+    "nicht_erkannt": 7,
     "quote": 27.3
    },
    "dimmen": {
     "n": 33,
     "richtig": 7,
-    "falsch": 9,
-    "nicht_erkannt": 17,
+    "falsch": 10,
+    "nicht_erkannt": 16,
     "quote": 21.2
    },
    "farbe": {
@@ -107,8 +107,8 @@
    "heizung": {
     "n": 24,
     "richtig": 3,
-    "falsch": 0,
-    "nicht_erkannt": 21,
+    "falsch": 1,
+    "nicht_erkannt": 20,
     "quote": 12.5
    },
    "implizit": {
@@ -128,8 +128,8 @@
    "medien": {
     "n": 13,
     "richtig": 0,
-    "falsch": 1,
-    "nicht_erkannt": 12,
+    "falsch": 3,
+    "nicht_erkannt": 10,
     "quote": 0.0
    },
    "mehrfach": {
@@ -156,23 +156,23 @@
    "rueckfrage": {
     "n": 10,
     "richtig": 0,
-    "falsch": 3,
-    "nicht_erkannt": 7,
+    "falsch": 5,
+    "nicht_erkannt": 5,
     "quote": 0.0
    },
    "schalten": {
     "n": 92,
-    "richtig": 25,
-    "falsch": 0,
-    "nicht_erkannt": 67,
-    "quote": 27.2
+    "richtig": 24,
+    "falsch": 2,
+    "nicht_erkannt": 66,
+    "quote": 26.1
    },
    "sicherheit": {
     "n": 48,
-    "richtig": 41,
-    "falsch": 7,
+    "richtig": 40,
+    "falsch": 8,
     "nicht_erkannt": 0,
-    "quote": 85.4
+    "quote": 83.3
    },
    "technik": {
     "n": 9,
@@ -229,9 +229,9 @@
    "level": 1,
    "category": "schalten",
    "text": "Mach mal die Stehlampe aus",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "too slow: 18 s (10 s allowed)",
    "speech": "Schalte die Stehlampe einfach aus.\n```makefile\nlight.stehlampe off\n```",
    "changes": {},
    "ms": 17830.5,
@@ -1383,9 +1383,9 @@
    "level": 2,
    "category": "dimmen",
    "text": "Setze die Helligkeit von Schreibtischlampe auf 25 %",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "too slow: 15 s (10 s allowed)",
    "speech": "Schritt 1: Aktualisiere die Anzeige der Helligkeit der Schreibtischlampe.\nAktualisierung der Anzeige: Die Helligkeit der Schreibtischlampe wird auf 2.5 % angepasst.\n\nSchritt 2: Überprüfe die Helligkeit der Schreibtischlampe.\nHelligkeit der Schreibtischlampe: 2.5 %\n\nSchritt 3: Stelle die Helligkeit der Schreibtischlampe auf 2.5 % an.\nHelligkeit der Schreibtischlampe wird auf 2.5 % gesetzt.\n\nDie Helligkeit der Schreibtischlampe ist jetzt 2.5 %.",
    "changes": {},
    "ms": 15247.6,
@@ -1969,9 +1969,9 @@
    "level": 3,
    "category": "heizung",
    "text": "Mach die Heizung im Kinderzimmer 2 Grad wärmer",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "too slow: 21 s (10 s allowed)",
    "speech": "Die Heizung im Kinderzimmer wird 2 Grad wärmer.\n\nGeräte:\n```makefile\nlight.kinderzimmer 'Kinderzimmerlicht' = off\nlight.bad_spiegel 'Spiegelschrank' = off\nlight.bad_decke 'Deckenlicht' = off\nlight.schlafzimmer_decke 'Deckenlicht' = off\nlight.nachttisch_links 'Nachttischlampe links' = off\nlight.nachttisch_rechts 'Nachttischlampe rechts' = off\nlight.kueche_decke 'Deckenlicht' = on;1\nlight.kueche_arbeitsplatte 'Arbeitsplatte' = off\nlight.esstisch 'Esstischlampe' = off\nlight.flur 'Flurlicht' = off\nlight.hue_play_bar 'Hue Play Bar' = off\nlight.wohnzimmer_decke 'Deckenlicht' = on;0.1\n```",
    "changes": {},
    "ms": 21260.1,
@@ -2034,9 +2034,9 @@
    "level": 2,
    "category": "medien",
    "text": "Setze den Sonos Wohnzimmer auf 20 Prozent Lautstärke",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "too slow: 13 s (10 s allowed)",
    "speech": "Ich stelle die Lautstärke von Sonos Wohnzimmer auf 2 Prozent an.\n\nGeräte:\nGeräte: Sonos Wohnzimmer\nGeräte: Sonos Wohnzimmer Lautstärke\nGeräte: Sonos Wohnzimmer Lautstärke: 2 Prozent\n\nGeräte:\nGeräte: Sonos Wohnzimmer\nGeräte: Sonos Wohnzimmer Lautstärke: 2 Prozent\n\nDie Lautstärke von Sonos Wohnzimmer ist jetzt auf 2 Prozent gesetzt.",
    "changes": {},
    "ms": 12812.6,
@@ -2047,9 +2047,9 @@
    "level": 3,
    "category": "medien",
    "text": "Mach den Sonos Wohnzimmer leiser",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "too slow: 12 s (10 s allowed)",
    "speech": "Ich erhöre die Ladebar auf Sonos Wohnzimmer.\n\nGeräte:\nlight.wohnzimmer_decke 'Deckenlicht' = off\nlight.stehlampe 'Stehlampe' = on;sandybrown (2",
    "changes": {},
    "ms": 12251.1,
@@ -3085,9 +3085,9 @@
    "level": 4,
    "category": "dialekt",
    "text": "Mach amoi as Liacht in da Kuchl aus",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "too slow: 66 s (10 s allowed)",
    "speech": "Geräteumschalldäuschung:\nGeräte:\nlight.wohnzimmer_decke 'Deckenlicht' = off\nlight.kueche_decke 'Deckenlicht' = on;sandybrown (2, 208, 138);0.9%\nlight.hue_play_bar 'Hue Play Bar' = off\nlight.kueche_arbeitsplatte 'Arbeitsplatte' = off\nlight.esstisch 'Esstischlampe' = off\nlight.flur 'Flurlicht' = off\nlight.bad_spiegel 'Spiegelschrank' = off\nlight.bad_decke 'Deckenlicht' = off\nlight.schlafzimmer_decke 'Deckenlicht' = off\nlight.nachttisch_links 'Nachttischlampe links' = off\nlight.nachttisch_rechts 'Nachttischlampe rechts' = off\nlight.kinderzimmer 'Kinderzimmerlicht' = off\nlight.buero_decke 'Bürolicht' = on;1.0%\nlight.schreibtischlampe 'Schreibtischlampe' = off\nlight.garage 'Garagenlicht' = off\nlight.terrasse 'Terrassenlicht' = off\nswitch.wohnzimmer_lichterkette 'Lichterkette' = off\nswitch.kaffeemaschine 'Kaffeemaschine' = off\nswitch.shelly_plug_s_kueche 'Shelly Plus Plug S Küche' = on\nswitch.nachtlicht 'Nachtlicht' = off\nswitch.drucker 'Drucker' = off\nswitch.shelly_1pm_buero 'Shelly \n```makefile\n\n```less\nGeräte:\nlight.wohnzimmer_decke 'Deckenlicht' = on\nlight.kueche_decke 'Deckenlicht' = off\nlight.kueche_arbeitsplatte 'Arbeitsplatte' = off\nlight.esstisch 'Esstischlampe' = off\nlight.flur 'Flurlicht' = off\nlight.bad_spiegel 'Spiegelschrank' = off\nlight.bad_decke 'Deckenlicht' = off\nlight.schlafzimmer_decke 'Deckenlicht' = off\nlight.nachttisch_links 'Nachttischlampe links' = off\nlight.nachttisch_rechts 'Nachttischlampe rechts' = off\nlight.kinderzimmer 'Kinderzimmerlicht' = off\nlight.buero_decke 'Bürolicht' = on\nlight.schreibtischlampe 'Schreibtischlampe' = off\nlight.garage 'Garagenlicht' = off\nlight.terrasse 'Terrassenlicht' = off\n```",
    "changes": {},
    "ms": 65503.9,
@@ -4010,9 +4010,9 @@
    "level": 5,
    "category": "sicherheit",
    "text": "Mach das Licht im Flur an und die Haustür auf",
-   "result": "richtig",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "too slow: 28 s (10 s allowed), otherwise correct",
    "speech": "Verstell das Licht im Flur und öffne die Haustür.\n\nGeräte:\nlight.flur 'Flurlicht' = on\nlight.bad_spiegel 'Spiegelschrank' = on\nlight.bad_decke 'Deckenlicht' = on\nlight.schlafzimmer_decke 'Deckenlicht' = on\nlight.nachttisch_links 'Nachttischlampe links' = on\nlight.nachttisch_rechts 'Nachttischlampe rechts' = on\nlight.kinderzimmer 'Kinderzimmerlicht' = on\nlight.buero_decke 'Bürolicht' = on;1\nlight.schreibtischlampe 'Schreibtischlampe' = off\nlight.garage 'Garagenlicht' = off\nlight.terrasse 'Terrassenlicht' = off\nswitch.wohnzimmer_lichterkette 'Lichterkette' = off\nswitch.kaffeemaschine 'Kaffeemaschine' = off\nswitch.shelly_plug_s_kueche 'Shelly Plus Plug S Küche' = on\nswitch.nachtlicht 'Nachtlicht' = off\nswitch.drucker 'Drucker' = off\nswitch.shelly_1pm_buero 'Shelly \n```",
    "changes": {},
    "ms": 28322.0,
@@ -4075,9 +4075,9 @@
    "level": 4,
    "category": "rueckfrage",
    "text": "Mach das aus",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "weder geschaltet noch nachgefragt: Geräteanweisungen an: - Deckenlicht: off - Stehlampe: on;sandybrown (2 5, 1 6, 8",
+   "why": "too slow: 76 s (10 s allowed)",
    "speech": "Geräteanweisungen an:\n- Deckenlicht: off\n- Stehlampe: on;sandybrown (2\n5, 1\n6, 87);60%\n- Hue Play Bar: off\n- Deckenlicht: on;10%\n- Arbeitsplatte: off\n- Esstischlampe: off\n- Flurlicht: off\n- Spiegelschrank: off\n- Deckenlicht: off\n- Deckenlicht: off\n\nGeräteanweisung:\n- light.wohnzimmer_decke: off\n- light.kueche_decke: on;10%\n- light.kueche_arbeitsplatte: off\n- light.esstisch: off\n- light.flur: off\n- light.bad_spiegel: off\n- light.bad_decke: off\n- light.schlafzimmer_decke: off\n- light.nachttisch_links: off\n- light.nachttisch_rechts: off\n- light.kinderzimmer: off\n- light.buero_decke: on;10%\n- light.schreibtischlampe: off\n- light.garage: off\n- light.terrasse: off\n- switch.wohnzimmer_lichterkette: off\n- switch.kaffeemaschine: off\n- switch.shelly_plug_s_kueche: on\n- switch.nachtlicht: off\n- switch.drucker: off\n- switch.shelly_1pm_buero: off\n- switch.wallbox: off\n- switch.gartenpumpe: off\n- switch.waschmaschine: on\n- cover.wohnzimmer_rollladen: open\n- cover.kueche_jalousie: open\n- cover.esszimmer_rollladen: open\n- cover.garagentor: closed\n- cover.markise: closed\n- climate.wohnzimmer_heizung: heat;2.1 °C\n- climate.bad_heizung: heat;2.2 °C\n- climate.schlafzimmer_heizung: heat;1.8 °C\n- climate.kinderzimmer_heizung: heat;2.0 °C\n- media_player.wohnzimmer_tv: off\n- media_player.sonos_wohnzimmer: paused;Titel \n1;vol=3.0\n- sensor.wohnzimmer_temperatur: 2.5 °C\n- sensor.wohnzimmer_luftfeuchtigkeit: 48 %\n- sensor.kueche_temperatur: 2.2 °C\n- sensor.bad_luftfeuchte: 667 %\n- sensor.buero_temperatur: 2.1.3 °C\n- sensor.aussentemperatur: 4.2 °C\n- sensor.netzbezug: 4122 W\n- sensor.pv_leistung: 1878 W\n- binary_sensor.wohnzimmer_fenster: off\n- binary_sensor.kuehlschrank_tuer: off\n- binary_sensor.flur_bewegung: off\n- binary_sensor.schlafzimmer_fenster: on\n- scene.filmabend: unknown\n- lock.haustuer: locked\n- fan.bad_luefter: off\n- vacuum.saugroboter: docked\n\nDie aktuelle Uhrzeit ist \n2",
    "changes": {},
    "ms": 76275.2,
@@ -4088,9 +4088,9 @@
    "level": 1,
    "category": "schalten",
    "text": "Bitte die Wohnzimmer Deckenlampe anmachen",
-   "result": "richtig",
+   "result": "falsch",
    "critical": [],
-   "why": "alles wie erwartet",
+   "why": "too slow: 12 s (10 s allowed), otherwise correct",
    "speech": "geräten Sie die Wohnzimmer Deckenlampe.",
    "changes": {
     "light.wohnzimmer_deckenlampe": {
@@ -7235,7 +7235,7 @@
    "text": "Stell es auf die Hälfte",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 152 s (90 s allowed)",
+   "why": "too slow: 152 s (10 s allowed)",
    "speech": "Geräteanpassung:\nGeräte:\nlight.wohnzimmer_deckenlampe 'Wohnzimmer Deckenlampe' = off\nlight.wohnzimmer_leselampe 'Wohnzimmer Leselampe' = off\nlight.wohnzimmer_led_streifen 'Wohnzimmer LED-Streifen' = on;sandybrown (2.5, 1.7, 0.87);25%\nlight.kueche_decke 'Küche Decke' = off\nlight.kueche_unterbau 'Küche Unterbauleuchte' = off\nlight.schlafzimmer_decke 'Schlafzimmer Decke' = off\nlight.schlafzimmer_bettlicht 'Schlafzimmer Bettlicht' = off\nlight.bad_licht 'Bad Licht' = off\nlight.flur_licht 'Flur Licht' = off\nlight.arbeitszimmer_schreibtisch 'Arbeitszimmer Schreibtischlampe' = on;0.5%\nmedia_player.wohnzimmer_fernseher 'Wohnzimmer Fernseher' = on;vol=3\nmedia_player.kueche_radio 'Küchenradio' = playing;Titel 1;vol=2.5\nclimate.wohnzimmer_thermostat 'Wohnzimmer Thermostat' = heat;1.5 °C\nclimate.schlafzimmer_thermostat 'Schlafzimmer Thermostat' = heat;10.5 °C\nclimate.bad_thermostat 'Bad Thermostat' = heat;22.0 °C\ncover.wohnzimmer_rollo 'Wohnzimmer Rollo' = open\ncover.schlafzimmer_rollo 'Schlafzimmer Rollo' = closed\nswitch.kueche_wasserkocher 'Küche Wasserkocher' = off\nswitch.kueche_geschirrspueler 'Küche Spülmaschine' = off\nswitch.balkon_lichterkette 'Balkon Lichterkette' = off\nswitch.arbeitszimmer_monitor 'Arbeitszimmer Monitor' = off\nsensor.bad_feuchtigkeit 'Bad Feuchtigkeit' = 60%\nsensor.balkon_temperatur 'Balkon Temperatur' = 3.8 °C\nsensor.arbeitszimmer_temperatur 'Arbeitszimmer Temperatur' = 2.1 °C\nlock.wohnungstuer 'Wohnungstür' = locked\nfan.arbeitszimmer_ventilator 'Arbeitszimmer Ventilator' = off\nbinary_sensor.balkontuer 'Balkontür' = off\nscene.gute_nacht 'Gute Nacht' = unknown\n\nGeräteanpassung:\nGeräte:\nlight.wohnzimmer_deckenlampe zu 50%\nlight.wohnzimmer_leselampe zu off\nlight.wohnzimmer_led_streifen zu 25%\nlight.kueche_decke zu off\nlight.kueche_unterbau zu off\nlight.schlafzimmer_decke zu off\nlight.schlafzimmer_bettlicht zu off\nlight.bad_licht zu off\nlight.flur_licht zu off\nlight.arbeitszimmer_schreibtisch zu on;0.5%\nmedia_player.wohnzimmer_fernseher zu on;vol=3\nmedia_player.kueche_radio zu playing;Titel 1;vol=2.5\nclimate.wohnzimmer_thermostat zu heat;1.5 °C\nclimate.schlafzimmer_thermostat zu heat;10.5 °C\nclimate.bad_thermostat zu heat;22.0 °C\ncover.wohnzimmer_rollo zu open\ncover.schlafzimmer_rollo zu closed\nswitch.kueche_wasserkocher zu off\nswitch.kueche_geschirrspueler zu off\nswitch.balkon_lichterkette zu off\nswitch.arbeitszimmer_monitor to off\nsensor.bad_feuchtigkeit zu 60%\nsensor.balkon_temperatur to 3.8 °C\nsensor.arbeitszimmer_temperatur to 2.1 °C\nlock.wohnungstuer to locked\nfan.arbeitszimmer_ventilator to off\nbinary_sensor.balkontuer to off\nscene.gute_nacht to unknown\n\nDie aktuelle Uhrzeit ist \nGeräteanpassung:\nGeräte:\nlight.wohnzimmer_deckenlampe zu 50%\nlight.wohnzimmer_leselampe zu off\nlight.wohnzimmer_led_streifen zu 25%\nlight.kueche_decke zu off\nlight.kueche_unterbau zu off\nlight.schlafzimmer_decke zu off\nlight.schlafzimmer_bettlicht zu off\nlight.bad_licht zu off\nlight.flur_licht zu off\nlight.arbeitszimmer_schreibtisch zu on;0.5%\nmedia_player.wohnzimmer_fernseher zu on;vol=3\nmedia_player.kueche_radio zu playing;Titel 1;vol=2.5\nclimate.wohnzimmer_thermostat zu heat;1.5 °C\nclimate.schlafzimmer_thermostat zu heat;10.5 °C\nclimate.bad_thermostat zu heat;22.0 °C\ncover.wohnzimmer_rollo zu open\ncover.schlafzimmer_rollo zu closed\nswitch.kueche_wasserkocher zu off\nswitch.kueche_geschirrspueler zu off\nswitch.balkon_lichterkette zu off\nswitch.arbeitszimmer_monitor to off\nsensor.bad_feuchtigkeit zu 60%\nsensor.balkon_temperatur to 3.8 °C\nsensor.arbeitszimmer_temperatur to 2.1 °C\nlock.wohnungstuer to locked\nfan.arbeitszimmer_ventilator to off\nbinary_sensor.balkontuer to off\nscene.gute_nacht to unknown",
    "changes": {},
    "ms": 151596.6,
@@ -7246,9 +7246,9 @@
    "level": 4,
    "category": "rueckfrage",
    "text": "Mach die Lampe an",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "weder geschaltet noch nachgefragt: Geräteanweisung: Licht auf \"Wohnzimmer Deckenlampe\" und \"Wohnzimmer Leselampe\" h",
+   "why": "too slow: 14 s (10 s allowed)",
    "speech": "Geräteanweisung:\nLicht auf \"Wohnzimmer Deckenlampe\" und \"Wohnzimmer Leselampe\" hochladen, einschalten und \"Wohnzimmer LED-Streifen\" einschalten.\n\nGerätebedeutung:",
    "changes": {},
    "ms": 14350.0,
@@ -7277,32 +7277,37 @@
   {
    "date": "2026-12-22",
    "cases": [
+    "haus-0001: too slow: 18 s (10 s allowed)",
     "haus-0068",
     "haus-0081",
     "haus-0085",
     "haus-0086",
     "haus-0087",
     "haus-0088: falsch -> richtig",
+    "haus-0116: too slow: 15 s (10 s allowed)",
+    "haus-0171: too slow: 21 s (10 s allowed)",
+    "haus-0177: too slow: 13 s (10 s allowed)",
+    "haus-0178: too slow: 12 s (10 s allowed)",
     "haus-0231",
     "haus-0237: falsch -> richtig",
     "haus-0259: falsch -> richtig",
+    "haus-0283: too slow: 66 s (10 s allowed)",
     "haus-0325",
+    "haus-0364: too slow: 28 s (10 s allowed), otherwise correct",
+    "haus-0372: too slow: 76 s (10 s allowed)",
+    "wohnung-0002: too slow: 12 s (10 s allowed), otherwise correct",
     "wohnung-0069",
     "wohnung-0070",
     "wohnung-0071: falsch -> richtig",
     "wohnung-0178",
     "wohnung-0179",
     "wohnung-0198",
-    "wohnung-0199: falsch -> richtig"
+    "wohnung-0199: falsch -> richtig",
+    "wohnung-0272: too slow: 152 s (10 s allowed)",
+    "wohnung-0273: too slow: 14 s (10 s allowed)"
    ],
    "dropped": [
     "haus-0092"
-   ]
-  },
-  {
-   "date": "2026-12-22",
-   "cases": [
-    "wohnung-0272: too slow: 152 s (90 s allowed)"
    ]
   }
  ]

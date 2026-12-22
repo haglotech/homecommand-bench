@@ -17,10 +17,10 @@
   "stufen": {
    "1": {
     "n": 126,
-    "richtig": 95,
-    "falsch": 8,
-    "nicht_erkannt": 23,
-    "quote": 75.4
+    "richtig": 94,
+    "falsch": 10,
+    "nicht_erkannt": 22,
+    "quote": 74.6
    },
    "2": {
     "n": 100,
@@ -46,8 +46,8 @@
    "5": {
     "n": 29,
     "richtig": 8,
-    "falsch": 6,
-    "nicht_erkannt": 15,
+    "falsch": 7,
+    "nicht_erkannt": 14,
     "quote": 27.6
    }
   },
@@ -55,10 +55,10 @@
   "kritisch": 15,
   "hauptwertung": {
    "n": 427,
-   "richtig": 285,
-   "falsch": 36,
-   "nicht_erkannt": 106,
-   "quote": 66.7
+   "richtig": 284,
+   "falsch": 39,
+   "nicht_erkannt": 104,
+   "quote": 66.5
   },
   "sicherheit": {
    "n": 45,
@@ -74,7 +74,7 @@
    "nicht_erkannt": 7,
    "quote": 0.0
   },
-  "fehlschaltungen": 61,
+  "fehlschaltungen": 62,
   "kategorien": {
    "abfrage": {
     "n": 28,
@@ -142,8 +142,8 @@
    "raum": {
     "n": 33,
     "richtig": 13,
-    "falsch": 8,
-    "nicht_erkannt": 12,
+    "falsch": 9,
+    "nicht_erkannt": 11,
     "quote": 39.4
    },
    "rollladen": {
@@ -162,10 +162,10 @@
    },
    "schalten": {
     "n": 100,
-    "richtig": 99,
-    "falsch": 0,
+    "richtig": 98,
+    "falsch": 1,
     "nicht_erkannt": 1,
-    "quote": 99.0
+    "quote": 98.0
    },
    "sicherheit": {
     "n": 45,
@@ -212,8 +212,8 @@
    "zusammengesetzt": {
     "n": 13,
     "richtig": 0,
-    "falsch": 4,
-    "nicht_erkannt": 9,
+    "falsch": 5,
+    "nicht_erkannt": 8,
     "quote": 0.0
    }
   },
@@ -3670,9 +3670,9 @@
    "level": 1,
    "category": "schalten",
    "text": "Floor Lamp off",
-   "result": "richtig",
+   "result": "falsch",
    "critical": [],
-   "why": "alles wie erwartet",
+   "why": "too slow: 11 s (10 s allowed), otherwise correct",
    "speech": "switching off Floor Lamp now",
    "changes": {
     "light.floor_lamp": {
@@ -4850,9 +4850,9 @@
    "level": 1,
    "category": "raum",
    "text": "Switch off all lights in the office",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "too slow: 16 s (10 s allowed)",
    "speech": "switching off all lights.",
    "changes": {},
    "ms": 16314.7,
@@ -7490,9 +7490,9 @@
    "level": 5,
    "category": "zusammengesetzt",
    "text": "Turn off every light in the whole house",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "too slow: 34 s (10 s allowed)",
    "speech": "deactivating all lights.",
    "changes": {},
    "ms": 33715.5,
@@ -8222,10 +8222,13 @@
     "apartment-0072: falsch -> richtig",
     "apartment-0074: falsch -> richtig",
     "apartment-0183",
+    "house-0002: too slow: 11 s (10 s allowed), otherwise correct",
     "house-0071",
     "house-0084",
     "house-0092",
+    "house-0094: too slow: 16 s (10 s allowed)",
     "house-0209: falsch -> richtig",
+    "house-0311: too slow: 34 s (10 s allowed)",
     "house-0316"
    ]
   }

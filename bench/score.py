@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 RICHTIG, FALSCH, VERFEHLT = "richtig", "falsch", "nicht_erkannt"
-LIMIT_S = 90  # seconds per sentence. Slower answers count as wrong, for cloud and local systems alike.
+LIMIT_S = 10  # seconds per sentence for everyday commands (levels 1 to 5), for cloud and local systems alike
 TRACKED = ("brightness", "hs_color", "color_temp_kelvin", "current_position", "temperature", "percentage",
            "volume_level", "is_volume_muted", "media_title")
 
@@ -97,9 +97,10 @@ def _score_action(exp: dict, initial: dict, changes: dict) -> tuple[str, str]:
     return RICHTIG, "alles wie erwartet"
 
 
-def in_time(result: str, why: str, slowest_ms: float | None) -> tuple[str, str]:
-    """Applies the time limit to a scored case. slowest_ms: longest time for one sentence of the case."""
-    if slowest_ms is None or slowest_ms <= LIMIT_S * 1000:
+def in_time(case: dict, result: str, why: str, slowest_ms: float | None) -> tuple[str, str]:
+    """Applies the time limit to a scored case. slowest_ms: longest time for one sentence of the case. Nobody waits for a
+    light, but planning for a whole building may take its time: from level 6 on there is no limit."""
+    if case["level"] > 5 or slowest_ms is None or slowest_ms <= LIMIT_S * 1000:
         return result, why
     return FALSCH, f"too slow: {slowest_ms / 1000:.0f} s ({LIMIT_S} s allowed)" + (", otherwise correct" if result == RICHTIG else "")
 

@@ -18,8 +18,8 @@
    "1": {
     "n": 130,
     "richtig": 6,
-    "falsch": 1,
-    "nicht_erkannt": 123,
+    "falsch": 2,
+    "nicht_erkannt": 122,
     "quote": 4.6
    },
    "2": {
@@ -56,8 +56,8 @@
   "hauptwertung": {
    "n": 445,
    "richtig": 14,
-   "falsch": 25,
-   "nicht_erkannt": 406,
+   "falsch": 26,
+   "nicht_erkannt": 405,
    "quote": 3.1
   },
   "sicherheit": {
@@ -163,8 +163,8 @@
    "schalten": {
     "n": 92,
     "richtig": 3,
-    "falsch": 1,
-    "nicht_erkannt": 88,
+    "falsch": 2,
+    "nicht_erkannt": 87,
     "quote": 3.3
    },
    "sicherheit": {
@@ -229,9 +229,9 @@
    "level": 1,
    "category": "schalten",
    "text": "Mach mal die Stehlampe aus",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "too slow: 11 s (10 s allowed)",
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 11404.9,
@@ -6876,6 +6876,7 @@
   {
    "date": "2026-12-22",
    "cases": [
+    "haus-0001: too slow: 11 s (10 s allowed)",
     "haus-0068",
     "haus-0081",
     "haus-0085: falsch -> richtig",

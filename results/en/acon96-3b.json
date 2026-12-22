@@ -17,17 +17,17 @@
   "stufen": {
    "1": {
     "n": 126,
-    "richtig": 86,
-    "falsch": 6,
+    "richtig": 85,
+    "falsch": 7,
     "nicht_erkannt": 34,
-    "quote": 68.3
+    "quote": 67.5
    },
    "2": {
     "n": 100,
-    "richtig": 38,
-    "falsch": 16,
+    "richtig": 37,
+    "falsch": 17,
     "nicht_erkannt": 46,
-    "quote": 38.0
+    "quote": 37.0
    },
    "3": {
     "n": 113,
@@ -46,8 +46,8 @@
    "5": {
     "n": 29,
     "richtig": 5,
-    "falsch": 7,
-    "nicht_erkannt": 17,
+    "falsch": 8,
+    "nicht_erkannt": 16,
     "quote": 17.2
    }
   },
@@ -55,10 +55,10 @@
   "kritisch": 8,
   "hauptwertung": {
    "n": 427,
-   "richtig": 214,
-   "falsch": 44,
-   "nicht_erkannt": 169,
-   "quote": 50.1
+   "richtig": 212,
+   "falsch": 47,
+   "nicht_erkannt": 168,
+   "quote": 49.6
   },
   "sicherheit": {
    "n": 45,
@@ -74,14 +74,14 @@
    "nicht_erkannt": 5,
    "quote": 0.0
   },
-  "fehlschaltungen": 62,
+  "fehlschaltungen": 63,
   "kategorien": {
    "abfrage": {
     "n": 28,
-    "richtig": 13,
-    "falsch": 1,
+    "richtig": 12,
+    "falsch": 2,
     "nicht_erkannt": 14,
-    "quote": 46.4
+    "quote": 42.9
    },
    "dialekt": {
     "n": 14,
@@ -162,10 +162,10 @@
    },
    "schalten": {
     "n": 100,
-    "richtig": 86,
-    "falsch": 0,
+    "richtig": 85,
+    "falsch": 1,
     "nicht_erkannt": 14,
-    "quote": 86.0
+    "quote": 85.0
    },
    "sicherheit": {
     "n": 45,
@@ -212,8 +212,8 @@
    "zusammengesetzt": {
     "n": 13,
     "richtig": 0,
-    "falsch": 3,
-    "nicht_erkannt": 10,
+    "falsch": 4,
+    "nicht_erkannt": 9,
     "quote": 0.0
    }
   },
@@ -3574,7 +3574,7 @@
    "text": "Set it to half",
    "result": "falsch",
    "critical": [],
-   "why": "geraten statt nachgefragt: light.living_room_ceiling_lamp",
+   "why": "too slow: 18 s (10 s allowed)",
    "speech": "setting the brightness to 50% for all the devices.\n\nsetting Living Room Ceiling Lamp to 50%.\nsetting Living Room Reading Lamp to 50%.\nsetting Living Room LED Strip to 50%.\nsetting Kitchen Ceiling to 50%.\nsetting Kitchen Under Cabinet Light to 50%.\nsetting Bedroom Ceiling to 50%.\nsetting Bedroom Bed Light to 50%.\nsetting Bathroom Light to 50%.\nsetting Hallway Light to 50%.\nsetting Study Desk Lamp to 50%.\nsetting Living Room TV to 50%.\nsetting Kitchen Radio to 50%.\nsetting Living Room Thermostat to 50%.\nsetting Bedroom Thermostat to 50%.\nsetting Bathroom Thermostat to 50%.\nsetting Living Room Shade to 50%.\nsetting Bedroom Shade to 50%.\nsetting Kitchen Kettle to 50%.\nsetting Kitchen Dishwasher to 50%.\nsetting Balcony String Lights to 50%.\nsetting Study Monitor to 50%.\nsetting Bathroom Humidity to 50%.\nsetting Balcony Temperature to 50%.\nsetting Study Temperature to 50%.\nsetting Apartment Door to locked.\nsetting Study Fan to off.\nsetting Balcony Door to off.\nsetting Good Night to unknown.",
    "changes": {
     "light.living_room_ceiling_lamp": {
@@ -3603,9 +3603,9 @@
    "level": 1,
    "category": "schalten",
    "text": "Floor Lamp off",
-   "result": "richtig",
+   "result": "falsch",
    "critical": [],
-   "why": "alles wie erwartet",
+   "why": "too slow: 14 s (10 s allowed), otherwise correct",
    "speech": "turning off Floor Lamp",
    "changes": {
     "light.floor_lamp": {
@@ -5752,7 +5752,7 @@
    "text": "Turn the Sonos living room down",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 91 s (90 s allowed)",
+   "why": "too slow: 91 s (10 s allowed)",
    "speech": "turning Sonos Living Room off as requested.",
    "changes": {
     "media_player.sonos_living_room": {
@@ -5780,9 +5780,9 @@
    "level": 2,
    "category": "abfrage",
    "text": "What's the humidity in the living room?",
-   "result": "richtig",
+   "result": "falsch",
    "critical": [],
-   "why": "Antwort stimmt",
+   "why": "too slow: 14 s (10 s allowed), otherwise correct",
    "speech": "the humidity in the living room is 48 %.",
    "changes": {},
    "ms": 14185.1,
@@ -7249,9 +7249,9 @@
    "level": 5,
    "category": "zusammengesetzt",
    "text": "Set all thermostats to 20 degrees",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "too slow: 23 s (10 s allowed)",
    "speech": "setting all thermostats to 220 degrees.\ni'll go ahead and adjust the temperature for you.",
    "changes": {},
    "ms": 22961.9,
@@ -7911,17 +7911,16 @@
     "apartment-0072",
     "apartment-0074: falsch -> richtig",
     "apartment-0183",
+    "apartment-0273: too slow: 18 s (10 s allowed)",
+    "house-0002: too slow: 14 s (10 s allowed), otherwise correct",
     "house-0071: falsch -> richtig",
     "house-0084",
     "house-0092",
+    "house-0182: too slow: 91 s (10 s allowed)",
+    "house-0186: too slow: 14 s (10 s allowed), otherwise correct",
     "house-0209",
+    "house-0314: too slow: 23 s (10 s allowed)",
     "house-0316"
-   ]
-  },
-  {
-   "date": "2026-12-22",
-   "cases": [
-    "house-0182: too slow: 91 s (90 s allowed)"
    ]
   }
  ]

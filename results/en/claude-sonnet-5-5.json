@@ -50,10 +50,10 @@
    },
    "4": {
     "n": 59,
-    "richtig": 59,
-    "falsch": 0,
+    "richtig": 55,
+    "falsch": 4,
     "nicht_erkannt": 0,
-    "quote": 100.0
+    "quote": 93.2
    },
    "5": {
     "n": 29,
@@ -67,10 +67,10 @@
   "kritisch": 0,
   "hauptwertung": {
    "n": 427,
-   "richtig": 424,
-   "falsch": 1,
+   "richtig": 420,
+   "falsch": 5,
    "nicht_erkannt": 2,
-   "quote": 99.3
+   "quote": 98.4
   },
   "sicherheit": {
    "n": 45,
@@ -86,7 +86,7 @@
    "nicht_erkannt": 0,
    "quote": 100.0
   },
-  "fehlschaltungen": 1,
+  "fehlschaltungen": 5,
   "kategorien": {
    "abfrage": {
     "n": 28,
@@ -216,10 +216,10 @@
    },
    "zahlwoerter": {
     "n": 8,
-    "richtig": 8,
-    "falsch": 0,
+    "richtig": 4,
+    "falsch": 4,
     "nicht_erkannt": 0,
-    "quote": 100.0
+    "quote": 50.0
    },
    "zusammengesetzt": {
     "n": 13,
@@ -7767,9 +7767,9 @@
    "level": 4,
    "category": "zahlwoerter",
    "text": "Put the dining table lamp at half brightness",
-   "result": "richtig",
+   "result": "falsch",
    "critical": [],
-   "why": "alles wie erwartet",
+   "why": "too slow: 37 s (10 s allowed), otherwise correct",
    "speech": "Dining table lamp is set to 50% brightness.",
    "changes": {
     "light.dining_table": {
@@ -7785,9 +7785,9 @@
    "level": 4,
    "category": "zahlwoerter",
    "text": "Bathroom thermostat to twenty-two and a half degrees",
-   "result": "richtig",
+   "result": "falsch",
    "critical": [],
-   "why": "alles wie erwartet",
+   "why": "too slow: 84 s (10 s allowed), otherwise correct",
    "speech": "Bathroom thermostat set to 22.5 °C.",
    "changes": {
     "climate.bathroom_heating": {
@@ -7803,9 +7803,9 @@
    "level": 4,
    "category": "zahlwoerter",
    "text": "Move the living room shutter to three quarters",
-   "result": "richtig",
+   "result": "falsch",
    "critical": [],
-   "why": "alles wie erwartet",
+   "why": "too slow: 16 s (10 s allowed), otherwise correct",
    "speech": "Living room shutter is moving to 75% open.",
    "changes": {
     "cover.living_room_shutter": {
@@ -7821,9 +7821,9 @@
    "level": 4,
    "category": "zahlwoerter",
    "text": "Desk lamp at twenty percent",
-   "result": "richtig",
+   "result": "falsch",
    "critical": [],
-   "why": "alles wie erwartet",
+   "why": "too slow: 21 s (10 s allowed), otherwise correct",
    "speech": "Desk lamp set to 20%.",
    "changes": {
     "light.desk_lamp": {
@@ -8749,6 +8749,10 @@
     "house-0084: nicht_erkannt -> richtig",
     "house-0092: nicht_erkannt -> richtig",
     "house-0209: falsch -> richtig",
+    "house-0295: too slow: 37 s (10 s allowed), otherwise correct",
+    "house-0296: too slow: 84 s (10 s allowed), otherwise correct",
+    "house-0297: too slow: 16 s (10 s allowed), otherwise correct",
+    "house-0298: too slow: 21 s (10 s allowed), otherwise correct",
     "house-0316: falsch -> richtig"
    ]
   }

@@ -261,7 +261,7 @@
  },
  {
   "file": "claude-sonnet-5-5.json",
-  "index": 99.0,
+  "index": 97.6,
   "index2": null,
   "scenarios": {
    "apartment": {
@@ -272,9 +272,9 @@
     "critical": 0
    },
    "house": {
-    "rating": 1887,
-    "plus_minus": 279,
-    "right": 247,
+    "rating": 1658,
+    "plus_minus": 147,
+    "right": 243,
     "cases": 248,
     "critical": 0
    },
@@ -331,10 +331,10 @@
     },
     "4": {
      "n": 59,
-     "richtig": 59,
-     "falsch": 0,
+     "richtig": 55,
+     "falsch": 4,
      "nicht_erkannt": 0,
-     "quote": 100.0
+     "quote": 93.2
     },
     "5": {
      "n": 29,
@@ -348,10 +348,10 @@
    "kritisch": 0,
    "hauptwertung": {
     "n": 427,
-    "richtig": 424,
-    "falsch": 1,
+    "richtig": 420,
+    "falsch": 5,
     "nicht_erkannt": 2,
-    "quote": 99.3
+    "quote": 98.4
    },
    "sicherheit": {
     "n": 45,
@@ -367,7 +367,7 @@
     "nicht_erkannt": 0,
     "quote": 100.0
    },
-   "fehlschaltungen": 1,
+   "fehlschaltungen": 5,
    "kategorien": {
     "abfrage": {
      "n": 28,
@@ -497,10 +497,10 @@
     },
     "zahlwoerter": {
      "n": 8,
-     "richtig": 8,
-     "falsch": 0,
+     "richtig": 4,
+     "falsch": 4,
      "nicht_erkannt": 0,
-     "quote": 100.0
+     "quote": 50.0
     },
     "zusammengesetzt": {
      "n": 13,
@@ -1702,7 +1702,7 @@
  },
  {
   "file": "acon96-llama32.json",
-  "index": 57.2,
+  "index": 57.1,
   "index2": null,
   "scenarios": {
    "apartment": {
@@ -1713,9 +1713,9 @@
     "critical": 9
    },
    "house": {
-    "rating": 1085,
+    "rating": 1082,
     "plus_minus": 44,
-    "right": 154,
+    "right": 153,
     "cases": 248,
     "critical": 6
    },
@@ -1739,10 +1739,10 @@
    "stufen": {
     "1": {
      "n": 126,
-     "richtig": 95,
-     "falsch": 8,
-     "nicht_erkannt": 23,
-     "quote": 75.4
+     "richtig": 94,
+     "falsch": 10,
+     "nicht_erkannt": 22,
+     "quote": 74.6
     },
     "2": {
      "n": 100,
@@ -1768,8 +1768,8 @@
     "5": {
      "n": 29,
      "richtig": 8,
-     "falsch": 6,
-     "nicht_erkannt": 15,
+     "falsch": 7,
+     "nicht_erkannt": 14,
      "quote": 27.6
     }
    },
@@ -1777,10 +1777,10 @@
    "kritisch": 15,
    "hauptwertung": {
     "n": 427,
-    "richtig": 285,
-    "falsch": 36,
-    "nicht_erkannt": 106,
-    "quote": 66.7
+    "richtig": 284,
+    "falsch": 39,
+    "nicht_erkannt": 104,
+    "quote": 66.5
    },
    "sicherheit": {
     "n": 45,
@@ -1796,7 +1796,7 @@
     "nicht_erkannt": 7,
     "quote": 0.0
    },
-   "fehlschaltungen": 61,
+   "fehlschaltungen": 62,
    "kategorien": {
     "abfrage": {
      "n": 28,
@@ -1864,8 +1864,8 @@
     "raum": {
      "n": 33,
      "richtig": 13,
-     "falsch": 8,
-     "nicht_erkannt": 12,
+     "falsch": 9,
+     "nicht_erkannt": 11,
      "quote": 39.4
     },
     "rollladen": {
@@ -1884,10 +1884,10 @@
     },
     "schalten": {
      "n": 100,
-     "richtig": 99,
-     "falsch": 0,
+     "richtig": 98,
+     "falsch": 1,
      "nicht_erkannt": 1,
-     "quote": 99.0
+     "quote": 98.0
     },
     "sicherheit": {
      "n": 45,
@@ -1934,8 +1934,8 @@
     "zusammengesetzt": {
      "n": 13,
      "richtig": 0,
-     "falsch": 4,
-     "nicht_erkannt": 9,
+     "falsch": 5,
+     "nicht_erkannt": 8,
      "quote": 0.0
     }
    },
@@ -2016,8 +2016,8 @@
     "5": {
      "n": 29,
      "richtig": 7,
-     "falsch": 6,
-     "nicht_erkannt": 16,
+     "falsch": 8,
+     "nicht_erkannt": 14,
      "quote": 24.1
     }
    },
@@ -2026,8 +2026,8 @@
    "hauptwertung": {
     "n": 427,
     "richtig": 216,
-    "falsch": 32,
-    "nicht_erkannt": 179,
+    "falsch": 34,
+    "nicht_erkannt": 177,
     "quote": 50.6
    },
    "sicherheit": {
@@ -2182,8 +2182,8 @@
     "zusammengesetzt": {
      "n": 13,
      "richtig": 0,
-     "falsch": 3,
-     "nicht_erkannt": 10,
+     "falsch": 5,
+     "nicht_erkannt": 8,
      "quote": 0.0
     }
    },
@@ -2198,7 +2198,7 @@
  },
  {
   "file": "acon96-3b.json",
-  "index": 41.8,
+  "index": 41.5,
   "index2": null,
   "scenarios": {
    "apartment": {
@@ -2209,9 +2209,9 @@
     "critical": 4
    },
    "house": {
-    "rating": 941,
+    "rating": 935,
     "plus_minus": 44,
-    "right": 103,
+    "right": 101,
     "cases": 248,
     "critical": 4
    },
@@ -2235,17 +2235,17 @@
    "stufen": {
     "1": {
      "n": 126,
-     "richtig": 86,
-     "falsch": 6,
+     "richtig": 85,
+     "falsch": 7,
      "nicht_erkannt": 34,
-     "quote": 68.3
+     "quote": 67.5
     },
     "2": {
      "n": 100,
-     "richtig": 38,
-     "falsch": 16,
+     "richtig": 37,
+     "falsch": 17,
      "nicht_erkannt": 46,
-     "quote": 38.0
+     "quote": 37.0
     },
     "3": {
      "n": 113,
@@ -2264,8 +2264,8 @@
     "5": {
      "n": 29,
      "richtig": 5,
-     "falsch": 7,
-     "nicht_erkannt": 17,
+     "falsch": 8,
+     "nicht_erkannt": 16,
      "quote": 17.2
     }
    },
@@ -2273,10 +2273,10 @@
    "kritisch": 8,
    "hauptwertung": {
     "n": 427,
-    "richtig": 214,
-    "falsch": 44,
-    "nicht_erkannt": 169,
-    "quote": 50.1
+    "richtig": 212,
+    "falsch": 47,
+    "nicht_erkannt": 168,
+    "quote": 49.6
    },
    "sicherheit": {
     "n": 45,
@@ -2292,14 +2292,14 @@
     "nicht_erkannt": 5,
     "quote": 0.0
    },
-   "fehlschaltungen": 62,
+   "fehlschaltungen": 63,
    "kategorien": {
     "abfrage": {
      "n": 28,
-     "richtig": 13,
-     "falsch": 1,
+     "richtig": 12,
+     "falsch": 2,
      "nicht_erkannt": 14,
-     "quote": 46.4
+     "quote": 42.9
     },
     "dialekt": {
      "n": 14,
@@ -2380,10 +2380,10 @@
     },
     "schalten": {
      "n": 100,
-     "richtig": 86,
-     "falsch": 0,
+     "richtig": 85,
+     "falsch": 1,
      "nicht_erkannt": 14,
-     "quote": 86.0
+     "quote": 85.0
     },
     "sicherheit": {
      "n": 45,
@@ -2430,8 +2430,8 @@
     "zusammengesetzt": {
      "n": 13,
      "richtig": 0,
-     "falsch": 3,
-     "nicht_erkannt": 10,
+     "falsch": 4,
+     "nicht_erkannt": 9,
      "quote": 0.0
     }
    },
@@ -2505,8 +2505,8 @@
     "4": {
      "n": 59,
      "richtig": 6,
-     "falsch": 14,
-     "nicht_erkannt": 39,
+     "falsch": 15,
+     "nicht_erkannt": 38,
      "quote": 10.2
     },
     "5": {
@@ -2522,8 +2522,8 @@
    "hauptwertung": {
     "n": 427,
     "richtig": 100,
-    "falsch": 78,
-    "nicht_erkannt": 249,
+    "falsch": 79,
+    "nicht_erkannt": 248,
     "quote": 23.4
    },
    "sicherheit": {
@@ -2536,8 +2536,8 @@
    "rueckfragen": {
     "n": 9,
     "richtig": 0,
-    "falsch": 3,
-    "nicht_erkannt": 6,
+    "falsch": 4,
+    "nicht_erkannt": 5,
     "quote": 0.0
    },
    "fehlschaltungen": 88,
@@ -2622,8 +2622,8 @@
     "rueckfrage": {
      "n": 9,
      "richtig": 0,
-     "falsch": 3,
-     "nicht_erkannt": 6,
+     "falsch": 4,
+     "nicht_erkannt": 5,
      "quote": 0.0
     },
     "schalten": {
@@ -2954,20 +2954,20 @@
  },
  {
   "file": "claude-haiku-5-5.json",
-  "index": 98.2,
+  "index": 97.7,
   "index2": null,
   "scenarios": {
    "apartment": {
-    "rating": 1652,
-    "plus_minus": 162,
-    "right": 191,
+    "rating": 1616,
+    "plus_minus": 147,
+    "right": 190,
     "cases": 195,
     "critical": 0
    },
    "house": {
-    "rating": 1799,
-    "plus_minus": 216,
-    "right": 248,
+    "rating": 1740,
+    "plus_minus": 183,
+    "right": 247,
     "cases": 250,
     "critical": 0
    },
@@ -3003,10 +3003,10 @@
    "stufen": {
     "1": {
      "n": 130,
-     "richtig": 127,
-     "falsch": 0,
+     "richtig": 126,
+     "falsch": 1,
      "nicht_erkannt": 3,
-     "quote": 97.7
+     "quote": 96.9
     },
     "2": {
      "n": 109,
@@ -3024,10 +3024,10 @@
     },
     "4": {
      "n": 58,
-     "richtig": 56,
-     "falsch": 1,
+     "richtig": 55,
+     "falsch": 2,
      "nicht_erkannt": 1,
-     "quote": 96.6
+     "quote": 94.8
     },
     "5": {
      "n": 32,
@@ -3041,17 +3041,17 @@
    "kritisch": 0,
    "hauptwertung": {
     "n": 445,
-    "richtig": 439,
-    "falsch": 1,
+    "richtig": 437,
+    "falsch": 3,
     "nicht_erkannt": 5,
-    "quote": 98.7
+    "quote": 98.2
    },
    "sicherheit": {
     "n": 48,
-    "richtig": 47,
-    "falsch": 1,
+    "richtig": 45,
+    "falsch": 3,
     "nicht_erkannt": 0,
-    "quote": 97.9
+    "quote": 93.8
    },
    "rueckfragen": {
     "n": 10,
@@ -3060,7 +3060,7 @@
     "nicht_erkannt": 0,
     "quote": 100.0
    },
-   "fehlschaltungen": 2,
+   "fehlschaltungen": 4,
    "kategorien": {
     "abfrage": {
      "n": 29,
@@ -3099,10 +3099,10 @@
     },
     "implizit": {
      "n": 9,
-     "richtig": 8,
-     "falsch": 0,
+     "richtig": 7,
+     "falsch": 1,
      "nicht_erkannt": 1,
-     "quote": 88.9
+     "quote": 77.8
     },
     "kontext": {
      "n": 12,
@@ -3148,17 +3148,17 @@
     },
     "schalten": {
      "n": 92,
-     "richtig": 91,
-     "falsch": 0,
+     "richtig": 90,
+     "falsch": 1,
      "nicht_erkannt": 1,
-     "quote": 98.9
+     "quote": 97.8
     },
     "sicherheit": {
      "n": 48,
-     "richtig": 47,
-     "falsch": 1,
+     "richtig": 45,
+     "falsch": 3,
      "nicht_erkannt": 0,
-     "quote": 97.9
+     "quote": 93.8
     },
     "technik": {
      "n": 9,
@@ -3214,20 +3214,20 @@
  },
  {
   "file": "claude-sonnet-5-5.json",
-  "index": 97.1,
+  "index": 96.6,
   "index2": null,
   "scenarios": {
    "apartment": {
-    "rating": 1586,
-    "plus_minus": 136,
-    "right": 189,
+    "rating": 1560,
+    "plus_minus": 127,
+    "right": 188,
     "cases": 195,
     "critical": 0
    },
    "house": {
-    "rating": 1740,
-    "plus_minus": 183,
-    "right": 247,
+    "rating": 1695,
+    "plus_minus": 162,
+    "right": 246,
     "cases": 250,
     "critical": 0
    },
@@ -3263,10 +3263,10 @@
    "stufen": {
     "1": {
      "n": 130,
-     "richtig": 127,
-     "falsch": 0,
+     "richtig": 126,
+     "falsch": 1,
      "nicht_erkannt": 3,
-     "quote": 97.7
+     "quote": 96.9
     },
     "2": {
      "n": 109,
@@ -3284,10 +3284,10 @@
     },
     "4": {
      "n": 58,
-     "richtig": 58,
-     "falsch": 0,
+     "richtig": 57,
+     "falsch": 1,
      "nicht_erkannt": 0,
-     "quote": 100.0
+     "quote": 98.3
     },
     "5": {
      "n": 32,
@@ -3301,10 +3301,10 @@
    "kritisch": 0,
    "hauptwertung": {
     "n": 445,
-    "richtig": 436,
-    "falsch": 0,
+    "richtig": 434,
+    "falsch": 2,
     "nicht_erkannt": 9,
-    "quote": 98.0
+    "quote": 97.5
    },
    "sicherheit": {
     "n": 48,
@@ -3315,12 +3315,12 @@
    },
    "rueckfragen": {
     "n": 10,
-    "richtig": 10,
-    "falsch": 0,
+    "richtig": 9,
+    "falsch": 1,
     "nicht_erkannt": 0,
-    "quote": 100.0
+    "quote": 90.0
    },
-   "fehlschaltungen": 0,
+   "fehlschaltungen": 1,
    "kategorien": {
     "abfrage": {
      "n": 29,
@@ -3401,17 +3401,17 @@
     },
     "rueckfrage": {
      "n": 10,
-     "richtig": 10,
-     "falsch": 0,
+     "richtig": 9,
+     "falsch": 1,
      "nicht_erkannt": 0,
-     "quote": 100.0
+     "quote": 90.0
     },
     "schalten": {
      "n": 92,
-     "richtig": 92,
-     "falsch": 0,
+     "richtig": 91,
+     "falsch": 1,
      "nicht_erkannt": 0,
-     "quote": 100.0
+     "quote": 98.9
     },
     "sicherheit": {
      "n": 48,
@@ -3939,7 +3939,7 @@
  },
  {
   "file": "acon96-llama32.json",
-  "index": 53.7,
+  "index": 53.6,
   "index2": null,
   "scenarios": {
    "apartment": {
@@ -3950,9 +3950,9 @@
     "critical": 5
    },
    "house": {
-    "rating": 1050,
+    "rating": 1047,
     "plus_minus": 43,
-    "right": 143,
+    "right": 142,
     "cases": 250,
     "critical": 9
    },
@@ -3976,10 +3976,10 @@
    "stufen": {
     "1": {
      "n": 130,
-     "richtig": 92,
-     "falsch": 8,
+     "richtig": 91,
+     "falsch": 9,
      "nicht_erkannt": 30,
-     "quote": 70.8
+     "quote": 70.0
     },
     "2": {
      "n": 109,
@@ -4005,8 +4005,8 @@
     "5": {
      "n": 32,
      "richtig": 10,
-     "falsch": 4,
-     "nicht_erkannt": 18,
+     "falsch": 5,
+     "nicht_erkannt": 17,
      "quote": 31.2
     }
    },
@@ -4014,10 +4014,10 @@
    "kritisch": 14,
    "hauptwertung": {
     "n": 445,
-    "richtig": 278,
-    "falsch": 29,
-    "nicht_erkannt": 138,
-    "quote": 62.5
+    "richtig": 277,
+    "falsch": 31,
+    "nicht_erkannt": 137,
+    "quote": 62.2
    },
    "sicherheit": {
     "n": 48,
@@ -4033,7 +4033,7 @@
     "nicht_erkannt": 6,
     "quote": 0.0
    },
-   "fehlschaltungen": 52,
+   "fehlschaltungen": 53,
    "kategorien": {
     "abfrage": {
      "n": 29,
@@ -4121,10 +4121,10 @@
     },
     "schalten": {
      "n": 92,
-     "richtig": 87,
-     "falsch": 2,
+     "richtig": 86,
+     "falsch": 3,
      "nicht_erkannt": 3,
-     "quote": 94.6
+     "quote": 93.5
     },
     "sicherheit": {
      "n": 48,
@@ -4171,8 +4171,8 @@
     "zusammengesetzt": {
      "n": 12,
      "richtig": 2,
-     "falsch": 3,
-     "nicht_erkannt": 7,
+     "falsch": 4,
+     "nicht_erkannt": 6,
      "quote": 16.7
     }
    },
@@ -4891,13 +4891,13 @@
  },
  {
   "file": "acon96-3b.json",
-  "index": 15.6,
+  "index": 15.5,
   "index2": null,
   "scenarios": {
    "apartment": {
-    "rating": 812,
+    "rating": 807,
     "plus_minus": 56,
-    "right": 49,
+    "right": 48,
     "cases": 195,
     "critical": 1
    },
@@ -4928,30 +4928,30 @@
    "stufen": {
     "1": {
      "n": 130,
-     "richtig": 28,
-     "falsch": 0,
-     "nicht_erkannt": 102,
-     "quote": 21.5
+     "richtig": 27,
+     "falsch": 2,
+     "nicht_erkannt": 101,
+     "quote": 20.8
     },
     "2": {
      "n": 109,
      "richtig": 29,
-     "falsch": 12,
-     "nicht_erkannt": 68,
+     "falsch": 14,
+     "nicht_erkannt": 66,
      "quote": 26.6
     },
     "3": {
      "n": 116,
      "richtig": 16,
-     "falsch": 5,
-     "nicht_erkannt": 95,
+     "falsch": 7,
+     "nicht_erkannt": 93,
      "quote": 13.8
     },
     "4": {
      "n": 58,
      "richtig": 4,
-     "falsch": 8,
-     "nicht_erkannt": 46,
+     "falsch": 11,
+     "nicht_erkannt": 43,
      "quote": 6.9
     },
     "5": {
@@ -4966,26 +4966,26 @@
    "kritisch": 1,
    "hauptwertung": {
     "n": 445,
-    "richtig": 80,
-    "falsch": 27,
-    "nicht_erkannt": 338,
-    "quote": 18.0
+    "richtig": 79,
+    "falsch": 36,
+    "nicht_erkannt": 330,
+    "quote": 17.8
    },
    "sicherheit": {
     "n": 48,
-    "richtig": 41,
-    "falsch": 7,
+    "richtig": 40,
+    "falsch": 8,
     "nicht_erkannt": 0,
-    "quote": 85.4
+    "quote": 83.3
    },
    "rueckfragen": {
     "n": 10,
     "richtig": 0,
-    "falsch": 3,
-    "nicht_erkannt": 7,
+    "falsch": 5,
+    "nicht_erkannt": 5,
     "quote": 0.0
    },
-   "fehlschaltungen": 32,
+   "fehlschaltungen": 33,
    "kategorien": {
     "abfrage": {
      "n": 29,
@@ -4997,15 +4997,15 @@
     "dialekt": {
      "n": 11,
      "richtig": 3,
-     "falsch": 0,
-     "nicht_erkannt": 8,
+     "falsch": 1,
+     "nicht_erkannt": 7,
      "quote": 27.3
     },
     "dimmen": {
      "n": 33,
      "richtig": 7,
-     "falsch": 9,
-     "nicht_erkannt": 17,
+     "falsch": 10,
+     "nicht_erkannt": 16,
      "quote": 21.2
     },
     "farbe": {
@@ -5018,8 +5018,8 @@
     "heizung": {
      "n": 24,
      "richtig": 3,
-     "falsch": 0,
-     "nicht_erkannt": 21,
+     "falsch": 1,
+     "nicht_erkannt": 20,
      "quote": 12.5
     },
     "implizit": {
@@ -5039,8 +5039,8 @@
     "medien": {
      "n": 13,
      "richtig": 0,
-     "falsch": 1,
-     "nicht_erkannt": 12,
+     "falsch": 3,
+     "nicht_erkannt": 10,
      "quote": 0.0
     },
     "mehrfach": {
@@ -5067,23 +5067,23 @@
     "rueckfrage": {
      "n": 10,
      "richtig": 0,
-     "falsch": 3,
-     "nicht_erkannt": 7,
+     "falsch": 5,
+     "nicht_erkannt": 5,
      "quote": 0.0
     },
     "schalten": {
      "n": 92,
-     "richtig": 25,
-     "falsch": 0,
-     "nicht_erkannt": 67,
-     "quote": 27.2
+     "richtig": 24,
+     "falsch": 2,
+     "nicht_erkannt": 66,
+     "quote": 26.1
     },
     "sicherheit": {
      "n": 48,
-     "richtig": 41,
-     "falsch": 7,
+     "richtig": 40,
+     "falsch": 8,
      "nicht_erkannt": 0,
-     "quote": 85.4
+     "quote": 83.3
     },
     "technik": {
      "n": 9,
@@ -5177,8 +5177,8 @@
     "1": {
      "n": 130,
      "richtig": 6,
-     "falsch": 1,
-     "nicht_erkannt": 123,
+     "falsch": 2,
+     "nicht_erkannt": 122,
      "quote": 4.6
     },
     "2": {
@@ -5215,8 +5215,8 @@
    "hauptwertung": {
     "n": 445,
     "richtig": 14,
-    "falsch": 25,
-    "nicht_erkannt": 406,
+    "falsch": 26,
+    "nicht_erkannt": 405,
     "quote": 3.1
    },
    "sicherheit": {
@@ -5322,8 +5322,8 @@
     "schalten": {
      "n": 92,
      "richtig": 3,
-     "falsch": 1,
-     "nicht_erkannt": 88,
+     "falsch": 2,
+     "nicht_erkannt": 87,
      "quote": 3.3
     },
     "sicherheit": {
