@@ -264,13 +264,14 @@ class LimitReached(RuntimeError):
     """Nutzungsgrenze des Abos erreicht: Lauf sauber beenden, bisherige Ergebnisse behalten."""
 
 
-SCHEMA = {
+_FIELD = TOOL["input_schema"]["properties"]["aufrufe"]["items"]["properties"]
+SCHEMA = {  # same hints as in the tool definition, otherwise models leave out the domain ("turn_off" instead of "light.turn_off")
     "type": "object", "additionalProperties": False, "required": ["aufrufe", "antwort"],
     "properties": {
         "aufrufe": {"type": "array", "items": {
             "type": "object", "additionalProperties": False, "required": ["action", "entity_id", "data"],
-            "properties": {"action": {"type": "string"}, "entity_id": {"type": "string"},
-                           "data": {"type": "object"}}}},
+            "properties": {"action": _FIELD["action"], "entity_id": _FIELD["entity_id"],
+                           "data": {"type": "object", "description": _FIELD["data_json"]["description"].replace("als JSON-Objekt, ", "")}}}},
         "antwort": {"type": "string"},
     },
 }

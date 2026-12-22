@@ -94,7 +94,14 @@ one kind of command read like a standing rule instead of a command for now, one 
 although both offices change, one said "down to 19" where 18 was already set, and one English ranking could be read
 across all floors. All cases with such a wording are measured again, not only the failed ones. Room numbers now also
 count without the dot (stored replies were scored again). Result files also keep the calls a system made and the
-errors Home Assistant returned. Results on levels 1 to 5 from before that fix are unchanged: it had hit 10 of 2,898
+errors Home Assistant returned.
+
+That log showed a gap in the runner for Claude Code: its output format named the field for the action, but gave no
+example, while the tool definition for all other systems does ("light.turn_on"). Claude Haiku therefore sometimes
+answered "turn_off" without a domain, Home Assistant rejected the call and the case counted as "nothing changed".
+The format now carries the same hint. From level 6 on, the cases in which Claude reported success but nothing had
+changed were measured again and are listed in the result files. Levels 1 to 5 were measured without the hint, so the
+Claude scores there may be slightly too low. Results on levels 1 to 5 from before that fix are unchanged: it had hit 10 of 2,898
 Claude cases there.
 
 ## HomeCommand Index (version 1.0)
