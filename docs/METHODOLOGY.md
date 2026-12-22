@@ -100,8 +100,8 @@ That log showed a gap in the runner for Claude Code: its output format named the
 example, while the tool definition for all other systems does ("light.turn_on"). Claude Haiku therefore sometimes
 answered "turn_off" without a domain, Home Assistant rejected the call and the case counted as "nothing changed".
 The format now carries the same hint. From level 6 on, the cases in which Claude reported success but nothing had
-changed were measured again and are listed in the result files. Levels 1 to 5 were measured without the hint, so the
-Claude scores there may be slightly too low. Results on levels 1 to 5 from before that fix are unchanged: it had hit 10 of 2,898
+changed were measured again and are listed in the result files. Levels 1 to 5 were measured without the hint. At
+most 7 of 472 cases of one run (Claude Haiku 5.5, English) can be affected there, 0 to 3 cases in the other five runs. Results on levels 1 to 5 from before that fix are unchanged: it had hit 10 of 2,898
 Claude cases there.
 
 ## HomeCommand Index (version 1.0)
