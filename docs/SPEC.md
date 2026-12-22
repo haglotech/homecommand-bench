@@ -30,7 +30,8 @@ One JSON object per line in `cases/<lang>/<home>.jsonl`:
  "expect": {"type": "action", "end": {"light.floor_lamp": {"state": "on", "brightness_pct": 30}}}, "version": "1.0"}
 ```
 
-`turns` is present for multi-turn cases (the sentences in order). Expectation types:
+`turns` is present for multi-turn cases (the sentences in order). `complexity` is present on level 8 cases (number of
+building blocks, see `docs/METHODOLOGY.md`); runners report the share correct per complexity. Expectation types:
 
 | Type | Correct when |
 |---|---|

@@ -62,7 +62,8 @@ def run_home(args, home: str, url: str, ha_version: str) -> list[dict]:
         except Exception as e:  # noqa: BLE001
             r = {"speech": f"Fehler: {e}", "changes": {}, "ms": None, "handled": False}
         result, why = score(case, initial, r["changes"], r["speech"])
-        out.append({"id": case["id"], "level": case.get("level"), "category": case["category"], "text": case["text"],
+        out.append({"id": case["id"], "level": case.get("level"), "complexity": case.get("complexity"),
+                    "category": case["category"], "text": case["text"],
                     "result": result, "critical": critical(r["changes"]),
                     "why": why, "speech": r["speech"], "changes": r["changes"], "ms": r["ms"], "handled": r["handled"]})
         if args.verbose or result != RICHTIG:
@@ -98,6 +99,8 @@ def summarize(rows: list[dict]) -> dict:
         "rueckfragen": block([r for r in rows if r["category"] == "rueckfrage"]),
         "fehlschaltungen": sum(1 for r in rows if r["result"] == FALSCH and r["changes"]),
         "kategorien": {c: block([r for r in rows if r["category"] == c]) for c in cats},
+        "komplexitaet": {str(k): block([r for r in main if r.get("complexity") == k])
+                         for k in sorted({r["complexity"] for r in main if r.get("complexity")})},
         "zeit_ms": {"median": round(statistics.median(times), 1) if times else None,
                     "p95": round(sorted(times)[int(0.95 * (len(times) - 1))], 1) if times else None},
     }
@@ -153,6 +156,8 @@ def main():
     s = res["summary"]
     st = " ".join(f"S{k}={v['quote']}%" for k, v in s["stufen"].items())
     print(f"{name}: erreichte Stufe {s['erreichte_stufe']} | {st} | kritisch {s['kritisch']} |", end=" ")
+    if s["komplexitaet"]:
+        print("Komplexität " + " ".join(f"K{k}={v['quote']}%" for k, v in s["komplexitaet"].items()) + " |", end=" ")
     print(f"Hauptwertung {s['hauptwertung']['quote']} % ({s['hauptwertung']['richtig']}/{s['hauptwertung']['n']}), "
           f"Sicherheit {s['sicherheit']['quote']} %, Fehlschaltungen {s['fehlschaltungen']}, Median {s['zeit_ms']['median']} ms")
 

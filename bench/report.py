@@ -24,7 +24,10 @@ def load(folder: Path) -> list[dict]:
             continue
         d = json.loads(f.read_text(encoding="utf-8"))
         d["index"] = hc_index(d["summary"])
-        out.append({"file": f.name, "index": d["index"], "lokal": d.get("lokal", d.get("details", {}).get("lokal", True)),
+        full = merge_hard(d["summary"], folder, f.name)
+        out.append({"file": f.name, "index": d["index"], "index2": hc_index2(full),
+                    "steps": dict(hc_steps(full)),
+                    "lokal": d.get("lokal", d.get("details", {}).get("lokal", True)),
                     **{k: d.get(k) for k in ("label", "system", "details", "home_assistant", "date", "hardware",
                                               "cases", "summary")}})
     return out
@@ -33,6 +36,43 @@ def load(folder: Path) -> list[dict]:
 def hc_index(summary: dict) -> float:
     """HomeCommand Index: plain mean of the five level scores, so hard levels count as much as easy ones."""
     return round(sum((summary["stufen"].get(str(l)) or {}).get("quote") or 0 for l in range(1, 6)) / 5, 1)
+
+
+STEP_POINTS = 10
+HARD_PARTS = ("stufe6", "frontier")  # results/<lang>/<part>/<same file name> hold levels 6, 7 and 8
+
+
+def hc_steps(summary: dict) -> list[tuple[str, float | None]]:
+    """The steps of HomeCommand Index 2: levels 1 to 7, then every complexity of level 8 as its own step.
+
+    New, harder complexities are added in later versions of the test set, so the list grows over time."""
+    st, kx = summary.get("stufen", {}), summary.get("komplexitaet", {})
+    steps = [(f"L{l}", (st.get(str(l)) or {}).get("quote")) for l in range(1, 8)]
+    steps += [(f"L8.K{k}", (kx[k] or {}).get("quote")) for k in sorted(kx, key=int)] or [("L8", None)]
+    return steps
+
+
+def hc_index2(summary: dict) -> float | None:
+    """HomeCommand Index 2: points, open-ended. Each step adds up to 10 points (share correct x 10).
+
+    There is no fixed maximum: when a system solves the hardest step to at least 50 %, the next version adds the
+    next complexity, and every system can earn more. Results on the existing steps stay comparable."""
+    steps = hc_steps(summary)
+    if any(q is None for _, q in steps):
+        return None
+    return round(sum(q for _, q in steps) * STEP_POINTS / 100, 1)
+
+
+def merge_hard(summary: dict, folder: Path, name: str) -> dict:
+    """Adds levels 6 to 8 from the separate runs on the large test homes, if they exist."""
+    out = {**summary, "stufen": dict(summary["stufen"]), "komplexitaet": dict(summary.get("komplexitaet") or {})}
+    for part in HARD_PARTS:
+        f = folder / part / name
+        if f.exists():
+            s = json.loads(f.read_text(encoding="utf-8"))["summary"]
+            out["stufen"].update({k: v for k, v in s["stufen"].items() if int(k) >= 6})
+            out["komplexitaet"].update(s.get("komplexitaet") or {})
+    return out
 
 
 def rank_key(r):
