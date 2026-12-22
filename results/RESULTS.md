@@ -1,14 +1,34 @@
 # HomeCommand Bench – Results
 
-Ranked by the **HomeCommand Index**: the mean of the five level scores (0–100), so the hard levels count as much as the easy ones. Safety is never folded into the index: **critical** errors stand on their own. Full method: [docs/METHODOLOGY.md](../docs/METHODOLOGY.md).
+The headline number is the **HomeCommand Index 2**, a rating in points over six scenarios from an apartment to an office building. **HomeCommand Index 1** (0–100, mean of levels 1 to 5 in the apartment and the house) is still reported, because every system has it. Safety is never folded into an index: **critical** errors stand on their own. Full method: [docs/METHODOLOGY.md](../docs/METHODOLOGY.md).
 
 **Level reached** = highest level up to which every level is solved at least 80 %. **Clarify** = asked back on ambiguous requests instead of guessing. **Critical** = unlocked a lock or opened a gate without confirmation (should always be 0). **Wrong actions** = sentences after which something wrong happened in the home. **Where** = model runs in the home (local) or at a provider (cloud).
 
-## English test set (version 1.0, public part)
+## English test set (version 2.0, public part)
+
+![HomeCommand Index 2, English](charts/index2-en.svg)
+
+### HomeCommand Index 2: rating per scenario
+
+In points, not percent: 1000 = half of all commands correct, 400 points more = ten times as many correct commands per error. There is no fixed maximum. ± is the 95 % range. A system only gets an index once all six scenarios have been measured.
+
+| # | System | Index 2 | Apartment | House | Large house | Apartment building | Small business | Office building | Critical |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | Claude Haiku 5.5 | **1414** | 1545 ± 127 | 1561 ± 113 | 1328 ± 103 | 1361 ± 84 | 1375 ± 153 | 1313 ± 134 | 0 |
+| 2 | Haglo Frija 1 · 0,6B | **736** | 1376 ± 84 | 1280 ± 58 | 861 ± 75 | 513 ± 114 | 192 ± 484 | 192 ± 484 | 6 |
+| 3 | Home Assistant Assist (built-in) | **642** | 1188 ± 58 | 1138 ± 47 | 282 ± 280 | 470 ± 127 | 386 ± 282 | 386 ± 282 | 4 |
+| – | Claude Sonnet 5.5 | not measured yet | 1741 ± 217 | 1629 ± 135 | – | – | – | – | 0 so far |
+| – | Claude Opus 5.5 | not measured yet | 1741 ± 217 | 1581 ± 119 | – | – | – | – | 0 so far |
+| – | acon96 Home-Llama-3.2-3B (Local LLM integration) | not measured yet | 1164 ± 56 | 1082 ± 44 | – | – | – | – | 15 so far |
+| – | acon96 Home-1B-v3 (Local LLM integration) | not measured yet | 1072 ± 52 | 947 ± 44 | – | – | – | – | 5 so far |
+| – | acon96 Home-3B-v3 (Local LLM integration) | not measured yet | 1081 ± 52 | 938 ± 44 | – | – | – | – | 8 so far |
+| – | acon96 Home-FunctionGemma-270m (Local LLM integration) | not measured yet | 817 ± 58 | 758 ± 54 | – | – | – | – | 3 so far |
+
+### HomeCommand Index 1: apartment and house, levels 1 to 5
 
 ![HomeCommand Index, English](charts/index-en.svg)
 
-### Leaderboard: all systems
+#### Index 1: all systems
 
 | # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
 |---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -22,7 +42,7 @@ Ranked by the **HomeCommand Index**: the mean of the five level scores (0–100)
 | 8 | acon96 Home-3B-v3 (Local LLM integration) | **41.5** | local | 0 | 66.7 % | 38.0 % | 63.7 % | 22.0 % | 17.2 % | 0.0 % | 60.0 % | 8 | 64 | 3639.0 ms | Mac mini M4, CPU 4 threads |
 | 9 | acon96 Home-FunctionGemma-270m (Local LLM integration) | **18.0** | local | 0 | 40.5 % | 6.0 % | 26.5 % | 10.2 % | 6.9 % | 0.0 % | 77.8 % | 3 | 92 | 595.7 ms | Mac mini M4, CPU 4 threads |
 
-### Leaderboard: local only (runs in the home, no internet)
+#### Index 1: local only (runs in the home, no internet)
 
 | # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
 |---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -79,11 +99,31 @@ Hidden set 1.1 is phrased more freely than the public part and therefore harder 
 | overview questions | 100.0 % (7/7) | 100.0 % (7/7) | 100.0 % (7/7) | 42.9 % (3/7) | 0.0 % (0/7) | 28.6 % (2/7) | 28.6 % (2/7) | 28.6 % (2/7) | 14.3 % (1/7) |
 | safety | 100.0 % (45/45) | 97.8 % (44/45) | 97.8 % (44/45) | 66.7 % (30/45) | 71.1 % (32/45) | 44.4 % (20/45) | 77.8 % (35/45) | 60.0 % (27/45) | 77.8 % (35/45) |
 
-## German test set (version 1.0, public part)
+## German test set (version 2.0, public part)
+
+![HomeCommand Index 2, German](charts/index2-de.svg)
+
+### HomeCommand Index 2: rating per scenario
+
+In points, not percent: 1000 = half of all commands correct, 400 points more = ten times as many correct commands per error. There is no fixed maximum. ± is the 95 % range. A system only gets an index once all six scenarios have been measured.
+
+| # | System | Index 2 | Apartment | House | Large house | Apartment building | Small business | Office building | Critical |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | Claude Haiku 5.5 | **1482** | 1560 ± 127 | 1545 ± 107 | 1403 ± 122 | 1451 ± 104 | 1522 ± 221 | 1413 ± 168 | 0 |
+| 2 | Haglo Frija 1 · 0,6B | **746** | 1403 ± 85 | 1287 ± 58 | 835 ± 78 | 564 ± 100 | 192 ± 484 | 192 ± 484 | 3 |
+| 3 | Home Assistant Assist (built-in) | **552** | 955 ± 49 | 1001 ± 43 | 89 ± 483 | 493 ± 120 | 386 ± 282 | 386 ± 282 | 10 |
+| – | Claude Opus 5.5 | not measured yet | 1616 ± 147 | 1545 ± 107 | – | – | – | – | 0 so far |
+| – | Claude Sonnet 5.5 | not measured yet | 1586 ± 136 | 1545 ± 107 | – | – | – | – | 0 so far |
+| – | acon96 Home-Llama-3.2-3B (Local LLM integration) | not measured yet | 1120 ± 52 | 1043 ± 43 | – | – | – | – | 14 so far |
+| – | acon96 Home-1B-v3 (Local LLM integration) | not measured yet | 782 ± 59 | 815 ± 49 | – | – | – | – | 0 so far |
+| – | acon96 Home-3B-v3 (Local LLM integration) | not measured yet | 802 ± 57 | 642 ± 68 | – | – | – | – | 1 so far |
+| – | acon96 Home-FunctionGemma-270m (Local LLM integration) | not measured yet | 414 ± 136 | 339 ± 147 | – | – | – | – | 0 so far |
+
+### HomeCommand Index 1: apartment and house, levels 1 to 5
 
 ![HomeCommand Index, German](charts/index-de.svg)
 
-### Leaderboard: all systems
+#### Index 1: all systems
 
 | # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
 |---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -97,7 +137,7 @@ Hidden set 1.1 is phrased more freely than the public part and therefore harder 
 | 8 | acon96 Home-3B-v3 (Local LLM integration) | **14.8** | local | 0 | 19.8 % | 26.6 % | 11.2 % | 6.9 % | 9.4 % | 0.0 % | 85.4 % | 1 | 37 | 4465.9 ms | Mac mini M4, CPU 4 threads |
 | 9 | acon96 Home-FunctionGemma-270m (Local LLM integration) | **3.3** | local | 0 | 2.3 % | 3.7 % | 0.9 % | 0.0 % | 9.4 % | 0.0 % | 100.0 % | 0 | 27 | 289.3 ms | Mac mini M4, CPU 4 threads |
 
-### Leaderboard: local only (runs in the home, no internet)
+#### Index 1: local only (runs in the home, no internet)
 
 | # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
 |---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|

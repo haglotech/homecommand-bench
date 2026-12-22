@@ -74,7 +74,7 @@ T = {
       ("Which systems can be tested?", "Any smart-home platform and any model: local models via Ollama or llama.cpp, cloud models via API, and built-in assistants. Home Assistant is the reference runtime; other platforms connect through a three-endpoint Home API."),
       ("How do I submit results?", "Run the benchmark with the instructions in the GitHub repository and open a pull request with your result file. The hidden part is run by the maintainers."),
       ("Who publishes it?", "HomeCommand Bench is published by HAGLO, which also develops Haglo Frija. For that reason test sets, scoring and raw results are fully open, so anyone can verify every number.")],
-   foot="“being measured”: the run has started, numbers follow. Published by HAGLO, which also develops Haglo Frija; therefore all test sets, scoring code and raw results are open. Home Assistant is a project of the Open Home Foundation; the providers named here are not affiliated with HomeCommand Bench or HAGLO.",
+   foot="Published by HAGLO, which also develops Haglo Frija; therefore all test sets, scoring code and raw results are open. Home Assistant is a project of the Open Home Foundation; the providers named here are not affiliated with HomeCommand Bench or HAGLO.",
    data="Download the data", raw="raw results per sentence",
    alt="de", alt_label="Deutsch", path="/"),
  "de": dict(lang="de", title="HomeCommand Bench – Bestenliste für KI im Smart Home",
@@ -113,7 +113,7 @@ T = {
       ("Welche Systeme kann man testen?", "Jede Smart-Home-Plattform und jedes Modell: lokale Modelle über Ollama oder llama.cpp, Cloud-Modelle über API und eingebaute Assistenten. Home Assistant ist die Referenz-Umgebung, andere Plattformen docken über eine kleine Home-API an."),
       ("Wie reiche ich Ergebnisse ein?", "Den Benchmark nach der Anleitung im GitHub-Repository laufen lassen und die Ergebnisdatei per Pull Request einreichen. Den geheimen Teil führen die Betreuer aus."),
       ("Wer steht dahinter?", "HomeCommand Bench wird von HAGLO herausgegeben, das auch Haglo Frija entwickelt. Deshalb sind Testsätze, Wertung und Rohdaten komplett offen und jeder kann jede Zahl nachrechnen.")],
-   foot="„in Messung“: Der Lauf ist gestartet, die Zahlen folgen. Herausgegeben von HAGLO, das auch Haglo Frija entwickelt; deshalb sind Testsätze, Wertung und Rohdaten offen. Home Assistant ist ein Projekt der Open Home Foundation; die genannten Anbieter stehen mit HomeCommand Bench und HAGLO in keiner Verbindung.",
+   foot="Herausgegeben von HAGLO, das auch Haglo Frija entwickelt; deshalb sind Testsätze, Wertung und Rohdaten offen. Home Assistant ist ein Projekt der Open Home Foundation; die genannten Anbieter stehen mit HomeCommand Bench und HAGLO in keiner Verbindung.",
    data="Daten herunterladen", raw="Rohdaten je Satz",
    alt="en", alt_label="English", path="/de/"),
 }
