@@ -396,6 +396,8 @@ class OpenAICompatAgent:
         tool = {"type": "function", "function": {"name": TOOL["name"], "description": TOOL["description"],
                                                  "parameters": TOOL["input_schema"]}}
         body = {"model": self.model, "messages": messages, "tools": [tool], "tool_choice": "auto", "temperature": 0}
+        if self.local:   # kleine lokale Modelle können sich in Endlosschleifen verlieren – Antworten sind kurz
+            body["max_tokens"] = 384
         req = urllib.request.Request(self.base + "/chat/completions", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json",
                                               **({"Authorization": f"Bearer {self.key}"} if self.key else {})})
