@@ -122,13 +122,13 @@ the assistant.
 
 ### Day plans (from test set 2.1)
 
-Six plans in each of the four large scenarios and language, meant to be extremely hard. Each is one message for a whole
-building with **five steps, and every step needs the result of an earlier one**. It counts as correct only if every
-device is right. A plan typically changes about 40 devices, in the office building 89 to 109.
+Six plans in each of the four large scenarios and language. Each is one message for a whole building with **five
+steps, and every step needs the result of an earlier one**. It counts as correct only if every device is right. A plan
+typically changes about 40 devices, in the office building 89 to 109.
 
 | Plan | Building | The five steps |
 |---|---|---|
-| Guests are coming | Large house | Give every guest a room so that all wishes fit; settings for the empty rooms; run waiting devices on what is left of the solar power, as close as possible to the limit; average of some of the wishes as temperature for the other rooms; at most so many lamps on, darkest rooms first by temperature |
+| Guests are coming | Large house | Give every guest a room so that all wishes fit; settings for the empty rooms; run waiting devices on what is left of the solar power, as close as possible to the limit; average of some of the wishes as temperature for the other rooms; a limit on the lamps that stay on, switching off room by room from the coldest to the warmest |
 | Workers moving in | Apartment building | Give seven people a room each so that all wishes fit; empty rooms and quiet apartments; sockets within a limit in watts; ventilate the most humid room; lower the apartment with the highest sum of settings |
 | Power shortage | Small business, office building | Send whole teams home so that the saved power just reaches a target; move meetings to rooms that become free; different rules for quiet floors; charging points within the budget that step 1 leaves; switch off the biggest consumers on one floor |
 
@@ -137,6 +137,12 @@ separately solves every plan again from the text and the home. A plan is only ke
 first, smallest first, swapping one item) lead to a different result and if every step would come out differently when
 an earlier one is ignored. The wording says that there is exactly one way, names the tie-breaks and says whether a
 limit itself is still fine.
+
+Claude Haiku 5.5 solved 44 of the 48 plans (21 of 24 in German, 23 of 24 in English) and took between 44 seconds and
+almost five minutes for each. That is about the same share as in the other cases of these scenarios (93 %), so for a
+model of this kind the plans take longer but are not harder. In three of the four failed plans one or two devices out
+of many were forgotten, in the fourth five meeting rooms were left running. Stronger models have not been
+measured on the plans yet.
 
 ### Changes in version 2.1
 
