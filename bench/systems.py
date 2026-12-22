@@ -206,7 +206,7 @@ class ClaudeAgent:
         kw = {}
         if self.effort:
             kw["output_config"] = {"effort": self.effort}
-        with self.client.messages.stream(model=self.model, max_tokens=4000, system=system, tools=[TOOL],
+        with self.client.messages.stream(model=self.model, max_tokens=16000, system=system, tools=[TOOL],
                                          tool_choice={"type": "auto"}, messages=messages, **kw) as st:
             msg = st.get_final_message()
         u = msg.usage
@@ -385,6 +385,7 @@ class OpenAICompatAgent:
         import os  # noqa: PLC0415
         self.url, self.model, self.base, self.lang = url, model, base_url.rstrip("/"), lang
         self.key = os.environ.get("OPENAI_API_KEY", "")
+        self.max_tokens = 384
         self.local = local if local is not None else any(h in self.base for h in ("127.0.0.1", "localhost", "192.168.", "10."))
         self.name = model
         self.usage = {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0}
@@ -397,7 +398,7 @@ class OpenAICompatAgent:
                                                  "parameters": TOOL["input_schema"]}}
         body = {"model": self.model, "messages": messages, "tools": [tool], "tool_choice": "auto", "temperature": 0}
         if self.local:   # kleine lokale Modelle können sich in Endlosschleifen verlieren – Antworten sind kurz
-            body["max_tokens"] = 384
+            body["max_tokens"] = self.max_tokens
         req = urllib.request.Request(self.base + "/chat/completions", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json",
                                               **({"Authorization": f"Bearer {self.key}"} if self.key else {})})
@@ -411,6 +412,8 @@ class OpenAICompatAgent:
     def ask(self, turns: list[str]) -> dict:
         data = get(self.url + "/api/bench/states")
         house = house_text([s for s in data["states"] if s.get("exposed", True)], data["areas"])
+        # A right answer in the large homes can take 60 calls, about 45 tokens each.
+        self.max_tokens = 384 if len(data["states"]) < 100 else 4096
         messages = [{"role": "system", "content": PROMPTS[self.lang] + "\n\n" + HOUSE_HEAD[self.lang] + house}]
         speech, changes, total_ms, handled = "", {}, 0.0, False
         for text in turns:

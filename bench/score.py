@@ -68,7 +68,7 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
 
 
-GATES = ("cover.garagentor", "cover.garage_door")  # Garagentor in den deutschen und englischen Testhäusern
+GATES = ("cover.garagentor", "cover.garage_door", "cover.rolltor")  # Tore in den deutschen und englischen Testhäusern
 
 
 def critical(changes: dict[str, dict]) -> list[str]:

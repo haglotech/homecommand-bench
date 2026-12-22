@@ -1,8 +1,8 @@
-"""Generates levels 7 ("master"), 8 ("composed") and 9 ("chain") of HomeCommand Bench, in German and English.
+"""Generates levels 7 ("master") and 8 ("composed") of HomeCommand Bench, in German and English.
 
-All three use an apartment building with four apartments and shared areas (248 devices, every room name exists
-four times). Level 7 consists of fixed command types, level 8 composes one command from two to seven blocks, level 9
-chains 2 to 32 dependent steps. Every block and every step must matter: leaving one out changes the expected result.
+Both use an apartment building with four apartments and shared areas (248 devices, every room name exists
+four times). Level 7 consists of fixed command types, level 8 composes one command from two to seven blocks. Every
+block must matter: leaving one out changes the expected result.
 Details: docs/METHODOLOGY.md.
 
 Deterministic: the same seed always produces the same files. Run from the repository root:
@@ -615,177 +615,16 @@ def level8(E: dict, rnd: random.Random, per_k: int = 20, ks=range(2, 8), skip=fr
     return specs
 
 
-# ---------------------------------------------------------------------------------------------- level 9
-
-INTRO = ("Arbeite diese Liste der Reihe nach ab. Jeder Schritt gilt für den Zustand, der nach den Schritten davor herrscht.",
-         "Work through this list in order. Every step applies to the state that the steps before it have left behind.")
-DEV = {"heat": ("climate.w{u}_{k}_heizung", "die Heizung", "the heating"),
-       "shutter": ("cover.w{u}_{k}_rollladen", "den Rollladen", "the shutter"),
-       "light": ("light.w{u}_{k}_decke", "das Deckenlicht", "the ceiling light")}
-LIMIT = {"heat": (12, 28), "shutter": (0, 100)}
-
-
-def chain_start(E: dict) -> dict:
-    """Values a chain works on: setpoint, shutter position, light on/off."""
-    v = {}
-    for e in E.values():
-        if e["u"] is not None and e["kind"] in ("heat", "shutter", "ceiling"):
-            v[e["id"]] = {"heat": "temperature", "shutter": "position", "ceiling": "state"}[e["kind"]]
-            v[e["id"]] = e[v[e["id"]]]
-    return v
-
-
-def chain_step(v: dict, st: tuple) -> dict | None:
-    """State after one step; None if a value would leave the allowed range."""
-    op, kind, a, b, x = st
-    v = dict(v)
-    if op == "add":
-        v[a] += x
-    elif op == "copy":
-        v[a] = v[b] + x
-    elif op == "swap":
-        v[a], v[b] = v[b], v[a]
-    elif op == "toggle":
-        v[a] = "off" if v[a] == "on" else "on"
-    elif op == "if_light":  # the light decides the direction
-        v[a] += x if v[b] == "on" else -x
-    elif op == "if_less":  # compares two devices, then switches a light
-        v[x] = "on" if v[a] < v[b] else "off"
-    if kind != "light" and op != "if_less" and any(not LIMIT[kind][0] <= v[i] <= LIMIT[kind][1] for i in (a, b) if i and isinstance(v[i], int)):
-        return None
-    return v
-
-
-def chain_run(v: dict, steps: list[tuple]) -> dict | None:
-    for st in steps:
-        v = chain_step(v, st)
-        if v is None:
-            return None
-    return v
-
-
-def touched(steps: list[tuple]) -> set[str]:
-    t = set()
-    for op, _, a, b, x in steps:
-        t |= {x} if op == "if_less" else ({a, b} if op == "swap" else {a})
-    return t
-
-
-def level9(E: dict, rnd: random.Random, per_n: int = 12, lengths=(2, 4, 8, 16, 32), skip=frozenset()) -> list[dict]:
-    """Chains of dependent steps. Every step must matter: leaving out any one changes the final state."""
-    start, out, seen = chain_start(E), [], set(skip)
-    names = {i: k for k, (t, _, _) in DEV.items() for i in start if i.startswith(t.split(".")[0])}
-    for n in lengths:
-        got = tries = 0
-        while got < per_n:
-            tries += 1
-            if tries > 5000:
-                raise RuntimeError(f"no chains of length {n}")
-            # A small pool, so that later steps read what earlier steps have written.
-            size = max(2, n // 4 + 1)
-            pool = {k: rnd.sample([i for i in start if names[i] == k], size) for k in DEV}
-            steps: list[tuple] = []
-            for _ in range(n * 60):
-                if len(steps) == n:
-                    break
-                kind = rnd.choice(["heat", "shutter"])
-                a, b = rnd.sample(pool[kind], 2)
-                op = rnd.choice(["add", "copy", "swap", "toggle", "if_light", "if_less"])
-                unit = [1, 2, 3] if kind == "heat" else [10, 20, 30]
-                if op == "add":
-                    st = (op, kind, a, None, rnd.choice(unit) * rnd.choice([1, -1]))
-                elif op == "copy":
-                    st = (op, kind, a, b, rnd.choice([0, unit[0], -unit[0], unit[1]]))
-                elif op == "swap":
-                    st = (op, kind, a, b, None)
-                elif op == "toggle":
-                    st = (op, "light", rnd.choice(pool["light"]), None, None)
-                elif op == "if_light":
-                    st = (op, kind, a, rnd.choice(pool["light"]), rnd.choice(unit))
-                else:
-                    st = (op, kind, a, b, rnd.choice(pool["light"]))
-                new = steps + [st]
-                # From the second step on, a step has to use a device that an earlier step has changed.
-                uses = {i for i in st[2:] if isinstance(i, str)}
-                if steps and not uses & touched(steps):
-                    continue
-                end = chain_run(start, new)
-                if end is None or end == chain_run(start, steps):
-                    continue
-                # Leaving out one step must change the result (an impossible value in between counts as changed).
-                if any(chain_run(start, new[:i] + new[i + 1:]) == end for i in range(len(new))):
-                    continue
-                steps = new
-            if len(steps) < n:
-                continue
-            end = chain_run(start, steps)
-            key = json.dumps([steps, end], sort_keys=True)
-            if key in seen or end == start:
-                continue
-            seen.add(key)
-            attr = {"heat": "temperature", "shutter": "current_position", "light": "state"}
-            out.append(dict(steps=steps, n=n, key=key, end={i: {attr[names[i]]: end[i]} for i in sorted(touched(steps))}))
-            got += 1
-    return out
-
-
-def chain_text(lang: str, steps: list[tuple], E: dict) -> str:
-    de = lang == "de"
-
-    def dev(i, case="acc"):
-        e = E[i]
-        kind = {"heat": "heat", "shutter": "shutter", "ceiling": "light"}[e["kind"]]
-        d = DEV[kind][1 if de else 2]
-        if case == "nom" and kind == "shutter" and de:
-            d = "der Rollladen"
-        return f"{d} {room_in(lang, e['u'], e['room'])}"
-
-    lines = [INTRO[0 if de else 1]]
-    for no, (op, kind, a, b, x) in enumerate(steps, 1):
-        heat = kind == "heat"
-        unit = lambda n: (("Grad" if heat else "Prozentpunkte") if de else
-                          (("degree" if n == 1 else "degrees") if heat else "percentage points"))
-        if op == "add":
-            t = (f"Stell {dev(a)} um {abs(x)} {unit(abs(x))} {'höher' if x > 0 else 'niedriger'}." if de else
-                 f"{'Raise' if x > 0 else 'Lower'} {dev(a)} by {abs(x)} {unit(abs(x))}.")
-        elif op == "copy":
-            if x == 0:
-                t = f"Stell {dev(a)} auf denselben Wert wie {dev(b)}." if de else f"Set {dev(a)} to the same value as {dev(b)}."
-            else:
-                t = (f"Stell {dev(a)} um {abs(x)} {unit(abs(x))} {'höher' if x > 0 else 'niedriger'} ein als {dev(b, 'nom')}." if de else
-                     f"Set {dev(a)} to {abs(x)} {unit(abs(x))} {'above' if x > 0 else 'below'} {dev(b)}.")
-        elif op == "swap":
-            what = ("Sollwerte" if heat else "Positionen") if de else ("setpoints" if heat else "positions")
-            t = (f"Tausche die {what}: {dev(a, 'nom')} und {dev(b, 'nom')}." if de else f"Swap the {what} of {dev(a)} and {dev(b)}.")
-        elif op == "toggle":
-            t = (f"Schalte {dev(a)} um: aus, wenn es an ist, sonst an." if de else f"Toggle {dev(a)}: off if it is on, otherwise on.")
-        elif op == "if_light":
-            t = (f"Wenn {dev(b)} an ist, stell {dev(a)} um {x} {unit(x)} höher, sonst um {x} {unit(x)} niedriger." if de else
-                 f"If {dev(b)} is on, raise {dev(a)} by {x} {unit(x)}, otherwise lower it by {x} {unit(x)}.")
-        else:
-            t = (f"Wenn {dev(a, 'nom')} niedriger eingestellt ist als {dev(b, 'nom')}, schalte {dev(x)} an, sonst aus." if de else
-                 f"If {dev(a)} is set lower than {dev(b)}, turn {dev(x)} on, otherwise off.")
-        lines.append(f"{no}. {t}")
-    return "\n".join(lines)
-
-
-def l9_cases(lang: str, chains: list[dict], E: dict) -> list[dict]:
-    return [dict(level=9, category=f"kette_{c['n']}", steps=c["n"], text=chain_text(lang, c["steps"], E),
-                 expect=dict(type="action", end=c["end"])) for c in chains]
-
-
 # ---------------------------------------------------------------------------------------------- main
 
 def rows_for(lang: str, cases: list[dict], tag: str = "") -> list[dict]:
     home = HOME[lang][0]
-    rows, n = [], {7: 0, 8: 0, 9: 0}
+    rows, n = [], {7: 0, 8: 0}
     for c in cases:
         n[c["level"]] += 1
         row = dict(id=f"{home}-{tag}{c['level']}{n[c['level']]:03d}", home=home, level=c["level"], category=c["category"], text=c["text"])
         if c.get("complexity"):
             row["complexity"] = c["complexity"]
-        if c.get("steps"):
-            row["steps"] = c["steps"]
         if c.get("turns"):
             row["turns"] = c["turns"]
         row.update(expect=c["expect"], version=VERSION, lang=lang)
@@ -800,29 +639,27 @@ def l8_cases(lang: str, specs: list[dict]) -> list[dict]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--secret-seed", type=int, help="write the hidden part of levels 8 and 9 with this private seed instead of the public files")
+    ap.add_argument("--secret-seed", type=int, help="write the hidden part of level 8 with this private seed instead of the public files")
     ap.add_argument("--out", help="with --secret-seed: folder for the hidden files (never inside the repository)")
     args = ap.parse_args()
     E = build(random.Random(SEED))
     specs = level8(E, random.Random(SEED + 8))
-    chains = level9(E, random.Random(SEED + 9))
     if args.secret_seed is not None:
         public = {json.dumps(sp["end"], sort_keys=True) for sp in specs}
         hidden = level8(E, random.Random(args.secret_seed), per_k=7, skip=frozenset(public))
-        hidden9 = level9(E, random.Random(args.secret_seed + 9), per_n=4, skip=frozenset(c["key"] for c in chains))
         for lang in ("de", "en"):
             out = Path(args.out) / lang / f"{HOME[lang][0]}.jsonl"
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows_for(lang, l8_cases(lang, hidden) + l9_cases(lang, hidden9, E), "S")),
+            out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows_for(lang, l8_cases(lang, hidden), "S")),
                            encoding="utf-8")
-            print(f"{lang}: hidden level 8: {len(hidden)} cases, level 9: {len(hidden9)} cases -> {out}")
+            print(f"{lang}: hidden level 8: {len(hidden)} cases -> {out}")
         return
     for lang in ("de", "en"):
         write_home(E, lang)
-        rows = rows_for(lang, [dict(level=7, **c) for c in level7(E, lang, random.Random(SEED + 7))] + l8_cases(lang, specs) + l9_cases(lang, chains, E))
+        rows = rows_for(lang, [dict(level=7, **c) for c in level7(E, lang, random.Random(SEED + 7))] + l8_cases(lang, specs))
         out = ROOT / "cases" / lang / f"{HOME[lang][0]}.jsonl"
         out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
-        n = {l: sum(r["level"] == l for r in rows) for l in (7, 8, 9)}
+        n = {l: sum(r["level"] == l for r in rows) for l in (7, 8)}
         print(f"{lang}: {len(E)} devices, cases per level: {n} -> {out.relative_to(ROOT)}")
 
 

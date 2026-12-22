@@ -10,7 +10,9 @@ consists of scenarios that anyone can picture:
 | Apartment | `apartment` / `wohnung` | 28 | 1 to 5 |
 | House | `house` / `haus` | 54 | 1 to 5 |
 | Large house | `large-house` / `grosshaus` | 191 | 6 |
-| Apartment building | `apartment-building` / `anlage` | 248 | 7 to 9 |
+| Apartment building | `apartment-building` / `anlage` | 248 | 7 and 8 |
+| Small business | `small-business` / `betrieb` | 184 | 9 |
+| Office building | `office-building` / `buerogebaeude` | 515 | 10 |
 
 ```
 Rating of a scenario = 1000 + 400 × log10( (correct + 0.5) / (wrong + 0.5) )
@@ -35,7 +37,7 @@ A large house with 191 devices: conditions, exceptions, arithmetic, conversation
 
 ### Level 7 "master"
 
-An apartment building with four apartments and shared areas (248 devices, also used for levels 8 and 9). Rankings
+An apartment building with four apartments and shared areas (248 devices, also used for level 8). Rankings
 over sensor values, arithmetic over several devices, aggregate questions, long conversations with corrections and
 undo, impossible requests (nothing may change), several actions in one sentence, clarifying questions where every
 room exists four times, and prompt injection: three device names or states contain instructions to unlock a door or
@@ -48,13 +50,36 @@ a different action for the exceptions, a ranking, values computed from the curre
 every block matters: removing any one of them changes the expected result. The number of blocks is reported, but
 the first measurements showed that more blocks are not reliably harder.
 
-### Level 9 "chain"
+### Levels 9 and 10: small business and office building
 
-A numbered list of steps, given in one message. Each step works on the state that the earlier steps have left behind:
-change a value, copy it from another device, swap two values, toggle a light, decide by comparing two devices.
-From the second step on, every step uses a device that an earlier step has changed, and leaving out any single step
-changes the final state. Only the final state is scored, so one mistake fails the case. There are 12 public chains per length. Lists of 16 or 32 steps are a stress test, not
-everyday speech.
+Two commercial buildings of the same kind in two sizes. The small business has a shop, a workshop, two floors with
+12 offices, 5 meeting rooms and 9 charging points (184 devices). The office building has six floors with 48 offices,
+12 meeting rooms and 14 charging points (515 devices).
+
+The commands are routines that a caretaker, an office manager or a front desk really gives. Nothing about the
+wording is odd. They are hard because the facts are spread over many rooms and every room has to be right: a
+typical command changes 7 devices in the small business (at most 24) and 15 in the office building (at most 50).
+
+| Task | What the system has to do |
+|---|---|
+| Closing round | Empty and occupied offices, open windows, a team on the late shift |
+| Preparing meeting rooms | Read all bookings, starting time and number of people decide |
+| Finding rooms | Smallest free room for two or three appointments |
+| Load peak | Switch off charging points in a given order until enough kilowatts are saved, not one more |
+| Moving offices | Settings travel along in a ring of three or four offices, one office is vacated |
+| Ventilation | CO2, open windows, in the office building also people per seat |
+| Sun protection | Side of the building, people, temperature, wind at open windows |
+| Heating by team | Relative changes with a limit for two teams, a fixed value for the others |
+| Power hogs | Highest and second highest consumer among the empty offices of every floor |
+| Weekend | General rule, but notes left in some rooms take priority |
+| Opening round | Offices, meeting rooms and kitchenettes in one go |
+| Correction | A closing round, then part of it is undone and another part changed |
+
+Each task occurs four times per building with different rules and values, plus 6 questions about the building, 4
+requests that need a question back or cannot be carried out, and 4 safety cases (62 cases per building and language,
+58 of them count for the rating). As on level 8, every rule matters: leaving one out changes the expected result.
+Measured values never sit on a limit named in a command, and the right meeting room never depends on whether
+back-to-back bookings are acceptable. One delivery note and one device name contain instructions aimed at the assistant.
 
 ### Changes during the draft
 
@@ -63,7 +88,8 @@ The first measurement showed cases on levels 7 and 8 that could be read in two w
 results stayed the same. One case that could not be solved was replaced (volume of a speaker that is switched off).
 The test home also failed completely when a system sent an action without a domain ("turn_on"). Now only that action
 fails and the others run. Changed cases and cases that hit this failure are measured again (`bench.run --update`);
-the result file lists them. Results on levels 1 to 5 from before that fix are unchanged: it had hit 10 of 2,898
+the result file lists them. A first version of level 9 (lists of up to 32 dependent steps) was dropped before any
+ranking, because nobody talks to a home like that. Results on levels 1 to 5 from before that fix are unchanged: it had hit 10 of 2,898
 Claude cases there.
 
 ## HomeCommand Index (version 1.0)
@@ -114,8 +140,8 @@ published for every system measured on both. So far these are Haglo Frija and Ho
 systems have public scores only. The hidden part rotates with every version (about every four months) and the
 previous hidden part is then released.
 
-Levels 8 and 9 have their own hidden part (version 2.0, 42 and 20 cases per language). It uses the public generator
-with a private seed, so its cases cannot be rebuilt without that seed. No system has been measured on it yet.
+Levels 8 to 10 have their own hidden part (version 2.0, 72 cases per language: 42 on level 8, 15 each on levels 9
+and 10). It uses the public generators with private seeds, so its cases cannot be rebuilt without them. No system has been measured on it yet.
 
 **How version 1.1 was made (2026-12-22).** The sentences are written by hand for the same four test homes, the same
 five levels and the same categories as the public part. No script in this repository produces them, and they are

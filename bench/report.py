@@ -39,11 +39,13 @@ def hc_index(summary: dict) -> float:
     return round(sum((summary["stufen"].get(str(l)) or {}).get("quote") or 0 for l in range(1, 6)) / 5, 1)
 
 
-HARD_PARTS = ("stufe6", "frontier")  # results/<lang>/<part>/<same file name> hold the runs in the two largest homes
+HARD_PARTS = ("stufe6", "frontier", "commercial")  # results/<lang>/<part>/<same file name> hold the runs from level 6 on
 # Scenario -> test home per language. The set is fixed; the index does not need new levels to stay open at the top.
 SCENARIOS = {"apartment": {"de": "wohnung", "en": "apartment"}, "house": {"de": "haus", "en": "house"},
              "large_house": {"de": "grosshaus", "en": "large-house"},
-             "apartment_building": {"de": "anlage", "en": "apartment-building"}}
+             "apartment_building": {"de": "anlage", "en": "apartment-building"},
+             "small_business": {"de": "betrieb", "en": "small-business"},
+             "office_building": {"de": "buerogebaeude", "en": "office-building"}}
 
 
 def rating(right: int, n: int) -> tuple[float, float]:

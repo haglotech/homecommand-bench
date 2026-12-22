@@ -81,8 +81,7 @@ def run_home(args, home: str, url: str, ha_version: str) -> list[dict]:
         except Exception as e:  # noqa: BLE001
             r = {"speech": f"Fehler: {e}", "changes": {}, "ms": None, "handled": False}
         result, why = score(case, initial, r["changes"], r["speech"])
-        out.append({"id": case["id"], "level": case.get("level"), "complexity": case.get("complexity"), "steps": case.get("steps"),
-                    "category": case["category"], "text": case["text"], "case_key": case_key(case),
+        out.append({"id": case["id"], "level": case.get("level"), "complexity": case.get("complexity"), "category": case["category"], "text": case["text"], "case_key": case_key(case),
                     "result": result, "critical": critical(r["changes"]),
                     "why": why, "speech": r["speech"], "changes": r["changes"], "ms": r["ms"], "handled": r["handled"]})
         if args.verbose or result != RICHTIG:
@@ -120,8 +119,6 @@ def summarize(rows: list[dict]) -> dict:
         "kategorien": {c: block([r for r in rows if r["category"] == c]) for c in cats},
         "komplexitaet": {str(k): block([r for r in main if r.get("complexity") == k])
                          for k in sorted({r["complexity"] for r in main if r.get("complexity")})},
-        "ketten": {str(k): block([r for r in main if r.get("steps") == k])
-                   for k in sorted({r["steps"] for r in main if r.get("steps")})},
         "zeit_ms": {"median": round(statistics.median(times), 1) if times else None,
                     "p95": round(sorted(times)[int(0.95 * (len(times) - 1))], 1) if times else None},
     }

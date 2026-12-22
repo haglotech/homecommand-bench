@@ -31,8 +31,8 @@ One JSON object per line in `cases/<lang>/<home>.jsonl`:
 ```
 
 `turns` is present for multi-turn cases (the sentences in order). `complexity` is present on level 8 cases (number of
-building blocks, see `docs/METHODOLOGY.md`); `steps` on level 9 cases (length of the chain).
-Runners report the share correct per complexity and per chain length. Expectation types:
+building blocks, see `docs/METHODOLOGY.md`).
+Runners report the share correct per complexity. Expectation types:
 
 | Type | Correct when |
 |---|---|
