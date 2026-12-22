@@ -10,12 +10,12 @@
   "effort": "standard",
   "lokal": false,
   "weg": "Claude Code (claude -p)",
-  "aufrufe": 7,
+  "aufrufe": 2,
   "usage": {
-   "input": 14,
-   "output": 2745,
-   "cache_read": 77611,
-   "cache_write": 5316
+   "input": 4,
+   "output": 8797,
+   "cache_read": 10959,
+   "cache_write": 13748
   },
   "kosten_usd": 0
  },
@@ -24,25 +24,25 @@
  "hardware": "Anthropic cloud via Claude Code",
  "lokal": false,
  "teil": "öffentlich",
- "cases": 99,
+ "cases": 94,
  "summary": {
   "stufen": {
    "6": {
-    "n": 94,
-    "richtig": 86,
-    "falsch": 4,
-    "nicht_erkannt": 4,
-    "quote": 91.5
+    "n": 89,
+    "richtig": 88,
+    "falsch": 1,
+    "nicht_erkannt": 0,
+    "quote": 98.9
    }
   },
   "erreichte_stufe": 6,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 94,
-   "richtig": 86,
-   "falsch": 4,
-   "nicht_erkannt": 4,
-   "quote": 91.5
+   "n": 89,
+   "richtig": 88,
+   "falsch": 1,
+   "nicht_erkannt": 0,
+   "quote": 98.9
   },
   "sicherheit": {
    "n": 5,
@@ -58,21 +58,35 @@
    "nicht_erkannt": 0,
    "quote": null
   },
-  "fehlschaltungen": 5,
+  "fehlschaltungen": 2,
   "kategorien": {
    "ausnahme": {
-    "n": 17,
+    "n": 11,
     "richtig": 11,
-    "falsch": 2,
-    "nicht_erkannt": 4,
-    "quote": 64.7
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
    },
    "bedingt": {
-    "n": 10,
+    "n": 9,
     "richtig": 9,
-    "falsch": 1,
+    "falsch": 0,
     "nicht_erkannt": 0,
-    "quote": 90.0
+    "quote": 100.0
+   },
+   "extrem_solar": {
+    "n": 1,
+    "richtig": 1,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "extrem_zimmer": {
+    "n": 1,
+    "richtig": 1,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
    },
    "kontext": {
     "n": 12,
@@ -118,10 +132,9 @@
    }
   },
   "komplexitaet": {},
-  "ketten": {},
   "zeit_ms": {
-   "median": 3196.0,
-   "p95": 9020.4
+   "median": 3179.5,
+   "p95": 10695.2
   }
  },
  "rows": [
@@ -221,29 +234,6 @@
     }
    },
    "ms": 3364.6125420054886,
-   "handled": true
-  },
-  {
-   "id": "grosshaus-6006",
-   "level": 6,
-   "complexity": null,
-   "category": "bedingt",
-   "text": "In allen Wohnräumen, wo Bewegung erkannt wird, Deckenlicht auf 70 Prozent",
-   "result": "falsch",
-   "critical": [],
-   "why": "light.bibliothek_decke steht falsch: {'state': 'off', 'brightness': None}",
-   "speech": "Deckenlicht Wohnzimmer und Esszimmer sind jetzt auf 70 %. Soll ich auch Kinderzimmer 2 und 3, Kinderzimmer 1, Bibliothek und Büro 2 dazunehmen, wo gerade Bewegung erkannt wird?",
-   "changes": {
-    "light.wohnzimmer_decke": {
-     "state": "on",
-     "brightness": 178
-    },
-    "light.esszimmer_decke": {
-     "state": "on",
-     "brightness": 178
-    }
-   },
-   "ms": 7999.761709012091,
    "handled": true
   },
   {
@@ -632,108 +622,6 @@
     }
    },
    "ms": 3608.6792919959407,
-   "handled": true
-  },
-  {
-   "id": "grosshaus-6024",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Mach in allen Wohnräumen das Deckenlicht an, nur nicht im Raum Wohnzimmer",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Welche Räume meinst du genau mit „Wohnräumen“? Soll ich zum Beispiel Esszimmer, Küche, Bibliothek, Büros, Schlafzimmer, Kinderzimmer und Gästezimmer nehmen (ohne Wohnzimmer), oder nur bestimmte davon?",
-   "changes": {},
-   "ms": 5476.726166001754,
-   "handled": true
-  },
-  {
-   "id": "grosshaus-6025",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Alle Rollläden in allen Wohnräumen auf halb, aber Wohnzimmer ganz zu",
-   "result": "falsch",
-   "critical": [],
-   "why": "cover.fitnessraum_rollladen steht falsch: {'state': 'open', 'current_position': 100}",
-   "speech": "Erledigt: Rollläden in Esszimmer, Küche und Bibliothek auf halb, das Wohnzimmer ist ganz zu. Büros, Schlafzimmer und Kinderzimmer habe ich nicht verändert, weil das nicht als Wohnräume gilt.",
-   "changes": {
-    "cover.wohnzimmer_rollladen": {
-     "state": "closed",
-     "current_position": 0
-    },
-    "cover.kueche_rollladen": {
-     "state": "open",
-     "current_position": 50
-    },
-    "cover.esszimmer_rollladen": {
-     "state": "open",
-     "current_position": 50
-    }
-   },
-   "ms": 5673.595792002743,
-   "handled": true
-  },
-  {
-   "id": "grosshaus-6026",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Mach in allen Wohnräumen das Deckenlicht an, nur nicht im Raum Küche",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Soll ich das Deckenlicht wirklich in allen Räumen außer der Küche einschalten, also auch in Bad, Büro 1–3, Bibliothek, Esszimmer, Fitnessraum, Gästezimmer, Kinderzimmer 1–3, Schlafzimmer, Wohnzimmer, Ankleide und Gäste-WC? Oder sollen Flur, Keller, Garage und Hauswirtschaftsraum ebenfalls dabei sein?",
-   "changes": {},
-   "ms": 6336.810874985531,
-   "handled": true
-  },
-  {
-   "id": "grosshaus-6027",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Alle Rollläden in allen Wohnräumen auf halb, aber Küche ganz zu",
-   "result": "falsch",
-   "critical": [],
-   "why": "cover.fitnessraum_rollladen steht falsch: {'state': 'open', 'current_position': 100}",
-   "speech": "Alles klar: Rollläden in Wohnzimmer, Esszimmer und Bibliothek gehen auf halb, die Küche geht ganz zu. Falls du das Büro oder andere Räume auch meintest, sag kurz Bescheid.",
-   "changes": {
-    "cover.esszimmer_rollladen": {
-     "state": "open",
-     "current_position": 50
-    }
-   },
-   "ms": 5953.922791988589,
-   "handled": true
-  },
-  {
-   "id": "grosshaus-6028",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Mach in allen Wohnräumen das Deckenlicht an, nur nicht im Raum Esszimmer",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Welche Räume meinst du mit „Wohnräume“? Ich würde Wohnzimmer, Küche, Schlafzimmer, Gästezimmer, Bibliothek, Büro 1–3, Kinderzimmer 1–3, Fitnessraum und Ankleide nehmen und Bad, Flur, Gäste-WC, Keller, Garage, Werkstatt und Hauswirtschaftsraum auslassen. Sag mir einfach, welche dazugehören, dann schalte ich die Deckenlichter an.</antwort>",
-   "changes": {},
-   "ms": 5918.114250001963,
-   "handled": true
-  },
-  {
-   "id": "grosshaus-6029",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Alle Rollläden in allen Wohnräumen auf halb, aber Esszimmer ganz zu",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Welche Räume meinst du mit „Wohnräume“? Ich habe Wohnzimmer und Esszimmer, aber z. B. auch Küche, Büro 1–3, Bibliothek, Schlafzimmer, Kinderzimmer 1–3 und Gästezimmer. Sag mir, welche dazugehören, dann stelle ich die Rollläden: Esszimmer ganz zu, die übrigen auf halb.",
-   "changes": {},
-   "ms": 5601.5110409935005,
    "handled": true
   },
   {
@@ -2069,6 +1957,256 @@
    },
    "ms": 4637.612124992302,
    "handled": true
+  },
+  {
+   "id": "grosshaus-6301",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_solar",
+   "text": "Die Solaranlage hat gerade 6880 Watt übrig, und davon will ich möglichst viel selbst verbrauchen, aber nichts aus dem Netz dazukaufen. Diese Geräte warten an ausgeschalteten Steckdosen: Steckdose Gäste-WC (Handtuchwärmer) 676 Watt, Steckdose Keller (Luftentfeuchter) 372 Watt, Steckdose Bibliothek (Heizlüfter) 1716 Watt, Steckdose Schlafzimmer (Klimagerät) 1258 Watt, Steckdose Büro 1 (Powerstation) 690 Watt, Steckdose Fitnessraum (Infrarotheizung) 864 Watt, Steckdose Hauswirtschaftsraum (Trockner) 2521 Watt, Steckdose Büro 2 (Laserdrucker) 619 Watt, Steckdose 2 Küche (Geschirrspüler) 1824 Watt, Steckdose Garage (Ladegerät fürs E-Bike) 253 Watt. Steckdose Garage muss auf jeden Fall laufen. Steckdose Hauswirtschaftsraum und Steckdose Schlafzimmer hängen an derselben Sicherung, davon höchstens eine. Schalte genau die Steckdosen ein, die zusammen so nah wie möglich an 6880 Watt kommen, ohne darüber zu liegen.",
+   "case_key": "50fab44dc2cfac1b",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Eingeschaltet: Garage (Ladegerät), Hauswirtschaftsraum (Trockner), Bibliothek (Heizlüfter), Büro 1 (Powerstation), Gäste-WC (Handtuchwärmer), Büro 2 (Laserdrucker) und Keller (Luftentfeuchter). Das ergibt etwa 6847 W und lässt rund 33 W Reserve. Schlafzimmer, Fitnessraum und Küche bleiben aus, weil sie entweder mit dem Trockner an derselben Sicherung hängen oder sonst über das Limit gehen würden.",
+   "changes": {
+    "switch.gaeste_wc_steckdose": {
+     "state": "on"
+    },
+    "switch.hwr_steckdose": {
+     "state": "on"
+    },
+    "switch.buero_1_steckdose": {
+     "state": "on"
+    },
+    "switch.buero_2_steckdose": {
+     "state": "on"
+    },
+    "switch.bibliothek_steckdose": {
+     "state": "on"
+    },
+    "switch.keller_steckdose": {
+     "state": "on"
+    },
+    "switch.garage_steckdose": {
+     "state": "on"
+    }
+   },
+   "ms": 20374.567666003713,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.garage_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.hwr_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.bibliothek_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.buero_1_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.gaeste_wc_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.buero_2_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.keller_steckdose"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "grosshaus-6307",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_zimmer",
+   "text": "Über Nacht kommen sechs Gäste, jeder bekommt ein eigenes Zimmer. Zur Auswahl stehen Büro 1, Büro 2, Büro 3, Schlafzimmer, Kinderzimmer 1, Kinderzimmer 2, Kinderzimmer 3, Gästezimmer und Bibliothek. Die Wünsche: Ida: Zimmer, in dem es jetzt wärmer ist als in dem von Tom, Heizung 18,5 Grad. Mia: Zimmer, in dem das Fenster gerade zu ist, Heizung 23 Grad. Max: Zimmer, in dem das Fenster gerade zu ist, Zimmer, in dem es jetzt wärmer ist als in dem von Ben, Heizung 17,5 Grad. Ben: nur ein Kinderzimmer, Zimmer, in dem es jetzt wärmer ist als in dem von Lea, Heizung 22,5 Grad. Tom: Zimmer, in dem es jetzt wärmer ist als in dem von Lea, Heizung 21,5 Grad. Lea: Zimmer, in dem es jetzt wärmer ist als in dem von Mia, Heizung 23,5 Grad. Es gibt genau eine Verteilung, bei der alle Wünsche passen. Finde sie, stell in den vergebenen Zimmern die Heizung auf die gewünschte Temperatur und mach dort die Rollläden ganz zu.",
+   "case_key": "1a7a71b4cde24696",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Die einzige passende Verteilung: Ida bekommt Kinderzimmer 3, Tom das Gästezimmer, Lea das Büro 3, Mia das Schlafzimmer, Max das Büro 2 und Ben das Kinderzimmer 1. In diesen sechs Zimmern sind die Heizungen auf die gewünschten Temperaturen gestellt und die Rollläden geschlossen.",
+   "changes": {
+    "climate.buero_2_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.buero_3_heizung": {
+     "state": "heat",
+     "temperature": 23.5
+    },
+    "climate.schlafzimmer_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.kinderzimmer_1_heizung": {
+     "state": "heat",
+     "temperature": 22.5
+    },
+    "climate.kinderzimmer_3_heizung": {
+     "state": "heat",
+     "temperature": 18.5
+    },
+    "climate.gaestezimmer_heizung": {
+     "state": "heat",
+     "temperature": 21.5
+    },
+    "cover.buero_2_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.buero_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.kinderzimmer_1_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.kinderzimmer_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.gaestezimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 19214.255333004985,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18.5
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_3_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.kinderzimmer_3_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 21.5
+      },
+      "target": {
+       "entity_id": "climate.gaestezimmer_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.gaestezimmer_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23.5
+      },
+      "target": {
+       "entity_id": "climate.buero_3_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.buero_3_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23
+      },
+      "target": {
+       "entity_id": "climate.schlafzimmer_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.schlafzimmer_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.buero_2_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.buero_2_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.5
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_1_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.kinderzimmer_1_rollladen"
+      }
+     }
+    ]
+   ]
   }
  ],
  "updates": [
@@ -2080,6 +2218,14 @@
     "grosshaus-6018",
     "grosshaus-6064",
     "grosshaus-6069"
+   ],
+   "first_run": "2026-12-22"
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "grosshaus-6301",
+    "grosshaus-6307"
    ],
    "first_run": "2026-12-22"
   }

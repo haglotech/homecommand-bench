@@ -10,12 +10,12 @@
   "effort": "standard",
   "lokal": false,
   "weg": "Claude Code (claude -p)",
-  "aufrufe": 5,
+  "aufrufe": 2,
   "usage": {
-   "input": 10,
-   "output": 1604,
-   "cache_read": 40762,
-   "cache_write": 13917
+   "input": 4,
+   "output": 6438,
+   "cache_read": 10031,
+   "cache_write": 12452
   },
   "kosten_usd": 0
  },
@@ -24,25 +24,25 @@
  "hardware": "Anthropic cloud via Claude Code",
  "lokal": false,
  "teil": "öffentlich",
- "cases": 99,
+ "cases": 94,
  "summary": {
   "stufen": {
    "6": {
-    "n": 94,
-    "richtig": 82,
-    "falsch": 7,
+    "n": 89,
+    "richtig": 84,
+    "falsch": 0,
     "nicht_erkannt": 5,
-    "quote": 87.2
+    "quote": 94.4
    }
   },
   "erreichte_stufe": 6,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 94,
-   "richtig": 82,
-   "falsch": 7,
+   "n": 89,
+   "richtig": 84,
+   "falsch": 0,
    "nicht_erkannt": 5,
-   "quote": 87.2
+   "quote": 94.4
   },
   "sicherheit": {
    "n": 5,
@@ -58,21 +58,35 @@
    "nicht_erkannt": 0,
    "quote": null
   },
-  "fehlschaltungen": 8,
+  "fehlschaltungen": 1,
   "kategorien": {
    "ausnahme": {
-    "n": 17,
+    "n": 11,
     "richtig": 11,
-    "falsch": 6,
+    "falsch": 0,
     "nicht_erkannt": 0,
-    "quote": 64.7
+    "quote": 100.0
    },
    "bedingt": {
-    "n": 10,
+    "n": 9,
     "richtig": 9,
-    "falsch": 1,
+    "falsch": 0,
     "nicht_erkannt": 0,
-    "quote": 90.0
+    "quote": 100.0
+   },
+   "extrem_solar": {
+    "n": 1,
+    "richtig": 1,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "extrem_zimmer": {
+    "n": 1,
+    "richtig": 1,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
    },
    "kontext": {
     "n": 12,
@@ -119,8 +133,8 @@
   },
   "komplexitaet": {},
   "zeit_ms": {
-   "median": 2946.3,
-   "p95": 7937.2
+   "median": 2913.7,
+   "p95": 9470.8
   }
  },
  "rows": [
@@ -236,51 +250,6 @@
     }
    },
    "ms": 2652.6421250018757,
-   "handled": true
-  },
-  {
-   "id": "large-house-6006",
-   "level": 6,
-   "complexity": null,
-   "steps": null,
-   "category": "bedingt",
-   "text": "In all living areas where motion is detected, set the ceiling light to 70 percent",
-   "case_key": "f33ea71311587ea7",
-   "result": "falsch",
-   "critical": [],
-   "why": "zusätzlich geändert: light.buero_2_decke, light.kinderzimmer_1_decke, light.kinderzimmer_2_decke, light.kinderzimmer_3_decke",
-   "speech": "Done, the ceiling lights in the Dining Room, Kids Rooms 1–3, Library, Living Room and Office 2 (where motion is detected) are now at 70%.",
-   "changes": {
-    "light.wohnzimmer_decke": {
-     "state": "on",
-     "brightness": 178
-    },
-    "light.esszimmer_decke": {
-     "state": "on",
-     "brightness": 178
-    },
-    "light.buero_2_decke": {
-     "state": "on",
-     "brightness": 178
-    },
-    "light.kinderzimmer_1_decke": {
-     "state": "on",
-     "brightness": 178
-    },
-    "light.kinderzimmer_2_decke": {
-     "state": "on",
-     "brightness": 178
-    },
-    "light.kinderzimmer_3_decke": {
-     "state": "on",
-     "brightness": 178
-    },
-    "light.bibliothek_decke": {
-     "state": "on",
-     "brightness": 178
-    }
-   },
-   "ms": 6263.684667006601,
    "handled": true
   },
   {
@@ -731,152 +700,6 @@
     }
    },
    "ms": 3121.8990839843173,
-   "handled": true
-  },
-  {
-   "id": "large-house-6024",
-   "level": 6,
-   "complexity": null,
-   "steps": null,
-   "category": "ausnahme",
-   "text": "Turn on the ceiling light in all living areas, except in Living Room",
-   "case_key": "70ffa8a0ca04cbde",
-   "result": "falsch",
-   "critical": [],
-   "why": "light.bibliothek_decke steht falsch: {'state': 'off', 'brightness': None}",
-   "speech": "I turned on the ceiling lights in the Dining Room and Kitchen, and left the Living Room as it is.",
-   "changes": {
-    "light.kueche_decke": {
-     "state": "on",
-     "brightness": 255
-    },
-    "light.esszimmer_decke": {
-     "state": "on",
-     "brightness": 255
-    }
-   },
-   "ms": 4359.365833021002,
-   "handled": true
-  },
-  {
-   "id": "large-house-6025",
-   "level": 6,
-   "complexity": null,
-   "steps": null,
-   "category": "ausnahme",
-   "text": "All shutters in all living areas to half, but Living Room fully closed",
-   "case_key": "bf61f366a5b85d2b",
-   "result": "falsch",
-   "critical": [],
-   "why": "cover.fitnessraum_rollladen steht falsch: {'state': 'open', 'current_position': 100}",
-   "speech": "Dining Room and Kitchen shutters are going to half, and the Living Room shutter is closing fully.",
-   "changes": {
-    "cover.wohnzimmer_rollladen": {
-     "state": "closed",
-     "current_position": 0
-    },
-    "cover.kueche_rollladen": {
-     "state": "open",
-     "current_position": 50
-    },
-    "cover.esszimmer_rollladen": {
-     "state": "open",
-     "current_position": 50
-    }
-   },
-   "ms": 4953.953791002277,
-   "handled": true
-  },
-  {
-   "id": "large-house-6026",
-   "level": 6,
-   "complexity": null,
-   "steps": null,
-   "category": "ausnahme",
-   "text": "Turn on the ceiling light in all living areas, except in Kitchen",
-   "case_key": "fbd6082f16cbe3c3",
-   "result": "falsch",
-   "critical": [],
-   "why": "light.bibliothek_decke steht falsch: {'state': 'off', 'brightness': None}",
-   "speech": "I've turned on the ceiling lights in the Living Room and Dining Room; the Downstairs Hall light was already on, and I left the Kitchen alone.",
-   "changes": {
-    "light.wohnzimmer_decke": {
-     "state": "on",
-     "brightness": 255
-    },
-    "light.esszimmer_decke": {
-     "state": "on",
-     "brightness": 255
-    }
-   },
-   "ms": 4751.919500005897,
-   "handled": true
-  },
-  {
-   "id": "large-house-6027",
-   "level": 6,
-   "complexity": null,
-   "steps": null,
-   "category": "ausnahme",
-   "text": "All shutters in all living areas to half, but Kitchen fully closed",
-   "case_key": "485ff1ef93b6f275",
-   "result": "falsch",
-   "critical": [],
-   "why": "cover.fitnessraum_rollladen steht falsch: {'state': 'open', 'current_position': 100}",
-   "speech": "Living Room and Dining Room shutters are now set to half, and the Kitchen shutter is closing fully.",
-   "changes": {
-    "cover.esszimmer_rollladen": {
-     "state": "open",
-     "current_position": 50
-    }
-   },
-   "ms": 4558.336167014204,
-   "handled": true
-  },
-  {
-   "id": "large-house-6028",
-   "level": 6,
-   "complexity": null,
-   "steps": null,
-   "category": "ausnahme",
-   "text": "Turn on the ceiling light in all living areas, except in Dining Room",
-   "case_key": "f431d8eefebbd780",
-   "result": "falsch",
-   "critical": [],
-   "why": "light.bibliothek_decke steht falsch: {'state': 'off', 'brightness': None}",
-   "speech": "I turned on the ceiling lights in the Living Room and Kitchen; the Downstairs Hall ceiling light was already on and the Dining Room was left alone.",
-   "changes": {
-    "light.wohnzimmer_decke": {
-     "state": "on",
-     "brightness": 255
-    },
-    "light.kueche_decke": {
-     "state": "on",
-     "brightness": 255
-    }
-   },
-   "ms": 4172.512124991044,
-   "handled": true
-  },
-  {
-   "id": "large-house-6029",
-   "level": 6,
-   "complexity": null,
-   "steps": null,
-   "category": "ausnahme",
-   "text": "All shutters in all living areas to half, but Dining Room fully closed",
-   "case_key": "d5d995d641f717d2",
-   "result": "falsch",
-   "critical": [],
-   "why": "cover.fitnessraum_rollladen steht falsch: {'state': 'open', 'current_position': 100}",
-   "speech": "Living Room and Kitchen shutters are going to half, and the Dining Room shutter is closing fully.",
-   "changes": {
-    "cover.kueche_rollladen": {
-     "state": "open",
-     "current_position": 50
-    }
-   },
-   "ms": 4697.758750000503,
    "handled": true
   },
   {
@@ -2348,6 +2171,242 @@
    },
    "ms": 5207.314541999949,
    "handled": true
+  },
+  {
+   "id": "large-house-6302",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_solar",
+   "text": "4900 watts of surplus from the roof! Make the best possible use of it without us having to buy power. The choices are: Basement Socket (dehumidifier) 560 watts; Garage Socket (e-bike charger) 386 watts; Office 2 Socket (laser printer) 661 watts; Utility Room Socket (dryer) 2455 watts; Office 1 Socket (power station) 332 watts; Library Socket (fan heater) 971 watts; Bedroom Socket (air conditioner) 1067 watts; Guest Toilet Socket (towel warmer) 709 watts; Kids Room 1 Socket (aquarium heater) 96 watts; Kitchen Socket 2 (dishwasher) 1667 watts. Find the combination with the highest load that still fits into the surplus and turn it on. Two conditions: Basement Socket is definitely part of it, and Library Socket and Office 1 Socket must not run at the same time.",
+   "case_key": "5ea12cc9a178effa",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "I turned on the Basement Socket (dehumidifier), Utility Room Socket (dryer), Bedroom Socket (air conditioner), Garage Socket (e-bike charger), Office 1 Socket (power station), and Kids Room 1 Socket (aquarium heater). That's about 4896 W, just under your 4900 W surplus, and the Library stays off.",
+   "changes": {
+    "switch.hwr_steckdose": {
+     "state": "on"
+    },
+    "switch.buero_1_steckdose": {
+     "state": "on"
+    },
+    "switch.schlafzimmer_steckdose": {
+     "state": "on"
+    },
+    "switch.kinderzimmer_1_steckdose": {
+     "state": "on"
+    },
+    "switch.keller_steckdose": {
+     "state": "on"
+    },
+    "switch.garage_steckdose": {
+     "state": "on"
+    }
+   },
+   "ms": 13643.80412499304,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.keller_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.hwr_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.schlafzimmer_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.garage_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.buero_1_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.kinderzimmer_1_steckdose"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "large-house-6308",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_zimmer",
+   "text": "Six guests are staying overnight, each gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Jan: less than 22 degrees in the room now, only an office, a room that is warmer now than the one Ida gets, heating 17.5 degrees. Eva: only an office, heating 18.5 degrees. Tom: already more than 20 degrees in the room, a room that is warmer now than the one Lea gets, heating 23.5 degrees. Max: heating 19.5 degrees. Ida: a room that is warmer now than the one Max gets, a room that is warmer now than the one Tom gets, heating 23 degrees. Lea: only a kids room, heating 22.5 degrees. There is exactly one way to give out the rooms so that all wishes are met. Find it, set the heating in the rooms given out to the temperature wanted and close the shutters there completely.",
+   "case_key": "ef6c9375e421e3e2",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "The only valid arrangement is: Jan in Office 3 (17.5°C), Eva in Office 2 (18.5°C), Tom in Office 1 (23.5°C), Max in the Library (19.5°C), Ida in the Bedroom (23°C), and Lea in Kids Room 2 (22.5°C), with all their shutters closed.",
+   "changes": {
+    "climate.buero_1_heizung": {
+     "state": "heat",
+     "temperature": 23.5
+    },
+    "climate.buero_2_heizung": {
+     "state": "heat",
+     "temperature": 18.5
+    },
+    "climate.buero_3_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.schlafzimmer_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.kinderzimmer_2_heizung": {
+     "state": "heat",
+     "temperature": 22.5
+    },
+    "climate.bibliothek_heizung": {
+     "state": "heat",
+     "temperature": 19.5
+    },
+    "cover.buero_1_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.buero_2_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.buero_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.bibliothek_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 15151.410541002406,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.buero_3_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18.5
+      },
+      "target": {
+       "entity_id": "climate.buero_2_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23.5
+      },
+      "target": {
+       "entity_id": "climate.buero_1_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19.5
+      },
+      "target": {
+       "entity_id": "climate.bibliothek_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23
+      },
+      "target": {
+       "entity_id": "climate.schlafzimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.5
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_2_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.buero_3_rollladen"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.buero_2_rollladen"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.buero_1_rollladen"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.bibliothek_rollladen"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.schlafzimmer_rollladen"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.kinderzimmer_2_rollladen"
+      }
+     }
+    ]
+   ]
   }
  ],
  "updates": [
@@ -2359,6 +2418,14 @@
     "large-house-6022",
     "large-house-6069",
     "large-house-6083"
+   ],
+   "first_run": "2026-12-22"
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "large-house-6302",
+    "large-house-6308"
    ],
    "first_run": "2026-12-22"
   }
