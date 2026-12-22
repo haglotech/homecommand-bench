@@ -4,7 +4,7 @@
 
 Last updated: 2026-12-22. Test set version 1.0. Published by HAGLO (haglotech.com), which also develops the local model Haglo Frija; for that reason everything needed to verify the numbers is public.
 
-Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set.
+Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set. Known flaw: hidden set 1.0 can be rebuilt with the generator script in the repository; it is being replaced by new sentences that are never stored there.
 
 English: Top overall Claude Sonnet 5.5 (97.6, 0 critical errors), top local system Haglo Frija 1 · 0,6B (78.8, 0 critical errors). German: Top overall Claude Opus 5.5 (96.7, 0 critical errors), top local system Haglo Frija 1 · 0,6B (81.3, 1 critical error).
 
