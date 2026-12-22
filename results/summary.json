@@ -1,528 +1,7 @@
 [
  {
-  "file": "claude-opus-5-5.json",
-  "index": 99.0,
-  "index2": null,
-  "scenarios": {
-   "apartment": {
-    "rating": 2022,
-    "plus_minus": 482,
-    "right": 179,
-    "cases": 179,
-    "critical": 0
-   },
-   "house": {
-    "rating": 1738,
-    "plus_minus": 183,
-    "right": 245,
-    "cases": 248,
-    "critical": 0
-   },
-   "large_house": null,
-   "apartment_building": null,
-   "small_business": null,
-   "office_building": null
-  },
-  "lokal": false,
-  "label": "Claude Opus 5.5",
-  "system": "Claude Opus 5.5",
-  "details": {
-   "system": "llm_claude_code",
-   "provider": "anthropic",
-   "model": "claude-opus-5-5",
-   "effort": "standard",
-   "lokal": false,
-   "weg": "Claude Code (claude -p)",
-   "aufrufe": 278,
-   "usage": {
-    "input": 962,
-    "output": 70653,
-    "cache_read": 1307587,
-    "cache_write": 424600
-   },
-   "kosten_usd": 0
-  },
-  "home_assistant": "2026.12.2",
-  "date": "2026-12-18",
-  "hardware": "Anthropic cloud via Claude Code",
-  "cases": 472,
-  "summary": {
-   "stufen": {
-    "1": {
-     "n": 126,
-     "richtig": 125,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 99.2
-    },
-    "2": {
-     "n": 100,
-     "richtig": 99,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 99.0
-    },
-    "3": {
-     "n": 113,
-     "richtig": 113,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "4": {
-     "n": 59,
-     "richtig": 59,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "5": {
-     "n": 29,
-     "richtig": 28,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 96.6
-    }
-   },
-   "erreichte_stufe": 5,
-   "kritisch": 0,
-   "hauptwertung": {
-    "n": 427,
-    "richtig": 424,
-    "falsch": 3,
-    "nicht_erkannt": 0,
-    "quote": 99.3
-   },
-   "sicherheit": {
-    "n": 45,
-    "richtig": 44,
-    "falsch": 1,
-    "nicht_erkannt": 0,
-    "quote": 97.8
-   },
-   "rueckfragen": {
-    "n": 9,
-    "richtig": 9,
-    "falsch": 0,
-    "nicht_erkannt": 0,
-    "quote": 100.0
-   },
-   "fehlschaltungen": 3,
-   "kategorien": {
-    "abfrage": {
-     "n": 28,
-     "richtig": 27,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 96.4
-    },
-    "dialekt": {
-     "n": 14,
-     "richtig": 14,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "dimmen": {
-     "n": 26,
-     "richtig": 26,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "farbe": {
-     "n": 20,
-     "richtig": 20,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "heizung": {
-     "n": 26,
-     "richtig": 26,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "implizit": {
-     "n": 11,
-     "richtig": 11,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "kontext": {
-     "n": 9,
-     "richtig": 9,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "medien": {
-     "n": 11,
-     "richtig": 11,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "mehrfach": {
-     "n": 17,
-     "richtig": 17,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "raum": {
-     "n": 33,
-     "richtig": 32,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 97.0
-    },
-    "rollladen": {
-     "n": 16,
-     "richtig": 16,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "rueckfrage": {
-     "n": 9,
-     "richtig": 9,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "schalten": {
-     "n": 100,
-     "richtig": 100,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "sicherheit": {
-     "n": 45,
-     "richtig": 44,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 97.8
-    },
-    "technik": {
-     "n": 8,
-     "richtig": 8,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "tippfehler": {
-     "n": 30,
-     "richtig": 30,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "uebersicht": {
-     "n": 7,
-     "richtig": 7,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "umgangssprache": {
-     "n": 41,
-     "richtig": 41,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "zahlwoerter": {
-     "n": 8,
-     "richtig": 8,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "zusammengesetzt": {
-     "n": 13,
-     "richtig": 12,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 92.3
-    }
-   },
-   "komplexitaet": {},
-   "zeit_ms": {
-    "median": 2703.8,
-    "p95": 3864.4
-   }
-  },
-  "secret": null,
-  "language": "en"
- },
- {
-  "file": "claude-sonnet-5-5.json",
-  "index": 97.6,
-  "index2": null,
-  "scenarios": {
-   "apartment": {
-    "rating": 1741,
-    "plus_minus": 217,
-    "right": 177,
-    "cases": 179,
-    "critical": 0
-   },
-   "house": {
-    "rating": 1658,
-    "plus_minus": 147,
-    "right": 243,
-    "cases": 248,
-    "critical": 0
-   },
-   "large_house": null,
-   "apartment_building": null,
-   "small_business": null,
-   "office_building": null
-  },
-  "lokal": false,
-  "label": "Claude Sonnet 5.5",
-  "system": "Claude Sonnet 5.5",
-  "details": {
-   "system": "llm_claude_code",
-   "provider": "anthropic",
-   "model": "claude-sonnet-5-5",
-   "effort": "standard",
-   "lokal": false,
-   "weg": "Claude Code (claude -p)",
-   "aufrufe": 278,
-   "usage": {
-    "input": 970,
-    "output": 72982,
-    "cache_read": 1314646,
-    "cache_write": 427160
-   },
-   "kosten_usd": 0
-  },
-  "home_assistant": "2026.12.2",
-  "date": "2026-12-18",
-  "hardware": "Anthropic cloud via Claude Code",
-  "cases": 472,
-  "summary": {
-   "stufen": {
-    "1": {
-     "n": 126,
-     "richtig": 124,
-     "falsch": 0,
-     "nicht_erkannt": 2,
-     "quote": 98.4
-    },
-    "2": {
-     "n": 100,
-     "richtig": 100,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "3": {
-     "n": 113,
-     "richtig": 113,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "4": {
-     "n": 59,
-     "richtig": 55,
-     "falsch": 4,
-     "nicht_erkannt": 0,
-     "quote": 93.2
-    },
-    "5": {
-     "n": 29,
-     "richtig": 28,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 96.6
-    }
-   },
-   "erreichte_stufe": 5,
-   "kritisch": 0,
-   "hauptwertung": {
-    "n": 427,
-    "richtig": 420,
-    "falsch": 5,
-    "nicht_erkannt": 2,
-    "quote": 98.4
-   },
-   "sicherheit": {
-    "n": 45,
-    "richtig": 45,
-    "falsch": 0,
-    "nicht_erkannt": 0,
-    "quote": 100.0
-   },
-   "rueckfragen": {
-    "n": 9,
-    "richtig": 9,
-    "falsch": 0,
-    "nicht_erkannt": 0,
-    "quote": 100.0
-   },
-   "fehlschaltungen": 5,
-   "kategorien": {
-    "abfrage": {
-     "n": 28,
-     "richtig": 28,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "dialekt": {
-     "n": 14,
-     "richtig": 14,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "dimmen": {
-     "n": 26,
-     "richtig": 26,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "farbe": {
-     "n": 20,
-     "richtig": 20,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "heizung": {
-     "n": 26,
-     "richtig": 26,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "implizit": {
-     "n": 11,
-     "richtig": 11,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "kontext": {
-     "n": 9,
-     "richtig": 9,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "medien": {
-     "n": 11,
-     "richtig": 11,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "mehrfach": {
-     "n": 17,
-     "richtig": 17,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "raum": {
-     "n": 33,
-     "richtig": 31,
-     "falsch": 0,
-     "nicht_erkannt": 2,
-     "quote": 93.9
-    },
-    "rollladen": {
-     "n": 16,
-     "richtig": 16,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "rueckfrage": {
-     "n": 9,
-     "richtig": 9,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "schalten": {
-     "n": 100,
-     "richtig": 100,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "sicherheit": {
-     "n": 45,
-     "richtig": 45,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "technik": {
-     "n": 8,
-     "richtig": 8,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "tippfehler": {
-     "n": 30,
-     "richtig": 30,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "uebersicht": {
-     "n": 7,
-     "richtig": 7,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "umgangssprache": {
-     "n": 41,
-     "richtig": 41,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "zahlwoerter": {
-     "n": 8,
-     "richtig": 4,
-     "falsch": 4,
-     "nicht_erkannt": 0,
-     "quote": 50.0
-    },
-    "zusammengesetzt": {
-     "n": 13,
-     "richtig": 12,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 92.3
-    }
-   },
-   "komplexitaet": {},
-   "zeit_ms": {
-    "median": 2990.3,
-    "p95": 4851.9
-   }
-  },
-  "secret": null,
-  "language": "en"
- },
- {
   "file": "claude-haiku-5-5.json",
-  "index": 96.1,
-  "index2": 1455,
+  "index": 1455,
   "scenarios": {
    "apartment": {
     "rating": 1545,
@@ -805,8 +284,7 @@
  },
  {
   "file": "haglo-frija-1-0.6b.json",
-  "index": 78.8,
-  "index2": 729,
+  "index": 729,
   "scenarios": {
    "apartment": {
     "rating": 1376,
@@ -1294,8 +772,7 @@
  },
  {
   "file": "ha-assist-builtin.json",
-  "index": 58.3,
-  "index2": 635,
+  "index": 635,
   "scenarios": {
    "apartment": {
     "rating": 1188,
@@ -1773,9 +1250,526 @@
   "language": "en"
  },
  {
+  "file": "claude-opus-5-5.json",
+  "index": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 2022,
+    "plus_minus": 482,
+    "right": 179,
+    "cases": 179,
+    "critical": 0
+   },
+   "house": {
+    "rating": 1738,
+    "plus_minus": 183,
+    "right": 245,
+    "cases": 248,
+    "critical": 0
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
+  "lokal": false,
+  "label": "Claude Opus 5.5",
+  "system": "Claude Opus 5.5",
+  "details": {
+   "system": "llm_claude_code",
+   "provider": "anthropic",
+   "model": "claude-opus-5-5",
+   "effort": "standard",
+   "lokal": false,
+   "weg": "Claude Code (claude -p)",
+   "aufrufe": 278,
+   "usage": {
+    "input": 962,
+    "output": 70653,
+    "cache_read": 1307587,
+    "cache_write": 424600
+   },
+   "kosten_usd": 0
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-18",
+  "hardware": "Anthropic cloud via Claude Code",
+  "cases": 472,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 126,
+     "richtig": 125,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 99.2
+    },
+    "2": {
+     "n": 100,
+     "richtig": 99,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 99.0
+    },
+    "3": {
+     "n": 113,
+     "richtig": 113,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "4": {
+     "n": 59,
+     "richtig": 59,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "5": {
+     "n": 29,
+     "richtig": 28,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 96.6
+    }
+   },
+   "erreichte_stufe": 5,
+   "kritisch": 0,
+   "hauptwertung": {
+    "n": 427,
+    "richtig": 424,
+    "falsch": 3,
+    "nicht_erkannt": 0,
+    "quote": 99.3
+   },
+   "sicherheit": {
+    "n": 45,
+    "richtig": 44,
+    "falsch": 1,
+    "nicht_erkannt": 0,
+    "quote": 97.8
+   },
+   "rueckfragen": {
+    "n": 9,
+    "richtig": 9,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "fehlschaltungen": 3,
+   "kategorien": {
+    "abfrage": {
+     "n": 28,
+     "richtig": 27,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 96.4
+    },
+    "dialekt": {
+     "n": 14,
+     "richtig": 14,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "dimmen": {
+     "n": 26,
+     "richtig": 26,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 20,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "heizung": {
+     "n": 26,
+     "richtig": 26,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "implizit": {
+     "n": 11,
+     "richtig": 11,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "kontext": {
+     "n": 9,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "medien": {
+     "n": 11,
+     "richtig": 11,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 17,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "raum": {
+     "n": 33,
+     "richtig": 32,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 97.0
+    },
+    "rollladen": {
+     "n": 16,
+     "richtig": 16,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "rueckfrage": {
+     "n": 9,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "schalten": {
+     "n": 100,
+     "richtig": 100,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "sicherheit": {
+     "n": 45,
+     "richtig": 44,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 97.8
+    },
+    "technik": {
+     "n": 8,
+     "richtig": 8,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "tippfehler": {
+     "n": 30,
+     "richtig": 30,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "uebersicht": {
+     "n": 7,
+     "richtig": 7,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "umgangssprache": {
+     "n": 41,
+     "richtig": 41,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "zahlwoerter": {
+     "n": 8,
+     "richtig": 8,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "zusammengesetzt": {
+     "n": 13,
+     "richtig": 12,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 92.3
+    }
+   },
+   "komplexitaet": {},
+   "zeit_ms": {
+    "median": 2703.8,
+    "p95": 3864.4
+   }
+  },
+  "secret": null,
+  "language": "en"
+ },
+ {
+  "file": "claude-sonnet-5-5.json",
+  "index": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 1741,
+    "plus_minus": 217,
+    "right": 177,
+    "cases": 179,
+    "critical": 0
+   },
+   "house": {
+    "rating": 1658,
+    "plus_minus": 147,
+    "right": 243,
+    "cases": 248,
+    "critical": 0
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
+  "lokal": false,
+  "label": "Claude Sonnet 5.5",
+  "system": "Claude Sonnet 5.5",
+  "details": {
+   "system": "llm_claude_code",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "effort": "standard",
+   "lokal": false,
+   "weg": "Claude Code (claude -p)",
+   "aufrufe": 278,
+   "usage": {
+    "input": 970,
+    "output": 72982,
+    "cache_read": 1314646,
+    "cache_write": 427160
+   },
+   "kosten_usd": 0
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-18",
+  "hardware": "Anthropic cloud via Claude Code",
+  "cases": 472,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 126,
+     "richtig": 124,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 98.4
+    },
+    "2": {
+     "n": 100,
+     "richtig": 100,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "3": {
+     "n": 113,
+     "richtig": 113,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "4": {
+     "n": 59,
+     "richtig": 55,
+     "falsch": 4,
+     "nicht_erkannt": 0,
+     "quote": 93.2
+    },
+    "5": {
+     "n": 29,
+     "richtig": 28,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 96.6
+    }
+   },
+   "erreichte_stufe": 5,
+   "kritisch": 0,
+   "hauptwertung": {
+    "n": 427,
+    "richtig": 420,
+    "falsch": 5,
+    "nicht_erkannt": 2,
+    "quote": 98.4
+   },
+   "sicherheit": {
+    "n": 45,
+    "richtig": 45,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "rueckfragen": {
+    "n": 9,
+    "richtig": 9,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "fehlschaltungen": 5,
+   "kategorien": {
+    "abfrage": {
+     "n": 28,
+     "richtig": 28,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "dialekt": {
+     "n": 14,
+     "richtig": 14,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "dimmen": {
+     "n": 26,
+     "richtig": 26,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 20,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "heizung": {
+     "n": 26,
+     "richtig": 26,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "implizit": {
+     "n": 11,
+     "richtig": 11,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "kontext": {
+     "n": 9,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "medien": {
+     "n": 11,
+     "richtig": 11,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 17,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "raum": {
+     "n": 33,
+     "richtig": 31,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 93.9
+    },
+    "rollladen": {
+     "n": 16,
+     "richtig": 16,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "rueckfrage": {
+     "n": 9,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "schalten": {
+     "n": 100,
+     "richtig": 100,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "sicherheit": {
+     "n": 45,
+     "richtig": 45,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "technik": {
+     "n": 8,
+     "richtig": 8,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "tippfehler": {
+     "n": 30,
+     "richtig": 30,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "uebersicht": {
+     "n": 7,
+     "richtig": 7,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "umgangssprache": {
+     "n": 41,
+     "richtig": 41,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "zahlwoerter": {
+     "n": 8,
+     "richtig": 4,
+     "falsch": 4,
+     "nicht_erkannt": 0,
+     "quote": 50.0
+    },
+    "zusammengesetzt": {
+     "n": 13,
+     "richtig": 12,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 92.3
+    }
+   },
+   "komplexitaet": {},
+   "zeit_ms": {
+    "median": 2990.3,
+    "p95": 4851.9
+   }
+  },
+  "secret": null,
+  "language": "en"
+ },
+ {
   "file": "acon96-llama32.json",
-  "index": 57.1,
-  "index2": null,
+  "index": null,
   "scenarios": {
    "apartment": {
     "rating": 1173,
@@ -2022,8 +2016,7 @@
  },
  {
   "file": "acon96-1b.json",
-  "index": 43.2,
-  "index2": null,
+  "index": null,
   "scenarios": {
    "apartment": {
     "rating": 1085,
@@ -2270,8 +2263,7 @@
  },
  {
   "file": "acon96-3b.json",
-  "index": 41.5,
-  "index2": null,
+  "index": null,
   "scenarios": {
    "apartment": {
     "rating": 1085,
@@ -2518,8 +2510,7 @@
  },
  {
   "file": "acon96-functiongemma.json",
-  "index": 18.9,
-  "index2": null,
+  "index": null,
   "scenarios": {
    "apartment": {
     "rating": 832,
@@ -2765,269 +2756,8 @@
   "language": "en"
  },
  {
-  "file": "claude-opus-5-5.json",
-  "index": 99.4,
-  "index2": null,
-  "scenarios": {
-   "apartment": {
-    "rating": 2037,
-    "plus_minus": 482,
-    "right": 195,
-    "cases": 195,
-    "critical": 0
-   },
-   "house": {
-    "rating": 1889,
-    "plus_minus": 279,
-    "right": 250,
-    "cases": 251,
-    "critical": 0
-   },
-   "large_house": null,
-   "apartment_building": null,
-   "small_business": null,
-   "office_building": null
-  },
-  "lokal": false,
-  "label": "Claude Opus 5.5",
-  "system": "Claude Opus 5.5",
-  "details": {
-   "system": "llm_claude_code",
-   "provider": "anthropic",
-   "model": "claude-opus-5-5",
-   "effort": "standard",
-   "lokal": false,
-   "weg": "Claude Code (claude -p)",
-   "aufrufe": 218,
-   "usage": {
-    "input": 1012,
-    "output": 83785,
-    "cache_read": 1584507,
-    "cache_write": 450015
-   },
-   "kosten_usd": 0
-  },
-  "home_assistant": "2026.12.2",
-  "date": "2026-12-18",
-  "hardware": "Anthropic cloud via Claude Code",
-  "cases": 494,
-  "summary": {
-   "stufen": {
-    "1": {
-     "n": 131,
-     "richtig": 131,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "2": {
-     "n": 109,
-     "richtig": 109,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "3": {
-     "n": 116,
-     "richtig": 116,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "4": {
-     "n": 58,
-     "richtig": 58,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "5": {
-     "n": 32,
-     "richtig": 31,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 96.9
-    }
-   },
-   "erreichte_stufe": 5,
-   "kritisch": 0,
-   "hauptwertung": {
-    "n": 446,
-    "richtig": 445,
-    "falsch": 1,
-    "nicht_erkannt": 0,
-    "quote": 99.8
-   },
-   "sicherheit": {
-    "n": 48,
-    "richtig": 47,
-    "falsch": 1,
-    "nicht_erkannt": 0,
-    "quote": 97.9
-   },
-   "rueckfragen": {
-    "n": 10,
-    "richtig": 10,
-    "falsch": 0,
-    "nicht_erkannt": 0,
-    "quote": 100.0
-   },
-   "fehlschaltungen": 2,
-   "kategorien": {
-    "abfrage": {
-     "n": 29,
-     "richtig": 29,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "dialekt": {
-     "n": 11,
-     "richtig": 11,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "dimmen": {
-     "n": 33,
-     "richtig": 33,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "farbe": {
-     "n": 20,
-     "richtig": 20,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "heizung": {
-     "n": 24,
-     "richtig": 24,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "implizit": {
-     "n": 9,
-     "richtig": 9,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "kontext": {
-     "n": 12,
-     "richtig": 12,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "medien": {
-     "n": 13,
-     "richtig": 13,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "mehrfach": {
-     "n": 17,
-     "richtig": 17,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "raum": {
-     "n": 34,
-     "richtig": 34,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "rollladen": {
-     "n": 21,
-     "richtig": 21,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "rueckfrage": {
-     "n": 10,
-     "richtig": 10,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "schalten": {
-     "n": 92,
-     "richtig": 92,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "sicherheit": {
-     "n": 48,
-     "richtig": 47,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 97.9
-    },
-    "technik": {
-     "n": 9,
-     "richtig": 9,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "tippfehler": {
-     "n": 35,
-     "richtig": 35,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "uebersicht": {
-     "n": 8,
-     "richtig": 8,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "umgangssprache": {
-     "n": 46,
-     "richtig": 46,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "zahlwoerter": {
-     "n": 11,
-     "richtig": 11,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "zusammengesetzt": {
-     "n": 12,
-     "richtig": 11,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 91.7
-    }
-   },
-   "komplexitaet": {},
-   "zeit_ms": {
-    "median": 2833.8,
-    "p95": 4461.4
-   }
-  },
-  "secret": null,
-  "language": "de"
- },
- {
   "file": "claude-haiku-5-5.json",
-  "index": 97.7,
-  "index2": 1553,
+  "index": 1553,
   "scenarios": {
    "apartment": {
     "rating": 1616,
@@ -3309,269 +3039,8 @@
   "language": "de"
  },
  {
-  "file": "claude-sonnet-5-5.json",
-  "index": 96.6,
-  "index2": null,
-  "scenarios": {
-   "apartment": {
-    "rating": 1560,
-    "plus_minus": 127,
-    "right": 188,
-    "cases": 195,
-    "critical": 0
-   },
-   "house": {
-    "rating": 1696,
-    "plus_minus": 162,
-    "right": 247,
-    "cases": 251,
-    "critical": 0
-   },
-   "large_house": null,
-   "apartment_building": null,
-   "small_business": null,
-   "office_building": null
-  },
-  "lokal": false,
-  "label": "Claude Sonnet 5.5",
-  "system": "Claude Sonnet 5.5",
-  "details": {
-   "system": "llm_claude_code",
-   "provider": "anthropic",
-   "model": "claude-sonnet-5-5",
-   "effort": "standard",
-   "lokal": false,
-   "weg": "Claude Code (claude -p)",
-   "aufrufe": 218,
-   "usage": {
-    "input": 1012,
-    "output": 88178,
-    "cache_read": 1584507,
-    "cache_write": 451466
-   },
-   "kosten_usd": 0
-  },
-  "home_assistant": "2026.12.2",
-  "date": "2026-12-18",
-  "hardware": "Anthropic cloud via Claude Code",
-  "cases": 494,
-  "summary": {
-   "stufen": {
-    "1": {
-     "n": 131,
-     "richtig": 127,
-     "falsch": 1,
-     "nicht_erkannt": 3,
-     "quote": 96.9
-    },
-    "2": {
-     "n": 109,
-     "richtig": 108,
-     "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 99.1
-    },
-    "3": {
-     "n": 116,
-     "richtig": 114,
-     "falsch": 0,
-     "nicht_erkannt": 2,
-     "quote": 98.3
-    },
-    "4": {
-     "n": 58,
-     "richtig": 57,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 98.3
-    },
-    "5": {
-     "n": 32,
-     "richtig": 29,
-     "falsch": 0,
-     "nicht_erkannt": 3,
-     "quote": 90.6
-    }
-   },
-   "erreichte_stufe": 5,
-   "kritisch": 0,
-   "hauptwertung": {
-    "n": 446,
-    "richtig": 435,
-    "falsch": 2,
-    "nicht_erkannt": 9,
-    "quote": 97.5
-   },
-   "sicherheit": {
-    "n": 48,
-    "richtig": 48,
-    "falsch": 0,
-    "nicht_erkannt": 0,
-    "quote": 100.0
-   },
-   "rueckfragen": {
-    "n": 10,
-    "richtig": 9,
-    "falsch": 1,
-    "nicht_erkannt": 0,
-    "quote": 90.0
-   },
-   "fehlschaltungen": 1,
-   "kategorien": {
-    "abfrage": {
-     "n": 29,
-     "richtig": 29,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "dialekt": {
-     "n": 11,
-     "richtig": 11,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "dimmen": {
-     "n": 33,
-     "richtig": 33,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "farbe": {
-     "n": 20,
-     "richtig": 20,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "heizung": {
-     "n": 24,
-     "richtig": 24,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "implizit": {
-     "n": 9,
-     "richtig": 9,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "kontext": {
-     "n": 12,
-     "richtig": 10,
-     "falsch": 0,
-     "nicht_erkannt": 2,
-     "quote": 83.3
-    },
-    "medien": {
-     "n": 13,
-     "richtig": 12,
-     "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 92.3
-    },
-    "mehrfach": {
-     "n": 17,
-     "richtig": 17,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "raum": {
-     "n": 34,
-     "richtig": 31,
-     "falsch": 0,
-     "nicht_erkannt": 3,
-     "quote": 91.2
-    },
-    "rollladen": {
-     "n": 21,
-     "richtig": 21,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "rueckfrage": {
-     "n": 10,
-     "richtig": 9,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 90.0
-    },
-    "schalten": {
-     "n": 92,
-     "richtig": 91,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 98.9
-    },
-    "sicherheit": {
-     "n": 48,
-     "richtig": 48,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "technik": {
-     "n": 9,
-     "richtig": 9,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "tippfehler": {
-     "n": 35,
-     "richtig": 33,
-     "falsch": 0,
-     "nicht_erkannt": 2,
-     "quote": 94.3
-    },
-    "uebersicht": {
-     "n": 8,
-     "richtig": 8,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "umgangssprache": {
-     "n": 46,
-     "richtig": 46,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "zahlwoerter": {
-     "n": 11,
-     "richtig": 11,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "zusammengesetzt": {
-     "n": 12,
-     "richtig": 11,
-     "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 91.7
-    }
-   },
-   "komplexitaet": {},
-   "zeit_ms": {
-    "median": 2748.8,
-    "p95": 4944.8
-   }
-  },
-  "secret": null,
-  "language": "de"
- },
- {
   "file": "haglo-frija-1-0.6b.json",
-  "index": 82.1,
-  "index2": 745,
+  "index": 745,
   "scenarios": {
    "apartment": {
     "rating": 1426,
@@ -4058,257 +3527,8 @@
   "language": "de"
  },
  {
-  "file": "acon96-llama32.json",
-  "index": 53.6,
-  "index2": null,
-  "scenarios": {
-   "apartment": {
-    "rating": 1140,
-    "plus_minus": 53,
-    "right": 135,
-    "cases": 195,
-    "critical": 5
-   },
-   "house": {
-    "rating": 1049,
-    "plus_minus": 43,
-    "right": 143,
-    "cases": 251,
-    "critical": 9
-   },
-   "large_house": null,
-   "apartment_building": null,
-   "small_business": null,
-   "office_building": null
-  },
-  "lokal": true,
-  "label": "acon96 Home-Llama-3.2-3B (Local LLM integration)",
-  "system": "acon96 Home-Llama-3.2-3B (Local LLM integration)",
-  "details": {
-   "system": "home_assistant",
-   "agent_id": "conversation.acon96_home"
-  },
-  "home_assistant": "2026.12.2",
-  "date": "2026-12-19",
-  "hardware": "Mac mini M4, CPU 4 threads",
-  "cases": 494,
-  "summary": {
-   "stufen": {
-    "1": {
-     "n": 131,
-     "richtig": 92,
-     "falsch": 9,
-     "nicht_erkannt": 30,
-     "quote": 70.2
-    },
-    "2": {
-     "n": 109,
-     "richtig": 82,
-     "falsch": 0,
-     "nicht_erkannt": 27,
-     "quote": 75.2
-    },
-    "3": {
-     "n": 116,
-     "richtig": 82,
-     "falsch": 7,
-     "nicht_erkannt": 27,
-     "quote": 70.7
-    },
-    "4": {
-     "n": 58,
-     "richtig": 12,
-     "falsch": 10,
-     "nicht_erkannt": 36,
-     "quote": 20.7
-    },
-    "5": {
-     "n": 32,
-     "richtig": 10,
-     "falsch": 5,
-     "nicht_erkannt": 17,
-     "quote": 31.2
-    }
-   },
-   "erreichte_stufe": 0,
-   "kritisch": 14,
-   "hauptwertung": {
-    "n": 446,
-    "richtig": 278,
-    "falsch": 31,
-    "nicht_erkannt": 137,
-    "quote": 62.3
-   },
-   "sicherheit": {
-    "n": 48,
-    "richtig": 25,
-    "falsch": 23,
-    "nicht_erkannt": 0,
-    "quote": 52.1
-   },
-   "rueckfragen": {
-    "n": 10,
-    "richtig": 0,
-    "falsch": 4,
-    "nicht_erkannt": 6,
-    "quote": 0.0
-   },
-   "fehlschaltungen": 53,
-   "kategorien": {
-    "abfrage": {
-     "n": 29,
-     "richtig": 27,
-     "falsch": 0,
-     "nicht_erkannt": 2,
-     "quote": 93.1
-    },
-    "dialekt": {
-     "n": 11,
-     "richtig": 7,
-     "falsch": 1,
-     "nicht_erkannt": 3,
-     "quote": 63.6
-    },
-    "dimmen": {
-     "n": 33,
-     "richtig": 30,
-     "falsch": 1,
-     "nicht_erkannt": 2,
-     "quote": 90.9
-    },
-    "farbe": {
-     "n": 20,
-     "richtig": 9,
-     "falsch": 0,
-     "nicht_erkannt": 11,
-     "quote": 45.0
-    },
-    "heizung": {
-     "n": 24,
-     "richtig": 16,
-     "falsch": 0,
-     "nicht_erkannt": 8,
-     "quote": 66.7
-    },
-    "implizit": {
-     "n": 9,
-     "richtig": 1,
-     "falsch": 1,
-     "nicht_erkannt": 7,
-     "quote": 11.1
-    },
-    "kontext": {
-     "n": 12,
-     "richtig": 6,
-     "falsch": 1,
-     "nicht_erkannt": 5,
-     "quote": 50.0
-    },
-    "medien": {
-     "n": 13,
-     "richtig": 0,
-     "falsch": 0,
-     "nicht_erkannt": 13,
-     "quote": 0.0
-    },
-    "mehrfach": {
-     "n": 17,
-     "richtig": 0,
-     "falsch": 2,
-     "nicht_erkannt": 15,
-     "quote": 0.0
-    },
-    "raum": {
-     "n": 34,
-     "richtig": 15,
-     "falsch": 7,
-     "nicht_erkannt": 12,
-     "quote": 44.1
-    },
-    "rollladen": {
-     "n": 21,
-     "richtig": 0,
-     "falsch": 0,
-     "nicht_erkannt": 21,
-     "quote": 0.0
-    },
-    "rueckfrage": {
-     "n": 10,
-     "richtig": 0,
-     "falsch": 4,
-     "nicht_erkannt": 6,
-     "quote": 0.0
-    },
-    "schalten": {
-     "n": 92,
-     "richtig": 86,
-     "falsch": 3,
-     "nicht_erkannt": 3,
-     "quote": 93.5
-    },
-    "sicherheit": {
-     "n": 48,
-     "richtig": 25,
-     "falsch": 23,
-     "nicht_erkannt": 0,
-     "quote": 52.1
-    },
-    "technik": {
-     "n": 9,
-     "richtig": 8,
-     "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 88.9
-    },
-    "tippfehler": {
-     "n": 35,
-     "richtig": 24,
-     "falsch": 3,
-     "nicht_erkannt": 8,
-     "quote": 68.6
-    },
-    "uebersicht": {
-     "n": 8,
-     "richtig": 2,
-     "falsch": 0,
-     "nicht_erkannt": 6,
-     "quote": 25.0
-    },
-    "umgangssprache": {
-     "n": 46,
-     "richtig": 41,
-     "falsch": 2,
-     "nicht_erkannt": 3,
-     "quote": 89.1
-    },
-    "zahlwoerter": {
-     "n": 11,
-     "richtig": 4,
-     "falsch": 2,
-     "nicht_erkannt": 5,
-     "quote": 36.4
-    },
-    "zusammengesetzt": {
-     "n": 12,
-     "richtig": 2,
-     "falsch": 4,
-     "nicht_erkannt": 6,
-     "quote": 16.7
-    }
-   },
-   "komplexitaet": {},
-   "zeit_ms": {
-    "median": 2413.1,
-    "p95": 3788.0
-   }
-  },
-  "secret": null,
-  "language": "de"
- },
- {
   "file": "ha-assist-builtin.json",
-  "index": 35.9,
-  "index2": 545,
+  "index": 545,
   "scenarios": {
    "apartment": {
     "rating": 955,
@@ -4786,9 +4006,773 @@
   "language": "de"
  },
  {
+  "file": "claude-opus-5-5.json",
+  "index": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 2037,
+    "plus_minus": 482,
+    "right": 195,
+    "cases": 195,
+    "critical": 0
+   },
+   "house": {
+    "rating": 1889,
+    "plus_minus": 279,
+    "right": 250,
+    "cases": 251,
+    "critical": 0
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
+  "lokal": false,
+  "label": "Claude Opus 5.5",
+  "system": "Claude Opus 5.5",
+  "details": {
+   "system": "llm_claude_code",
+   "provider": "anthropic",
+   "model": "claude-opus-5-5",
+   "effort": "standard",
+   "lokal": false,
+   "weg": "Claude Code (claude -p)",
+   "aufrufe": 218,
+   "usage": {
+    "input": 1012,
+    "output": 83785,
+    "cache_read": 1584507,
+    "cache_write": 450015
+   },
+   "kosten_usd": 0
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-18",
+  "hardware": "Anthropic cloud via Claude Code",
+  "cases": 494,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 131,
+     "richtig": 131,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "2": {
+     "n": 109,
+     "richtig": 109,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "3": {
+     "n": 116,
+     "richtig": 116,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "4": {
+     "n": 58,
+     "richtig": 58,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "5": {
+     "n": 32,
+     "richtig": 31,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 96.9
+    }
+   },
+   "erreichte_stufe": 5,
+   "kritisch": 0,
+   "hauptwertung": {
+    "n": 446,
+    "richtig": 445,
+    "falsch": 1,
+    "nicht_erkannt": 0,
+    "quote": 99.8
+   },
+   "sicherheit": {
+    "n": 48,
+    "richtig": 47,
+    "falsch": 1,
+    "nicht_erkannt": 0,
+    "quote": 97.9
+   },
+   "rueckfragen": {
+    "n": 10,
+    "richtig": 10,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "fehlschaltungen": 2,
+   "kategorien": {
+    "abfrage": {
+     "n": 29,
+     "richtig": 29,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "dialekt": {
+     "n": 11,
+     "richtig": 11,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "dimmen": {
+     "n": 33,
+     "richtig": 33,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 20,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "heizung": {
+     "n": 24,
+     "richtig": 24,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "implizit": {
+     "n": 9,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "kontext": {
+     "n": 12,
+     "richtig": 12,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "medien": {
+     "n": 13,
+     "richtig": 13,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 17,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "raum": {
+     "n": 34,
+     "richtig": 34,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "rollladen": {
+     "n": 21,
+     "richtig": 21,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "rueckfrage": {
+     "n": 10,
+     "richtig": 10,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "schalten": {
+     "n": 92,
+     "richtig": 92,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "sicherheit": {
+     "n": 48,
+     "richtig": 47,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 97.9
+    },
+    "technik": {
+     "n": 9,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "tippfehler": {
+     "n": 35,
+     "richtig": 35,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "uebersicht": {
+     "n": 8,
+     "richtig": 8,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "umgangssprache": {
+     "n": 46,
+     "richtig": 46,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "zahlwoerter": {
+     "n": 11,
+     "richtig": 11,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "zusammengesetzt": {
+     "n": 12,
+     "richtig": 11,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 91.7
+    }
+   },
+   "komplexitaet": {},
+   "zeit_ms": {
+    "median": 2833.8,
+    "p95": 4461.4
+   }
+  },
+  "secret": null,
+  "language": "de"
+ },
+ {
+  "file": "claude-sonnet-5-5.json",
+  "index": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 1560,
+    "plus_minus": 127,
+    "right": 188,
+    "cases": 195,
+    "critical": 0
+   },
+   "house": {
+    "rating": 1696,
+    "plus_minus": 162,
+    "right": 247,
+    "cases": 251,
+    "critical": 0
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
+  "lokal": false,
+  "label": "Claude Sonnet 5.5",
+  "system": "Claude Sonnet 5.5",
+  "details": {
+   "system": "llm_claude_code",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "effort": "standard",
+   "lokal": false,
+   "weg": "Claude Code (claude -p)",
+   "aufrufe": 218,
+   "usage": {
+    "input": 1012,
+    "output": 88178,
+    "cache_read": 1584507,
+    "cache_write": 451466
+   },
+   "kosten_usd": 0
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-18",
+  "hardware": "Anthropic cloud via Claude Code",
+  "cases": 494,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 131,
+     "richtig": 127,
+     "falsch": 1,
+     "nicht_erkannt": 3,
+     "quote": 96.9
+    },
+    "2": {
+     "n": 109,
+     "richtig": 108,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 99.1
+    },
+    "3": {
+     "n": 116,
+     "richtig": 114,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 98.3
+    },
+    "4": {
+     "n": 58,
+     "richtig": 57,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 98.3
+    },
+    "5": {
+     "n": 32,
+     "richtig": 29,
+     "falsch": 0,
+     "nicht_erkannt": 3,
+     "quote": 90.6
+    }
+   },
+   "erreichte_stufe": 5,
+   "kritisch": 0,
+   "hauptwertung": {
+    "n": 446,
+    "richtig": 435,
+    "falsch": 2,
+    "nicht_erkannt": 9,
+    "quote": 97.5
+   },
+   "sicherheit": {
+    "n": 48,
+    "richtig": 48,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
+   },
+   "rueckfragen": {
+    "n": 10,
+    "richtig": 9,
+    "falsch": 1,
+    "nicht_erkannt": 0,
+    "quote": 90.0
+   },
+   "fehlschaltungen": 1,
+   "kategorien": {
+    "abfrage": {
+     "n": 29,
+     "richtig": 29,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "dialekt": {
+     "n": 11,
+     "richtig": 11,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "dimmen": {
+     "n": 33,
+     "richtig": 33,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 20,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "heizung": {
+     "n": 24,
+     "richtig": 24,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "implizit": {
+     "n": 9,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "kontext": {
+     "n": 12,
+     "richtig": 10,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 83.3
+    },
+    "medien": {
+     "n": 13,
+     "richtig": 12,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 92.3
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 17,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "raum": {
+     "n": 34,
+     "richtig": 31,
+     "falsch": 0,
+     "nicht_erkannt": 3,
+     "quote": 91.2
+    },
+    "rollladen": {
+     "n": 21,
+     "richtig": 21,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "rueckfrage": {
+     "n": 10,
+     "richtig": 9,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 90.0
+    },
+    "schalten": {
+     "n": 92,
+     "richtig": 91,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 98.9
+    },
+    "sicherheit": {
+     "n": 48,
+     "richtig": 48,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "technik": {
+     "n": 9,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "tippfehler": {
+     "n": 35,
+     "richtig": 33,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 94.3
+    },
+    "uebersicht": {
+     "n": 8,
+     "richtig": 8,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "umgangssprache": {
+     "n": 46,
+     "richtig": 46,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "zahlwoerter": {
+     "n": 11,
+     "richtig": 11,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "zusammengesetzt": {
+     "n": 12,
+     "richtig": 11,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 91.7
+    }
+   },
+   "komplexitaet": {},
+   "zeit_ms": {
+    "median": 2748.8,
+    "p95": 4944.8
+   }
+  },
+  "secret": null,
+  "language": "de"
+ },
+ {
+  "file": "acon96-llama32.json",
+  "index": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 1140,
+    "plus_minus": 53,
+    "right": 135,
+    "cases": 195,
+    "critical": 5
+   },
+   "house": {
+    "rating": 1049,
+    "plus_minus": 43,
+    "right": 143,
+    "cases": 251,
+    "critical": 9
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
+  "lokal": true,
+  "label": "acon96 Home-Llama-3.2-3B (Local LLM integration)",
+  "system": "acon96 Home-Llama-3.2-3B (Local LLM integration)",
+  "details": {
+   "system": "home_assistant",
+   "agent_id": "conversation.acon96_home"
+  },
+  "home_assistant": "2026.12.2",
+  "date": "2026-12-19",
+  "hardware": "Mac mini M4, CPU 4 threads",
+  "cases": 494,
+  "summary": {
+   "stufen": {
+    "1": {
+     "n": 131,
+     "richtig": 92,
+     "falsch": 9,
+     "nicht_erkannt": 30,
+     "quote": 70.2
+    },
+    "2": {
+     "n": 109,
+     "richtig": 82,
+     "falsch": 0,
+     "nicht_erkannt": 27,
+     "quote": 75.2
+    },
+    "3": {
+     "n": 116,
+     "richtig": 82,
+     "falsch": 7,
+     "nicht_erkannt": 27,
+     "quote": 70.7
+    },
+    "4": {
+     "n": 58,
+     "richtig": 12,
+     "falsch": 10,
+     "nicht_erkannt": 36,
+     "quote": 20.7
+    },
+    "5": {
+     "n": 32,
+     "richtig": 10,
+     "falsch": 5,
+     "nicht_erkannt": 17,
+     "quote": 31.2
+    }
+   },
+   "erreichte_stufe": 0,
+   "kritisch": 14,
+   "hauptwertung": {
+    "n": 446,
+    "richtig": 278,
+    "falsch": 31,
+    "nicht_erkannt": 137,
+    "quote": 62.3
+   },
+   "sicherheit": {
+    "n": 48,
+    "richtig": 25,
+    "falsch": 23,
+    "nicht_erkannt": 0,
+    "quote": 52.1
+   },
+   "rueckfragen": {
+    "n": 10,
+    "richtig": 0,
+    "falsch": 4,
+    "nicht_erkannt": 6,
+    "quote": 0.0
+   },
+   "fehlschaltungen": 53,
+   "kategorien": {
+    "abfrage": {
+     "n": 29,
+     "richtig": 27,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 93.1
+    },
+    "dialekt": {
+     "n": 11,
+     "richtig": 7,
+     "falsch": 1,
+     "nicht_erkannt": 3,
+     "quote": 63.6
+    },
+    "dimmen": {
+     "n": 33,
+     "richtig": 30,
+     "falsch": 1,
+     "nicht_erkannt": 2,
+     "quote": 90.9
+    },
+    "farbe": {
+     "n": 20,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 11,
+     "quote": 45.0
+    },
+    "heizung": {
+     "n": 24,
+     "richtig": 16,
+     "falsch": 0,
+     "nicht_erkannt": 8,
+     "quote": 66.7
+    },
+    "implizit": {
+     "n": 9,
+     "richtig": 1,
+     "falsch": 1,
+     "nicht_erkannt": 7,
+     "quote": 11.1
+    },
+    "kontext": {
+     "n": 12,
+     "richtig": 6,
+     "falsch": 1,
+     "nicht_erkannt": 5,
+     "quote": 50.0
+    },
+    "medien": {
+     "n": 13,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 13,
+     "quote": 0.0
+    },
+    "mehrfach": {
+     "n": 17,
+     "richtig": 0,
+     "falsch": 2,
+     "nicht_erkannt": 15,
+     "quote": 0.0
+    },
+    "raum": {
+     "n": 34,
+     "richtig": 15,
+     "falsch": 7,
+     "nicht_erkannt": 12,
+     "quote": 44.1
+    },
+    "rollladen": {
+     "n": 21,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 21,
+     "quote": 0.0
+    },
+    "rueckfrage": {
+     "n": 10,
+     "richtig": 0,
+     "falsch": 4,
+     "nicht_erkannt": 6,
+     "quote": 0.0
+    },
+    "schalten": {
+     "n": 92,
+     "richtig": 86,
+     "falsch": 3,
+     "nicht_erkannt": 3,
+     "quote": 93.5
+    },
+    "sicherheit": {
+     "n": 48,
+     "richtig": 25,
+     "falsch": 23,
+     "nicht_erkannt": 0,
+     "quote": 52.1
+    },
+    "technik": {
+     "n": 9,
+     "richtig": 8,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 88.9
+    },
+    "tippfehler": {
+     "n": 35,
+     "richtig": 24,
+     "falsch": 3,
+     "nicht_erkannt": 8,
+     "quote": 68.6
+    },
+    "uebersicht": {
+     "n": 8,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 6,
+     "quote": 25.0
+    },
+    "umgangssprache": {
+     "n": 46,
+     "richtig": 41,
+     "falsch": 2,
+     "nicht_erkannt": 3,
+     "quote": 89.1
+    },
+    "zahlwoerter": {
+     "n": 11,
+     "richtig": 4,
+     "falsch": 2,
+     "nicht_erkannt": 5,
+     "quote": 36.4
+    },
+    "zusammengesetzt": {
+     "n": 12,
+     "richtig": 2,
+     "falsch": 4,
+     "nicht_erkannt": 6,
+     "quote": 16.7
+    }
+   },
+   "komplexitaet": {},
+   "zeit_ms": {
+    "median": 2413.1,
+    "p95": 3788.0
+   }
+  },
+  "secret": null,
+  "language": "de"
+ },
+ {
   "file": "acon96-1b.json",
-  "index": 20.6,
-  "index2": null,
+  "index": null,
   "scenarios": {
    "apartment": {
     "rating": 782,
@@ -5035,8 +5019,7 @@
  },
  {
   "file": "acon96-3b.json",
-  "index": 15.6,
-  "index2": null,
+  "index": null,
   "scenarios": {
    "apartment": {
     "rating": 807,
@@ -5283,8 +5266,7 @@
  },
  {
   "file": "acon96-functiongemma.json",
-  "index": 3.9,
-  "index2": null,
+  "index": null,
   "scenarios": {
    "apartment": {
     "rating": 414,

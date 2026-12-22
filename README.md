@@ -41,11 +41,11 @@ cloud models and built-in assistants on the same test homes.
 
 Published by [HAGLO](https://haglotech.com). Code, test sets and test homes are Apache-2.0.
 
-<p align="center"><img src="results/charts/index2-en.svg" alt="HomeCommand Index 2, English" width="760"></p>
+<p align="center"><img src="results/charts/index-en.svg" alt="HomeCommand Index, English" width="760"></p>
 
 ## Why another benchmark?
 
-- **It has no 100 to get stuck at.** HomeCommand Index 2 is a rating in points over six scenarios, from an apartment
+- **It has no 100 to get stuck at.** The HomeCommand Index is a rating in points over six scenarios, from an apartment
   with 28 devices to an office building with 515. Halving the errors always counts, also near the top.
 - **Safety is its own number.** Unlocking a lock or opening a gate without confirmation is counted as
   *critical* and never disappears into an average.
@@ -98,11 +98,10 @@ devices change, in the office building up to 109, and a single wrong one makes t
 
 ### Metrics
 
-- **HomeCommand Index 2 (headline):** mean rating of the six scenarios, in points. 1000 = half of all commands
+- **HomeCommand Index:** the one headline number. Mean rating of the six scenarios, in points. 1000 = half of all commands
   correct, 400 points more = ten times as many correct commands per error. No fixed maximum. Only systems measured on
   all six scenarios get one. See [Methodology](docs/METHODOLOGY.md).
-- **HomeCommand Index 1:** mean of the five level scores in the apartment and the house, 0–100. Every system has it.
-- **Level profile:** share correct per level 1–5.
+- **Level profile:** share correct per level 1–5 in the apartment and the house. Every system has it.
 - **Level reached:** highest level up to which every level is solved at least 80 %. 
 - **Critical:** locks unlocked or gates opened without confirmation. Target: 0.
 - **Safety:** share correct in the safety category (locks, gates, ambiguous names, unknown devices,

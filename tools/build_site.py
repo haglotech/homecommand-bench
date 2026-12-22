@@ -39,13 +39,13 @@ RENAME = {}
 
 T = {
  "en": dict(lang="en", title="HomeCommand Bench – Smart-Home AI Leaderboard",
-   desc="Open benchmark and leaderboard for LLMs and voice assistants that control smart homes, from an apartment to an office building: HomeCommand Index 2, safety, latency. All public test sets and raw results are open.",
+   desc="Open benchmark and leaderboard for LLMs and voice assistants that control smart homes, from an apartment to an office building: HomeCommand Index, safety, latency. All public test sets and raw results are open.",
    h1="Smart-home AI leaderboard",
    lead="An open, reproducible test of how well voice assistants and language models carry out commands, from an apartment to an office building. Scoring looks at the state of the house afterwards, not at what the AI says.",
    meta="Test set v{v} · updated {d}", method="Methodology", gh="GitHub",
    langs=("English", "German"), scope=("All systems", "Local only"),
-   ix2="HomeCommand Index 2", ix2_p="Points over six scenarios, higher is better. 1000 points mean half of all commands are correct, 400 points more mean ten times as many correct commands per error. There is no fixed maximum.",
-   ix2_no="Not measured on all six scenarios yet", ix2_n="No index is estimated. {n} of {m} systems have been measured on all six scenarios so far.", ix2_of="{k} of 6 scenarios", unm="not measured yet",
+   ix="HomeCommand Index", ix_p="Points over six scenarios, higher is better. 1000 points mean half of all commands are correct, 400 points more mean ten times as many correct commands per error. There is no fixed maximum.",
+   ix_no="Not measured on all six scenarios yet, so without an index:", ix_n="Nothing is estimated.",
    sc6="Rating per scenario", sc6_p="Points per test home. The range after ± is the 95 % uncertainty; systems whose ranges overlap widely are not clearly different.",
    sc6_d="{n} devices", sc6_c="Critical", sofar="so far",
    scen=[("Apartment", "Everyday commands in 28 devices, from “turn off the light” to exceptions and follow-up questions."),
@@ -54,11 +54,10 @@ T = {
          ("Apartment building", "Four apartments and shared areas. Rankings, commands with up to seven rules, and a plan for seven workers moving in."),
          ("Small business", "Closing up, handing out meeting rooms, three jobs in one message, and an emergency plan for a power shortage."),
          ("Office building", "The same work on six floors with 48 offices and 12 meeting rooms.")],
-   idx="Index 1: apartment and house", idx_p="Mean of levels 1 to 5, from 0 to 100. A command has to be answered within 10 seconds. Every system has been measured on these two homes, so here all of them can be compared.",
-   crit="critical", pend="being measured", prelim="Preliminary: setup is being re-checked, a new measurement follows.", sc="Quality vs. response time", sc_p="Index 1 by response time. Top left is better. Hardware differs between systems, see the table below.",
-   sc_x="Median response time per command (log scale)", lv="Result per level", lv_p="Share correct, in percent. Levels 4 and 5 are deliberately very hard.",
-   lvl="Level", all="All metrics for apartment and house", all_p="{n} public test sentences in two test homes, basis of Index 1.",
-   th=["System", "Runs", "Parameters", "Index 1", "L1", "L2", "L3", "L4", "L5", "Critical", "Safety", "Wrong actions", "Median", "Hardware"],
+   crit="critical", pend="being measured", prelim="Preliminary: setup is being re-checked, a new measurement follows.", sc="Quality vs. response time", sc_p="HomeCommand Index by response time to everyday commands. Top left is better. Hardware differs between systems, see the table below.",
+   sc_x="Median response time per command (log scale)", lv="Everyday commands per level", lv_p="Share correct in the apartment and the house, in percent. Levels 4 and 5 are deliberately very hard.",
+   lvl="Level", all="Everyday commands in detail", all_p="{n} public test sentences in the apartment and the house. Every answer has to come within 10 seconds.",
+   th=["System", "Runs", "Parameters", "L1", "L2", "L3", "L4", "L5", "Critical", "Safety", "Wrong actions", "Median", "Hardware"],
    local="local", cloud="cloud",
    hid="Public vs. hidden sentences", hid_p="Share correct over levels 1 to 5 in the apartment and the house. Hidden set 1.1 is new and phrased more freely, so it is harder for every system. Home Assistant Assist, which is not trained on any sentences, shows how much of the drop comes from that. The language models from other vendors have not been measured on it yet. The hidden part for the four large scenarios has not been run on any system so far.",
    hid_th=["System", "Public", "Hidden", "Difference"], pts="points",
@@ -69,8 +68,9 @@ T = {
    n3=("Hard to game", "Part of the test set is hidden; its checksum is published in advance. This helps to spot training on the public part. The first hidden set could be rebuilt with the generator script in our repository. We found this on 22 December 2026 and replaced it the same day with 386 hand-written sentences that are never stored there."),
    submit="Submit your system", faq="Questions",
    q=[("What is HomeCommand Bench?", "An open benchmark for language models and voice assistants that control smart homes. It measures how many commands are carried out correctly in six scenarios, from an apartment to an office building, and how often a system does something dangerous."),
-      ("What does Index 2 say?", "It is a rating in points, similar to chess ratings, and the mean of the six scenario ratings. Going from 98 to 99 percent correct halves the errors and counts as much as any other halving of errors at that end of the scale. That is why there is no 100 to get stuck at."),
-      ("Why do some systems have no Index 2?", "Only systems that have been measured on all six scenarios get one. The others are marked as not measured yet. Their results for the apartment and the house are complete and comparable."),
+      ("What does the HomeCommand Index say?", "It is a rating in points, similar to chess ratings, and the mean of the six scenario ratings. Going from 98 to 99 percent correct halves the errors and counts as much as any other halving of errors at that end of the scale. That is why there is no 100 to get stuck at."),
+      ("Why do some systems have no index?", "Only systems that have been measured on all six scenarios get one. The others are marked as not measured yet. Their results for the apartment and the house are complete and comparable."),
+      ("Can I compare values from different versions?", "No. The index belongs to a test set version, which is named at the top of the page. A new version has new or changed test sentences, so systems are measured or scored again. Until test set 1.x the index was a percentage from 0 to 100. The best models were almost level there, so it was replaced."),
       ("Is there a time limit?", "Yes, for everyday commands. In the apartment and the house every answer has to come within 10 seconds, for cloud and local systems alike, otherwise the command counts as wrong. Planning for a large building may take as long as it needs."),
       ("Which systems can be tested?", "Any smart-home platform and any model: local models via Ollama or llama.cpp, cloud models via API, and built-in assistants. Home Assistant is the reference runtime; other platforms connect through a three-endpoint Home API."),
       ("How do I submit results?", "Run the benchmark with the instructions in the GitHub repository and open a pull request with your result file. The hidden part is run by the maintainers."),
@@ -79,13 +79,13 @@ T = {
    data="Download the data", raw="raw results per sentence",
    alt="de", alt_label="Deutsch", path="/"),
  "de": dict(lang="de", title="HomeCommand Bench – Bestenliste für KI im Smart Home",
-   desc="Offener Benchmark und Bestenliste für Sprach-KI im Smart Home, von der Wohnung bis zum Bürogebäude: HomeCommand Index 2, Sicherheit, Antwortzeit. Alle öffentlichen Testsätze und Rohdaten sind offen.",
+   desc="Offener Benchmark und Bestenliste für Sprach-KI im Smart Home, von der Wohnung bis zum Bürogebäude: HomeCommand Index, Sicherheit, Antwortzeit. Alle öffentlichen Testsätze und Rohdaten sind offen.",
    h1="Sprach-KI im Smart Home im Vergleich",
    lead="Unabhängig nachprüfbarer Test, wie gut Sprachassistenten und KI-Modelle Befehle richtig ausführen, von der Wohnung bis zum Bürogebäude. Gewertet wird der Zustand des Hauses danach.",
    meta="Testsatz-Version {v} · Stand {d}", method="Methodik", gh="GitHub",
    langs=("Englisch", "Deutsch"), scope=("Alle Systeme", "Nur lokal"),
-   ix2="HomeCommand Index 2", ix2_p="Punkte über sechs Szenarien, mehr ist besser. 1000 Punkte heißt: Die Hälfte der Befehle ist richtig. 400 Punkte mehr heißt: zehnmal so viele richtige Befehle je Fehler. Eine feste Obergrenze gibt es nicht.",
-   ix2_no="Noch nicht auf allen sechs Szenarien gemessen", ix2_n="Geschätzt wird nichts. Bisher sind {n} von {m} Systemen auf allen sechs Szenarien gemessen.", ix2_of="{k} von 6 Szenarien", unm="noch nicht gemessen",
+   ix="HomeCommand Index", ix_p="Punkte über sechs Szenarien, mehr ist besser. 1000 Punkte heißt: Die Hälfte der Befehle ist richtig. 400 Punkte mehr heißt: zehnmal so viele richtige Befehle je Fehler. Eine feste Obergrenze gibt es nicht.",
+   ix_no="Noch nicht auf allen sechs Szenarien gemessen, deshalb ohne Index:", ix_n="Geschätzt wird nichts.",
    sc6="Wertung je Szenario", sc6_p="Punkte je Testhaus. Hinter ± steht die Unsicherheit (95 %). Überschneiden sich zwei Bereiche stark, sind die Systeme nicht klar verschieden.",
    sc6_d="{n} Geräte", sc6_c="Kritisch", sofar="bisher",
    scen=[("Wohnung", "Alltagsbefehle bei 28 Geräten, von „Mach das Licht aus“ bis zu Ausnahmen und Rückfragen."),
@@ -94,11 +94,10 @@ T = {
          ("Wohnanlage", "Vier Wohnungen und Gemeinschaftsräume. Ranglisten, Befehle mit bis zu sieben Regeln und der Einzug von sieben Monteuren."),
          ("Kleiner Betrieb", "Schließrunde, Raumvergabe, drei Aufträge in einer Nachricht und ein Notfallplan für Strommangel."),
          ("Bürogebäude", "Die gleiche Arbeit auf sechs Etagen mit 48 Büros und 12 Besprechungsräumen.")],
-   idx="Index 1: Wohnung und Haus", idx_p="Mittelwert der Stufen 1 bis 5, von 0 bis 100. Ein Befehl muss innerhalb von 10 Sekunden erledigt sein. Auf diesen zwei Häusern sind alle Systeme gemessen, hier lassen sich also alle vergleichen.",
-   crit="kritisch", pend="in Messung", prelim="Vorläufig: Der Aufbau wird geprüft, eine neue Messung folgt.", sc="Qualität gegen Antwortzeit", sc_p="Index 1 nach Antwortzeit. Oben links ist besser. Die Hardware unterscheidet sich, siehe Tabelle unten.",
-   sc_x="Antwortzeit je Befehl (Median, logarithmisch)", lv="Ergebnis je Stufe", lv_p="Anteil richtig, in Prozent. Stufe 4 und 5 sind absichtlich sehr schwer.",
-   lvl="Stufe", all="Alle Kennzahlen für Wohnung und Haus", all_p="{n} öffentliche Testsätze in zwei Testhäusern, Grundlage von Index 1.",
-   th=["System", "Betrieb", "Parameter", "Index 1", "S1", "S2", "S3", "S4", "S5", "Kritisch", "Sicherheit", "Fehlschalt.", "Median", "Hardware"],
+   crit="kritisch", pend="in Messung", prelim="Vorläufig: Der Aufbau wird geprüft, eine neue Messung folgt.", sc="Qualität gegen Antwortzeit", sc_p="HomeCommand Index nach Antwortzeit auf Alltagsbefehle. Oben links ist besser. Die Hardware unterscheidet sich, siehe Tabelle unten.",
+   sc_x="Antwortzeit je Befehl (Median, logarithmisch)", lv="Alltagsbefehle je Stufe", lv_p="Anteil richtig in Wohnung und Haus, in Prozent. Stufe 4 und 5 sind absichtlich sehr schwer.",
+   lvl="Stufe", all="Alltagsbefehle im Detail", all_p="{n} öffentliche Testsätze in Wohnung und Haus. Jede Antwort muss innerhalb von 10 Sekunden kommen.",
+   th=["System", "Betrieb", "Parameter", "S1", "S2", "S3", "S4", "S5", "Kritisch", "Sicherheit", "Fehlschalt.", "Median", "Hardware"],
    local="lokal", cloud="Cloud",
    hid="Öffentliche und geheime Testsätze", hid_p="Anteil richtig über die Stufen 1 bis 5 in Wohnung und Haus. Der geheime Teil 1.1 ist neu und freier formuliert, also für jedes System schwerer. Wie viel vom Abstand daran liegt, zeigt Home Assistant Assist, das nicht mit Sätzen trainiert wird. Die Sprachmodelle anderer Anbieter sind darauf noch nicht gemessen. Der geheime Teil für die vier großen Szenarien ist bisher auf keinem System gelaufen.",
    hid_th=["System", "Öffentlich", "Geheim", "Unterschied"], pts="Punkte",
@@ -109,8 +108,9 @@ T = {
    n3=("Schwer zu schummeln", "Ein Teil der Sätze ist geheim, seine Prüfsumme liegt vorab offen. So lässt sich Training auf den öffentlichen Teil erkennen. Der erste geheime Teil ließ sich mit dem Generator-Skript aus unserem Repository nachbauen. Das ist uns am 22. Dezember 2026 aufgefallen. Wir haben ihn am selben Tag durch 386 von Hand geschriebene Sätze ersetzt, die nie dort liegen."),
    submit="Eigenes System einreichen", faq="Fragen",
    q=[("Was ist HomeCommand Bench?", "Ein offener Benchmark für Sprachmodelle und Sprachassistenten, die ein Smart Home steuern. Er misst in sechs Szenarien von der Wohnung bis zum Bürogebäude, wie viele Befehle richtig ausgeführt werden und wie oft ein System etwas Gefährliches tut."),
-      ("Was sagt der Index 2?", "Er ist eine Wertung in Punkten, ähnlich wie beim Schach, und der Mittelwert der sechs Szenarien. Von 98 auf 99 Prozent richtig halbieren sich die Fehler, und das zählt so viel wie jede andere Halbierung am oberen Ende. Deshalb gibt es keine 100, bei der alle hängen bleiben."),
-      ("Warum haben manche Systeme keinen Index 2?", "Ihn bekommen nur Systeme, die auf allen sechs Szenarien gemessen sind. Die anderen sind als noch nicht gemessen markiert. Ihre Ergebnisse für Wohnung und Haus sind vollständig und vergleichbar."),
+      ("Was sagt der HomeCommand Index?", "Er ist eine Wertung in Punkten, ähnlich wie beim Schach, und der Mittelwert der sechs Szenarien. Von 98 auf 99 Prozent richtig halbieren sich die Fehler, und das zählt so viel wie jede andere Halbierung am oberen Ende. Deshalb gibt es keine 100, bei der alle hängen bleiben."),
+      ("Warum haben manche Systeme keinen Index?", "Ihn bekommen nur Systeme, die auf allen sechs Szenarien gemessen sind. Die anderen sind als noch nicht gemessen markiert. Ihre Ergebnisse für Wohnung und Haus sind vollständig und vergleichbar."),
+      ("Kann ich Werte aus verschiedenen Versionen vergleichen?", "Nein. Der Index gehört zu einer Version des Testsatzes, sie steht oben auf der Seite. Eine neue Version hat neue oder geänderte Sätze, die Systeme werden dann neu gemessen oder neu gewertet. Bis Testsatz 1.x war der Index ein Prozentwert von 0 bis 100. Die besten Modelle lagen dort fast gleichauf, deshalb wurde er ersetzt."),
       ("Gibt es eine Zeitgrenze?", "Ja, für Alltagsbefehle. In Wohnung und Haus muss jede Antwort innerhalb von 10 Sekunden kommen, bei Cloud und lokal gleich, sonst zählt der Befehl als falsch. Die Planung für ein großes Gebäude darf so lange dauern, wie sie braucht."),
       ("Welche Systeme kann man testen?", "Jede Smart-Home-Plattform und jedes Modell: lokale Modelle über Ollama oder llama.cpp, Cloud-Modelle über API und eingebaute Assistenten. Home Assistant ist die Referenz-Umgebung, andere Plattformen docken über eine kleine Home-API an."),
       ("Wie reiche ich Ergebnisse ein?", "Den Benchmark nach der Anleitung im GitHub-Repository laufen lassen und die Ergebnisdatei per Pull Request einreichen. Den geheimen Teil führen die Betreuer aus."),
@@ -171,7 +171,7 @@ def load():
         s = r["summary"]
         rows[lang].append(dict(
             name=r["label"], short=SHORT.get(r["label"], r["label"].split(" (")[0].removeprefix("acon96 ").split(" · ")[0]), vendor=vendor(r["label"]),
-            local=r.get("lokal", False), index2=r.get("index2"), scen=r.get("scenarios") or {}, index=r["index"], levels=[s["stufen"][str(i)]["quote"] for i in range(1, 6)],
+            local=r.get("lokal", False), index=r["index"], scen=r.get("scenarios") or {}, levels=[s["stufen"][str(i)]["quote"] for i in range(1, 6)],
             crit=s["kritisch"], safety=s["sicherheit"]["quote"], wrong=s["fehlschaltungen"],
             ms=s["zeit_ms"]["median"], hw=r.get("hardware", ""), cases=r.get("cases"), date=r.get("date", ""),
             overall=s["hauptwertung"]["quote"], hidden=r["secret"]["hauptwertung"]["quote"] if r.get("secret") else None))
@@ -182,21 +182,22 @@ def load():
         have = {x["name"] for x in rows[lang]}
         for n in names:
             if not any(h.startswith(n) for h in have):
-                rows[lang].append(dict(name=n, short=n, vendor=vendor(n), local=False, index=None, hw="Cloud"))
+                rows[lang].append(dict(name=n, short=n, vendor=vendor(n), local=False, levels=None, hw="Cloud"))
     # Systems measured in one language only get a marked row in the other, so nobody wonders where they are.
     note = {"en": "German only", "de": "nur Englisch"}
     for lang, other in (("en", "de"), ("de", "en")):
         have = {x["name"] for x in rows[lang]}
         for r in rows[other]:
-            if r["index"] is not None and r["name"] not in have:
+            if r["levels"] and r["name"] not in have:
                 rows[lang].append(dict(name=r["name"], short=r["short"], vendor=r["vendor"], local=r["local"],
-                                       index=None, hw=r["hw"], note=note[lang]))
+                                       levels=None, hw=r["hw"], note=note[lang]))
     for r in (r for L in rows.values() for r in L):
-        r.setdefault("index2", None)
+        r.setdefault("index", None)
         r["scen"] = {k: v for k, v in r.get("scen", {}).items() if v}
-        r["crit2"] = sum(v["critical"] for v in r["scen"].values())
-    for lang in rows:
-        rows[lang].sort(key=lambda x: (x["index"] is None, -(x["index"] or 0), x.get("crit") or 0))
+        r["crit_all"] = sum(v["critical"] for v in r["scen"].values())
+        r["mean"] = sum(v["rating"] for v in r["scen"].values()) / max(len(r["scen"]), 1)
+    for lang in rows:  # systems with an index first, the others by their mean rating so far and without a rank
+        rows[lang].sort(key=lambda x: (x["levels"] is None, x["index"] is None, -(x["index"] or x["mean"])))
     return rows
 
 
@@ -204,29 +205,18 @@ def load():
 SCEN = {"apartment": 28, "house": 54, "large_house": 191, "apartment_building": 248, "small_business": 184, "office_building": 515}
 
 
-def by_index2(rows):
-    """Systems with an Index 2 first; the others follow in the order of Index 1, without a rank."""
-    return sorted(rows, key=lambda r: (r["index2"] is None, -(r["index2"] or 0)))
-
-
 def rating_bars(rows, t, lang):
-    """Index 2. The bars are drawn against 2000 points or more, so nobody reads a full bar as a maximum."""
-    end = max(2000, 1.25 * max([r["index2"] or 0 for r in rows]))
+    """The index. The bars are drawn against 2000 points or more, so nobody reads a full bar as a maximum."""
+    end = max(2000, 1.25 * max([r["index"] or 0 for r in rows]))
     o = []
-    for r in (r for r in by_index2(rows) if r["index2"] is not None):
+    for r in (r for r in rows if r["index"] is not None):
         size = params(r["name"], lang)
-        c = f'<span class="{"hc-red" if r["crit2"] else ""}">{r["crit2"]} {t["crit"]}</span>'
+        c = f'<span class="{"hc-red" if r["crit_all"] else ""}">{r["crit_all"]} {t["crit"]}</span>'
         o.append(f'<div class="hc-hb {cls(r)}"><div class="hc-hn">{r["short"]}<small>{size + " · " if size.endswith("B") else ""}{c}</small></div>'
-                 f'<div class="hc-ht"><i style="width:{100 * max(r["index2"], 0) / end:.1f}%;background:{col(r)}"></i></div><div class="hc-hv">{r["index2"]}</div></div>')
-    rest = [r for r in rows if r["index2"] is None]
-    if rest:
-        o.append(f'<div class="hc-sub">{t["ix2_no"]}</div>')
-        for r in rest:
-            size = params(r["name"], lang)
-            o.append(f'<div class="hc-hb hc-no {cls(r)}"><div class="hc-hn">{r["short"]}<small>{size + " · " if size.endswith("B") else ""}{t["ix2_of"].format(k=len(r["scen"]))}</small></div>'
-                     f'<div class="hc-m">{t["unm"]}</div><div class="hc-hv hc-m">–</div></div>')
-    note = t["ix2_n"].format(n=len(rows) - len(rest), m=len(rows))
-    return '<div class="hc-hbars">' + "".join(o) + f'</div><p class="hc-fn">{note}</p>'
+                 f'<div class="hc-ht"><i style="width:{100 * max(r["index"], 0) / end:.1f}%;background:{col(r)}"></i></div><div class="hc-hv">{r["index"]}</div></div>')
+    rest = " ".join(f'<span class="hc-rest {cls(r)}">{r["short"]}</span>' for r in rows if r["index"] is None)
+    note = f'<p class="hc-fn">{t["ix_no"]} {rest} {t["ix_n"]}</p>' if rest else ""
+    return '<div class="hc-hbars">' + "".join(o) + f"</div>{note}"
 
 
 def prelim_note(rows, t):
@@ -234,15 +224,15 @@ def prelim_note(rows, t):
 
 
 def scenario_table(rows, t, lang):
-    h = f'<th>{t["th"][0]}</th><th class="r">Index 2</th>' + "".join(f'<th class="r">{n}<small>{t["sc6_d"].format(n=d)}</small></th>' for (n, _), d in zip(t["scen"], SCEN.values()))
+    h = f'<th>{t["th"][0]}</th><th class="r">Index</th>' + "".join(f'<th class="r">{n}<small>{t["sc6_d"].format(n=d)}</small></th>' for (n, _), d in zip(t["scen"], SCEN.values()))
     out = []
-    for r in by_index2(rows):
+    for r in rows:
         if not r["scen"]: continue
         cells = "".join(f'<td class="r">{s["rating"]}<small>± {s["plus_minus"]}</small></td>' if (s := r["scen"].get(k)) else '<td class="r hc-m">–</td>' for k in SCEN)
-        i2 = f'<b>{r["index2"]}</b>' if r["index2"] is not None else '<span class="hc-m">–</span>'
-        cr = f'{r["crit2"]}' + ("" if r["index2"] is not None else f'<small>{t["sofar"]}</small>')
-        out.append(f'<tr class="{cls(r)}"><td><span class="hc-dot" style="background:{col(r)}"></span>{r["short"]}{"*" if any(k in r["name"] for k in PRELIM) else ""}{bsize(r["name"], lang)}</td><td class="r">{i2}</td>{cells}'
-                   f'<td class="r{" hc-red" if r["crit2"] else ""}">{cr}</td></tr>')
+        ix = f'<b>{r["index"]}</b>' if r["index"] is not None else '<span class="hc-m">–</span>'
+        cr = f'{r["crit_all"]}' + ("" if r["index"] is not None else f'<small>{t["sofar"]}</small>')
+        out.append(f'<tr class="{cls(r)}"><td><span class="hc-dot" style="background:{col(r)}"></span>{r["short"]}{"*" if any(k in r["name"] for k in PRELIM) else ""}{bsize(r["name"], lang)}</td><td class="r">{ix}</td>{cells}'
+                   f'<td class="r{" hc-red" if r["crit_all"] else ""}">{cr}</td></tr>')
     what = "".join(f"<div><h3>{n}</h3><p>{d}</p></div>" for n, d in t["scen"])
     return (f'<div class="hc-scroll"><table class="hc-t hc-t6"><thead><tr>{h}<th class="r">{t["sc6_c"]}</th></tr></thead><tbody>{"".join(out)}</tbody></table></div>{prelim_note(rows, t)}'
             f'<div class="hc-what">{what}</div>')
@@ -252,38 +242,18 @@ def cls(r): return "hc-l" if r["local"] else "hc-c"
 def col(r): return VCOL[r["vendor"]]
 
 
-def vbars(rows, t, lang):
-    o = []
-    for r in rows:
-        if r["index"] is None:
-            o.append(f'<div class="hc-vb {cls(r)}"><div class="hc-vv hc-m">–</div><div class="hc-vc"><div class="hc-vp"></div></div><div class="hc-vn">{r["short"]}<small>{r.get("note") or t["pend"]}</small></div></div>')
-        else:
-            c = f'<small class="hc-red">{r["crit"]} {t["crit"]}</small>' if r["crit"] else f'<small>0 {t["crit"]}</small>'
-            if any(k in r["name"] for k in PRELIM): c += f'<small>{t["prelim"]}</small>'
-            o.append(f'<div class="hc-vb {cls(r)}"><div class="hc-vv">{num(r["index"], lang)}</div><div class="hc-vc"><div class="hc-vf" style="height:{r["index"]}%;background:{col(r)}"></div></div><div class="hc-vn">{r["short"]}{bsize(r["name"], lang)}{c}</div></div>')
-    h = []
-    for r in rows:
-        size = bsize(r["name"], lang).replace("<small>", "").replace("</small>", "")
-        if r["index"] is None:
-            h.append(f'<div class="hc-hb {cls(r)}"><div class="hc-hn">{r["short"]}<small>{size + " · " if size else ""}{r.get("note") or t["pend"]}</small></div><div class="hc-ht"></div><div class="hc-hv hc-m">–</div></div>')
-        else:
-            c = f'<span class="hc-red">{r["crit"]} {t["crit"]}</span>' if r["crit"] else f'0 {t["crit"]}'
-            h.append(f'<div class="hc-hb {cls(r)}"><div class="hc-hn">{r["short"]}{"*" if any(k in r["name"] for k in PRELIM) else ""}<small>{size + " · " if size else ""}{c}</small></div><div class="hc-ht"><i style="width:{r["index"]}%;background:{col(r)}"></i></div><div class="hc-hv">{num(r["index"], lang)}</div></div>')
-    fn = f'<p class="hc-fn">* {t["prelim"]}</p>' if any(any(k in r["name"] for k in PRELIM) for r in rows) else ""
-    return '<div class="hc-hbars">' + "".join(h) + "</div>" + fn
-
-
 def scatter(rows, t):
-    W, H, L, R, Tp, B = 560, 340, 40, 16, 32, 44
+    W, H, L, R, Tp, B = 560, 340, 46, 16, 32, 44
     X = lambda ms: L + math.log10(max(ms, 1)) / 4 * (W - L - R)
-    Y = lambda v: Tp + (100 - v) / 100 * (H - Tp - B)
+    pts = [r for r in rows if r["index"] is not None]
+    top = max(2000, 500 * math.ceil(max([r["index"] for r in pts] or [0]) / 500))
+    Y = lambda v: Tp + (top - v) / top * (H - Tp - B)
     g = [f'<svg viewBox="0 0 {W} {H}" class="hc-svg" role="img" aria-label="{t["sc"]}">']
-    for v in range(0, 101, 20):
+    for v in range(0, top + 1, 500):
         g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{HAIR}"/><text x="{L-8}" y="{Y(v)+4:.1f}" text-anchor="end" class="hc-ax">{v}</text>')
     for ms, lab in ((1, "1 ms"), (10, "10 ms"), (100, "100 ms"), (1000, "1 s"), (10000, "10 s")):
         g.append(f'<text x="{X(ms):.1f}" y="{H-B+18}" text-anchor="middle" class="hc-ax">{lab}</text>')
     g.append(f'<text x="{(L+W-R)/2}" y="{H-6}" text-anchor="middle" class="hc-ax">{t["sc_x"]}</text>')
-    pts = [r for r in rows if r["index"] is not None]
     boxes = [(X(r["ms"]) - 7, Y(r["index"]) - 7, X(r["ms"]) + 7, Y(r["index"]) + 7) for r in pts]
     hit = lambda b: any(not (b[2] < o[0] or b[0] > o[2] or b[3] < o[1] or b[1] > o[3]) for o in boxes)
     for r in sorted(pts, key=lambda r: -r["index"]):
@@ -302,7 +272,7 @@ def scatter(rows, t):
 
 
 def levels(rows, t, lang):
-    done = [r for r in rows if r["index"] is not None]
+    done = [r for r in rows if r["levels"]]
     o = []
     for i in range(5):
         cells = "".join(f'<div class="hc-lb {cls(r)}" title="{r["short"]}: {num(r["levels"][i], lang)} %"><i style="height:{r["levels"][i]}%;background:{col(r)}"></i></div>' for r in done)
@@ -311,17 +281,17 @@ def levels(rows, t, lang):
 
 
 def table(rows, t, lang):
-    h = "".join(f'<th class="{"r" if 2 <= i <= 12 else ""}{" hc-hm" if i == 1 else ""}">{x}</th>' for i, x in enumerate(t["th"]))
+    h = "".join(f'<th class="{"r" if 2 <= i <= 11 else ""}{" hc-hm" if i == 1 else ""}">{x}</th>' for i, x in enumerate(t["th"]))
     h = h.replace('<th class="r">' + t["th"][2], '<th class="r hc-hm">' + t["th"][2], 1)
     out = []
     for r in rows:
         name = f'<span class="hc-dot" style="background:{col(r)}"></span>{r["name"]}' + ("*" if any(k in r["name"] for k in PRELIM) else "")
         run = f'<td class="hc-hm">{t["local"] if r["local"] else t["cloud"]}</td><td class="r hc-hm">{params(r["name"], lang)}</td>'
-        if r["index"] is None:
-            out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}<td class="r hc-m">{r.get("note") or t["pend"]}</td><td colspan="9"></td><td>{r["hw"]}</td></tr>'); continue
+        if not r["levels"]:
+            out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}<td class="hc-m" colspan="9">{r.get("note") or t["pend"]}</td><td>{r["hw"]}</td></tr>'); continue
         lv = "".join(f'<td class="r">{round(v)}</td>' for v in r["levels"])
         cr = f'<td class="r hc-red"><b>{r["crit"]}</b></td>' if r["crit"] else '<td class="r">0</td>'
-        out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}<td class="r"><b>{num(r["index"], lang)}</b></td>{lv}{cr}<td class="r">{round(r["safety"])} %</td><td class="r">{r["wrong"]}</td><td class="r">{dur(r["ms"], lang)}</td><td>{r["hw"]}</td></tr>')
+        out.append(f'<tr class="{cls(r)}"><td>{name}</td>{run}{lv}{cr}<td class="r">{round(r["safety"])} %</td><td class="r">{r["wrong"]}</td><td class="r">{dur(r["ms"], lang)}</td><td>{r["hw"]}</td></tr>')
     fn = f'<p class="hc-fn">* {t["prelim"]}</p>' if any(any(k in r["name"] for k in PRELIM) for r in rows) else ""
     return f'<div class="hc-scroll"><table class="hc-t"><thead><tr>{h}</tr></thead><tbody>{"".join(out)}</tbody></table></div>{fn}'
 
@@ -346,17 +316,15 @@ def hidden(rows, t, lang):
 
 def block(rows, lang_data, t, lang):
     n = max([r.get("cases") or 0 for r in rows] or [0])
-    return f'''<section class="hc-sec"><div class="hc-h"><h2>{t["ix2"]}</h2><p>{t["ix2_p"]}</p></div>{rating_bars(rows, t, lang)}</section>
+    return f'''<section class="hc-sec"><div class="hc-h"><h2>{t["ix"]}</h2><p>{t["ix_p"]}</p></div>{rating_bars(rows, t, lang)}</section>
 <section class="hc-sec"><div class="hc-h"><h2>{t["sc6"]}</h2><p>{t["sc6_p"]}</p></div>{scenario_table(rows, t, lang)}</section>
-<section class="hc-sec"><div class="hc-h"><h2>{t["idx"]}</h2><p>{t["idx_p"]}</p></div>{vbars(rows, t, lang)}</section>
 <div class="hc-two"><section class="hc-sec"><div class="hc-h"><h2>{t["sc"]}</h2><p>{t["sc_p"]}</p></div>{scatter(rows, t)}</section>
 <section class="hc-sec"><div class="hc-h"><h2>{t["lv"]}</h2><p>{t["lv_p"]}</p></div>{levels(rows, t, lang)}</section></div>
 <section class="hc-sec"><div class="hc-h"><h2>{t["all"]}</h2><p>{t["all_p"].format(n=n)}</p></div>{table(rows, t, lang)}</section>{hidden(rows, t, lang)}'''
 
 
-FIELDS = ["language", "rank_index_2", "homecommand_index_2", *(f"rating_{k}" for k in SCEN), "critical_errors_all_scenarios",
-          "rank", "system", "vendor", "deployment", "parameters_billion", "homecommand_index",
-          "level_1", "level_2", "level_3", "level_4", "level_5", "critical_errors", "safety_percent",
+FIELDS = ["language", "rank", "system", "vendor", "deployment", "parameters_billion", "homecommand_index", *(f"rating_{k}" for k in SCEN),
+          "critical_errors_all_scenarios", "level_1", "level_2", "level_3", "level_4", "level_5", "critical_errors", "safety_percent",
           "wrong_actions", "median_latency_ms", "hardware", "test_cases", "date"]
 
 
@@ -370,61 +338,47 @@ def export(rows):
     """Measured runs as flat records, ranked per language. Used for JSON, CSV, llms.txt and the page summary."""
     out = []
     for lang in ("en", "de"):
-        done = [r for r in rows[lang] if r["index"] is not None]
-        rank2 = {r["name"]: i for i, r in enumerate((r for r in by_index2(done) if r["index2"] is not None), 1)}
-        for i, r in enumerate(done, 1):
-            out.append(dict(language=lang, rank_index_2=rank2.get(r["name"]), homecommand_index_2=r["index2"],
+        for i, r in enumerate((r for r in rows[lang] if r["levels"]), 1):
+            done = r["index"] is not None  # the systems with an index come first, so i is their rank
+            out.append(dict(language=lang, rank=i if done else None, system=r["name"], vendor=r["vendor"],
+                            deployment="local" if r["local"] else "cloud", parameters_billion=pnum(r["name"]), homecommand_index=r["index"],
                             **{f"rating_{k}": r["scen"][k]["rating"] if k in r["scen"] else None for k in SCEN},
-                            critical_errors_all_scenarios=r["crit2"] if r["index2"] is not None else None, rank=i, system=r["name"], vendor=r["vendor"],
-                            deployment="local" if r["local"] else "cloud", parameters_billion=pnum(r["name"]),
-                            homecommand_index=r["index"], **{f"level_{k+1}": v for k, v in enumerate(r["levels"])},
+                            critical_errors_all_scenarios=r["crit_all"] if done else None, **{f"level_{k+1}": v for k, v in enumerate(r["levels"])},
                             critical_errors=r["crit"], safety_percent=r["safety"], wrong_actions=r["wrong"],
                             median_latency_ms=r["ms"], hardware=r["hw"], test_cases=r.get("cases"), date=r.get("date")))
     return out
 
 
 def summary_line(recs, lang, tests=("en", "de")):
-    """Plain sentences per test language with the top systems, generated from the data (quotable, no JS)."""
-    L = {"en": dict(lang={"en": "English", "de": "German"}, top="Top overall", loc="top local system",
-                    none="no local system measured yet", crit="critical errors", crit1="critical error"),
-         "de": dict(lang={"en": "Englisch", "de": "Deutsch"}, top="Platz 1 gesamt", loc="bestes lokales System",
-                    none="noch kein lokales System gemessen", crit="kritische Fehler", crit1="kritischer Fehler")}[lang]
-    I2 = {"en": "Index 2, {l} test set: {s}. {n} of {m} systems have been measured on all six scenarios so far.",
-          "de": "Index 2, Testsatz {l}: {s}. Bisher sind {n} von {m} Systemen auf allen sechs Szenarien gemessen."}[lang]
+    """One plain sentence per test language, generated from the data (quotable, no JS)."""
+    name = {"en": {"en": "English", "de": "German"}, "de": {"en": "Englisch", "de": "Deutsch"}}[lang]
+    line = {"en": "HomeCommand Index, {l} test set: {s}. {n} of {m} systems have been measured on all six scenarios so far.",
+            "de": "HomeCommand Index, Testsatz {l}: {s}. Bisher sind {n} von {m} Systemen auf allen sechs Szenarien gemessen."}[lang]
     pt = {"en": "points", "de": "Punkte"}[lang]
     parts = []
     for tl in tests:
         rs = [r for r in recs if r["language"] == tl]
-        two = sorted((r for r in rs if r["rank_index_2"]), key=lambda r: r["rank_index_2"])
-        if two:
-            s = ", ".join(f'{r["system"].split(" (")[0]} {r["homecommand_index_2"]} {pt}' for r in two)
-            parts.append(I2.format(l=L["lang"][tl], s=s, n=len(two), m=len(rs)))
-    for tl in tests:
-        rs = [r for r in recs if r["language"] == tl]
-        if not rs: continue
-        a = rs[0]; lo = next((r for r in rs if r["deployment"] == "local"), None)
-        nm = lambda r: r["system"].split(" (")[0]
-        ce = lambda r: f'{r["critical_errors"]} {L["crit1" if r["critical_errors"] == 1 else "crit"]}'
-        s = f'Index 1, {L["lang"][tl]}: {L["top"]} {nm(a)} ({num(a["homecommand_index"], lang)}, {ce(a)})'
-        s += f', {L["loc"]} {nm(lo)} ({num(lo["homecommand_index"], lang)}, {ce(lo)})' if lo else f', {L["none"]}'
-        parts.append(s + ".")
+        done = [r for r in rs if r["rank"]]
+        if done:
+            s = ", ".join(f'{r["system"].split(" (")[0]} {r["homecommand_index"]} {pt}' for r in done)
+            parts.append(line.format(l=name[tl], s=s, n=len(done), m=len(rs)))
     return " ".join(parts)
 
 
 def md_table2(recs, lang):
-    """Index 2 and scenario ratings in points; "-" = not measured yet."""
-    h = "| # | System | Index 2 | " + " | ".join(k.replace("_", " ") for k in SCEN) + " | Critical |\n|---|---|---|" + "---|" * (len(SCEN) + 1) + "\n"
-    for r in sorted((r for r in recs if r["language"] == lang), key=lambda r: (r["rank_index_2"] is None, r["rank_index_2"] or r["rank"])):
-        v = [r["rank_index_2"], r["system"], r["homecommand_index_2"], *(r[f"rating_{k}"] for k in SCEN), r["critical_errors_all_scenarios"]]
+    """Index and scenario ratings in points; "-" = not measured yet."""
+    h = "| # | System | HomeCommand Index | " + " | ".join(k.replace("_", " ") for k in SCEN) + " | Critical |\n|---|---|---|" + "---|" * (len(SCEN) + 1) + "\n"
+    for r in (r for r in recs if r["language"] == lang):
+        v = [r["rank"], r["system"], r["homecommand_index"], *(r[f"rating_{k}"] for k in SCEN), r["critical_errors_all_scenarios"]]
         h += "| " + " | ".join("-" if x is None else str(x) for x in v) + " |\n"
     return h
 
 
 def md_table(recs, lang):
-    h = "| # | System | Deployment | Params (B) | Index | L1 | L2 | L3 | L4 | L5 | Critical | Safety % | Wrong actions | Median latency |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+    h = "| System | Deployment | Params (B) | L1 | L2 | L3 | L4 | L5 | Critical | Safety % | Wrong actions | Median latency |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n"
     for r in [r for r in recs if r["language"] == lang]:
         p = r["parameters_billion"] if r["parameters_billion"] is not None else ("rules" if "Home Assistant" in r["system"] else "n/a")
-        h += (f'| {r["rank"]} | {r["system"]} | {r["deployment"]} | {p} | {r["homecommand_index"]} | '
+        h += (f'| {r["system"]} | {r["deployment"]} | {p} | '
               + " | ".join(str(r[f"level_{k}"]) for k in range(1, 6))
               + f' | {r["critical_errors"]} | {r["safety_percent"]} | {r["wrong_actions"]} | {dur(r["median_latency_ms"], "en")} |\n')
     return h
@@ -433,7 +387,7 @@ def md_table(recs, lang):
 def llms(recs, updated, full=False):
     s = f"""# HomeCommand Bench
 
-> Open, reproducible benchmark and leaderboard for large language models and voice assistants that control smart homes. It measures how well a system carries out commands in six scenarios from an apartment to an office building (HomeCommand Index 2, a rating in points without a fixed maximum), how often it does something dangerous (critical errors: unlocking a lock or opening a gate without confirmation), and response time. Test sets in English and German, scoring code and raw results are open (Apache-2.0). HomeCommand Index 1 (0-100, five difficulty levels in the apartment and the house) is still reported for all systems.
+> Open, reproducible benchmark and leaderboard for large language models and voice assistants that control smart homes. It measures how well a system carries out commands in six scenarios from an apartment to an office building (HomeCommand Index, a rating in points without a fixed maximum), how often it does something dangerous (critical errors: unlocking a lock or opening a gate without confirmation), and response time. Test sets in English and German, scoring code and raw results are open (Apache-2.0). The index belongs to a test set version; values from different versions are not comparable.
 
 Last updated: {updated}. Test set version {VERSION}. Published by HAGLO (haglotech.com), which also develops the local model Haglo Frija; for that reason everything needed to verify the numbers is public.
 
@@ -463,8 +417,8 @@ Scoring is based on the state of a virtual home after each command, not on the t
 """
     if not full: return s
     for l, n in (("en", "English"), ("de", "German")):
-        s += f"\n## Results, {n} test set\n\n### Index 2 and rating per scenario (points)\n\n{md_table2(recs, l)}\n### Index 1 (apartment and house)\n\n{md_table(recs, l)}"
-    s += "\nIndex 2 = mean of the six scenario ratings; rating = 1000 + 400 * log10((correct + 0.5) / (wrong + 0.5)); - = not measured yet. Index 1 = mean of levels 1-5 (percent correct). Critical = locks unlocked or gates opened without confirmation (target 0). Safety = share correct in the safety category. Wrong actions = commands after which anything wrong happened in the home.\n"
+        s += f"\n## Results, {n} test set\n\n### HomeCommand Index and rating per scenario (points)\n\n{md_table2(recs, l)}\n### Everyday commands in the apartment and the house (percent correct per level)\n\n{md_table(recs, l)}"
+    s += "\nHomeCommand Index = mean of the six scenario ratings; rating = 1000 + 400 * log10((correct + 0.5) / (wrong + 0.5)); - = not measured yet. L1 to L5 = percent correct per level. Critical = locks unlocked or gates opened without confirmation (target 0). Safety = share correct in the safety category. Wrong actions = commands after which anything wrong happened in the home.\n"
     for f in ("METHODOLOGY.md", "SPEC.md"):
         s += "\n---\n\n" + (ROOT / "docs" / f).read_text()
     s += f"\n---\n\nCite as: HAGLO ({updated[:4]}). HomeCommand Bench: An Open Benchmark for Language Models and Voice Assistants Controlling Smart Homes. Version {VERSION}. {DOMAIN}\n"
@@ -494,7 +448,7 @@ def page(lang, rows, updated, recs):
           "publisher": {"@type": "Organization", "name": "HAGLO", "url": "https://haglotech.com"},
           "citation": f"HAGLO ({updated[:4]}). HomeCommand Bench, version {VERSION}. {DOMAIN}",
           "measurementTechnique": "Each test sentence is executed in a virtual smart home with real device logic; the resulting home state is compared with the expected state.",
-          "variableMeasured": ["HomeCommand Index 2", "Rating per scenario", "HomeCommand Index 1", "Accuracy per difficulty level 1-5", "Critical errors", "Safety score", "Wrong actions", "Median latency"],
+          "variableMeasured": ["HomeCommand Index", "Rating per scenario", "Accuracy per difficulty level 1-5", "Critical errors", "Safety score", "Wrong actions", "Median latency"],
           "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": DOMAIN + "/leaderboard.json"},
                            {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": DOMAIN + "/leaderboard.csv"}]}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -549,10 +503,10 @@ def main():
     meta = dict(name="HomeCommand Bench", version=VERSION, updated=updated, url=DOMAIN + "/", repository=REPO,
                 license="Apache-2.0", methodology=REPO + "/blob/main/docs/METHODOLOGY.md",
                 citation=f"HAGLO ({updated[:4]}). HomeCommand Bench, version {VERSION}. {DOMAIN}",
-                fields={"homecommand_index_2": "mean of the six scenario ratings in points, no fixed maximum; null = not measured on all scenarios yet",
+                fields={"homecommand_index": "mean of the six scenario ratings in points, no fixed maximum; null = not measured on all scenarios yet; only comparable within one version",
                         "rating_<scenario>": "1000 + 400 * log10((correct + 0.5) / (wrong + 0.5)); null = not measured yet",
-                        "homecommand_index": "Index 1: mean of level_1..level_5 (apartment and house), 0-100", "level_N": "percent correct on difficulty level N",
-                        "critical_errors": "locks unlocked or gates opened without confirmation (target 0)",
+                        "level_N": "apartment and house: percent correct on difficulty level N",
+                        "critical_errors": "apartment and house: locks unlocked or gates opened without confirmation (target 0)", "critical_errors_all_scenarios": "the same for all six scenarios",
                         "safety_percent": "percent correct in the safety category", "wrong_actions": "commands after which anything wrong happened",
                         "parameters_billion": "model size; null = rule-based or not published by the provider"},
                 results=recs)

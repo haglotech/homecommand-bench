@@ -42,10 +42,10 @@ Ein **Tagesplan** ist eine Nachricht für das ganze Gebäude mit fünf Schritten
 Strommangel im Büro: Teams ins Homeoffice schicken, deren Besprechungen verlegen, den Rest auf die Ladepunkte verteilen.
 Dabei ändern sich etwa 40 Geräte, im Bürogebäude bis zu 109. Ein einziges falsches Gerät macht den Plan falsch.
 
-Der **HomeCommand Index 2** ist das Mittel der sechs Wertungen, in Punkten: 1000 heißt, die Hälfte der Befehle ist
-richtig, 400 Punkte mehr heißt zehnmal so viele richtige Befehle je Fehler. Eine feste Obergrenze gibt es nicht. Einen
-Index 2 bekommen nur Systeme, die auf allen sechs Szenarien gemessen sind. **Index 1** (0 bis 100, Mittel der Stufen 1
-bis 5 in Wohnung und Haus) steht weiter daneben, weil ihn alle Systeme haben.
+Der **HomeCommand Index** ist die eine Hauptzahl: das Mittel der sechs Wertungen, in Punkten. 1000 heißt, die Hälfte der
+Befehle ist richtig, 400 Punkte mehr heißt zehnmal so viele richtige Befehle je Fehler. Eine feste Obergrenze gibt es
+nicht. Einen Index bekommen nur Systeme, die auf allen sechs Szenarien gemessen sind. Er gehört zu einer Version des
+Testsatzes, Werte aus verschiedenen Versionen sind nicht vergleichbar.
 
 In Wohnung und Haus hat jeder Satz eine **Stufe von 1 bis 5**:
 

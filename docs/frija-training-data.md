@@ -47,7 +47,7 @@ and 7 the same or nearly the same. The build has actually seen 1 and 4 of these 
 
 | Test set | Public | Hidden 1.1 |
 |---|---:|---:|
-| German | 88.5 % | 73.6 % (128 of 174) |
+| German | 88.3 % | 73.6 % (128 of 174) |
 | English | 86.2 % | 78.7 % (137 of 174) |
 
 The public values follow the scoring of test set 2.1. Before that, the German value was 87.2 %.

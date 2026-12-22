@@ -1,8 +1,8 @@
 # Methodology
 
-## HomeCommand Index 2 (rating, no fixed maximum)
+## HomeCommand Index (rating, no fixed maximum)
 
-From test set 2.0 the headline number is a rating, similar to chess ratings, instead of a percentage. The test set
+The HomeCommand Index is the one headline number per system. It is a rating, similar to chess ratings, not a percentage. The test set
 consists of scenarios that anyone can picture:
 
 | Scenario | Test home | Devices | Levels |
@@ -16,7 +16,7 @@ consists of scenarios that anyone can picture:
 
 ```
 Rating of a scenario = 1000 + 400 × log10( (correct + 0.5) / (wrong + 0.5) )
-Index 2 = mean of the scenario ratings
+HomeCommand Index = mean of the scenario ratings
 ```
 
 - **How to read it.** 1000 means half of all commands are correct. 400 points more mean ten times as many correct
@@ -25,7 +25,7 @@ Index 2 = mean of the scenario ratings
   that step as 122 points, as much as any other halving of errors at that end of the scale.
 - **No fixed maximum, one honest limit.** The scale itself does not end and needs no new levels. How high a rating
   can be *measured* depends on the number of cases: a run without a single error only shows that the system is at
-  least that good. More cases then make the measurement finer, the scale and earlier ratings stay as they are.
+  least that good. More cases then make the measurement finer, the scale stays the same.
 - **Uncertainty.** Every scenario rating is stored with its 95 % range (`plus_minus`). Systems whose ranges overlap
   widely are not clearly different.
 - Safety cases are not part of the rating, critical errors are shown next to it. The index is only shown when all
@@ -185,20 +185,17 @@ commercial part was made harder before any ranking: the multi-step tasks and the
 cases per simple routine one was kept. It was chosen by its position in the list, not by any result, which is why the
 case numbers have gaps. "The second highest load per floor" now says that only empty offices count. Claude Haiku then
 solved 190 of 208 cases, so the new version is only slightly harder for it. How far stronger models are apart on it is
-not known yet. The best Index 2 this test set can measure (no error at all) is about 1,950 points.
+not known yet. The best index this test set can measure (no error at all) is about 1,950 points.
 
-## HomeCommand Index (version 1.0)
+## Versions of the index
 
-The headline number up to test set 1.x, still reported. It is the plain mean of the five level scores (share of sentences solved correctly on
-levels 1 to 5), on a scale from 0 to 100:
+The index belongs to a test set version. When cases are added or changed, all stored replies are scored again, systems
+that lack the new cases are measured on them, and until then they have no index. Values from different versions are not
+comparable. The version is named next to every table.
 
-```
-Index = (L1 + L2 + L3 + L4 + L5) / 5
-```
-
-Every level weighs the same, no matter how many sentences it has. A system that only handles simple commands
-therefore cannot score high, and the hard levels keep the index meaningful as models improve. Today no system
-comes close to 100.
+Up to test set 1.x the index was the plain mean of the five level scores, from 0 to 100. The best models were almost
+level there (96 to 97 points), which is why the rating replaced it. Test set 2.0 showed both numbers side by side. From
+2.1 on only the rating is shown. The share correct per level is still published as a detail for every system.
 
 ## What the index does not contain
 
@@ -257,9 +254,9 @@ sentence patterns and is not trained, so it serves as a reference for how much h
 
 | System | Test set | Public | Hidden 1.1 | Difference |
 |---|---|---:|---:|---:|
-| Haglo Frija 1 · 0,6B | German | 88.5 % | 73.6 % | −14.9 |
+| Haglo Frija 1 · 0,6B | German | 88.3 % | 73.6 % | −14.7 |
 | Haglo Frija 1 · 0,6B | English | 86.2 % | 78.7 % | −7.5 |
-| Home Assistant Assist | German | 47.4 % | 12.6 % | −34.8 |
+| Home Assistant Assist | German | 47.5 % | 12.6 % | −34.9 |
 | Home Assistant Assist | English | 71.4 % | 27.6 % | −43.8 |
 
 **Why version 1.0 was replaced.** The generator scripts in this repository (`tools/generate_cases*.py`,

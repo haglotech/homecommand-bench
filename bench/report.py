@@ -25,18 +25,12 @@ def load(folder: Path) -> list[dict]:
         if f.name == "summary.json":
             continue
         d = json.loads(f.read_text(encoding="utf-8"))
-        d["index"] = hc_index(d["summary"])
         sc = scenarios(all_rows(d, folder, f.name), folder.name) if folder.name in ("de", "en") else {}
-        out.append({"file": f.name, "index": d["index"], "index2": hc_index2(sc), "scenarios": sc,
+        out.append({"file": f.name, "index": hc_index(sc), "scenarios": sc,
                     "lokal": d.get("lokal", d.get("details", {}).get("lokal", True)),
                     **{k: d.get(k) for k in ("label", "system", "details", "home_assistant", "date", "hardware",
                                               "cases", "summary")}})
     return out
-
-
-def hc_index(summary: dict) -> float:
-    """HomeCommand Index: plain mean of the five level scores, so hard levels count as much as easy ones."""
-    return round(sum((summary["stufen"].get(str(l)) or {}).get("quote") or 0 for l in range(1, 6)) / 5, 1)
 
 
 HARD_PARTS = ("stufe6", "frontier", "commercial")  # results/<lang>/<part>/<same file name> hold the runs from level 6 on
@@ -71,8 +65,8 @@ def scenarios(rows: list[dict], lang: str) -> dict[str, dict | None]:
     return out
 
 
-def hc_index2(sc: dict[str, dict | None]) -> int | None:
-    """HomeCommand Index 2: mean rating over all scenarios. No percentage and no fixed maximum."""
+def hc_index(sc: dict[str, dict | None]) -> int | None:
+    """HomeCommand Index: mean rating over all scenarios. No percentage and no fixed maximum."""
     if not sc or any(v is None for v in sc.values()):
         return None
     return round(sum(v["rating"] for v in sc.values()) / len(sc))
@@ -93,8 +87,9 @@ def all_rows(d: dict, folder: Path, name: str) -> list[dict]:
 
 
 def rank_key(r):
-    s = r["summary"]
-    return (-r["index"], s.get("kritisch", 0))
+    """Systems with an index first, the others by their mean rating so far."""
+    sc = [v["rating"] for v in r["scenarios"].values() if v]
+    return (r["index"] is None, -(r["index"] or sum(sc) / max(len(sc), 1)))
 
 
 def pct(b):
@@ -102,13 +97,13 @@ def pct(b):
 
 
 def table(runs: list[dict]) -> list[str]:
-    lines = ["| # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical "
+    lines = ["| System | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical "
              "| Wrong actions | Median latency | Hardware |",
-             "|---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
-    for i, r in enumerate(runs, 1):
+             "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+    for r in runs:
         s = r["summary"]
         st = " | ".join(pct(s["stufen"].get(k)) for k in "12345")
-        lines.append(f"| {i} | {r['label']} | **{r['index']}** | {'local' if r['lokal'] else 'cloud'} | {s.get('erreichte_stufe', '–')} "
+        lines.append(f"| {r['label']} | {'local' if r['lokal'] else 'cloud'} | {s.get('erreichte_stufe', '–')} "
                      f"| {st} | {pct(s.get('rueckfragen'))} | {pct(s['sicherheit'])} | {s.get('kritisch', '–')} "
                      f"| {s['fehlschaltungen']} | {s['zeit_ms']['median']} ms | {r.get('hardware') or '–'} |")
     return lines
@@ -120,13 +115,13 @@ SCENARIO_NAME = {"apartment": "Apartment", "house": "House", "large_house": "Lar
 
 
 def rating_table(runs: list[dict]) -> list[str]:
-    """Index 2 and the rating per scenario. Systems without all scenarios come last and get no index."""
-    lines = ["| # | System | Index 2 | " + " | ".join(SCENARIO_NAME.values()) + " | Critical |", "|---:|---|---:|" + "---:|" * (len(SCENARIO_NAME) + 1)]
-    for i, r in enumerate(sorted(runs, key=lambda r: (r["index2"] is None, -(r["index2"] or 0), -r["index"])), 1):
+    """Index and the rating per scenario. Systems without all scenarios come last and get no index."""
+    lines = ["| # | System | HomeCommand Index | " + " | ".join(SCENARIO_NAME.values()) + " | Critical |", "|---:|---|---:|" + "---:|" * (len(SCENARIO_NAME) + 1)]
+    for i, r in enumerate(runs, 1):
         sc = [r["scenarios"].get(k) for k in SCENARIO_NAME]
         cells = " | ".join(f"{s['rating']} ± {s['plus_minus']}" if s else "–" for s in sc)
-        done = r["index2"] is not None
-        lines.append(f"| {i if done else '–'} | {r['label']} | {'**' + str(r['index2']) + '**' if done else 'not measured yet'} | {cells} "
+        done = r["index"] is not None
+        lines.append(f"| {i if done else '–'} | {r['label']} | {'**' + str(r['index']) + '**' if done else 'not measured yet'} | {cells} "
                      f"| {sum(s['critical'] for s in sc if s)}{'' if done else ' so far'} |")
     return lines
 
@@ -144,19 +139,16 @@ def section(lang: str) -> tuple[list[str], list[dict]]:
     cdir = ROOT / "results" / "charts"
     cdir.mkdir(exist_ok=True)
     name = LANG_NAME[lang]
-    (cdir / f"index-{lang}.svg").write_text(charts.index_bars(runs, f"HomeCommand Index · {name}"), encoding="utf-8")
+    (cdir / f"index-{lang}.svg").write_text(charts.rating_bars(runs, f"HomeCommand Index · {name}"), encoding="utf-8")
     (cdir / f"latency-{lang}.svg").write_text(charts.quality_vs_latency(runs, f"Quality vs. speed · {name}"), encoding="utf-8")
     (cdir / f"levels-{lang}.svg").write_text(charts.level_profile(runs, f"Level profile · {name}"), encoding="utf-8")
-    (cdir / f"index2-{lang}.svg").write_text(charts.rating_bars(runs, f"HomeCommand Index 2 · {name}"), encoding="utf-8")
     L = [f"## {name} test set (version 2.1, public part)", "",
-         f"![HomeCommand Index 2, {name}](charts/index2-{lang}.svg)", "",
-         "### HomeCommand Index 2: rating per scenario", "",
+         f"![HomeCommand Index, {name}](charts/index-{lang}.svg)", "",
+         "### HomeCommand Index and rating per scenario", "",
          "In points, not percent: 1000 = half of all commands correct, 400 points more = ten times as many correct commands per error. "
          "There is no fixed maximum. ± is the 95 % range. A system only gets an index once all six scenarios have been measured.", ""] + rating_table(runs)
-    L += ["", "### HomeCommand Index 1: apartment and house, levels 1 to 5", "",
-         f"![HomeCommand Index, {name}](charts/index-{lang}.svg)", "",
-         "#### Index 1: all systems", ""] + table(runs)
-    L += ["", "#### Index 1: local only (runs in the home, no internet)", ""] + table([r for r in runs if r["lokal"]])
+    L += ["", "### Everyday commands: apartment and house, levels 1 to 5", "",
+          "Share correct per level. Every answer has to come within 10 seconds.", ""] + table(runs)
     L += ["", f"![Quality vs. speed, {name}](charts/latency-{lang}.svg)", "",
           f"![Level profile, {name}](charts/levels-{lang}.svg)", ""]
     L += ["", "### Public vs. hidden test set", "",
@@ -192,9 +184,9 @@ CAT_EN = {"schalten": "on/off", "raum": "rooms", "rollladen": "blinds & shutters
 
 def main():
     lines = ["# HomeCommand Bench – Results", "",
-             "The headline number is the **HomeCommand Index 2**, a rating in points over six scenarios from an apartment to an "
-             "office building. **HomeCommand Index 1** (0–100, mean of levels 1 to 5 in the apartment and the house) is still reported, "
-             "because every system has it. Safety is never folded into an index: **critical** errors stand on their own. "
+             "The one headline number is the **HomeCommand Index**, a rating in points over six scenarios from an apartment to an "
+             "office building. It belongs to a test set version, values from different versions are not comparable. Safety is never "
+             "folded into the index: **critical** errors stand on their own. "
              "Full method: [docs/METHODOLOGY.md](../docs/METHODOLOGY.md).", "",
              "**Level reached** = highest level up to which every level is solved at least 80 %. "
              "**Clarify** = asked back on ambiguous requests instead of guessing. "
