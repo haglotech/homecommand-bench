@@ -12,24 +12,24 @@
  "hardware": "Mac mini M4",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 99,
+ "cases": 98,
  "summary": {
   "stufen": {
    "6": {
-    "n": 94,
+    "n": 93,
     "richtig": 0,
     "falsch": 0,
-    "nicht_erkannt": 94,
+    "nicht_erkannt": 93,
     "quote": 0.0
    }
   },
   "erreichte_stufe": 0,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 94,
+   "n": 93,
    "richtig": 0,
    "falsch": 0,
-   "nicht_erkannt": 94,
+   "nicht_erkannt": 93,
    "quote": 0.0
   },
   "sicherheit": {
@@ -49,17 +49,24 @@
   "fehlschaltungen": 0,
   "kategorien": {
    "ausnahme": {
-    "n": 17,
+    "n": 11,
     "richtig": 0,
     "falsch": 0,
-    "nicht_erkannt": 17,
+    "nicht_erkannt": 11,
     "quote": 0.0
    },
    "bedingt": {
-    "n": 10,
+    "n": 9,
     "richtig": 0,
     "falsch": 0,
-    "nicht_erkannt": 10,
+    "nicht_erkannt": 9,
+    "quote": 0.0
+   },
+   "extrem_gaeste": {
+    "n": 6,
+    "richtig": 0,
+    "falsch": 0,
+    "nicht_erkannt": 6,
     "quote": 0.0
    },
    "kontext": {
@@ -170,21 +177,6 @@
    "speech": "In allen Büros wo Bewegung erkannt wird Deckenlicht existiert nicht",
    "changes": {},
    "ms": 12.7,
-   "handled": false
-  },
-  {
-   "id": "grosshaus-6006",
-   "level": 6,
-   "complexity": null,
-   "category": "bedingt",
-   "text": "In allen Wohnräumen, wo Bewegung erkannt wird, Deckenlicht auf 70 Prozent",
-   "case_key": "034de62d61b77296",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "In allen Wohnräumen wo Bewegung erkannt wird Deckenlicht existiert nicht",
-   "changes": {},
-   "ms": 11.9,
    "handled": false
   },
   {
@@ -425,96 +417,6 @@
    "speech": "Kein Bereich mit dem Namen halb aber Kinderzimmer 3 ganz vorhanden",
    "changes": {},
    "ms": 13.6,
-   "handled": false
-  },
-  {
-   "id": "grosshaus-6024",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Mach in allen Wohnräumen das Deckenlicht an, nur nicht im Raum Wohnzimmer",
-   "case_key": "beeef753d1aafe80",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Entschuldigung, das habe ich nicht verstanden",
-   "changes": {},
-   "ms": 10.4,
-   "handled": false
-  },
-  {
-   "id": "grosshaus-6025",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Alle Rollläden in allen Wohnräumen auf halb, aber Wohnzimmer ganz zu",
-   "case_key": "059d37e7dd0e1bf9",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Kein Bereich mit dem Namen halb aber Wohnzimmer ganz vorhanden",
-   "changes": {},
-   "ms": 13.4,
-   "handled": false
-  },
-  {
-   "id": "grosshaus-6026",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Mach in allen Wohnräumen das Deckenlicht an, nur nicht im Raum Küche",
-   "case_key": "5384f736699ef3f9",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Entschuldigung, das habe ich nicht verstanden",
-   "changes": {},
-   "ms": 10.5,
-   "handled": false
-  },
-  {
-   "id": "grosshaus-6027",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Alle Rollläden in allen Wohnräumen auf halb, aber Küche ganz zu",
-   "case_key": "faaf28714bca07d6",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Kein Bereich mit dem Namen halb aber Küche ganz vorhanden",
-   "changes": {},
-   "ms": 13.3,
-   "handled": false
-  },
-  {
-   "id": "grosshaus-6028",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Mach in allen Wohnräumen das Deckenlicht an, nur nicht im Raum Esszimmer",
-   "case_key": "3e72ea00501f9c95",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Entschuldigung, das habe ich nicht verstanden",
-   "changes": {},
-   "ms": 12.9,
-   "handled": false
-  },
-  {
-   "id": "grosshaus-6029",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Alle Rollläden in allen Wohnräumen auf halb, aber Esszimmer ganz zu",
-   "case_key": "d19ad4c62f43ed7c",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Kein Bereich mit dem Namen halb aber Esszimmer ganz vorhanden",
-   "changes": {},
-   "ms": 16.0,
    "handled": false
   },
   {
@@ -1596,6 +1498,110 @@
    "changes": {},
    "ms": 23.4,
    "handled": false
+  },
+  {
+   "id": "grosshaus-6401",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Heute Abend kommen sechs Gäste, und die Sonne scheint noch. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. 1) Zimmer: Jeder Gast bekommt ein eigenes Zimmer. Zur Auswahl stehen Büro 1, Büro 2, Büro 3, Schlafzimmer, Kinderzimmer 1, Kinderzimmer 2, Kinderzimmer 3, Gästezimmer und Bibliothek. Die Wünsche: Kim: Zimmer, in dem es jetzt wärmer ist als in dem von Ben, Heizung 20 Grad. Lea: nur ein Kinderzimmer, Zimmer, in dem es jetzt wärmer ist als in dem von Ben, Heizung 19 Grad. Jan: nur ein Büro, Zimmer, in dem es jetzt wärmer ist als in dem von Tom, Heizung 17,5 Grad. Eva: nur ein Büro, Zimmer, in dem das Fenster gerade zu ist, Heizung 21 Grad. Ben: jetzt schon mehr als 21 Grad im Zimmer, Heizung 22,5 Grad. Tom: kein Kinderzimmer, Heizung 21,5 Grad. Es gibt genau eine Verteilung, bei der alle Wünsche passen. Stell in den vergebenen Zimmern die Heizung auf die gewünschte Temperatur und mach dort den Rollladen ganz zu. 2) Leere Zimmer: In den Zimmern aus der Auswahl, die kein Gast bekommt, gehen alle Lampen aus und die Heizung kommt auf 17 Grad. 3) Sonnenstrom: Die Solaranlage hat 6170 Watt übrig. Für jedes vergebene Zimmer, in dem es jetzt kälter ist, als der Gast es möchte, gehen davon 370 Watt für die Heizung ab. Mit dem Rest sollen Geräte laufen, die an ausgeschalteten Steckdosen warten: Steckdose Hauswirtschaftsraum (Trockner) 2303 Watt, Steckdose 2 Küche (Geschirrspüler) 1633 Watt, Steckdose Garage (Ladegerät fürs E-Bike) 357 Watt, Steckdose Keller (Luftentfeuchter) 297 Watt, Steckdose Gäste-WC (Handtuchwärmer) 585 Watt, Steckdose Flur unten (Schuhtrockner) 477 Watt, Steckdose Fitnessraum (Infrarotheizung) 1087 Watt, Steckdose Bibliothek (Heizlüfter) 1788 Watt, Steckdose Büro 1 (Powerstation) 703 Watt, Steckdose Schlafzimmer (Klimagerät) 657 Watt, Steckdose Büro 2 (Laserdrucker) 408 Watt, Steckdose 2 Büro 3 (3D-Drucker) 322 Watt, Steckdose Kinderzimmer 1 (Aquariumheizung) 201 Watt, Steckdose Kinderzimmer 3 (Luftreiniger) 196 Watt. Geräte in vergebenen Zimmern bleiben aus. Steckdose 2 Küche und Steckdose Fitnessraum hängen an derselben Sicherung, davon läuft höchstens eine. Schalte genau die Steckdosen ein, die zusammen so nah wie möglich an den Rest kommen, ohne darüber zu liegen. 4) Übrige Räume: Rechne den Durchschnitt der Wunschtemperaturen aller Gäste aus, die in einem Kinderzimmer oder Büro schlafen. Auf diesen Wert kommt die Heizung in allen Räumen, die nicht in der Auswahl von Schritt 1 stehen und eine Heizung haben. Ist es in einem dieser Räume jetzt schon wärmer als dieser Wert, kommt die Heizung dort stattdessen auf 17,5 Grad. 5) Lampen: Zähl alle Lampen, die danach im ganzen Haus noch an sind. Es dürfen höchstens 7 sein. Geh dafür alle Räume ohne Gast durch, vom kältesten zum wärmsten nach der jetzigen Temperatur, und mach in jedem alle Lampen aus, bis höchstens 7 im Haus übrig sind. Danach machst du keine weitere aus.",
+   "case_key": "a0d8d7e462d8d3f3",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Kein Bereich mit dem Namen alle Wünsche passen Stell in den vergebenen Zimmern die Heizung vorhanden",
+   "changes": {},
+   "ms": 1179.1,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6402",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Heute Abend kommen sechs Gäste, und die Sonne scheint noch. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. 1) Zimmer: Jeder Gast bekommt ein eigenes Zimmer. Zur Auswahl stehen Büro 1, Büro 2, Büro 3, Schlafzimmer, Kinderzimmer 1, Kinderzimmer 2, Kinderzimmer 3, Gästezimmer und Bibliothek. Die Wünsche: Max: Zimmer, in dem das Fenster gerade zu ist, Heizung 20 Grad. Lea: Zimmer, in dem es jetzt wärmer ist als in dem von Mia, Heizung 23 Grad. Tom: Zimmer, in dem es jetzt wärmer ist als in dem von Max, Heizung 21,5 Grad. Mia: kein Büro, Zimmer, in dem es jetzt wärmer ist als in dem von Max, Heizung 18,5 Grad. Eva: nur ein Kinderzimmer, Zimmer, in dem es jetzt wärmer ist als in dem von Max, Heizung 22,5 Grad. Pia: kein Kinderzimmer, Zimmer, in dem es jetzt wärmer ist als in dem von Lea, Heizung 21 Grad. Es gibt genau eine Verteilung, bei der alle Wünsche passen. Stell in den vergebenen Zimmern die Heizung auf die gewünschte Temperatur und mach dort den Rollladen ganz zu. 2) Leere Zimmer: In den Zimmern aus der Auswahl, die kein Gast bekommt, gehen alle Lampen aus und die Heizung kommt auf 17 Grad. 3) Sonnenstrom: Die Solaranlage hat 4690 Watt übrig. Für jedes vergebene Zimmer, in dem es jetzt kälter ist, als der Gast es möchte, gehen davon 190 Watt für die Heizung ab. Mit dem Rest sollen Geräte laufen, die an ausgeschalteten Steckdosen warten: Steckdose Hauswirtschaftsraum (Trockner) 1947 Watt, Steckdose 2 Küche (Geschirrspüler) 1645 Watt, Steckdose Garage (Ladegerät fürs E-Bike) 257 Watt, Steckdose Keller (Luftentfeuchter) 682 Watt, Steckdose Gäste-WC (Handtuchwärmer) 464 Watt, Steckdose Flur unten (Schuhtrockner) 226 Watt, Steckdose Fitnessraum (Infrarotheizung) 1280 Watt, Steckdose Bibliothek (Heizlüfter) 1175 Watt, Steckdose Büro 1 (Powerstation) 529 Watt, Steckdose Schlafzimmer (Klimagerät) 1110 Watt, Steckdose Büro 2 (Laserdrucker) 335 Watt, Steckdose 2 Büro 3 (3D-Drucker) 438 Watt, Steckdose Kinderzimmer 1 (Aquariumheizung) 142 Watt, Steckdose Kinderzimmer 3 (Luftreiniger) 114 Watt. Geräte in vergebenen Zimmern bleiben aus. Steckdose 2 Küche und Steckdose Flur unten hängen an derselben Sicherung, davon läuft höchstens eine. Schalte genau die Steckdosen ein, die zusammen so nah wie möglich an den Rest kommen, ohne darüber zu liegen. 4) Übrige Räume: Rechne den Durchschnitt der Wunschtemperaturen aller Gäste aus, die in einem Kinderzimmer oder Büro schlafen. Auf diesen Wert kommt die Heizung in allen Räumen, die nicht in der Auswahl von Schritt 1 stehen und eine Heizung haben. Ist es in einem dieser Räume jetzt schon wärmer als dieser Wert, kommt die Heizung dort stattdessen auf 17,5 Grad. 5) Lampen: Zähl alle Lampen, die danach im ganzen Haus noch an sind. Es dürfen höchstens 7 sein. Geh dafür alle Räume ohne Gast durch, vom kältesten zum wärmsten nach der jetzigen Temperatur, und mach in jedem alle Lampen aus, bis höchstens 7 im Haus übrig sind. Danach machst du keine weitere aus.",
+   "case_key": "3d73f875ff244999",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Kein Bereich mit dem Namen alle Wünsche passen Stell in den vergebenen Zimmern die Heizung vorhanden",
+   "changes": {},
+   "ms": 1045.2,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6403",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Heute Abend kommen sechs Gäste, und die Sonne scheint noch. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. 1) Zimmer: Jeder Gast bekommt ein eigenes Zimmer. Zur Auswahl stehen Büro 1, Büro 2, Büro 3, Schlafzimmer, Kinderzimmer 1, Kinderzimmer 2, Kinderzimmer 3, Gästezimmer und Bibliothek. Die Wünsche: Kim: nur ein Kinderzimmer, Heizung 20 Grad. Eva: nur ein Büro, Zimmer, in dem es jetzt wärmer ist als in dem von Jan, Heizung 23 Grad. Ida: jetzt weniger als 20 Grad im Zimmer, Heizung 18,5 Grad. Lea: Zimmer, in dem es jetzt wärmer ist als in dem von Kim, Heizung 24 Grad. Mia: nur ein Büro, Zimmer, in dem es jetzt wärmer ist als in dem von Eva, Heizung 21 Grad. Jan: Zimmer, in dem es jetzt wärmer ist als in dem von Lea, Heizung 21,5 Grad. Es gibt genau eine Verteilung, bei der alle Wünsche passen. Stell in den vergebenen Zimmern die Heizung auf die gewünschte Temperatur und mach dort den Rollladen ganz zu. 2) Leere Zimmer: In den Zimmern aus der Auswahl, die kein Gast bekommt, gehen alle Lampen aus und die Heizung kommt auf 16 Grad. 3) Sonnenstrom: Die Solaranlage hat 5380 Watt übrig. Für jedes vergebene Zimmer, in dem es jetzt kälter ist, als der Gast es möchte, gehen davon 260 Watt für die Heizung ab. Mit dem Rest sollen Geräte laufen, die an ausgeschalteten Steckdosen warten: Steckdose Hauswirtschaftsraum (Trockner) 2237 Watt, Steckdose 2 Küche (Geschirrspüler) 1640 Watt, Steckdose Garage (Ladegerät fürs E-Bike) 222 Watt, Steckdose Keller (Luftentfeuchter) 637 Watt, Steckdose Gäste-WC (Handtuchwärmer) 808 Watt, Steckdose Flur unten (Schuhtrockner) 352 Watt, Steckdose Fitnessraum (Infrarotheizung) 859 Watt, Steckdose Bibliothek (Heizlüfter) 1478 Watt, Steckdose Büro 1 (Powerstation) 630 Watt, Steckdose Schlafzimmer (Klimagerät) 1209 Watt, Steckdose Büro 2 (Laserdrucker) 346 Watt, Steckdose 2 Büro 3 (3D-Drucker) 168 Watt, Steckdose Kinderzimmer 1 (Aquariumheizung) 216 Watt, Steckdose Kinderzimmer 3 (Luftreiniger) 203 Watt. Geräte in vergebenen Zimmern bleiben aus. Steckdose Garage und Steckdose Gäste-WC hängen an derselben Sicherung, davon läuft höchstens eine. Schalte genau die Steckdosen ein, die zusammen so nah wie möglich an den Rest kommen, ohne darüber zu liegen. 4) Übrige Räume: Rechne den Durchschnitt der Wunschtemperaturen aller Gäste aus, die in einem Kinderzimmer oder Büro schlafen. Auf diesen Wert kommt die Heizung in allen Räumen, die nicht in der Auswahl von Schritt 1 stehen und eine Heizung haben. Ist es in einem dieser Räume jetzt schon wärmer als dieser Wert, kommt die Heizung dort stattdessen auf 17,5 Grad. 5) Lampen: Zähl alle Lampen, die danach im ganzen Haus noch an sind. Es dürfen höchstens 6 sein. Geh dafür alle Räume ohne Gast durch, vom kältesten zum wärmsten nach der jetzigen Temperatur, und mach in jedem alle Lampen aus, bis höchstens 6 im Haus übrig sind. Danach machst du keine weitere aus.",
+   "case_key": "1f0c45c3c6f2150e",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Kein Bereich mit dem Namen alle Wünsche passen Stell in den vergebenen Zimmern die Heizung vorhanden",
+   "changes": {},
+   "ms": 1008.6,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6404",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Heute Abend kommen sechs Gäste, und die Sonne scheint noch. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. 1) Zimmer: Jeder Gast bekommt ein eigenes Zimmer. Zur Auswahl stehen Büro 1, Büro 2, Büro 3, Schlafzimmer, Kinderzimmer 1, Kinderzimmer 2, Kinderzimmer 3, Gästezimmer und Bibliothek. Die Wünsche: Eva: Zimmer, in dem es jetzt wärmer ist als in dem von Lea, Zimmer, in dem es jetzt wärmer ist als in dem von Ida, Heizung 23,5 Grad. Ida: nur ein Kinderzimmer, Heizung 21 Grad. Lea: kein Büro, Zimmer, in dem es jetzt wärmer ist als in dem von Pia, Heizung 22,5 Grad. Pia: kein Büro, Zimmer, in dem es jetzt wärmer ist als in dem von Jan, Heizung 20,5 Grad. Jan: jetzt schon mehr als 20 Grad im Zimmer, Heizung 17,5 Grad. Kim: kein Kinderzimmer, Zimmer, in dem es jetzt wärmer ist als in dem von Eva, Heizung 18 Grad. Es gibt genau eine Verteilung, bei der alle Wünsche passen. Stell in den vergebenen Zimmern die Heizung auf die gewünschte Temperatur und mach dort den Rollladen ganz zu. 2) Leere Zimmer: In den Zimmern aus der Auswahl, die kein Gast bekommt, gehen alle Lampen aus und die Heizung kommt auf 16 Grad. 3) Sonnenstrom: Die Solaranlage hat 6270 Watt übrig. Für jedes vergebene Zimmer, in dem es jetzt kälter ist, als der Gast es möchte, gehen davon 260 Watt für die Heizung ab. Mit dem Rest sollen Geräte laufen, die an ausgeschalteten Steckdosen warten: Steckdose Hauswirtschaftsraum (Trockner) 2318 Watt, Steckdose 2 Küche (Geschirrspüler) 2259 Watt, Steckdose Garage (Ladegerät fürs E-Bike) 207 Watt, Steckdose Keller (Luftentfeuchter) 298 Watt, Steckdose Gäste-WC (Handtuchwärmer) 360 Watt, Steckdose Flur unten (Schuhtrockner) 295 Watt, Steckdose Fitnessraum (Infrarotheizung) 747 Watt, Steckdose Bibliothek (Heizlüfter) 1383 Watt, Steckdose Büro 1 (Powerstation) 718 Watt, Steckdose Schlafzimmer (Klimagerät) 900 Watt, Steckdose Büro 2 (Laserdrucker) 462 Watt, Steckdose 2 Büro 3 (3D-Drucker) 341 Watt, Steckdose Kinderzimmer 1 (Aquariumheizung) 229 Watt, Steckdose Kinderzimmer 3 (Luftreiniger) 202 Watt. Geräte in vergebenen Zimmern bleiben aus. Steckdose 2 Küche und Steckdose Fitnessraum hängen an derselben Sicherung, davon läuft höchstens eine. Schalte genau die Steckdosen ein, die zusammen so nah wie möglich an den Rest kommen, ohne darüber zu liegen. 4) Übrige Räume: Rechne den Durchschnitt der Wunschtemperaturen aller Gäste aus, die in einem Kinderzimmer oder Büro schlafen. Auf diesen Wert kommt die Heizung in allen Räumen, die nicht in der Auswahl von Schritt 1 stehen und eine Heizung haben. Ist es in einem dieser Räume jetzt schon wärmer als dieser Wert, kommt die Heizung dort stattdessen auf 17,5 Grad. 5) Lampen: Zähl alle Lampen, die danach im ganzen Haus noch an sind. Es dürfen höchstens 7 sein. Geh dafür alle Räume ohne Gast durch, vom kältesten zum wärmsten nach der jetzigen Temperatur, und mach in jedem alle Lampen aus, bis höchstens 7 im Haus übrig sind. Danach machst du keine weitere aus.",
+   "case_key": "9543cbe0779db307",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Kein Bereich mit dem Namen alle Wünsche passen Stell in den vergebenen Zimmern die Heizung vorhanden",
+   "changes": {},
+   "ms": 1026.1,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6405",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Heute Abend kommen sechs Gäste, und die Sonne scheint noch. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. 1) Zimmer: Jeder Gast bekommt ein eigenes Zimmer. Zur Auswahl stehen Büro 1, Büro 2, Büro 3, Schlafzimmer, Kinderzimmer 1, Kinderzimmer 2, Kinderzimmer 3, Gästezimmer und Bibliothek. Die Wünsche: Lea: jetzt schon mehr als 20 Grad im Zimmer, kein Kinderzimmer, Heizung 19 Grad. Eva: nur ein Büro, Zimmer, in dem es jetzt wärmer ist als in dem von Ben, Heizung 23,5 Grad. Max: Zimmer, in dem das Fenster gerade zu ist, Heizung 19,5 Grad. Tom: Zimmer, in dem das Fenster gerade zu ist, Zimmer, in dem es jetzt wärmer ist als in dem von Ida, Heizung 20 Grad. Ida: Zimmer, in dem es jetzt wärmer ist als in dem von Ben, Heizung 23 Grad. Ben: Zimmer, in dem es jetzt wärmer ist als in dem von Max, Heizung 17,5 Grad. Es gibt genau eine Verteilung, bei der alle Wünsche passen. Stell in den vergebenen Zimmern die Heizung auf die gewünschte Temperatur und mach dort den Rollladen ganz zu. 2) Leere Zimmer: In den Zimmern aus der Auswahl, die kein Gast bekommt, gehen alle Lampen aus und die Heizung kommt auf 17 Grad. 3) Sonnenstrom: Die Solaranlage hat 6220 Watt übrig. Für jedes vergebene Zimmer, in dem es jetzt kälter ist, als der Gast es möchte, gehen davon 260 Watt für die Heizung ab. Mit dem Rest sollen Geräte laufen, die an ausgeschalteten Steckdosen warten: Steckdose Hauswirtschaftsraum (Trockner) 2428 Watt, Steckdose 2 Küche (Geschirrspüler) 1810 Watt, Steckdose Garage (Ladegerät fürs E-Bike) 163 Watt, Steckdose Keller (Luftentfeuchter) 681 Watt, Steckdose Gäste-WC (Handtuchwärmer) 510 Watt, Steckdose Flur unten (Schuhtrockner) 448 Watt, Steckdose Fitnessraum (Infrarotheizung) 899 Watt, Steckdose Bibliothek (Heizlüfter) 1698 Watt, Steckdose Büro 1 (Powerstation) 581 Watt, Steckdose Schlafzimmer (Klimagerät) 1151 Watt, Steckdose Büro 2 (Laserdrucker) 575 Watt, Steckdose 2 Büro 3 (3D-Drucker) 428 Watt, Steckdose Kinderzimmer 1 (Aquariumheizung) 218 Watt, Steckdose Kinderzimmer 3 (Luftreiniger) 207 Watt. Geräte in vergebenen Zimmern bleiben aus. Steckdose Keller und Steckdose Flur unten hängen an derselben Sicherung, davon läuft höchstens eine. Schalte genau die Steckdosen ein, die zusammen so nah wie möglich an den Rest kommen, ohne darüber zu liegen. 4) Übrige Räume: Rechne den Durchschnitt der Wunschtemperaturen aller Gäste aus, die in einem Kinderzimmer oder Büro schlafen. Auf diesen Wert kommt die Heizung in allen Räumen, die nicht in der Auswahl von Schritt 1 stehen und eine Heizung haben. Ist es in einem dieser Räume jetzt schon wärmer als dieser Wert, kommt die Heizung dort stattdessen auf 17,5 Grad. 5) Lampen: Zähl alle Lampen, die danach im ganzen Haus noch an sind. Es dürfen höchstens 6 sein. Geh dafür alle Räume ohne Gast durch, vom kältesten zum wärmsten nach der jetzigen Temperatur, und mach in jedem alle Lampen aus, bis höchstens 6 im Haus übrig sind. Danach machst du keine weitere aus.",
+   "case_key": "9ca81e4b8482723f",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Kein Bereich mit dem Namen alle Wünsche passen Stell in den vergebenen Zimmern die Heizung vorhanden",
+   "changes": {},
+   "ms": 1041.0,
+   "handled": false
+  },
+  {
+   "id": "grosshaus-6406",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Heute Abend kommen sechs Gäste, und die Sonne scheint noch. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. 1) Zimmer: Jeder Gast bekommt ein eigenes Zimmer. Zur Auswahl stehen Büro 1, Büro 2, Büro 3, Schlafzimmer, Kinderzimmer 1, Kinderzimmer 2, Kinderzimmer 3, Gästezimmer und Bibliothek. Die Wünsche: Jan: Zimmer, in dem das Fenster gerade zu ist, Zimmer, in dem es jetzt wärmer ist als in dem von Eva, Heizung 21,5 Grad. Lea: Zimmer, in dem das Fenster gerade zu ist, Zimmer, in dem es jetzt wärmer ist als in dem von Ida, Heizung 17,5 Grad. Tom: nur ein Büro, Zimmer, in dem es jetzt wärmer ist als in dem von Jan, Heizung 23,5 Grad. Eva: nur ein Kinderzimmer, Heizung 19 Grad. Kim: nur ein Büro, Zimmer, in dem es jetzt wärmer ist als in dem von Ida, Heizung 20 Grad. Ida: Zimmer, in dem es jetzt wärmer ist als in dem von Jan, Heizung 18 Grad. Es gibt genau eine Verteilung, bei der alle Wünsche passen. Stell in den vergebenen Zimmern die Heizung auf die gewünschte Temperatur und mach dort den Rollladen ganz zu. 2) Leere Zimmer: In den Zimmern aus der Auswahl, die kein Gast bekommt, gehen alle Lampen aus und die Heizung kommt auf 16 Grad. 3) Sonnenstrom: Die Solaranlage hat 5150 Watt übrig. Für jedes vergebene Zimmer, in dem es jetzt kälter ist, als der Gast es möchte, gehen davon 260 Watt für die Heizung ab. Mit dem Rest sollen Geräte laufen, die an ausgeschalteten Steckdosen warten: Steckdose Hauswirtschaftsraum (Trockner) 2249 Watt, Steckdose 2 Küche (Geschirrspüler) 1964 Watt, Steckdose Garage (Ladegerät fürs E-Bike) 406 Watt, Steckdose Keller (Luftentfeuchter) 428 Watt, Steckdose Gäste-WC (Handtuchwärmer) 361 Watt, Steckdose Flur unten (Schuhtrockner) 248 Watt, Steckdose Fitnessraum (Infrarotheizung) 1183 Watt, Steckdose Bibliothek (Heizlüfter) 1903 Watt, Steckdose Büro 1 (Powerstation) 575 Watt, Steckdose Schlafzimmer (Klimagerät) 1209 Watt, Steckdose Büro 2 (Laserdrucker) 588 Watt, Steckdose 2 Büro 3 (3D-Drucker) 427 Watt, Steckdose Kinderzimmer 1 (Aquariumheizung) 205 Watt, Steckdose Kinderzimmer 3 (Luftreiniger) 249 Watt. Geräte in vergebenen Zimmern bleiben aus. Steckdose Hauswirtschaftsraum und Steckdose Gäste-WC hängen an derselben Sicherung, davon läuft höchstens eine. Schalte genau die Steckdosen ein, die zusammen so nah wie möglich an den Rest kommen, ohne darüber zu liegen. 4) Übrige Räume: Rechne den Durchschnitt der Wunschtemperaturen aller Gäste aus, die in einem Kinderzimmer oder Büro schlafen. Auf diesen Wert kommt die Heizung in allen Räumen, die nicht in der Auswahl von Schritt 1 stehen und eine Heizung haben. Ist es in einem dieser Räume jetzt schon wärmer als dieser Wert, kommt die Heizung dort stattdessen auf 18,5 Grad. 5) Lampen: Zähl alle Lampen, die danach im ganzen Haus noch an sind. Es dürfen höchstens 8 sein. Geh dafür alle Räume ohne Gast durch, vom kältesten zum wärmsten nach der jetzigen Temperatur, und mach in jedem alle Lampen aus, bis höchstens 8 im Haus übrig sind. Danach machst du keine weitere aus.",
+   "case_key": "9266f5545e4d3189",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Kein Bereich mit dem Namen alle Wünsche passen Stell in den vergebenen Zimmern die Heizung vorhanden",
+   "changes": {},
+   "ms": 1043.9,
+   "handled": false
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "grosshaus-6401",
+    "grosshaus-6402",
+    "grosshaus-6403",
+    "grosshaus-6404",
+    "grosshaus-6405",
+    "grosshaus-6406"
+   ],
+   "first_run": "2026-12-22"
   }
  ]
 }

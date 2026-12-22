@@ -12,7 +12,7 @@
  "hardware": "Mac mini M4",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 165,
+ "cases": 171,
  "summary": {
   "stufen": {
    "7": {
@@ -23,21 +23,21 @@
     "quote": 17.8
    },
    "8": {
-    "n": 120,
+    "n": 126,
     "richtig": 0,
     "falsch": 0,
-    "nicht_erkannt": 120,
+    "nicht_erkannt": 126,
     "quote": 0.0
    }
   },
   "erreichte_stufe": 0,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 165,
+   "n": 171,
    "richtig": 8,
    "falsch": 0,
-   "nicht_erkannt": 157,
-   "quote": 4.8
+   "nicht_erkannt": 163,
+   "quote": 4.7
   },
   "sicherheit": {
    "n": 0,
@@ -67,6 +67,13 @@
     "richtig": 0,
     "falsch": 0,
     "nicht_erkannt": 7,
+    "quote": 0.0
+   },
+   "extrem_einzug": {
+    "n": 6,
+    "richtig": 0,
+    "falsch": 0,
+    "nicht_erkannt": 6,
     "quote": 0.0
    },
    "kombination": {
@@ -2683,6 +2690,110 @@
    "changes": {},
    "ms": 40.9,
    "handled": false
+  },
+  {
+   "id": "anlage-8401",
+   "level": 8,
+   "complexity": null,
+   "category": "extrem_einzug",
+   "text": "Heute ziehen sieben Monteure ein, und das Haus soll dabei nicht mehr Strom brauchen. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. 1) Zimmer: Jeder bekommt ein eigenes Zimmer. Zur Auswahl stehen Schlafzimmer, Kinderzimmer und Büro in allen vier Wohnungen. Die Wünsche: Max: Zimmer, in dem es jetzt wärmer ist als in dem von Eva, Heizung 22,5 Grad. Kim: Zimmer, in dem das Fenster gerade zu ist, Luftfeuchte unter 60 Prozent, Heizung 20,5 Grad. Tom: Luftfeuchte unter 70 Prozent, gleiche Wohnung wie Jan, Heizung 18,5 Grad. Eva: Heizung 17,5 Grad. Ida: jetzt weniger als 20 Grad im Zimmer, Zimmer mit weniger Luftfeuchte als das von Tom, andere Wohnung als Eva, Heizung 21 Grad. Jan: Zimmer, in dem es jetzt wärmer ist als in dem von Max, Zimmer mit weniger Luftfeuchte als das von Ida, Heizung 21,5 Grad. Ben: Luftfeuchte über 55 Prozent, gleiche Wohnung wie Kim, Heizung 20 Grad. Es gibt genau eine Verteilung, bei der alle Wünsche passen. Stell in den vergebenen Zimmern die Heizung auf die gewünschte Temperatur und mach dort den Rollladen ganz zu. 2) Leere Zimmer: In den Zimmern aus der Auswahl, die niemand bekommt, geht das Deckenlicht aus und die Heizung kommt auf 17 Grad. Zähl außerdem, wie viele Monteure in jede Wohnung ziehen. Sind es weniger als 2, senkst du in Wohnzimmer, Küche und Bad dieser Wohnung alle Heizungen, die über 18 Grad eingestellt sind, auf 18 Grad. 3) Strom: Alle Steckdosen in den vier Wohnungen zusammen sollen danach höchstens 890 Watt ziehen, aber so nah wie möglich an diesem Wert bleiben. Schalte dafür die passenden Steckdosen aus. Die Steckdosen in vergebenen Zimmern bleiben, wie sie sind, zählen aber mit. Waschküche und Keller zählen nicht. 4) Feuchte: Such in jeder Wohnung unter Wohnzimmer, Küche, Schlafzimmer, Kinderzimmer, Büro und Bad den Raum mit der höchsten Luftfeuchte, der nicht vergeben ist und dessen Fenster zu ist. Mach dort den Rollladen ganz auf und stell die Heizung 1,5 Grad höher, als sie nach Schritt 2 eingestellt ist. 5) Ausgleich: Zähl für jede Wohnung die eingestellten Temperaturen ihrer sechs Heizungen zusammen, so wie sie nach Schritt 4 stehen. In der Wohnung mit der höchsten Summe stellst du jede Heizung, die nicht in einem vergebenen Zimmer ist, noch einmal 1,5 Grad niedriger.",
+   "case_key": "a9776234bb506d94",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Kein Bereich mit dem Namen alle Wünsche passen Stell in den vergebenen Zimmern die Heizung vorhanden",
+   "changes": {},
+   "ms": 413.1,
+   "handled": false
+  },
+  {
+   "id": "anlage-8402",
+   "level": 8,
+   "complexity": null,
+   "category": "extrem_einzug",
+   "text": "Heute ziehen sieben Monteure ein, und das Haus soll dabei nicht mehr Strom brauchen. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. 1) Zimmer: Jeder bekommt ein eigenes Zimmer. Zur Auswahl stehen Schlafzimmer, Kinderzimmer und Büro in allen vier Wohnungen. Die Wünsche: Ida: jetzt weniger als 24 Grad im Zimmer, Wohnung 3 oder 4, Zimmer mit weniger Luftfeuchte als das von Pia, Heizung 23,5 Grad. Kim: Luftfeuchte über 45 Prozent, Luftfeuchte unter 65 Prozent, Heizung 24 Grad. Mia: jetzt weniger als 23 Grad im Zimmer, gleiche Wohnung wie Kim, Heizung 19,5 Grad. Ben: Luftfeuchte über 45 Prozent, jetzt weniger als 25 Grad im Zimmer, kein Büro, Heizung 18,5 Grad. Pia: Heizung 23 Grad. Lea: Luftfeuchte über 60 Prozent, jetzt schon mehr als 21 Grad im Zimmer, Heizung 21,5 Grad. Tom: kein Kinderzimmer, jetzt schon mehr als 20 Grad im Zimmer, gleiche Wohnung wie Pia, Heizung 22 Grad. Es gibt genau eine Verteilung, bei der alle Wünsche passen. Stell in den vergebenen Zimmern die Heizung auf die gewünschte Temperatur und mach dort den Rollladen ganz zu. 2) Leere Zimmer: In den Zimmern aus der Auswahl, die niemand bekommt, geht das Deckenlicht aus und die Heizung kommt auf 17 Grad. Zähl außerdem, wie viele Monteure in jede Wohnung ziehen. Sind es weniger als 2, senkst du in Wohnzimmer, Küche und Bad dieser Wohnung alle Heizungen, die über 18 Grad eingestellt sind, auf 18 Grad. 3) Strom: Alle Steckdosen in den vier Wohnungen zusammen sollen danach höchstens 1280 Watt ziehen, aber so nah wie möglich an diesem Wert bleiben. Schalte dafür die passenden Steckdosen aus. Die Steckdosen in vergebenen Zimmern bleiben, wie sie sind, zählen aber mit. Waschküche und Keller zählen nicht. 4) Feuchte: Such in jeder Wohnung unter Wohnzimmer, Küche, Schlafzimmer, Kinderzimmer, Büro und Bad den Raum mit der höchsten Luftfeuchte, der nicht vergeben ist und dessen Fenster zu ist. Mach dort den Rollladen ganz auf und stell die Heizung 2,5 Grad höher, als sie nach Schritt 2 eingestellt ist. 5) Ausgleich: Zähl für jede Wohnung die eingestellten Temperaturen ihrer sechs Heizungen zusammen, so wie sie nach Schritt 4 stehen. In der Wohnung mit der höchsten Summe stellst du jede Heizung, die nicht in einem vergebenen Zimmer ist, noch einmal 1,5 Grad niedriger.",
+   "case_key": "24332f3a4641aad2",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Kein Bereich mit dem Namen alle Wünsche passen Stell in den vergebenen Zimmern die Heizung vorhanden",
+   "changes": {},
+   "ms": 241.8,
+   "handled": false
+  },
+  {
+   "id": "anlage-8403",
+   "level": 8,
+   "complexity": null,
+   "category": "extrem_einzug",
+   "text": "Heute ziehen sieben Monteure ein, und das Haus soll dabei nicht mehr Strom brauchen. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. 1) Zimmer: Jeder bekommt ein eigenes Zimmer. Zur Auswahl stehen Schlafzimmer, Kinderzimmer und Büro in allen vier Wohnungen. Die Wünsche: Kim: Luftfeuchte über 65 Prozent, Zimmer, in dem es jetzt wärmer ist als in dem von Mia, Zimmer, in dem es jetzt wärmer ist als in dem von Eva, Heizung 20,5 Grad. Ida: jetzt schon mehr als 24 Grad im Zimmer, Zimmer, in dem das Fenster gerade zu ist, andere Wohnung als Jan, Heizung 19 Grad. Mia: Luftfeuchte über 40 Prozent, Luftfeuchte unter 50 Prozent, Heizung 22,5 Grad. Jan: Wohnung 1 oder 4, Heizung 23,5 Grad. Eva: Zimmer, in dem das Fenster gerade zu ist, jetzt schon mehr als 23 Grad im Zimmer, Luftfeuchte über 45 Prozent, andere Wohnung als Mia, Heizung 24 Grad. Max: jetzt weniger als 19 Grad im Zimmer, Heizung 18 Grad. Lea: Luftfeuchte über 70 Prozent, Heizung 20 Grad. Es gibt genau eine Verteilung, bei der alle Wünsche passen. Stell in den vergebenen Zimmern die Heizung auf die gewünschte Temperatur und mach dort den Rollladen ganz zu. 2) Leere Zimmer: In den Zimmern aus der Auswahl, die niemand bekommt, geht das Deckenlicht aus und die Heizung kommt auf 16 Grad. Zähl außerdem, wie viele Monteure in jede Wohnung ziehen. Sind es weniger als 2, senkst du in Wohnzimmer, Küche und Bad dieser Wohnung alle Heizungen, die über 18 Grad eingestellt sind, auf 18 Grad. 3) Strom: Alle Steckdosen in den vier Wohnungen zusammen sollen danach höchstens 990 Watt ziehen, aber so nah wie möglich an diesem Wert bleiben. Schalte dafür die passenden Steckdosen aus. Die Steckdosen in vergebenen Zimmern bleiben, wie sie sind, zählen aber mit. Waschküche und Keller zählen nicht. 4) Feuchte: Such in jeder Wohnung unter Wohnzimmer, Küche, Schlafzimmer, Kinderzimmer, Büro und Bad den Raum mit der höchsten Luftfeuchte, der nicht vergeben ist und dessen Fenster zu ist. Mach dort den Rollladen ganz auf und stell die Heizung 2,5 Grad höher, als sie nach Schritt 2 eingestellt ist. 5) Ausgleich: Zähl für jede Wohnung die eingestellten Temperaturen ihrer sechs Heizungen zusammen, so wie sie nach Schritt 4 stehen. In der Wohnung mit der höchsten Summe stellst du jede Heizung, die nicht in einem vergebenen Zimmer ist, noch einmal 1,5 Grad niedriger.",
+   "case_key": "644dda3c7da38882",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Kein Bereich mit dem Namen alle Wünsche passen Stell in den vergebenen Zimmern die Heizung vorhanden",
+   "changes": {},
+   "ms": 257.6,
+   "handled": false
+  },
+  {
+   "id": "anlage-8404",
+   "level": 8,
+   "complexity": null,
+   "category": "extrem_einzug",
+   "text": "Heute ziehen sieben Monteure ein, und das Haus soll dabei nicht mehr Strom brauchen. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. 1) Zimmer: Jeder bekommt ein eigenes Zimmer. Zur Auswahl stehen Schlafzimmer, Kinderzimmer und Büro in allen vier Wohnungen. Die Wünsche: Mia: jetzt schon mehr als 20 Grad im Zimmer, jetzt weniger als 21 Grad im Zimmer, andere Wohnung als Max, Heizung 21,5 Grad. Max: jetzt weniger als 19 Grad im Zimmer, Heizung 19,5 Grad. Ida: Wohnung 2 oder 3, Heizung 24 Grad. Lea: kein Büro, Luftfeuchte über 45 Prozent, gleiche Wohnung wie Ben, Heizung 17,5 Grad. Eva: Wohnung 2 oder 3, kein Schlafzimmer, Heizung 18 Grad. Ben: Zimmer, in dem das Fenster gerade zu ist, kein Büro, jetzt schon mehr als 20 Grad im Zimmer, Heizung 20,5 Grad. Kim: jetzt weniger als 23 Grad im Zimmer, gleiche Wohnung wie Lea, Heizung 22,5 Grad. Es gibt genau eine Verteilung, bei der alle Wünsche passen. Stell in den vergebenen Zimmern die Heizung auf die gewünschte Temperatur und mach dort den Rollladen ganz zu. 2) Leere Zimmer: In den Zimmern aus der Auswahl, die niemand bekommt, geht das Deckenlicht aus und die Heizung kommt auf 16 Grad. Zähl außerdem, wie viele Monteure in jede Wohnung ziehen. Sind es weniger als 3, senkst du in Wohnzimmer, Küche und Bad dieser Wohnung alle Heizungen, die über 19 Grad eingestellt sind, auf 19 Grad. 3) Strom: Alle Steckdosen in den vier Wohnungen zusammen sollen danach höchstens 960 Watt ziehen, aber so nah wie möglich an diesem Wert bleiben. Schalte dafür die passenden Steckdosen aus. Die Steckdosen in vergebenen Zimmern bleiben, wie sie sind, zählen aber mit. Waschküche und Keller zählen nicht. 4) Feuchte: Such in jeder Wohnung unter Wohnzimmer, Küche, Schlafzimmer, Kinderzimmer, Büro und Bad den Raum mit der höchsten Luftfeuchte, der nicht vergeben ist und dessen Fenster zu ist. Mach dort den Rollladen ganz auf und stell die Heizung 2 Grad höher, als sie nach Schritt 2 eingestellt ist. 5) Ausgleich: Zähl für jede Wohnung die eingestellten Temperaturen ihrer sechs Heizungen zusammen, so wie sie nach Schritt 4 stehen. In der Wohnung mit der höchsten Summe stellst du jede Heizung, die nicht in einem vergebenen Zimmer ist, noch einmal 1,5 Grad niedriger.",
+   "case_key": "beb273c27c81d96e",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Kein Bereich mit dem Namen alle Wünsche passen Stell in den vergebenen Zimmern die Heizung vorhanden",
+   "changes": {},
+   "ms": 236.0,
+   "handled": false
+  },
+  {
+   "id": "anlage-8405",
+   "level": 8,
+   "complexity": null,
+   "category": "extrem_einzug",
+   "text": "Heute ziehen sieben Monteure ein, und das Haus soll dabei nicht mehr Strom brauchen. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. 1) Zimmer: Jeder bekommt ein eigenes Zimmer. Zur Auswahl stehen Schlafzimmer, Kinderzimmer und Büro in allen vier Wohnungen. Die Wünsche: Pia: Wohnung 1 oder 3, Zimmer, in dem das Fenster gerade zu ist, Heizung 21,5 Grad. Ben: kein Kinderzimmer, Heizung 20 Grad. Ida: Luftfeuchte unter 55 Prozent, Heizung 17,5 Grad. Eva: Heizung 19 Grad. Max: kein Kinderzimmer, Wohnung 2 oder 3, Zimmer, in dem es jetzt wärmer ist als in dem von Jan, gleiche Wohnung wie Ben, Heizung 22 Grad. Jan: Wohnung 1 oder 3, gleiche Wohnung wie Mia, gleiche Wohnung wie Ida, Heizung 18 Grad. Mia: Zimmer mit weniger Luftfeuchte als das von Eva, Heizung 20,5 Grad. Es gibt genau eine Verteilung, bei der alle Wünsche passen. Stell in den vergebenen Zimmern die Heizung auf die gewünschte Temperatur und mach dort den Rollladen ganz zu. 2) Leere Zimmer: In den Zimmern aus der Auswahl, die niemand bekommt, geht das Deckenlicht aus und die Heizung kommt auf 17 Grad. Zähl außerdem, wie viele Monteure in jede Wohnung ziehen. Sind es weniger als 2, senkst du in Wohnzimmer, Küche und Bad dieser Wohnung alle Heizungen, die über 18 Grad eingestellt sind, auf 18 Grad. 3) Strom: Alle Steckdosen in den vier Wohnungen zusammen sollen danach höchstens 1090 Watt ziehen, aber so nah wie möglich an diesem Wert bleiben. Schalte dafür die passenden Steckdosen aus. Die Steckdosen in vergebenen Zimmern bleiben, wie sie sind, zählen aber mit. Waschküche und Keller zählen nicht. 4) Feuchte: Such in jeder Wohnung unter Wohnzimmer, Küche, Schlafzimmer, Kinderzimmer, Büro und Bad den Raum mit der höchsten Luftfeuchte, der nicht vergeben ist und dessen Fenster zu ist. Mach dort den Rollladen ganz auf und stell die Heizung 2 Grad höher, als sie nach Schritt 2 eingestellt ist. 5) Ausgleich: Zähl für jede Wohnung die eingestellten Temperaturen ihrer sechs Heizungen zusammen, so wie sie nach Schritt 4 stehen. In der Wohnung mit der höchsten Summe stellst du jede Heizung, die nicht in einem vergebenen Zimmer ist, noch einmal 1 Grad niedriger.",
+   "case_key": "a70361e9bb7e0f72",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Kein Bereich mit dem Namen alle Wünsche passen Stell in den vergebenen Zimmern die Heizung vorhanden",
+   "changes": {},
+   "ms": 232.7,
+   "handled": false
+  },
+  {
+   "id": "anlage-8406",
+   "level": 8,
+   "complexity": null,
+   "category": "extrem_einzug",
+   "text": "Heute ziehen sieben Monteure ein, und das Haus soll dabei nicht mehr Strom brauchen. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. 1) Zimmer: Jeder bekommt ein eigenes Zimmer. Zur Auswahl stehen Schlafzimmer, Kinderzimmer und Büro in allen vier Wohnungen. Die Wünsche: Lea: Luftfeuchte unter 65 Prozent, Wohnung 1 oder 2, Heizung 23 Grad. Jan: kein Schlafzimmer, Luftfeuchte unter 70 Prozent, jetzt weniger als 22 Grad im Zimmer, Heizung 19 Grad. Tom: jetzt schon mehr als 20 Grad im Zimmer, Luftfeuchte unter 50 Prozent, Heizung 23,5 Grad. Max: Zimmer mit weniger Luftfeuchte als das von Tom, Heizung 18,5 Grad. Pia: Luftfeuchte über 65 Prozent, gleiche Wohnung wie Tom, Heizung 22 Grad. Ben: jetzt schon mehr als 24 Grad im Zimmer, jetzt weniger als 25 Grad im Zimmer, Heizung 21,5 Grad. Kim: Luftfeuchte über 60 Prozent, gleiche Wohnung wie Ben, Heizung 20,5 Grad. Es gibt genau eine Verteilung, bei der alle Wünsche passen. Stell in den vergebenen Zimmern die Heizung auf die gewünschte Temperatur und mach dort den Rollladen ganz zu. 2) Leere Zimmer: In den Zimmern aus der Auswahl, die niemand bekommt, geht das Deckenlicht aus und die Heizung kommt auf 16 Grad. Zähl außerdem, wie viele Monteure in jede Wohnung ziehen. Sind es weniger als 3, senkst du in Wohnzimmer, Küche und Bad dieser Wohnung alle Heizungen, die über 19 Grad eingestellt sind, auf 19 Grad. 3) Strom: Alle Steckdosen in den vier Wohnungen zusammen sollen danach höchstens 960 Watt ziehen, aber so nah wie möglich an diesem Wert bleiben. Schalte dafür die passenden Steckdosen aus. Die Steckdosen in vergebenen Zimmern bleiben, wie sie sind, zählen aber mit. Waschküche und Keller zählen nicht. 4) Feuchte: Such in jeder Wohnung unter Wohnzimmer, Küche, Schlafzimmer, Kinderzimmer, Büro und Bad den Raum mit der höchsten Luftfeuchte, der nicht vergeben ist und dessen Fenster zu ist. Mach dort den Rollladen ganz auf und stell die Heizung 2,5 Grad höher, als sie nach Schritt 2 eingestellt ist. 5) Ausgleich: Zähl für jede Wohnung die eingestellten Temperaturen ihrer sechs Heizungen zusammen, so wie sie nach Schritt 4 stehen. In der Wohnung mit der höchsten Summe stellst du jede Heizung, die nicht in einem vergebenen Zimmer ist, noch einmal 1 Grad niedriger.",
+   "case_key": "0c1ee1d5b677fbf1",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Kein Bereich mit dem Namen alle Wünsche passen Stell in den vergebenen Zimmern die Heizung vorhanden",
+   "changes": {},
+   "ms": 233.3,
+   "handled": false
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "anlage-8401",
+    "anlage-8402",
+    "anlage-8403",
+    "anlage-8404",
+    "anlage-8405",
+    "anlage-8406"
+   ],
+   "first_run": "2026-12-22"
   }
  ]
 }

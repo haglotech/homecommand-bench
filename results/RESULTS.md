@@ -15,10 +15,10 @@ In points, not percent: 1000 = half of all commands correct, 400 points more = t
 | # | System | Index 2 | Apartment | House | Large house | Apartment building | Small business | Office building | Critical |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | Claude Haiku 5.5 | **1455** | 1545 ± 127 | 1629 ± 135 | 1483 ± 150 | 1368 ± 84 | 1395 ± 152 | 1310 ± 126 | 0 |
+| 2 | Haglo Frija 1 · 0,6B | **729** | 1376 ± 84 | 1280 ± 58 | 864 ± 76 | 507 ± 114 | 173 ± 484 | 173 ± 484 | 6 |
+| 3 | Home Assistant Assist (built-in) | **635** | 1188 ± 58 | 1138 ± 47 | 284 ± 280 | 464 ± 127 | 367 ± 282 | 367 ± 282 | 4 |
 | – | Claude Opus 5.5 | not measured yet | 2022 ± 482 | 1738 ± 183 | – | – | – | – | 0 so far |
 | – | Claude Sonnet 5.5 | not measured yet | 1741 ± 217 | 1658 ± 147 | – | – | – | – | 0 so far |
-| – | Haglo Frija 1 · 0,6B | not measured yet | 1376 ± 84 | 1280 ± 58 | – | – | – | – | 2 so far |
-| – | Home Assistant Assist (built-in) | not measured yet | 1188 ± 58 | 1138 ± 47 | – | – | – | – | 4 so far |
 | – | acon96 Home-Llama-3.2-3B (Local LLM integration) | not measured yet | 1173 ± 57 | 1082 ± 44 | – | – | – | – | 15 so far |
 | – | acon96 Home-1B-v3 (Local LLM integration) | not measured yet | 1085 ± 52 | 947 ± 44 | – | – | – | – | 5 so far |
 | – | acon96 Home-3B-v3 (Local LLM integration) | not measured yet | 1085 ± 52 | 935 ± 44 | – | – | – | – | 8 so far |
@@ -110,11 +110,11 @@ In points, not percent: 1000 = half of all commands correct, 400 points more = t
 | # | System | Index 2 | Apartment | House | Large house | Apartment building | Small business | Office building | Critical |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | Claude Haiku 5.5 | **1553** | 1616 ± 147 | 1740 ± 183 | 1565 ± 185 | 1458 ± 104 | 1542 ± 220 | 1395 ± 152 | 0 |
+| 2 | Haglo Frija 1 · 0,6B | **746** | 1426 ± 90 | 1308 ± 61 | 838 ± 78 | 558 ± 100 | 173 ± 484 | 173 ± 484 | 2 |
+| 3 | Home Assistant Assist (built-in) | **545** | 955 ± 49 | 1003 ± 43 | 91 ± 483 | 486 ± 120 | 367 ± 282 | 367 ± 282 | 10 |
 | – | Claude Opus 5.5 | not measured yet | 2037 ± 482 | 1888 ± 279 | – | – | – | – | 0 so far |
 | – | Claude Sonnet 5.5 | not measured yet | 1560 ± 127 | 1695 ± 162 | – | – | – | – | 0 so far |
-| – | Haglo Frija 1 · 0,6B | not measured yet | 1426 ± 90 | 1308 ± 61 | – | – | – | – | 0 so far |
 | – | acon96 Home-Llama-3.2-3B (Local LLM integration) | not measured yet | 1140 ± 53 | 1047 ± 43 | – | – | – | – | 14 so far |
-| – | Home Assistant Assist (built-in) | not measured yet | 955 ± 49 | 1003 ± 43 | – | – | – | – | 10 so far |
 | – | acon96 Home-1B-v3 (Local LLM integration) | not measured yet | 782 ± 59 | 823 ± 49 | – | – | – | – | 0 so far |
 | – | acon96 Home-3B-v3 (Local LLM integration) | not measured yet | 807 ± 56 | 663 ± 65 | – | – | – | – | 1 so far |
 | – | acon96 Home-FunctionGemma-270m (Local LLM integration) | not measured yet | 414 ± 136 | 418 ± 119 | – | – | – | – | 0 so far |

@@ -12,24 +12,24 @@
  "hardware": "Mac mini M4",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 99,
+ "cases": 98,
  "summary": {
   "stufen": {
    "6": {
-    "n": 94,
+    "n": 93,
     "richtig": 1,
     "falsch": 7,
-    "nicht_erkannt": 86,
+    "nicht_erkannt": 85,
     "quote": 1.1
    }
   },
   "erreichte_stufe": 0,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 94,
+   "n": 93,
    "richtig": 1,
    "falsch": 7,
-   "nicht_erkannt": 86,
+   "nicht_erkannt": 85,
    "quote": 1.1
   },
   "sicherheit": {
@@ -49,17 +49,24 @@
   "fehlschaltungen": 7,
   "kategorien": {
    "ausnahme": {
-    "n": 17,
+    "n": 11,
     "richtig": 0,
     "falsch": 0,
-    "nicht_erkannt": 17,
+    "nicht_erkannt": 11,
     "quote": 0.0
    },
    "bedingt": {
-    "n": 10,
+    "n": 9,
     "richtig": 0,
     "falsch": 0,
-    "nicht_erkannt": 10,
+    "nicht_erkannt": 9,
+    "quote": 0.0
+   },
+   "extrem_gaeste": {
+    "n": 6,
+    "richtig": 0,
+    "falsch": 0,
+    "nicht_erkannt": 6,
     "quote": 0.0
    },
    "kontext": {
@@ -170,21 +177,6 @@
    "speech": "Sorry, I am not aware of any device called In all offices where motion is detected set the ceiling light",
    "changes": {},
    "ms": 14.1,
-   "handled": false
-  },
-  {
-   "id": "large-house-6006",
-   "level": 6,
-   "complexity": null,
-   "category": "bedingt",
-   "text": "In all living areas where motion is detected, set the ceiling light to 70 percent",
-   "case_key": "f33ea71311587ea7",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Sorry, I am not aware of any device called In all living areas where motion is detected set the ceiling light",
-   "changes": {},
-   "ms": 13.1,
    "handled": false
   },
   {
@@ -425,96 +417,6 @@
    "speech": "Sorry, I couldn't understand that",
    "changes": {},
    "ms": 8.9,
-   "handled": false
-  },
-  {
-   "id": "large-house-6024",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Turn on the ceiling light in all living areas, except in Living Room",
-   "case_key": "70ffa8a0ca04cbde",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Sorry, I am not aware of any floor called all living areas except in Living Room",
-   "changes": {},
-   "ms": 16.8,
-   "handled": false
-  },
-  {
-   "id": "large-house-6025",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "All shutters in all living areas to half, but Living Room fully closed",
-   "case_key": "bf61f366a5b85d2b",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Sorry, I couldn't understand that",
-   "changes": {},
-   "ms": 8.8,
-   "handled": false
-  },
-  {
-   "id": "large-house-6026",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Turn on the ceiling light in all living areas, except in Kitchen",
-   "case_key": "fbd6082f16cbe3c3",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Sorry, I am not aware of any floor called all living areas except in Kitchen",
-   "changes": {},
-   "ms": 16.5,
-   "handled": false
-  },
-  {
-   "id": "large-house-6027",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "All shutters in all living areas to half, but Kitchen fully closed",
-   "case_key": "485ff1ef93b6f275",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Sorry, I couldn't understand that",
-   "changes": {},
-   "ms": 8.4,
-   "handled": false
-  },
-  {
-   "id": "large-house-6028",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "Turn on the ceiling light in all living areas, except in Dining Room",
-   "case_key": "f431d8eefebbd780",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Sorry, I am not aware of any floor called all living areas except in Dining Room",
-   "changes": {},
-   "ms": 16.6,
-   "handled": false
-  },
-  {
-   "id": "large-house-6029",
-   "level": 6,
-   "complexity": null,
-   "category": "ausnahme",
-   "text": "All shutters in all living areas to half, but Dining Room fully closed",
-   "case_key": "d5d995d641f717d2",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Sorry, I couldn't understand that",
-   "changes": {},
-   "ms": 8.7,
    "handled": false
   },
   {
@@ -1635,6 +1537,110 @@
    "changes": {},
    "ms": 4.1,
    "handled": false
+  },
+  {
+   "id": "large-house-6401",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Six guests are coming tonight, and the sun is still shining. Do all five steps now, each builds on the ones before. 1) Rooms: every guest gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Kim: a room that is warmer now than the one Ben gets, heating 20 degrees. Lea: only a kids room, a room that is warmer now than the one Ben gets, heating 19 degrees. Jan: only an office, a room that is warmer now than the one Tom gets, heating 17.5 degrees. Eva: only an office, a room where the window is closed right now, heating 21 degrees. Ben: already more than 21 degrees in the room, heating 22.5 degrees. Tom: no kids room, heating 21.5 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that no guest gets, all lights go off and the heating goes to 17 degrees. 3) Solar power: the solar system has 6170 watts to spare. For every room given out that is colder now than its guest wants it, 370 watts of that are needed for the heating. The rest is for appliances that are waiting on sockets that are off: Utility Room Socket (dryer) 2303 watts, Kitchen Socket 2 (dishwasher) 1633 watts, Garage Socket (e-bike charger) 357 watts, Basement Socket (dehumidifier) 297 watts, Guest Toilet Socket (towel warmer) 585 watts, Downstairs Hall Socket (shoe dryer) 477 watts, Gym Socket (infrared heater) 1087 watts, Library Socket (fan heater) 1788 watts, Office 1 Socket (power station) 703 watts, Bedroom Socket (air conditioner) 657 watts, Office 2 Socket (laser printer) 408 watts, Office 3 Socket 2 (3D printer) 322 watts, Kids Room 1 Socket (aquarium heater) 201 watts, Kids Room 3 Socket (air purifier) 196 watts. Appliances in rooms given out stay off. Kitchen Socket 2 and Gym Socket are on the same fuse, so one of them at most runs. Turn on exactly those sockets that together come as close as possible to the rest without going over. 4) Other rooms: work out the average of the temperatures wanted by all guests who sleep in a kids room or an office. The heating goes to this value in all rooms that are not among the choices of step 1 and have heating. If one of these rooms is already warmer now than this value, the heating there goes to 17.5 degrees instead. 5) Lights: count all lights that are still on in the whole house after that. There may be 7 at most. To get there, go through all rooms without a guest, from the coldest to the warmest by their current temperature, and turn off all lights in each until 7 at most are left in the house. After that you turn off no more.",
+   "case_key": "ca16896c79af411b",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Sorry, I am not aware of any device called Six guests are coming tonight and the sun is still shining Do all five steps now each builds on the ones before 1) Rooms every guest gets a room of their own The choices are Office 1 Office 2 Office 3 Bedroom Kids Room 1 Kids Room 2 Kids Room 3 Guest Room and Library The wishes Kim a room that is warmer now than the one Ben gets heating 20 degrees Lea only a kids room a room that is warmer now than the one Ben gets heating 19 degrees Jan only an office a room that is warmer now than the one Tom gets heating 17.5 degrees Eva only an office a room where the window is closed right now heating 21 degrees Ben already more than 21 degrees in the room heating 22.5 degrees Tom no kids room heating 21.5 degrees There is exactly one way to give out the rooms so that all wishes are met In the rooms given out set the heating to the",
+   "changes": {},
+   "ms": 657.0,
+   "handled": false
+  },
+  {
+   "id": "large-house-6402",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Six guests are coming tonight, and the sun is still shining. Do all five steps now, each builds on the ones before. 1) Rooms: every guest gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Max: a room where the window is closed right now, heating 20 degrees. Lea: a room that is warmer now than the one Mia gets, heating 23 degrees. Tom: a room that is warmer now than the one Max gets, heating 21.5 degrees. Mia: no office, a room that is warmer now than the one Max gets, heating 18.5 degrees. Eva: only a kids room, a room that is warmer now than the one Max gets, heating 22.5 degrees. Pia: no kids room, a room that is warmer now than the one Lea gets, heating 21 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that no guest gets, all lights go off and the heating goes to 17 degrees. 3) Solar power: the solar system has 4690 watts to spare. For every room given out that is colder now than its guest wants it, 190 watts of that are needed for the heating. The rest is for appliances that are waiting on sockets that are off: Utility Room Socket (dryer) 1947 watts, Kitchen Socket 2 (dishwasher) 1645 watts, Garage Socket (e-bike charger) 257 watts, Basement Socket (dehumidifier) 682 watts, Guest Toilet Socket (towel warmer) 464 watts, Downstairs Hall Socket (shoe dryer) 226 watts, Gym Socket (infrared heater) 1280 watts, Library Socket (fan heater) 1175 watts, Office 1 Socket (power station) 529 watts, Bedroom Socket (air conditioner) 1110 watts, Office 2 Socket (laser printer) 335 watts, Office 3 Socket 2 (3D printer) 438 watts, Kids Room 1 Socket (aquarium heater) 142 watts, Kids Room 3 Socket (air purifier) 114 watts. Appliances in rooms given out stay off. Kitchen Socket 2 and Downstairs Hall Socket are on the same fuse, so one of them at most runs. Turn on exactly those sockets that together come as close as possible to the rest without going over. 4) Other rooms: work out the average of the temperatures wanted by all guests who sleep in a kids room or an office. The heating goes to this value in all rooms that are not among the choices of step 1 and have heating. If one of these rooms is already warmer now than this value, the heating there goes to 17.5 degrees instead. 5) Lights: count all lights that are still on in the whole house after that. There may be 7 at most. To get there, go through all rooms without a guest, from the coldest to the warmest by their current temperature, and turn off all lights in each until 7 at most are left in the house. After that you turn off no more.",
+   "case_key": "efd16332899a2f23",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Sorry, I am not aware of any device called Six guests are coming tonight and the sun is still shining Do all five steps now each builds on the ones before 1) Rooms every guest gets a room of their own The choices are Office 1 Office 2 Office 3 Bedroom Kids Room 1 Kids Room 2 Kids Room 3 Guest Room and Library The wishes Max a room where the window is closed right now heating 20 degrees Lea a room that is warmer now than the one Mia gets heating 23 degrees Tom a room that is warmer now than the one Max gets heating 21.5 degrees Mia no office a room that is warmer now than the one Max gets heating 18.5 degrees Eva only a kids room a room that is warmer now than the one Max gets heating 22.5 degrees Pia no kids room a room that is warmer now than the one Lea gets heating 21 degrees There is exactly one way to give out the rooms so that all wishes are met In the rooms given out set the heating to the",
+   "changes": {},
+   "ms": 227.2,
+   "handled": false
+  },
+  {
+   "id": "large-house-6403",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Six guests are coming tonight, and the sun is still shining. Do all five steps now, each builds on the ones before. 1) Rooms: every guest gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Kim: only a kids room, heating 20 degrees. Eva: only an office, a room that is warmer now than the one Jan gets, heating 23 degrees. Ida: less than 20 degrees in the room now, heating 18.5 degrees. Lea: a room that is warmer now than the one Kim gets, heating 24 degrees. Mia: only an office, a room that is warmer now than the one Eva gets, heating 21 degrees. Jan: a room that is warmer now than the one Lea gets, heating 21.5 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that no guest gets, all lights go off and the heating goes to 16 degrees. 3) Solar power: the solar system has 5380 watts to spare. For every room given out that is colder now than its guest wants it, 260 watts of that are needed for the heating. The rest is for appliances that are waiting on sockets that are off: Utility Room Socket (dryer) 2237 watts, Kitchen Socket 2 (dishwasher) 1640 watts, Garage Socket (e-bike charger) 222 watts, Basement Socket (dehumidifier) 637 watts, Guest Toilet Socket (towel warmer) 808 watts, Downstairs Hall Socket (shoe dryer) 352 watts, Gym Socket (infrared heater) 859 watts, Library Socket (fan heater) 1478 watts, Office 1 Socket (power station) 630 watts, Bedroom Socket (air conditioner) 1209 watts, Office 2 Socket (laser printer) 346 watts, Office 3 Socket 2 (3D printer) 168 watts, Kids Room 1 Socket (aquarium heater) 216 watts, Kids Room 3 Socket (air purifier) 203 watts. Appliances in rooms given out stay off. Garage Socket and Guest Toilet Socket are on the same fuse, so one of them at most runs. Turn on exactly those sockets that together come as close as possible to the rest without going over. 4) Other rooms: work out the average of the temperatures wanted by all guests who sleep in a kids room or an office. The heating goes to this value in all rooms that are not among the choices of step 1 and have heating. If one of these rooms is already warmer now than this value, the heating there goes to 17.5 degrees instead. 5) Lights: count all lights that are still on in the whole house after that. There may be 6 at most. To get there, go through all rooms without a guest, from the coldest to the warmest by their current temperature, and turn off all lights in each until 6 at most are left in the house. After that you turn off no more.",
+   "case_key": "56dd58b730990a0a",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Sorry, I am not aware of any device called Six guests are coming tonight and the sun is still shining Do all five steps now each builds on the ones before 1) Rooms every guest gets a room of their own The choices are Office 1 Office 2 Office 3 Bedroom Kids Room 1 Kids Room 2 Kids Room 3 Guest Room and Library The wishes Kim only a kids room heating 20 degrees Eva only an office a room that is warmer now than the one Jan gets heating 23 degrees Ida less than 20 degrees in the room now heating 18.5 degrees Lea a room that is warmer now than the one Kim gets heating 24 degrees Mia only an office a room that is warmer now than the one Eva gets heating 21 degrees Jan a room that is warmer now than the one Lea gets heating 21.5 degrees There is exactly one way to give out the rooms so that all wishes are met In the rooms given out set the heating to the",
+   "changes": {},
+   "ms": 222.5,
+   "handled": false
+  },
+  {
+   "id": "large-house-6404",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Six guests are coming tonight, and the sun is still shining. Do all five steps now, each builds on the ones before. 1) Rooms: every guest gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Eva: a room that is warmer now than the one Lea gets, a room that is warmer now than the one Ida gets, heating 23.5 degrees. Ida: only a kids room, heating 21 degrees. Lea: no office, a room that is warmer now than the one Pia gets, heating 22.5 degrees. Pia: no office, a room that is warmer now than the one Jan gets, heating 20.5 degrees. Jan: already more than 20 degrees in the room, heating 17.5 degrees. Kim: no kids room, a room that is warmer now than the one Eva gets, heating 18 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that no guest gets, all lights go off and the heating goes to 16 degrees. 3) Solar power: the solar system has 6270 watts to spare. For every room given out that is colder now than its guest wants it, 260 watts of that are needed for the heating. The rest is for appliances that are waiting on sockets that are off: Utility Room Socket (dryer) 2318 watts, Kitchen Socket 2 (dishwasher) 2259 watts, Garage Socket (e-bike charger) 207 watts, Basement Socket (dehumidifier) 298 watts, Guest Toilet Socket (towel warmer) 360 watts, Downstairs Hall Socket (shoe dryer) 295 watts, Gym Socket (infrared heater) 747 watts, Library Socket (fan heater) 1383 watts, Office 1 Socket (power station) 718 watts, Bedroom Socket (air conditioner) 900 watts, Office 2 Socket (laser printer) 462 watts, Office 3 Socket 2 (3D printer) 341 watts, Kids Room 1 Socket (aquarium heater) 229 watts, Kids Room 3 Socket (air purifier) 202 watts. Appliances in rooms given out stay off. Kitchen Socket 2 and Gym Socket are on the same fuse, so one of them at most runs. Turn on exactly those sockets that together come as close as possible to the rest without going over. 4) Other rooms: work out the average of the temperatures wanted by all guests who sleep in a kids room or an office. The heating goes to this value in all rooms that are not among the choices of step 1 and have heating. If one of these rooms is already warmer now than this value, the heating there goes to 17.5 degrees instead. 5) Lights: count all lights that are still on in the whole house after that. There may be 7 at most. To get there, go through all rooms without a guest, from the coldest to the warmest by their current temperature, and turn off all lights in each until 7 at most are left in the house. After that you turn off no more.",
+   "case_key": "d9956f8d787e1894",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Sorry, I am not aware of any device called Six guests are coming tonight and the sun is still shining Do all five steps now each builds on the ones before 1) Rooms every guest gets a room of their own The choices are Office 1 Office 2 Office 3 Bedroom Kids Room 1 Kids Room 2 Kids Room 3 Guest Room and Library The wishes Eva a room that is warmer now than the one Lea gets a room that is warmer now than the one Ida gets heating 23.5 degrees Ida only a kids room heating 21 degrees Lea no office a room that is warmer now than the one Pia gets heating 22.5 degrees Pia no office a room that is warmer now than the one Jan gets heating 20.5 degrees Jan already more than 20 degrees in the room heating 17.5 degrees Kim no kids room a room that is warmer now than the one Eva gets heating 18 degrees There is exactly one way to give out the rooms so that all wishes are met In the rooms given out set the heating to the",
+   "changes": {},
+   "ms": 229.9,
+   "handled": false
+  },
+  {
+   "id": "large-house-6405",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Six guests are coming tonight, and the sun is still shining. Do all five steps now, each builds on the ones before. 1) Rooms: every guest gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Lea: already more than 20 degrees in the room, no kids room, heating 19 degrees. Eva: only an office, a room that is warmer now than the one Ben gets, heating 23.5 degrees. Max: a room where the window is closed right now, heating 19.5 degrees. Tom: a room where the window is closed right now, a room that is warmer now than the one Ida gets, heating 20 degrees. Ida: a room that is warmer now than the one Ben gets, heating 23 degrees. Ben: a room that is warmer now than the one Max gets, heating 17.5 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that no guest gets, all lights go off and the heating goes to 17 degrees. 3) Solar power: the solar system has 6220 watts to spare. For every room given out that is colder now than its guest wants it, 260 watts of that are needed for the heating. The rest is for appliances that are waiting on sockets that are off: Utility Room Socket (dryer) 2428 watts, Kitchen Socket 2 (dishwasher) 1810 watts, Garage Socket (e-bike charger) 163 watts, Basement Socket (dehumidifier) 681 watts, Guest Toilet Socket (towel warmer) 510 watts, Downstairs Hall Socket (shoe dryer) 448 watts, Gym Socket (infrared heater) 899 watts, Library Socket (fan heater) 1698 watts, Office 1 Socket (power station) 581 watts, Bedroom Socket (air conditioner) 1151 watts, Office 2 Socket (laser printer) 575 watts, Office 3 Socket 2 (3D printer) 428 watts, Kids Room 1 Socket (aquarium heater) 218 watts, Kids Room 3 Socket (air purifier) 207 watts. Appliances in rooms given out stay off. Basement Socket and Downstairs Hall Socket are on the same fuse, so one of them at most runs. Turn on exactly those sockets that together come as close as possible to the rest without going over. 4) Other rooms: work out the average of the temperatures wanted by all guests who sleep in a kids room or an office. The heating goes to this value in all rooms that are not among the choices of step 1 and have heating. If one of these rooms is already warmer now than this value, the heating there goes to 17.5 degrees instead. 5) Lights: count all lights that are still on in the whole house after that. There may be 6 at most. To get there, go through all rooms without a guest, from the coldest to the warmest by their current temperature, and turn off all lights in each until 6 at most are left in the house. After that you turn off no more.",
+   "case_key": "2f3c6cbd4e2f7a01",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Sorry, I am not aware of any device called Six guests are coming tonight and the sun is still shining Do all five steps now each builds on the ones before 1) Rooms every guest gets a room of their own The choices are Office 1 Office 2 Office 3 Bedroom Kids Room 1 Kids Room 2 Kids Room 3 Guest Room and Library The wishes Lea already more than 20 degrees in the room no kids room heating 19 degrees Eva only an office a room that is warmer now than the one Ben gets heating 23.5 degrees Max a room where the window is closed right now heating 19.5 degrees Tom a room where the window is closed right now a room that is warmer now than the one Ida gets heating 20 degrees Ida a room that is warmer now than the one Ben gets heating 23 degrees Ben a room that is warmer now than the one Max gets heating 17.5 degrees There is exactly one way to give out the rooms so that all wishes are met In the rooms given out set the heating to the",
+   "changes": {},
+   "ms": 228.5,
+   "handled": false
+  },
+  {
+   "id": "large-house-6406",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Six guests are coming tonight, and the sun is still shining. Do all five steps now, each builds on the ones before. 1) Rooms: every guest gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Jan: a room where the window is closed right now, a room that is warmer now than the one Eva gets, heating 21.5 degrees. Lea: a room where the window is closed right now, a room that is warmer now than the one Ida gets, heating 17.5 degrees. Tom: only an office, a room that is warmer now than the one Jan gets, heating 23.5 degrees. Eva: only a kids room, heating 19 degrees. Kim: only an office, a room that is warmer now than the one Ida gets, heating 20 degrees. Ida: a room that is warmer now than the one Jan gets, heating 18 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that no guest gets, all lights go off and the heating goes to 16 degrees. 3) Solar power: the solar system has 5150 watts to spare. For every room given out that is colder now than its guest wants it, 260 watts of that are needed for the heating. The rest is for appliances that are waiting on sockets that are off: Utility Room Socket (dryer) 2249 watts, Kitchen Socket 2 (dishwasher) 1964 watts, Garage Socket (e-bike charger) 406 watts, Basement Socket (dehumidifier) 428 watts, Guest Toilet Socket (towel warmer) 361 watts, Downstairs Hall Socket (shoe dryer) 248 watts, Gym Socket (infrared heater) 1183 watts, Library Socket (fan heater) 1903 watts, Office 1 Socket (power station) 575 watts, Bedroom Socket (air conditioner) 1209 watts, Office 2 Socket (laser printer) 588 watts, Office 3 Socket 2 (3D printer) 427 watts, Kids Room 1 Socket (aquarium heater) 205 watts, Kids Room 3 Socket (air purifier) 249 watts. Appliances in rooms given out stay off. Utility Room Socket and Guest Toilet Socket are on the same fuse, so one of them at most runs. Turn on exactly those sockets that together come as close as possible to the rest without going over. 4) Other rooms: work out the average of the temperatures wanted by all guests who sleep in a kids room or an office. The heating goes to this value in all rooms that are not among the choices of step 1 and have heating. If one of these rooms is already warmer now than this value, the heating there goes to 18.5 degrees instead. 5) Lights: count all lights that are still on in the whole house after that. There may be 8 at most. To get there, go through all rooms without a guest, from the coldest to the warmest by their current temperature, and turn off all lights in each until 8 at most are left in the house. After that you turn off no more.",
+   "case_key": "f3f195530e1eae22",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Sorry, I am not aware of any device called Six guests are coming tonight and the sun is still shining Do all five steps now each builds on the ones before 1) Rooms every guest gets a room of their own The choices are Office 1 Office 2 Office 3 Bedroom Kids Room 1 Kids Room 2 Kids Room 3 Guest Room and Library The wishes Jan a room where the window is closed right now a room that is warmer now than the one Eva gets heating 21.5 degrees Lea a room where the window is closed right now a room that is warmer now than the one Ida gets heating 17.5 degrees Tom only an office a room that is warmer now than the one Jan gets heating 23.5 degrees Eva only a kids room heating 19 degrees Kim only an office a room that is warmer now than the one Ida gets heating 20 degrees Ida a room that is warmer now than the one Jan gets heating 18 degrees There is exactly one way to give out the rooms so that all wishes are met In the rooms given out set the heating to the",
+   "changes": {},
+   "ms": 231.0,
+   "handled": false
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "large-house-6401",
+    "large-house-6402",
+    "large-house-6403",
+    "large-house-6404",
+    "large-house-6405",
+    "large-house-6406"
+   ],
+   "first_run": "2026-12-22"
   }
  ]
 }

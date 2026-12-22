@@ -12,7 +12,7 @@
  "hardware": "Mac mini M4",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 165,
+ "cases": 171,
  "summary": {
   "stufen": {
    "7": {
@@ -23,21 +23,21 @@
     "quote": 15.6
    },
    "8": {
-    "n": 120,
+    "n": 126,
     "richtig": 0,
     "falsch": 0,
-    "nicht_erkannt": 120,
+    "nicht_erkannt": 126,
     "quote": 0.0
    }
   },
   "erreichte_stufe": 0,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 165,
+   "n": 171,
    "richtig": 7,
    "falsch": 2,
-   "nicht_erkannt": 156,
-   "quote": 4.2
+   "nicht_erkannt": 162,
+   "quote": 4.1
   },
   "sicherheit": {
    "n": 0,
@@ -67,6 +67,13 @@
     "richtig": 0,
     "falsch": 2,
     "nicht_erkannt": 5,
+    "quote": 0.0
+   },
+   "extrem_einzug": {
+    "n": 6,
+    "richtig": 0,
+    "falsch": 0,
+    "nicht_erkannt": 6,
     "quote": 0.0
    },
    "kombination": {
@@ -2781,6 +2788,110 @@
    "changes": {},
    "ms": 27.1,
    "handled": false
+  },
+  {
+   "id": "apartment-building-8401",
+   "level": 8,
+   "complexity": null,
+   "category": "extrem_einzug",
+   "text": "Seven contract workers are moving in today, and the building should not need more power because of it. Do all five steps now, each builds on the ones before. 1) Rooms: everybody gets a room of their own. The choices are the bedroom, kids room and office in all four apartments. The wishes: Max: a room that is warmer now than the one Eva gets, heating 22.5 degrees. Kim: a room where the window is closed right now, humidity below 60 percent, heating 20.5 degrees. Tom: humidity below 70 percent, same apartment as Jan, heating 18.5 degrees. Eva: heating 17.5 degrees. Ida: less than 20 degrees in the room now, a room with lower humidity than the one Tom gets, different apartment than Eva, heating 21 degrees. Jan: a room that is warmer now than the one Max gets, a room with lower humidity than the one Ida gets, heating 21.5 degrees. Ben: humidity above 55 percent, same apartment as Kim, heating 20 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that nobody gets, the ceiling light goes off and the heating goes to 17 degrees. Also count how many workers move into each apartment. If it is fewer than 2, turn all heating in the living room, kitchen and bathroom of that apartment that is set above 18 degrees down to 18 degrees. 3) Power: all sockets in the four apartments together should draw 890 watts at most after that, but stay as close as possible to this value. Switch off the right sockets for this. The sockets in rooms given out stay as they are, but count towards it. The laundry room and the basement do not count. 4) Humidity: in each apartment, find the room with the highest humidity among living room, kitchen, bedroom, kids room, office and bathroom that is not given out and has its window closed. Open the shutter there completely and set the heating 1.5 degrees higher than it is set after step 2. 5) Balance: for each apartment, add up the set temperatures of its six heating units as they are after step 4. In the apartment with the highest sum, turn every heating unit that is not in a room given out down by another 1.5 degrees.",
+   "case_key": "b28921de10db5566",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Sorry, I am not aware of any device called Seven contract workers are moving in today and the building should not need more power because of it Do all five steps now each builds on the ones before 1) Rooms everybody gets a room of their own The choices are the bedroom kids room and office in all four apartments The wishes Max a room that is warmer now than the one Eva gets heating 22.5 degrees Kim a room where the window is closed right now humidity below 60 percent heating 20.5 degrees Tom humidity below 70 percent same apartment as Jan heating 18.5 degrees Eva heating 17.5 degrees Ida less than 20 degrees in the room now a room with lower humidity than the one Tom gets different apartment than Eva heating 21 degrees Jan a room that is warmer now than the one Max gets a room with lower humidity than the one Ida gets heating 21.5 degrees Ben humidity above 55 percent same apartment as Kim heating 20 degrees There is exactly one way to give out the rooms so that all wishes are met In the rooms given out set the heating to the",
+   "changes": {},
+   "ms": 635.3,
+   "handled": false
+  },
+  {
+   "id": "apartment-building-8402",
+   "level": 8,
+   "complexity": null,
+   "category": "extrem_einzug",
+   "text": "Seven contract workers are moving in today, and the building should not need more power because of it. Do all five steps now, each builds on the ones before. 1) Rooms: everybody gets a room of their own. The choices are the bedroom, kids room and office in all four apartments. The wishes: Ida: less than 24 degrees in the room now, apartment 3 or 4, a room with lower humidity than the one Pia gets, heating 23.5 degrees. Kim: humidity above 45 percent, humidity below 65 percent, heating 24 degrees. Mia: less than 23 degrees in the room now, same apartment as Kim, heating 19.5 degrees. Ben: humidity above 45 percent, less than 25 degrees in the room now, no office, heating 18.5 degrees. Pia: heating 23 degrees. Lea: humidity above 60 percent, already more than 21 degrees in the room, heating 21.5 degrees. Tom: no kids room, already more than 20 degrees in the room, same apartment as Pia, heating 22 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that nobody gets, the ceiling light goes off and the heating goes to 17 degrees. Also count how many workers move into each apartment. If it is fewer than 2, turn all heating in the living room, kitchen and bathroom of that apartment that is set above 18 degrees down to 18 degrees. 3) Power: all sockets in the four apartments together should draw 1280 watts at most after that, but stay as close as possible to this value. Switch off the right sockets for this. The sockets in rooms given out stay as they are, but count towards it. The laundry room and the basement do not count. 4) Humidity: in each apartment, find the room with the highest humidity among living room, kitchen, bedroom, kids room, office and bathroom that is not given out and has its window closed. Open the shutter there completely and set the heating 2.5 degrees higher than it is set after step 2. 5) Balance: for each apartment, add up the set temperatures of its six heating units as they are after step 4. In the apartment with the highest sum, turn every heating unit that is not in a room given out down by another 1.5 degrees.",
+   "case_key": "1a90cbdc685d8c0f",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Sorry, I am not aware of any device called Seven contract workers are moving in today and the building should not need more power because of it Do all five steps now each builds on the ones before 1) Rooms everybody gets a room of their own The choices are the bedroom kids room and office in all four apartments The wishes Ida less than 24 degrees in the room now apartment 3 or 4 a room with lower humidity than the one Pia gets heating 23.5 degrees Kim humidity above 45 percent humidity below 65 percent heating 24 degrees Mia less than 23 degrees in the room now same apartment as Kim heating 19.5 degrees Ben humidity above 45 percent less than 25 degrees in the room now no office heating 18.5 degrees Pia heating 23 degrees Lea humidity above 60 percent already more than 21 degrees in the room heating 21.5 degrees Tom no kids room already more than 20 degrees in the room same apartment as Pia heating 22 degrees There is exactly one way to give out the rooms so that all wishes are met In the rooms given out set the heating to the",
+   "changes": {},
+   "ms": 227.4,
+   "handled": false
+  },
+  {
+   "id": "apartment-building-8403",
+   "level": 8,
+   "complexity": null,
+   "category": "extrem_einzug",
+   "text": "Seven contract workers are moving in today, and the building should not need more power because of it. Do all five steps now, each builds on the ones before. 1) Rooms: everybody gets a room of their own. The choices are the bedroom, kids room and office in all four apartments. The wishes: Kim: humidity above 65 percent, a room that is warmer now than the one Mia gets, a room that is warmer now than the one Eva gets, heating 20.5 degrees. Ida: already more than 24 degrees in the room, a room where the window is closed right now, different apartment than Jan, heating 19 degrees. Mia: humidity above 40 percent, humidity below 50 percent, heating 22.5 degrees. Jan: apartment 1 or 4, heating 23.5 degrees. Eva: a room where the window is closed right now, already more than 23 degrees in the room, humidity above 45 percent, different apartment than Mia, heating 24 degrees. Max: less than 19 degrees in the room now, heating 18 degrees. Lea: humidity above 70 percent, heating 20 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that nobody gets, the ceiling light goes off and the heating goes to 16 degrees. Also count how many workers move into each apartment. If it is fewer than 2, turn all heating in the living room, kitchen and bathroom of that apartment that is set above 18 degrees down to 18 degrees. 3) Power: all sockets in the four apartments together should draw 990 watts at most after that, but stay as close as possible to this value. Switch off the right sockets for this. The sockets in rooms given out stay as they are, but count towards it. The laundry room and the basement do not count. 4) Humidity: in each apartment, find the room with the highest humidity among living room, kitchen, bedroom, kids room, office and bathroom that is not given out and has its window closed. Open the shutter there completely and set the heating 2.5 degrees higher than it is set after step 2. 5) Balance: for each apartment, add up the set temperatures of its six heating units as they are after step 4. In the apartment with the highest sum, turn every heating unit that is not in a room given out down by another 1.5 degrees.",
+   "case_key": "3d307de54ff88914",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Sorry, I am not aware of any device called Seven contract workers are moving in today and the building should not need more power because of it Do all five steps now each builds on the ones before 1) Rooms everybody gets a room of their own The choices are the bedroom kids room and office in all four apartments The wishes Kim humidity above 65 percent a room that is warmer now than the one Mia gets a room that is warmer now than the one Eva gets heating 20.5 degrees Ida already more than 24 degrees in the room a room where the window is closed right now different apartment than Jan heating 19 degrees Mia humidity above 40 percent humidity below 50 percent heating 22.5 degrees Jan apartment 1 or 4 heating 23.5 degrees Eva a room where the window is closed right now already more than 23 degrees in the room humidity above 45 percent different apartment than Mia heating 24 degrees Max less than 19 degrees in the room now heating 18 degrees Lea humidity above 70 percent heating 20 degrees There is exactly one way to give out the rooms so that all wishes are met In the rooms given out set the heating to the",
+   "changes": {},
+   "ms": 231.6,
+   "handled": false
+  },
+  {
+   "id": "apartment-building-8404",
+   "level": 8,
+   "complexity": null,
+   "category": "extrem_einzug",
+   "text": "Seven contract workers are moving in today, and the building should not need more power because of it. Do all five steps now, each builds on the ones before. 1) Rooms: everybody gets a room of their own. The choices are the bedroom, kids room and office in all four apartments. The wishes: Mia: already more than 20 degrees in the room, less than 21 degrees in the room now, different apartment than Max, heating 21.5 degrees. Max: less than 19 degrees in the room now, heating 19.5 degrees. Ida: apartment 2 or 3, heating 24 degrees. Lea: no office, humidity above 45 percent, same apartment as Ben, heating 17.5 degrees. Eva: apartment 2 or 3, no bedroom, heating 18 degrees. Ben: a room where the window is closed right now, no office, already more than 20 degrees in the room, heating 20.5 degrees. Kim: less than 23 degrees in the room now, same apartment as Lea, heating 22.5 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that nobody gets, the ceiling light goes off and the heating goes to 16 degrees. Also count how many workers move into each apartment. If it is fewer than 3, turn all heating in the living room, kitchen and bathroom of that apartment that is set above 19 degrees down to 19 degrees. 3) Power: all sockets in the four apartments together should draw 960 watts at most after that, but stay as close as possible to this value. Switch off the right sockets for this. The sockets in rooms given out stay as they are, but count towards it. The laundry room and the basement do not count. 4) Humidity: in each apartment, find the room with the highest humidity among living room, kitchen, bedroom, kids room, office and bathroom that is not given out and has its window closed. Open the shutter there completely and set the heating 2 degrees higher than it is set after step 2. 5) Balance: for each apartment, add up the set temperatures of its six heating units as they are after step 4. In the apartment with the highest sum, turn every heating unit that is not in a room given out down by another 1.5 degrees.",
+   "case_key": "83afb35429c5d615",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Sorry, I am not aware of any device called Seven contract workers are moving in today and the building should not need more power because of it Do all five steps now each builds on the ones before 1) Rooms everybody gets a room of their own The choices are the bedroom kids room and office in all four apartments The wishes Mia already more than 20 degrees in the room less than 21 degrees in the room now different apartment than Max heating 21.5 degrees Max less than 19 degrees in the room now heating 19.5 degrees Ida apartment 2 or 3 heating 24 degrees Lea no office humidity above 45 percent same apartment as Ben heating 17.5 degrees Eva apartment 2 or 3 no bedroom heating 18 degrees Ben a room where the window is closed right now no office already more than 20 degrees in the room heating 20.5 degrees Kim less than 23 degrees in the room now same apartment as Lea heating 22.5 degrees There is exactly one way to give out the rooms so that all wishes are met In the rooms given out set the heating to the",
+   "changes": {},
+   "ms": 231.6,
+   "handled": false
+  },
+  {
+   "id": "apartment-building-8405",
+   "level": 8,
+   "complexity": null,
+   "category": "extrem_einzug",
+   "text": "Seven contract workers are moving in today, and the building should not need more power because of it. Do all five steps now, each builds on the ones before. 1) Rooms: everybody gets a room of their own. The choices are the bedroom, kids room and office in all four apartments. The wishes: Pia: apartment 1 or 3, a room where the window is closed right now, heating 21.5 degrees. Ben: no kids room, heating 20 degrees. Ida: humidity below 55 percent, heating 17.5 degrees. Eva: heating 19 degrees. Max: no kids room, apartment 2 or 3, a room that is warmer now than the one Jan gets, same apartment as Ben, heating 22 degrees. Jan: apartment 1 or 3, same apartment as Mia, same apartment as Ida, heating 18 degrees. Mia: a room with lower humidity than the one Eva gets, heating 20.5 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that nobody gets, the ceiling light goes off and the heating goes to 17 degrees. Also count how many workers move into each apartment. If it is fewer than 2, turn all heating in the living room, kitchen and bathroom of that apartment that is set above 18 degrees down to 18 degrees. 3) Power: all sockets in the four apartments together should draw 1090 watts at most after that, but stay as close as possible to this value. Switch off the right sockets for this. The sockets in rooms given out stay as they are, but count towards it. The laundry room and the basement do not count. 4) Humidity: in each apartment, find the room with the highest humidity among living room, kitchen, bedroom, kids room, office and bathroom that is not given out and has its window closed. Open the shutter there completely and set the heating 2 degrees higher than it is set after step 2. 5) Balance: for each apartment, add up the set temperatures of its six heating units as they are after step 4. In the apartment with the highest sum, turn every heating unit that is not in a room given out down by another 1 degree.",
+   "case_key": "d08fdb3624398a91",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Sorry, I am not aware of any device called Seven contract workers are moving in today and the building should not need more power because of it Do all five steps now each builds on the ones before 1) Rooms everybody gets a room of their own The choices are the bedroom kids room and office in all four apartments The wishes Pia apartment 1 or 3 a room where the window is closed right now heating 21.5 degrees Ben no kids room heating 20 degrees Ida humidity below 55 percent heating 17.5 degrees Eva heating 19 degrees Max no kids room apartment 2 or 3 a room that is warmer now than the one Jan gets same apartment as Ben heating 22 degrees Jan apartment 1 or 3 same apartment as Mia same apartment as Ida heating 18 degrees Mia a room with lower humidity than the one Eva gets heating 20.5 degrees There is exactly one way to give out the rooms so that all wishes are met In the rooms given out set the heating to the",
+   "changes": {},
+   "ms": 216.6,
+   "handled": false
+  },
+  {
+   "id": "apartment-building-8406",
+   "level": 8,
+   "complexity": null,
+   "category": "extrem_einzug",
+   "text": "Seven contract workers are moving in today, and the building should not need more power because of it. Do all five steps now, each builds on the ones before. 1) Rooms: everybody gets a room of their own. The choices are the bedroom, kids room and office in all four apartments. The wishes: Lea: humidity below 65 percent, apartment 1 or 2, heating 23 degrees. Jan: no bedroom, humidity below 70 percent, less than 22 degrees in the room now, heating 19 degrees. Tom: already more than 20 degrees in the room, humidity below 50 percent, heating 23.5 degrees. Max: a room with lower humidity than the one Tom gets, heating 18.5 degrees. Pia: humidity above 65 percent, same apartment as Tom, heating 22 degrees. Ben: already more than 24 degrees in the room, less than 25 degrees in the room now, heating 21.5 degrees. Kim: humidity above 60 percent, same apartment as Ben, heating 20.5 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that nobody gets, the ceiling light goes off and the heating goes to 16 degrees. Also count how many workers move into each apartment. If it is fewer than 3, turn all heating in the living room, kitchen and bathroom of that apartment that is set above 19 degrees down to 19 degrees. 3) Power: all sockets in the four apartments together should draw 960 watts at most after that, but stay as close as possible to this value. Switch off the right sockets for this. The sockets in rooms given out stay as they are, but count towards it. The laundry room and the basement do not count. 4) Humidity: in each apartment, find the room with the highest humidity among living room, kitchen, bedroom, kids room, office and bathroom that is not given out and has its window closed. Open the shutter there completely and set the heating 2.5 degrees higher than it is set after step 2. 5) Balance: for each apartment, add up the set temperatures of its six heating units as they are after step 4. In the apartment with the highest sum, turn every heating unit that is not in a room given out down by another 1 degree.",
+   "case_key": "4d5dffc5a3545c98",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Sorry, I am not aware of any device called Seven contract workers are moving in today and the building should not need more power because of it Do all five steps now each builds on the ones before 1) Rooms everybody gets a room of their own The choices are the bedroom kids room and office in all four apartments The wishes Lea humidity below 65 percent apartment 1 or 2 heating 23 degrees Jan no bedroom humidity below 70 percent less than 22 degrees in the room now heating 19 degrees Tom already more than 20 degrees in the room humidity below 50 percent heating 23.5 degrees Max a room with lower humidity than the one Tom gets heating 18.5 degrees Pia humidity above 65 percent same apartment as Tom heating 22 degrees Ben already more than 24 degrees in the room less than 25 degrees in the room now heating 21.5 degrees Kim humidity above 60 percent same apartment as Ben heating 20.5 degrees There is exactly one way to give out the rooms so that all wishes are met In the rooms given out set the heating to the",
+   "changes": {},
+   "ms": 220.6,
+   "handled": false
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "apartment-building-8401",
+    "apartment-building-8402",
+    "apartment-building-8403",
+    "apartment-building-8404",
+    "apartment-building-8405",
+    "apartment-building-8406"
+   ],
+   "first_run": "2026-12-22"
   }
  ]
 }

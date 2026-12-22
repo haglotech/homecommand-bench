@@ -806,7 +806,7 @@
  {
   "file": "haglo-frija-1-0.6b.json",
   "index": 78.8,
-  "index2": null,
+  "index2": 729,
   "scenarios": {
    "apartment": {
     "rating": 1376,
@@ -822,10 +822,34 @@
     "cases": 248,
     "critical": 2
    },
-   "large_house": null,
-   "apartment_building": null,
-   "small_business": null,
-   "office_building": null
+   "large_house": {
+    "rating": 864,
+    "plus_minus": 76,
+    "right": 29,
+    "cases": 93,
+    "critical": 2
+   },
+   "apartment_building": {
+    "rating": 507,
+    "plus_minus": 114,
+    "right": 9,
+    "cases": 171,
+    "critical": 0
+   },
+   "small_business": {
+    "rating": 173,
+    "plus_minus": 484,
+    "right": 0,
+    "cases": 58,
+    "critical": 1
+   },
+   "office_building": {
+    "rating": 173,
+    "plus_minus": 484,
+    "right": 0,
+    "cases": 58,
+    "critical": 1
+   }
   },
   "lokal": true,
   "label": "Haglo Frija 1 · 0,6B",
@@ -1271,7 +1295,7 @@
  {
   "file": "ha-assist-builtin.json",
   "index": 58.3,
-  "index2": null,
+  "index2": 635,
   "scenarios": {
    "apartment": {
     "rating": 1188,
@@ -1287,10 +1311,34 @@
     "cases": 248,
     "critical": 2
    },
-   "large_house": null,
-   "apartment_building": null,
-   "small_business": null,
-   "office_building": null
+   "large_house": {
+    "rating": 284,
+    "plus_minus": 280,
+    "right": 1,
+    "cases": 93,
+    "critical": 0
+   },
+   "apartment_building": {
+    "rating": 464,
+    "plus_minus": 127,
+    "right": 7,
+    "cases": 171,
+    "critical": 0
+   },
+   "small_business": {
+    "rating": 367,
+    "plus_minus": 282,
+    "right": 1,
+    "cases": 58,
+    "critical": 0
+   },
+   "office_building": {
+    "rating": 367,
+    "plus_minus": 282,
+    "right": 1,
+    "cases": 58,
+    "critical": 0
+   }
   },
   "lokal": true,
   "label": "Home Assistant Assist (built-in)",
@@ -3523,7 +3571,7 @@
  {
   "file": "haglo-frija-1-0.6b.json",
   "index": 82.2,
-  "index2": null,
+  "index2": 746,
   "scenarios": {
    "apartment": {
     "rating": 1426,
@@ -3539,10 +3587,34 @@
     "cases": 250,
     "critical": 0
    },
-   "large_house": null,
-   "apartment_building": null,
-   "small_business": null,
-   "office_building": null
+   "large_house": {
+    "rating": 838,
+    "plus_minus": 78,
+    "right": 26,
+    "cases": 93,
+    "critical": 0
+   },
+   "apartment_building": {
+    "rating": 558,
+    "plus_minus": 100,
+    "right": 12,
+    "cases": 171,
+    "critical": 0
+   },
+   "small_business": {
+    "rating": 173,
+    "plus_minus": 484,
+    "right": 0,
+    "cases": 58,
+    "critical": 1
+   },
+   "office_building": {
+    "rating": 173,
+    "plus_minus": 484,
+    "right": 0,
+    "cases": 58,
+    "critical": 1
+   }
   },
   "lokal": true,
   "label": "Haglo Frija 1 · 0,6B",
@@ -4236,7 +4308,7 @@
  {
   "file": "ha-assist-builtin.json",
   "index": 35.9,
-  "index2": null,
+  "index2": 545,
   "scenarios": {
    "apartment": {
     "rating": 955,
@@ -4252,10 +4324,34 @@
     "cases": 250,
     "critical": 8
    },
-   "large_house": null,
-   "apartment_building": null,
-   "small_business": null,
-   "office_building": null
+   "large_house": {
+    "rating": 91,
+    "plus_minus": 483,
+    "right": 0,
+    "cases": 93,
+    "critical": 0
+   },
+   "apartment_building": {
+    "rating": 486,
+    "plus_minus": 120,
+    "right": 8,
+    "cases": 171,
+    "critical": 0
+   },
+   "small_business": {
+    "rating": 367,
+    "plus_minus": 282,
+    "right": 1,
+    "cases": 58,
+    "critical": 0
+   },
+   "office_building": {
+    "rating": 367,
+    "plus_minus": 282,
+    "right": 1,
+    "cases": 58,
+    "critical": 0
+   }
   },
   "lokal": true,
   "label": "Home Assistant Assist (built-in)",

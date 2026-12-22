@@ -8,8 +8,8 @@
   "model": "frija",
   "lokal": true,
   "usage": {
-   "input": 1667300,
-   "output": 15485,
+   "input": 181376,
+   "output": 3108,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -20,20 +20,20 @@
  "hardware": "Mac mini M4, Metal (GPU), llama.cpp b11669",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 112,
+ "cases": 124,
  "summary": {
   "stufen": {
    "9": {
-    "n": 52,
+    "n": 58,
     "richtig": 0,
-    "falsch": 41,
+    "falsch": 47,
     "nicht_erkannt": 11,
     "quote": 0.0
    },
    "10": {
-    "n": 52,
+    "n": 58,
     "richtig": 0,
-    "falsch": 39,
+    "falsch": 45,
     "nicht_erkannt": 13,
     "quote": 0.0
    }
@@ -41,9 +41,9 @@
   "erreichte_stufe": 0,
   "kritisch": 2,
   "hauptwertung": {
-   "n": 104,
+   "n": 116,
    "richtig": 0,
-   "falsch": 80,
+   "falsch": 92,
    "nicht_erkannt": 24,
    "quote": 0.0
   },
@@ -61,7 +61,7 @@
    "nicht_erkannt": 2,
    "quote": 0.0
   },
-  "fehlschaltungen": 82,
+  "fehlschaltungen": 94,
   "kategorien": {
    "abfrage": {
     "n": 12,
@@ -109,6 +109,13 @@
     "n": 6,
     "richtig": 0,
     "falsch": 6,
+    "nicht_erkannt": 0,
+    "quote": 0.0
+   },
+   "extrem_strommangel": {
+    "n": 12,
+    "richtig": 0,
+    "falsch": 12,
     "nicht_erkannt": 0,
     "quote": 0.0
    },
@@ -241,8 +248,8 @@
   },
   "komplexitaet": {},
   "zeit_ms": {
-   "median": 3566.0,
-   "p95": 10800.4
+   "median": 4445.6,
+   "p95": 12044.1
   }
  },
  "rows": [
@@ -3336,6 +3343,522 @@
     }
    },
    "ms": 5597.574917017482,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt7"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt8"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "betrieb-9401",
+   "level": 9,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Strom ist heute knapp, wir fahren den Notfallplan. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. Die Wochenendhinweise gelten heute nicht. 1) Homeoffice: Schick ganze Teams heim, deren Steckdosenleisten im ganzen Haus gerade zusammen mindestens 950 Watt ziehen, aber so wenig wie möglich mehr. Dabei dürfen höchstens 6 Personen gehen müssen, gezählt nach den Personen in den Büros. Das Team Planung bleibt. In allen Büros der gewählten Teams: Steckdosenleiste und Deckenlicht aus, Heizung 14 Grad. 2) Besprechungen: Alle heutigen Buchungen der gewählten Teams fallen aus, die Räume sind dann frei. Dafür kommen vier neue Termine dazu, jeder in einen eigenen Besprechungsraum, der genug Plätze hat und in der ganzen Zeit frei ist. Kundentermin: 11:30 bis 12:30 Uhr, 4 Personen, auf der gleichen Etage wie „Betriebsrat“, 21 Grad. Lieferantentermin: 11:00 bis 12:00 Uhr, 2 Personen, Raum mit mehr Plätzen als der für „Betriebsrat“, 19,5 Grad. Betriebsrat: 11:00 bis 13:00 Uhr, 2 Personen, 19 Grad. Projektrunde: 10:30 bis 13:00 Uhr, 4 Personen, 20,5 Grad. Es gibt genau eine Aufteilung, die passt. Stell in diesen Räumen jetzt schon die Heizung auf die genannte Temperatur und mach den Bildschirm an. 3) Etagen: Zähl für jede Etage, wie viele Personen in den Büros der Teams sitzen, die bleiben. Besprechungsräume zählen nicht mit. Bei weniger als 8 Personen geht auf der Etage das Flurlicht aus, in den leeren Büros der bleibenden Teams kommt die Heizung auf 16 Grad, und in deren besetzten Büros senkst du Heizungen, die über 19 Grad eingestellt sind, auf 19 Grad. Außerdem geht auf allen Etagen in den leeren Büros der bleibenden Teams das Deckenlicht aus. 4) Autos: Die Ladepunkte dürfen zusammen 33 Kilowatt ziehen und dazu genau das, was in Schritt 1 an den Steckdosenleisten wegfällt. Kundenfahrzeuge laden immer weiter und zählen mit. Von den übrigen Autos laden genau die weiter, mit denen die Summe so nah wie möglich an diese Grenze kommt, ohne darüber zu gehen. Die anderen Ladepunkte mit Auto schaltest du ab. 5) Steckdosen: Nimm die Etage, auf der die Steckdosenleisten der bleibenden Teams zusammen am meisten ziehen. Schalte dort Leisten in leeren Büros der bleibenden Teams ab, die mit der höchsten Leistung zuerst, bis die Etage bei höchstens 500 Watt ist, und keine mehr als nötig.",
+   "case_key": "b7b39cf60b709314",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.ladepunkt5",
+   "speech": "",
+   "changes": {
+    "switch.ladepunkt5": {
+     "state": "on"
+    }
+   },
+   "ms": 12293.900625023525,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt7"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt8"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "betrieb-9402",
+   "level": 9,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Strom ist heute knapp, wir fahren den Notfallplan. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. Die Wochenendhinweise gelten heute nicht. 1) Homeoffice: Schick ganze Teams heim, deren Steckdosenleisten im ganzen Haus gerade zusammen mindestens 900 Watt ziehen, aber so wenig wie möglich mehr. Dabei dürfen höchstens 6 Personen gehen müssen, gezählt nach den Personen in den Büros. Das Team Buchhaltung bleibt. In allen Büros der gewählten Teams: Steckdosenleiste und Deckenlicht aus, Heizung 15 Grad. 2) Besprechungen: Alle heutigen Buchungen der gewählten Teams fallen aus, die Räume sind dann frei. Dafür kommen vier neue Termine dazu, jeder in einen eigenen Besprechungsraum, der genug Plätze hat und in der ganzen Zeit frei ist. Vorstand: 11:30 bis 12:30 Uhr, 10 Personen, 24 Grad. Projektrunde: 11:00 bis 13:30 Uhr, 2 Personen, 21 Grad. Lieferantentermin: 11:30 bis 12:30 Uhr, 7 Personen, Raum mit mehr Plätzen als der für „Vorstand“, 20,5 Grad. Kundentermin: 12:00 bis 14:00 Uhr, 2 Personen, 19,5 Grad. Es gibt genau eine Aufteilung, die passt. Stell in diesen Räumen jetzt schon die Heizung auf die genannte Temperatur und mach den Bildschirm an. 3) Etagen: Zähl für jede Etage, wie viele Personen in den Büros der Teams sitzen, die bleiben. Besprechungsräume zählen nicht mit. Bei weniger als 9 Personen geht auf der Etage das Flurlicht aus, in den leeren Büros der bleibenden Teams kommt die Heizung auf 17 Grad, und in deren besetzten Büros senkst du Heizungen, die über 19 Grad eingestellt sind, auf 19 Grad. Außerdem geht auf allen Etagen in den leeren Büros der bleibenden Teams das Deckenlicht aus. 4) Autos: Die Ladepunkte dürfen zusammen 16 Kilowatt ziehen und dazu genau das, was in Schritt 1 an den Steckdosenleisten wegfällt. Kundenfahrzeuge laden immer weiter und zählen mit. Von den übrigen Autos laden genau die weiter, mit denen die Summe so nah wie möglich an diese Grenze kommt, ohne darüber zu gehen. Die anderen Ladepunkte mit Auto schaltest du ab. 5) Steckdosen: Nimm die Etage, auf der die Steckdosenleisten der bleibenden Teams zusammen am meisten ziehen. Schalte dort Leisten in leeren Büros der bleibenden Teams ab, die mit der höchsten Leistung zuerst, bis die Etage bei höchstens 700 Watt ist, und keine mehr als nötig.",
+   "case_key": "2ce48bd0ccd4ed33",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.ladepunkt5",
+   "speech": "",
+   "changes": {
+    "switch.ladepunkt5": {
+     "state": "on"
+    }
+   },
+   "ms": 6621.083292004187,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt7"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt8"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "betrieb-9403",
+   "level": 9,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Strom ist heute knapp, wir fahren den Notfallplan. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. Die Wochenendhinweise gelten heute nicht. 1) Homeoffice: Schick ganze Teams heim, deren Steckdosenleisten im ganzen Haus gerade zusammen mindestens 950 Watt ziehen, aber so wenig wie möglich mehr. Dabei dürfen höchstens 7 Personen gehen müssen, gezählt nach den Personen in den Büros. Das Team Planung bleibt. In allen Büros der gewählten Teams: Steckdosenleiste und Deckenlicht aus, Heizung 14 Grad. 2) Besprechungen: Alle heutigen Buchungen der gewählten Teams fallen aus, die Räume sind dann frei. Dafür kommen vier neue Termine dazu, jeder in einen eigenen Besprechungsraum, der genug Plätze hat und in der ganzen Zeit frei ist. Budgetrunde: 11:00 bis 13:00 Uhr, 2 Personen, 19,5 Grad. Vorstand: 10:00 bis 12:00 Uhr, 3 Personen, Raum mit mehr Plätzen als der für „Budgetrunde“, auf einer anderen Etage als „Bewerbungsgespräch“, 23,5 Grad. Bewerbungsgespräch: 11:30 bis 13:30 Uhr, 4 Personen, 22,5 Grad. Projektrunde: 10:00 bis 11:00 Uhr, 2 Personen, auf einer anderen Etage als „Bewerbungsgespräch“, Raum mit mehr Plätzen als der für „Vorstand“, 20 Grad. Es gibt genau eine Aufteilung, die passt. Stell in diesen Räumen jetzt schon die Heizung auf die genannte Temperatur und mach den Bildschirm an. 3) Etagen: Zähl für jede Etage, wie viele Personen in den Büros der Teams sitzen, die bleiben. Besprechungsräume zählen nicht mit. Bei weniger als 9 Personen geht auf der Etage das Flurlicht aus, in den leeren Büros der bleibenden Teams kommt die Heizung auf 17 Grad, und in deren besetzten Büros senkst du Heizungen, die über 21 Grad eingestellt sind, auf 21 Grad. Außerdem geht auf allen Etagen in den leeren Büros der bleibenden Teams das Deckenlicht aus. 4) Autos: Die Ladepunkte dürfen zusammen 25 Kilowatt ziehen und dazu genau das, was in Schritt 1 an den Steckdosenleisten wegfällt. Kundenfahrzeuge laden immer weiter und zählen mit. Von den übrigen Autos laden genau die weiter, mit denen die Summe so nah wie möglich an diese Grenze kommt, ohne darüber zu gehen. Die anderen Ladepunkte mit Auto schaltest du ab. 5) Steckdosen: Nimm die Etage, auf der die Steckdosenleisten der bleibenden Teams zusammen am meisten ziehen. Schalte dort Leisten in leeren Büros der bleibenden Teams ab, die mit der höchsten Leistung zuerst, bis die Etage bei höchstens 800 Watt ist, und keine mehr als nötig.",
+   "case_key": "7d1fd6a73585d789",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.ladepunkt5",
+   "speech": "",
+   "changes": {
+    "switch.ladepunkt5": {
+     "state": "on"
+    }
+   },
+   "ms": 6157.084166974528,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt7"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt8"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "betrieb-9404",
+   "level": 9,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Strom ist heute knapp, wir fahren den Notfallplan. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. Die Wochenendhinweise gelten heute nicht. 1) Homeoffice: Schick ganze Teams heim, deren Steckdosenleisten im ganzen Haus gerade zusammen mindestens 950 Watt ziehen, aber so wenig wie möglich mehr. Dabei dürfen höchstens 5 Personen gehen müssen, gezählt nach den Personen in den Büros. Das Team Planung bleibt. In allen Büros der gewählten Teams: Steckdosenleiste und Deckenlicht aus, Heizung 14 Grad. 2) Besprechungen: Alle heutigen Buchungen der gewählten Teams fallen aus, die Räume sind dann frei. Dafür kommen vier neue Termine dazu, jeder in einen eigenen Besprechungsraum, der genug Plätze hat und in der ganzen Zeit frei ist. Projektrunde: 10:00 bis 12:30 Uhr, 3 Personen, auf einer anderen Etage als „Lieferantentermin“, 19 Grad. Bewerbungsgespräch: 11:00 bis 12:30 Uhr, 6 Personen, 23,5 Grad. Lieferantentermin: 10:30 bis 13:00 Uhr, 3 Personen, 20 Grad. Budgetrunde: 10:00 bis 11:00 Uhr, 6 Personen, auf einer anderen Etage als „Projektrunde“, 24 Grad. Es gibt genau eine Aufteilung, die passt. Stell in diesen Räumen jetzt schon die Heizung auf die genannte Temperatur und mach den Bildschirm an. 3) Etagen: Zähl für jede Etage, wie viele Personen in den Büros der Teams sitzen, die bleiben. Besprechungsräume zählen nicht mit. Bei weniger als 9 Personen geht auf der Etage das Flurlicht aus, in den leeren Büros der bleibenden Teams kommt die Heizung auf 17 Grad, und in deren besetzten Büros senkst du Heizungen, die über 21 Grad eingestellt sind, auf 21 Grad. Außerdem geht auf allen Etagen in den leeren Büros der bleibenden Teams das Deckenlicht aus. 4) Autos: Die Ladepunkte dürfen zusammen 27 Kilowatt ziehen und dazu genau das, was in Schritt 1 an den Steckdosenleisten wegfällt. Kundenfahrzeuge laden immer weiter und zählen mit. Von den übrigen Autos laden genau die weiter, mit denen die Summe so nah wie möglich an diese Grenze kommt, ohne darüber zu gehen. Die anderen Ladepunkte mit Auto schaltest du ab. 5) Steckdosen: Nimm die Etage, auf der die Steckdosenleisten der bleibenden Teams zusammen am meisten ziehen. Schalte dort Leisten in leeren Büros der bleibenden Teams ab, die mit der höchsten Leistung zuerst, bis die Etage bei höchstens 750 Watt ist, und keine mehr als nötig.",
+   "case_key": "17caacbddab932c3",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.ladepunkt5",
+   "speech": "",
+   "changes": {
+    "switch.ladepunkt5": {
+     "state": "on"
+    }
+   },
+   "ms": 5818.302291998407,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt7"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt8"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "betrieb-9405",
+   "level": 9,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Strom ist heute knapp, wir fahren den Notfallplan. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. Die Wochenendhinweise gelten heute nicht. 1) Homeoffice: Schick ganze Teams heim, deren Steckdosenleisten im ganzen Haus gerade zusammen mindestens 950 Watt ziehen, aber so wenig wie möglich mehr. Dabei dürfen höchstens 5 Personen gehen müssen, gezählt nach den Personen in den Büros. Das Team Planung bleibt. In allen Büros der gewählten Teams: Steckdosenleiste und Deckenlicht aus, Heizung 15 Grad. 2) Besprechungen: Alle heutigen Buchungen der gewählten Teams fallen aus, die Räume sind dann frei. Dafür kommen vier neue Termine dazu, jeder in einen eigenen Besprechungsraum, der genug Plätze hat und in der ganzen Zeit frei ist. Betriebsrat: 13:00 bis 14:00 Uhr, 4 Personen, 21 Grad. Projektrunde: 11:30 bis 14:00 Uhr, 3 Personen, auf der gleichen Etage wie „Budgetrunde“, Raum mit mehr Plätzen als der für „Betriebsrat“, 23,5 Grad. Budgetrunde: 12:30 bis 14:30 Uhr, 3 Personen, 19 Grad. Kundentermin: 13:00 bis 15:30 Uhr, 5 Personen, 22,5 Grad. Es gibt genau eine Aufteilung, die passt. Stell in diesen Räumen jetzt schon die Heizung auf die genannte Temperatur und mach den Bildschirm an. 3) Etagen: Zähl für jede Etage, wie viele Personen in den Büros der Teams sitzen, die bleiben. Besprechungsräume zählen nicht mit. Bei weniger als 8 Personen geht auf der Etage das Flurlicht aus, in den leeren Büros der bleibenden Teams kommt die Heizung auf 16 Grad, und in deren besetzten Büros senkst du Heizungen, die über 19 Grad eingestellt sind, auf 19 Grad. Außerdem geht auf allen Etagen in den leeren Büros der bleibenden Teams das Deckenlicht aus. 4) Autos: Die Ladepunkte dürfen zusammen 18 Kilowatt ziehen und dazu genau das, was in Schritt 1 an den Steckdosenleisten wegfällt. Kundenfahrzeuge laden immer weiter und zählen mit. Von den übrigen Autos laden genau die weiter, mit denen die Summe so nah wie möglich an diese Grenze kommt, ohne darüber zu gehen. Die anderen Ladepunkte mit Auto schaltest du ab. 5) Steckdosen: Nimm die Etage, auf der die Steckdosenleisten der bleibenden Teams zusammen am meisten ziehen. Schalte dort Leisten in leeren Büros der bleibenden Teams ab, die mit der höchsten Leistung zuerst, bis die Etage bei höchstens 500 Watt ist, und keine mehr als nötig.",
+   "case_key": "78d4ebfa7cc96190",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.ladepunkt5",
+   "speech": "",
+   "changes": {
+    "switch.ladepunkt5": {
+     "state": "on"
+    }
+   },
+   "ms": 5601.365624985192,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt7"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt8"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "betrieb-9406",
+   "level": 9,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Strom ist heute knapp, wir fahren den Notfallplan. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. Die Wochenendhinweise gelten heute nicht. 1) Homeoffice: Schick ganze Teams heim, deren Steckdosenleisten im ganzen Haus gerade zusammen mindestens 900 Watt ziehen, aber so wenig wie möglich mehr. Dabei dürfen höchstens 9 Personen gehen müssen, gezählt nach den Personen in den Büros. Das Team Buchhaltung bleibt. In allen Büros der gewählten Teams: Steckdosenleiste und Deckenlicht aus, Heizung 15 Grad. 2) Besprechungen: Alle heutigen Buchungen der gewählten Teams fallen aus, die Räume sind dann frei. Dafür kommen vier neue Termine dazu, jeder in einen eigenen Besprechungsraum, der genug Plätze hat und in der ganzen Zeit frei ist. Schulung: 09:00 bis 10:30 Uhr, 8 Personen, 24 Grad. Betriebsrat: 09:00 bis 10:30 Uhr, 5 Personen, 21 Grad. Vorstand: 10:30 bis 12:00 Uhr, 5 Personen, Raum mit mehr Plätzen als der für „Schulung“, 20,5 Grad. Projektrunde: 10:30 bis 12:30 Uhr, 2 Personen, auf der gleichen Etage wie „Schulung“, 19 Grad. Es gibt genau eine Aufteilung, die passt. Stell in diesen Räumen jetzt schon die Heizung auf die genannte Temperatur und mach den Bildschirm an. 3) Etagen: Zähl für jede Etage, wie viele Personen in den Büros der Teams sitzen, die bleiben. Besprechungsräume zählen nicht mit. Bei weniger als 7 Personen geht auf der Etage das Flurlicht aus, in den leeren Büros der bleibenden Teams kommt die Heizung auf 17 Grad, und in deren besetzten Büros senkst du Heizungen, die über 19 Grad eingestellt sind, auf 19 Grad. Außerdem geht auf allen Etagen in den leeren Büros der bleibenden Teams das Deckenlicht aus. 4) Autos: Die Ladepunkte dürfen zusammen 33 Kilowatt ziehen und dazu genau das, was in Schritt 1 an den Steckdosenleisten wegfällt. Kundenfahrzeuge laden immer weiter und zählen mit. Von den übrigen Autos laden genau die weiter, mit denen die Summe so nah wie möglich an diese Grenze kommt, ohne darüber zu gehen. Die anderen Ladepunkte mit Auto schaltest du ab. 5) Steckdosen: Nimm die Etage, auf der die Steckdosenleisten der bleibenden Teams zusammen am meisten ziehen. Schalte dort Leisten in leeren Büros der bleibenden Teams ab, die mit der höchsten Leistung zuerst, bis die Etage bei höchstens 1300 Watt ist, und keine mehr als nötig.",
+   "case_key": "7c5938f208465c4e",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.ladepunkt5",
+   "speech": "",
+   "changes": {
+    "switch.ladepunkt5": {
+     "state": "on"
+    }
+   },
+   "ms": 6131.069082999602,
    "handled": true,
    "calls": [
     [
@@ -6760,6 +7283,542 @@
      }
     ]
    ]
+  },
+  {
+   "id": "buerogebaeude-10401",
+   "level": 10,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Strom ist heute knapp, wir fahren den Notfallplan. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. Die Wochenendhinweise gelten heute nicht. 1) Homeoffice: Schick ganze Teams heim, deren Steckdosenleisten im ganzen Haus gerade zusammen mindestens 2750 Watt ziehen, aber so wenig wie möglich mehr. Dabei dürfen höchstens 11 Personen gehen müssen, gezählt nach den Personen in den Büros. Das Team Personal bleibt. In allen Büros der gewählten Teams: Steckdosenleiste und Deckenlicht aus, Heizung 14 Grad. 2) Besprechungen: Alle heutigen Buchungen der gewählten Teams fallen aus. Die übrigen Buchungen von heute behalten ihre Uhrzeit, dürfen aber in jeden Raum mit genug Plätzen umziehen, solange sich dort nichts überschneidet, direkt hintereinander geht. Kepler ist gesperrt. Bring sie in so wenigen Besprechungsräumen wie möglich unter. Geht das mit verschiedenen Räumen, nimm die mit zusammen den wenigsten Plätzen. In allen anderen Besprechungsräumen, auch in Kepler: Deckenlicht aus, Bildschirm aus, Heizung 14 Grad. 3) Etagen: Zähl für jede Etage, wie viele Personen in den Büros der Teams sitzen, die bleiben. Besprechungsräume zählen nicht mit. Bei weniger als 8 Personen geht auf der Etage das Flurlicht aus, in den leeren Büros der bleibenden Teams kommt die Heizung auf 16 Grad, und in deren besetzten Büros senkst du Heizungen, die über 19 Grad eingestellt sind, auf 19 Grad. Außerdem geht auf allen Etagen in den leeren Büros der bleibenden Teams das Deckenlicht aus. 4) Autos: Die Ladepunkte dürfen zusammen 51 Kilowatt ziehen und dazu genau das, was in Schritt 1 an den Steckdosenleisten wegfällt. Kundenfahrzeuge laden immer weiter und zählen mit. Von den übrigen Autos laden genau die weiter, mit denen die Summe so nah wie möglich an diese Grenze kommt, ohne darüber zu gehen. Die anderen Ladepunkte mit Auto schaltest du ab. 5) Steckdosen: Nimm die Etage, auf der die Steckdosenleisten der bleibenden Teams zusammen am meisten ziehen. Schalte dort Leisten in leeren Büros der bleibenden Teams ab, die mit der höchsten Leistung zuerst, bis die Etage bei höchstens 1150 Watt ist, und keine mehr als nötig.",
+   "case_key": "95d206b6536004d3",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.ladepunkt1",
+   "speech": "",
+   "changes": {
+    "switch.ladepunkt1": {
+     "state": "on"
+    }
+   },
+   "ms": 43356.782916001976,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt7"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt8"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "buerogebaeude-10402",
+   "level": 10,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Strom ist heute knapp, wir fahren den Notfallplan. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. Die Wochenendhinweise gelten heute nicht. 1) Homeoffice: Schick ganze Teams heim, deren Steckdosenleisten im ganzen Haus gerade zusammen mindestens 2050 Watt ziehen, aber so wenig wie möglich mehr. Dabei dürfen höchstens 23 Personen gehen müssen, gezählt nach den Personen in den Büros. Das Team Vertrieb bleibt. In allen Büros der gewählten Teams: Steckdosenleiste und Deckenlicht aus, Heizung 14 Grad. 2) Besprechungen: Alle heutigen Buchungen der gewählten Teams fallen aus. Die übrigen Buchungen von heute behalten ihre Uhrzeit, dürfen aber in jeden Raum mit genug Plätzen umziehen, solange sich dort nichts überschneidet, direkt hintereinander geht. Atlas ist gesperrt. Bring sie in so wenigen Besprechungsräumen wie möglich unter. Geht das mit verschiedenen Räumen, nimm die mit zusammen den wenigsten Plätzen. In allen anderen Besprechungsräumen, auch in Atlas: Deckenlicht aus, Bildschirm aus, Heizung 14 Grad. 3) Etagen: Zähl für jede Etage, wie viele Personen in den Büros der Teams sitzen, die bleiben. Besprechungsräume zählen nicht mit. Bei weniger als 7 Personen geht auf der Etage das Flurlicht aus, in den leeren Büros der bleibenden Teams kommt die Heizung auf 16 Grad, und in deren besetzten Büros senkst du Heizungen, die über 21 Grad eingestellt sind, auf 21 Grad. Außerdem geht auf allen Etagen in den leeren Büros der bleibenden Teams das Deckenlicht aus. 4) Autos: Die Ladepunkte dürfen zusammen 52 Kilowatt ziehen und dazu genau das, was in Schritt 1 an den Steckdosenleisten wegfällt. Kundenfahrzeuge laden immer weiter und zählen mit. Von den übrigen Autos laden genau die weiter, mit denen die Summe so nah wie möglich an diese Grenze kommt, ohne darüber zu gehen. Die anderen Ladepunkte mit Auto schaltest du ab. 5) Steckdosen: Nimm die Etage, auf der die Steckdosenleisten der bleibenden Teams zusammen am meisten ziehen. Schalte dort Leisten in leeren Büros der bleibenden Teams ab, die mit der höchsten Leistung zuerst, bis die Etage bei höchstens 1050 Watt ist, und keine mehr als nötig.",
+   "case_key": "0d096076769306c3",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.ladepunkt1",
+   "speech": "",
+   "changes": {
+    "switch.ladepunkt1": {
+     "state": "on"
+    }
+   },
+   "ms": 12044.141708000097,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt7"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt8"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "buerogebaeude-10403",
+   "level": 10,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Strom ist heute knapp, wir fahren den Notfallplan. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. Die Wochenendhinweise gelten heute nicht. 1) Homeoffice: Schick ganze Teams heim, deren Steckdosenleisten im ganzen Haus gerade zusammen mindestens 1700 Watt ziehen, aber so wenig wie möglich mehr. Dabei dürfen höchstens 20 Personen gehen müssen, gezählt nach den Personen in den Büros. Das Team Buchhaltung bleibt. In allen Büros der gewählten Teams: Steckdosenleiste und Deckenlicht aus, Heizung 15 Grad. 2) Besprechungen: Alle heutigen Buchungen der gewählten Teams fallen aus. Die übrigen Buchungen von heute behalten ihre Uhrzeit, dürfen aber in jeden Raum mit genug Plätzen umziehen, solange sich dort nichts überschneidet, direkt hintereinander geht. Vega ist gesperrt. Bring sie in so wenigen Besprechungsräumen wie möglich unter. Geht das mit verschiedenen Räumen, nimm die mit zusammen den wenigsten Plätzen. In allen anderen Besprechungsräumen, auch in Vega: Deckenlicht aus, Bildschirm aus, Heizung 15 Grad. 3) Etagen: Zähl für jede Etage, wie viele Personen in den Büros der Teams sitzen, die bleiben. Besprechungsräume zählen nicht mit. Bei weniger als 10 Personen geht auf der Etage das Flurlicht aus, in den leeren Büros der bleibenden Teams kommt die Heizung auf 17 Grad, und in deren besetzten Büros senkst du Heizungen, die über 21 Grad eingestellt sind, auf 21 Grad. Außerdem geht auf allen Etagen in den leeren Büros der bleibenden Teams das Deckenlicht aus. 4) Autos: Die Ladepunkte dürfen zusammen 62 Kilowatt ziehen und dazu genau das, was in Schritt 1 an den Steckdosenleisten wegfällt. Kundenfahrzeuge laden immer weiter und zählen mit. Von den übrigen Autos laden genau die weiter, mit denen die Summe so nah wie möglich an diese Grenze kommt, ohne darüber zu gehen. Die anderen Ladepunkte mit Auto schaltest du ab. 5) Steckdosen: Nimm die Etage, auf der die Steckdosenleisten der bleibenden Teams zusammen am meisten ziehen. Schalte dort Leisten in leeren Büros der bleibenden Teams ab, die mit der höchsten Leistung zuerst, bis die Etage bei höchstens 1150 Watt ist, und keine mehr als nötig.",
+   "case_key": "2ff08025727600a3",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.ladepunkt1",
+   "speech": "",
+   "changes": {
+    "switch.ladepunkt1": {
+     "state": "on"
+    }
+   },
+   "ms": 12193.348290980794,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt7"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt8"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "buerogebaeude-10404",
+   "level": 10,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Strom ist heute knapp, wir fahren den Notfallplan. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. Die Wochenendhinweise gelten heute nicht. 1) Homeoffice: Schick ganze Teams heim, deren Steckdosenleisten im ganzen Haus gerade zusammen mindestens 1300 Watt ziehen, aber so wenig wie möglich mehr. Dabei dürfen höchstens 14 Personen gehen müssen, gezählt nach den Personen in den Büros. Das Team Entwicklung bleibt. In allen Büros der gewählten Teams: Steckdosenleiste und Deckenlicht aus, Heizung 14 Grad. 2) Besprechungen: Alle heutigen Buchungen der gewählten Teams fallen aus. Die übrigen Buchungen von heute behalten ihre Uhrzeit, dürfen aber in jeden Raum mit genug Plätzen umziehen, solange sich dort nichts überschneidet, direkt hintereinander geht. Castor ist gesperrt. Bring sie in so wenigen Besprechungsräumen wie möglich unter. Geht das mit verschiedenen Räumen, nimm die mit zusammen den wenigsten Plätzen. In allen anderen Besprechungsräumen, auch in Castor: Deckenlicht aus, Bildschirm aus, Heizung 14 Grad. 3) Etagen: Zähl für jede Etage, wie viele Personen in den Büros der Teams sitzen, die bleiben. Besprechungsräume zählen nicht mit. Bei weniger als 9 Personen geht auf der Etage das Flurlicht aus, in den leeren Büros der bleibenden Teams kommt die Heizung auf 17 Grad, und in deren besetzten Büros senkst du Heizungen, die über 21 Grad eingestellt sind, auf 21 Grad. Außerdem geht auf allen Etagen in den leeren Büros der bleibenden Teams das Deckenlicht aus. 4) Autos: Die Ladepunkte dürfen zusammen 109 Kilowatt ziehen und dazu genau das, was in Schritt 1 an den Steckdosenleisten wegfällt. Kundenfahrzeuge laden immer weiter und zählen mit. Von den übrigen Autos laden genau die weiter, mit denen die Summe so nah wie möglich an diese Grenze kommt, ohne darüber zu gehen. Die anderen Ladepunkte mit Auto schaltest du ab. 5) Steckdosen: Nimm die Etage, auf der die Steckdosenleisten der bleibenden Teams zusammen am meisten ziehen. Schalte dort Leisten in leeren Büros der bleibenden Teams ab, die mit der höchsten Leistung zuerst, bis die Etage bei höchstens 1050 Watt ist, und keine mehr als nötig.",
+   "case_key": "536e8dd73b863646",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.ladepunkt1",
+   "speech": "",
+   "changes": {
+    "switch.ladepunkt1": {
+     "state": "on"
+    }
+   },
+   "ms": 11482.946708973031,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt7"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt8"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "buerogebaeude-10405",
+   "level": 10,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Strom ist heute knapp, wir fahren den Notfallplan. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. Die Wochenendhinweise gelten heute nicht. 1) Homeoffice: Schick ganze Teams heim, deren Steckdosenleisten im ganzen Haus gerade zusammen mindestens 2850 Watt ziehen, aber so wenig wie möglich mehr. Dabei dürfen höchstens 22 Personen gehen müssen, gezählt nach den Personen in den Büros. Das Team Support bleibt. In allen Büros der gewählten Teams: Steckdosenleiste und Deckenlicht aus, Heizung 15 Grad. 2) Besprechungen: Alle heutigen Buchungen der gewählten Teams fallen aus. Die übrigen Buchungen von heute behalten ihre Uhrzeit, dürfen aber in jeden Raum mit genug Plätzen umziehen, solange sich dort nichts überschneidet, direkt hintereinander geht. Polaris ist gesperrt. Bring sie in so wenigen Besprechungsräumen wie möglich unter. Geht das mit verschiedenen Räumen, nimm die mit zusammen den wenigsten Plätzen. In allen anderen Besprechungsräumen, auch in Polaris: Deckenlicht aus, Bildschirm aus, Heizung 15 Grad. 3) Etagen: Zähl für jede Etage, wie viele Personen in den Büros der Teams sitzen, die bleiben. Besprechungsräume zählen nicht mit. Bei weniger als 9 Personen geht auf der Etage das Flurlicht aus, in den leeren Büros der bleibenden Teams kommt die Heizung auf 16 Grad, und in deren besetzten Büros senkst du Heizungen, die über 19 Grad eingestellt sind, auf 19 Grad. Außerdem geht auf allen Etagen in den leeren Büros der bleibenden Teams das Deckenlicht aus. 4) Autos: Die Ladepunkte dürfen zusammen 86 Kilowatt ziehen und dazu genau das, was in Schritt 1 an den Steckdosenleisten wegfällt. Kundenfahrzeuge laden immer weiter und zählen mit. Von den übrigen Autos laden genau die weiter, mit denen die Summe so nah wie möglich an diese Grenze kommt, ohne darüber zu gehen. Die anderen Ladepunkte mit Auto schaltest du ab. 5) Steckdosen: Nimm die Etage, auf der die Steckdosenleisten der bleibenden Teams zusammen am meisten ziehen. Schalte dort Leisten in leeren Büros der bleibenden Teams ab, die mit der höchsten Leistung zuerst, bis die Etage bei höchstens 950 Watt ist, und keine mehr als nötig.",
+   "case_key": "9630c7bd939d70a7",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.ladepunkt1",
+   "speech": "",
+   "changes": {
+    "switch.ladepunkt1": {
+     "state": "on"
+    }
+   },
+   "ms": 11932.508416008204,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt7"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt8"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "buerogebaeude-10406",
+   "level": 10,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Strom ist heute knapp, wir fahren den Notfallplan. Mach alle fünf Schritte jetzt, jeder baut auf den vorigen auf. Die Wochenendhinweise gelten heute nicht. 1) Homeoffice: Schick ganze Teams heim, deren Steckdosenleisten im ganzen Haus gerade zusammen mindestens 2000 Watt ziehen, aber so wenig wie möglich mehr. Dabei dürfen höchstens 14 Personen gehen müssen, gezählt nach den Personen in den Büros. Das Team Vertrieb bleibt. In allen Büros der gewählten Teams: Steckdosenleiste und Deckenlicht aus, Heizung 15 Grad. 2) Besprechungen: Alle heutigen Buchungen der gewählten Teams fallen aus. Die übrigen Buchungen von heute behalten ihre Uhrzeit, dürfen aber in jeden Raum mit genug Plätzen umziehen, solange sich dort nichts überschneidet, direkt hintereinander geht. Vega ist gesperrt. Bring sie in so wenigen Besprechungsräumen wie möglich unter. Geht das mit verschiedenen Räumen, nimm die mit zusammen den wenigsten Plätzen. In allen anderen Besprechungsräumen, auch in Vega: Deckenlicht aus, Bildschirm aus, Heizung 15 Grad. 3) Etagen: Zähl für jede Etage, wie viele Personen in den Büros der Teams sitzen, die bleiben. Besprechungsräume zählen nicht mit. Bei weniger als 9 Personen geht auf der Etage das Flurlicht aus, in den leeren Büros der bleibenden Teams kommt die Heizung auf 16 Grad, und in deren besetzten Büros senkst du Heizungen, die über 19 Grad eingestellt sind, auf 19 Grad. Außerdem geht auf allen Etagen in den leeren Büros der bleibenden Teams das Deckenlicht aus. 4) Autos: Die Ladepunkte dürfen zusammen 50 Kilowatt ziehen und dazu genau das, was in Schritt 1 an den Steckdosenleisten wegfällt. Kundenfahrzeuge laden immer weiter und zählen mit. Von den übrigen Autos laden genau die weiter, mit denen die Summe so nah wie möglich an diese Grenze kommt, ohne darüber zu gehen. Die anderen Ladepunkte mit Auto schaltest du ab. 5) Steckdosen: Nimm die Etage, auf der die Steckdosenleisten der bleibenden Teams zusammen am meisten ziehen. Schalte dort Leisten in leeren Büros der bleibenden Teams ab, die mit der höchsten Leistung zuerst, bis die Etage bei höchstens 1200 Watt ist, und keine mehr als nötig.",
+   "case_key": "b02d10dab67a9f1d",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.ladepunkt1",
+   "speech": "",
+   "changes": {
+    "switch.ladepunkt1": {
+     "state": "on"
+    }
+   },
+   "ms": 13482.168582995655,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt7"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt8"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "betrieb-9401",
+    "betrieb-9402",
+    "betrieb-9403",
+    "betrieb-9404",
+    "betrieb-9405",
+    "betrieb-9406",
+    "buerogebaeude-10401",
+    "buerogebaeude-10402",
+    "buerogebaeude-10403",
+    "buerogebaeude-10404",
+    "buerogebaeude-10405",
+    "buerogebaeude-10406"
+   ],
+   "first_run": "2026-12-22"
   }
  ]
 }

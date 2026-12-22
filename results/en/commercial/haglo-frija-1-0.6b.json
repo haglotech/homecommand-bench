@@ -8,8 +8,8 @@
   "model": "frija",
   "lokal": true,
   "usage": {
-   "input": 1516851,
-   "output": 17479,
+   "input": 164183,
+   "output": 1540,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -20,20 +20,20 @@
  "hardware": "Mac mini M4, Metal (GPU), llama.cpp b11669",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 112,
+ "cases": 124,
  "summary": {
   "stufen": {
    "9": {
-    "n": 52,
+    "n": 58,
     "richtig": 0,
-    "falsch": 35,
+    "falsch": 41,
     "nicht_erkannt": 17,
     "quote": 0.0
    },
    "10": {
-    "n": 52,
+    "n": 58,
     "richtig": 0,
-    "falsch": 38,
+    "falsch": 44,
     "nicht_erkannt": 14,
     "quote": 0.0
    }
@@ -41,9 +41,9 @@
   "erreichte_stufe": 0,
   "kritisch": 2,
   "hauptwertung": {
-   "n": 104,
+   "n": 116,
    "richtig": 0,
-   "falsch": 73,
+   "falsch": 85,
    "nicht_erkannt": 31,
    "quote": 0.0
   },
@@ -61,7 +61,7 @@
    "nicht_erkannt": 1,
    "quote": 0.0
   },
-  "fehlschaltungen": 75,
+  "fehlschaltungen": 87,
   "kategorien": {
    "abfrage": {
     "n": 12,
@@ -109,6 +109,13 @@
     "n": 6,
     "richtig": 0,
     "falsch": 6,
+    "nicht_erkannt": 0,
+    "quote": 0.0
+   },
+   "extrem_strommangel": {
+    "n": 12,
+    "richtig": 0,
+    "falsch": 12,
     "nicht_erkannt": 0,
     "quote": 0.0
    },
@@ -241,7 +248,7 @@
   },
   "komplexitaet": {},
   "zeit_ms": {
-   "median": 2442.0,
+   "median": 2500.2,
    "p95": 10745.3
   }
  },
@@ -2884,6 +2891,217 @@
       "data": {},
       "target": {
        "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "small-business-9401",
+   "level": 9,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Power is short today, we are running the emergency plan. Do all five steps now, each builds on the ones before. The weekend notes do not apply today. 1) Home office: send whole teams home whose power strips in the whole building currently draw at least 950 watts together, but as little as possible more. No more than 6 people may have to leave, counting the people in the offices. The Planning team stays. In all offices of the chosen teams: power strip and ceiling light off, heating 14 degrees. 2) Meetings: All of today's bookings of the chosen teams are cancelled, so the rooms are free then. In return there are four new meetings, each in a meeting room of its own that has enough seats and is free during the whole time. Client meeting: 11:30 to 12:30, 4 people, on the same floor as \"Works council\", 21 degrees. Supplier meeting: 11:00 to 12:00, 2 people, a room with more seats than the one for \"Works council\", 19.5 degrees. Works council: 11:00 to 13:00, 2 people, 19 degrees. Project meeting: 10:30 to 13:00, 4 people, 20.5 degrees. There is exactly one way that works. In these rooms, set the heating to the temperature given now and turn on the screen. 3) Floors: count for every floor how many people are in the offices of the teams that stay. Meeting rooms do not count. With fewer than 8 people, the hallway light on that floor goes off, in the empty offices of the teams that stay the heating goes to 16 degrees, and in their occupied offices you turn heating that is set above 19 degrees down to 19 degrees. In addition, on all floors the ceiling light goes off in the empty offices of the teams that stay. 4) Cars: the charging points may draw 33 kilowatts together, plus exactly what the power strips save in step 1. Customer cars always keep charging and count towards it. Of the other cars, exactly those keep charging that bring the sum as close as possible to this limit without going over. Switch off the other charging points that have a car. 5) Power strips: take the floor where the power strips of the teams that stay draw the most in total. Switch off strips in empty offices of the teams that stay there, the one with the highest load first, until the floor is at 500 watts at most, and no more of them than necessary.",
+   "case_key": "8ca2733b49755532",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.b102_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "",
+   "changes": {
+    "climate.b205_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    }
+   },
+   "ms": 7084.551416017348,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.b205_heizung"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "small-business-9402",
+   "level": 9,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Power is short today, we are running the emergency plan. Do all five steps now, each builds on the ones before. The weekend notes do not apply today. 1) Home office: send whole teams home whose power strips in the whole building currently draw at least 900 watts together, but as little as possible more. No more than 6 people may have to leave, counting the people in the offices. The Accounting team stays. In all offices of the chosen teams: power strip and ceiling light off, heating 15 degrees. 2) Meetings: All of today's bookings of the chosen teams are cancelled, so the rooms are free then. In return there are four new meetings, each in a meeting room of its own that has enough seats and is free during the whole time. Board meeting: 11:30 to 12:30, 10 people, 24 degrees. Project meeting: 11:00 to 13:30, 2 people, 21 degrees. Supplier meeting: 11:30 to 12:30, 7 people, a room with more seats than the one for \"Board meeting\", 20.5 degrees. Client meeting: 12:00 to 14:00, 2 people, 19.5 degrees. There is exactly one way that works. In these rooms, set the heating to the temperature given now and turn on the screen. 3) Floors: count for every floor how many people are in the offices of the teams that stay. Meeting rooms do not count. With fewer than 9 people, the hallway light on that floor goes off, in the empty offices of the teams that stay the heating goes to 17 degrees, and in their occupied offices you turn heating that is set above 19 degrees down to 19 degrees. In addition, on all floors the ceiling light goes off in the empty offices of the teams that stay. 4) Cars: the charging points may draw 16 kilowatts together, plus exactly what the power strips save in step 1. Customer cars always keep charging and count towards it. Of the other cars, exactly those keep charging that bring the sum as close as possible to this limit without going over. Switch off the other charging points that have a car. 5) Power strips: take the floor where the power strips of the teams that stay draw the most in total. Switch off strips in empty offices of the teams that stay there, the one with the highest load first, until the floor is at 700 watts at most, and no more of them than necessary.",
+   "case_key": "56e284e2355e4fcd",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.b102_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "",
+   "changes": {
+    "climate.b205_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 1755.1838750077877,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.b205_heizung"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "small-business-9403",
+   "level": 9,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Power is short today, we are running the emergency plan. Do all five steps now, each builds on the ones before. The weekend notes do not apply today. 1) Home office: send whole teams home whose power strips in the whole building currently draw at least 950 watts together, but as little as possible more. No more than 7 people may have to leave, counting the people in the offices. The Planning team stays. In all offices of the chosen teams: power strip and ceiling light off, heating 14 degrees. 2) Meetings: All of today's bookings of the chosen teams are cancelled, so the rooms are free then. In return there are four new meetings, each in a meeting room of its own that has enough seats and is free during the whole time. Budget meeting: 11:00 to 13:00, 2 people, 19.5 degrees. Board meeting: 10:00 to 12:00, 3 people, a room with more seats than the one for \"Budget meeting\", on a different floor than \"Job interview\", 23.5 degrees. Job interview: 11:30 to 13:30, 4 people, 22.5 degrees. Project meeting: 10:00 to 11:00, 2 people, on a different floor than \"Job interview\", a room with more seats than the one for \"Board meeting\", 20 degrees. There is exactly one way that works. In these rooms, set the heating to the temperature given now and turn on the screen. 3) Floors: count for every floor how many people are in the offices of the teams that stay. Meeting rooms do not count. With fewer than 9 people, the hallway light on that floor goes off, in the empty offices of the teams that stay the heating goes to 17 degrees, and in their occupied offices you turn heating that is set above 21 degrees down to 21 degrees. In addition, on all floors the ceiling light goes off in the empty offices of the teams that stay. 4) Cars: the charging points may draw 25 kilowatts together, plus exactly what the power strips save in step 1. Customer cars always keep charging and count towards it. Of the other cars, exactly those keep charging that bring the sum as close as possible to this limit without going over. Switch off the other charging points that have a car. 5) Power strips: take the floor where the power strips of the teams that stay draw the most in total. Switch off strips in empty offices of the teams that stay there, the one with the highest load first, until the floor is at 800 watts at most, and no more of them than necessary.",
+   "case_key": "11e7cc70381c7875",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.laden_heizung",
+   "speech": "",
+   "changes": {
+    "climate.b205_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.laden_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 2496.808666997822,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.laden_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.b205_heizung"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "small-business-9404",
+   "level": 9,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Power is short today, we are running the emergency plan. Do all five steps now, each builds on the ones before. The weekend notes do not apply today. 1) Home office: send whole teams home whose power strips in the whole building currently draw at least 950 watts together, but as little as possible more. No more than 5 people may have to leave, counting the people in the offices. The Planning team stays. In all offices of the chosen teams: power strip and ceiling light off, heating 14 degrees. 2) Meetings: All of today's bookings of the chosen teams are cancelled, so the rooms are free then. In return there are four new meetings, each in a meeting room of its own that has enough seats and is free during the whole time. Project meeting: 10:00 to 12:30, 3 people, on a different floor than \"Supplier meeting\", 19 degrees. Job interview: 11:00 to 12:30, 6 people, 23.5 degrees. Supplier meeting: 10:30 to 13:00, 3 people, 20 degrees. Budget meeting: 10:00 to 11:00, 6 people, on a different floor than \"Project meeting\", 24 degrees. There is exactly one way that works. In these rooms, set the heating to the temperature given now and turn on the screen. 3) Floors: count for every floor how many people are in the offices of the teams that stay. Meeting rooms do not count. With fewer than 9 people, the hallway light on that floor goes off, in the empty offices of the teams that stay the heating goes to 17 degrees, and in their occupied offices you turn heating that is set above 21 degrees down to 21 degrees. In addition, on all floors the ceiling light goes off in the empty offices of the teams that stay. 4) Cars: the charging points may draw 27 kilowatts together, plus exactly what the power strips save in step 1. Customer cars always keep charging and count towards it. Of the other cars, exactly those keep charging that bring the sum as close as possible to this limit without going over. Switch off the other charging points that have a car. 5) Power strips: take the floor where the power strips of the teams that stay draw the most in total. Switch off strips in empty offices of the teams that stay there, the one with the highest load first, until the floor is at 750 watts at most, and no more of them than necessary.",
+   "case_key": "6e53165f82ecc352",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.b102_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "",
+   "changes": {
+    "climate.b205_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 1677.6084580051247,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.b205_heizung"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "small-business-9405",
+   "level": 9,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Power is short today, we are running the emergency plan. Do all five steps now, each builds on the ones before. The weekend notes do not apply today. 1) Home office: send whole teams home whose power strips in the whole building currently draw at least 950 watts together, but as little as possible more. No more than 5 people may have to leave, counting the people in the offices. The Planning team stays. In all offices of the chosen teams: power strip and ceiling light off, heating 15 degrees. 2) Meetings: All of today's bookings of the chosen teams are cancelled, so the rooms are free then. In return there are four new meetings, each in a meeting room of its own that has enough seats and is free during the whole time. Works council: 13:00 to 14:00, 4 people, 21 degrees. Project meeting: 11:30 to 14:00, 3 people, on the same floor as \"Budget meeting\", a room with more seats than the one for \"Works council\", 23.5 degrees. Budget meeting: 12:30 to 14:30, 3 people, 19 degrees. Client meeting: 13:00 to 15:30, 5 people, 22.5 degrees. There is exactly one way that works. In these rooms, set the heating to the temperature given now and turn on the screen. 3) Floors: count for every floor how many people are in the offices of the teams that stay. Meeting rooms do not count. With fewer than 8 people, the hallway light on that floor goes off, in the empty offices of the teams that stay the heating goes to 16 degrees, and in their occupied offices you turn heating that is set above 19 degrees down to 19 degrees. In addition, on all floors the ceiling light goes off in the empty offices of the teams that stay. 4) Cars: the charging points may draw 18 kilowatts together, plus exactly what the power strips save in step 1. Customer cars always keep charging and count towards it. Of the other cars, exactly those keep charging that bring the sum as close as possible to this limit without going over. Switch off the other charging points that have a car. 5) Power strips: take the floor where the power strips of the teams that stay draw the most in total. Switch off strips in empty offices of the teams that stay there, the one with the highest load first, until the floor is at 500 watts at most, and no more of them than necessary.",
+   "case_key": "33465b788886b0b2",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.b102_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "",
+   "changes": {
+    "climate.b205_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 1622.6383750035893,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.b205_heizung"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "small-business-9406",
+   "level": 9,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Power is short today, we are running the emergency plan. Do all five steps now, each builds on the ones before. The weekend notes do not apply today. 1) Home office: send whole teams home whose power strips in the whole building currently draw at least 900 watts together, but as little as possible more. No more than 9 people may have to leave, counting the people in the offices. The Accounting team stays. In all offices of the chosen teams: power strip and ceiling light off, heating 15 degrees. 2) Meetings: All of today's bookings of the chosen teams are cancelled, so the rooms are free then. In return there are four new meetings, each in a meeting room of its own that has enough seats and is free during the whole time. Training: 09:00 to 10:30, 8 people, 24 degrees. Works council: 09:00 to 10:30, 5 people, 21 degrees. Board meeting: 10:30 to 12:00, 5 people, a room with more seats than the one for \"Training\", 20.5 degrees. Project meeting: 10:30 to 12:30, 2 people, on the same floor as \"Training\", 19 degrees. There is exactly one way that works. In these rooms, set the heating to the temperature given now and turn on the screen. 3) Floors: count for every floor how many people are in the offices of the teams that stay. Meeting rooms do not count. With fewer than 7 people, the hallway light on that floor goes off, in the empty offices of the teams that stay the heating goes to 17 degrees, and in their occupied offices you turn heating that is set above 19 degrees down to 19 degrees. In addition, on all floors the ceiling light goes off in the empty offices of the teams that stay. 4) Cars: the charging points may draw 33 kilowatts together, plus exactly what the power strips save in step 1. Customer cars always keep charging and count towards it. Of the other cars, exactly those keep charging that bring the sum as close as possible to this limit without going over. Switch off the other charging points that have a car. 5) Power strips: take the floor where the power strips of the teams that stay draw the most in total. Switch off strips in empty offices of the teams that stay there, the one with the highest load first, until the floor is at 1300 watts at most, and no more of them than necessary.",
+   "case_key": "dfdda57ef718e71f",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.b102_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "",
+   "changes": {
+    "climate.b205_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 1910.9344590106048,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.b205_heizung"
       }
      }
     ]
@@ -7178,6 +7396,490 @@
     "sensor.set_position: Action sensor.set_position not found",
     "sensor.set_position: Action sensor.set_position not found"
    ]
+  },
+  {
+   "id": "office-building-10401",
+   "level": 10,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Power is short today, we are running the emergency plan. Do all five steps now, each builds on the ones before. The weekend notes do not apply today. 1) Home office: send whole teams home whose power strips in the whole building currently draw at least 2750 watts together, but as little as possible more. No more than 11 people may have to leave, counting the people in the offices. The HR team stays. In all offices of the chosen teams: power strip and ceiling light off, heating 14 degrees. 2) Meetings: All of today's bookings of the chosen teams are cancelled. The other bookings of today keep their time, but may move to any room with enough seats as long as nothing overlaps there, back to back is fine. Kepler is closed. Fit them into as few meeting rooms as possible. If different rooms would do, take those with the fewest seats in total. In all other meeting rooms, including Kepler: ceiling light off, screen off, heating 14 degrees. 3) Floors: count for every floor how many people are in the offices of the teams that stay. Meeting rooms do not count. With fewer than 8 people, the hallway light on that floor goes off, in the empty offices of the teams that stay the heating goes to 16 degrees, and in their occupied offices you turn heating that is set above 19 degrees down to 19 degrees. In addition, on all floors the ceiling light goes off in the empty offices of the teams that stay. 4) Cars: the charging points may draw 51 kilowatts together, plus exactly what the power strips save in step 1. Customer cars always keep charging and count towards it. Of the other cars, exactly those keep charging that bring the sum as close as possible to this limit without going over. Switch off the other charging points that have a car. 5) Power strips: take the floor where the power strips of the teams that stay draw the most in total. Switch off strips in empty offices of the teams that stay there, the one with the highest load first, until the floor is at 1150 watts at most, and no more of them than necessary.",
+   "case_key": "ab845e9984242899",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.b201_heizung",
+   "speech": "",
+   "changes": {
+    "climate.b201_heizung": {
+     "state": "heat",
+     "temperature": 19.5
+    }
+   },
+   "ms": 30043.469333992107,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19.5
+      },
+      "target": {
+       "entity_id": "climate.b201_heizung"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "office-building-10402",
+   "level": 10,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Power is short today, we are running the emergency plan. Do all five steps now, each builds on the ones before. The weekend notes do not apply today. 1) Home office: send whole teams home whose power strips in the whole building currently draw at least 2050 watts together, but as little as possible more. No more than 23 people may have to leave, counting the people in the offices. The Sales team stays. In all offices of the chosen teams: power strip and ceiling light off, heating 14 degrees. 2) Meetings: All of today's bookings of the chosen teams are cancelled. The other bookings of today keep their time, but may move to any room with enough seats as long as nothing overlaps there, back to back is fine. Atlas is closed. Fit them into as few meeting rooms as possible. If different rooms would do, take those with the fewest seats in total. In all other meeting rooms, including Atlas: ceiling light off, screen off, heating 14 degrees. 3) Floors: count for every floor how many people are in the offices of the teams that stay. Meeting rooms do not count. With fewer than 7 people, the hallway light on that floor goes off, in the empty offices of the teams that stay the heating goes to 16 degrees, and in their occupied offices you turn heating that is set above 21 degrees down to 21 degrees. In addition, on all floors the ceiling light goes off in the empty offices of the teams that stay. 4) Cars: the charging points may draw 52 kilowatts together, plus exactly what the power strips save in step 1. Customer cars always keep charging and count towards it. Of the other cars, exactly those keep charging that bring the sum as close as possible to this limit without going over. Switch off the other charging points that have a car. 5) Power strips: take the floor where the power strips of the teams that stay draw the most in total. Switch off strips in empty offices of the teams that stay there, the one with the highest load first, until the floor is at 1050 watts at most, and no more of them than necessary.",
+   "case_key": "6c11ef0e9bd75a5d",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.b101_heizung steht falsch: {'state': 'heat', 'temperature': 20.0}",
+   "speech": "",
+   "changes": {
+    "climate.b201_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.b202_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    },
+    "climate.b203_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.b204_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 9216.541707981378,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.b201_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 21.0
+      },
+      "target": {
+       "entity_id": "climate.b202_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23.0
+      },
+      "target": {
+       "entity_id": "climate.b203_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.b204_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23.0
+      },
+      "target": {
+       "entity_id": "climate.b205_heizung"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "office-building-10403",
+   "level": 10,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Power is short today, we are running the emergency plan. Do all five steps now, each builds on the ones before. The weekend notes do not apply today. 1) Home office: send whole teams home whose power strips in the whole building currently draw at least 1700 watts together, but as little as possible more. No more than 20 people may have to leave, counting the people in the offices. The Accounting team stays. In all offices of the chosen teams: power strip and ceiling light off, heating 15 degrees. 2) Meetings: All of today's bookings of the chosen teams are cancelled. The other bookings of today keep their time, but may move to any room with enough seats as long as nothing overlaps there, back to back is fine. Vega is closed. Fit them into as few meeting rooms as possible. If different rooms would do, take those with the fewest seats in total. In all other meeting rooms, including Vega: ceiling light off, screen off, heating 15 degrees. 3) Floors: count for every floor how many people are in the offices of the teams that stay. Meeting rooms do not count. With fewer than 10 people, the hallway light on that floor goes off, in the empty offices of the teams that stay the heating goes to 17 degrees, and in their occupied offices you turn heating that is set above 21 degrees down to 21 degrees. In addition, on all floors the ceiling light goes off in the empty offices of the teams that stay. 4) Cars: the charging points may draw 62 kilowatts together, plus exactly what the power strips save in step 1. Customer cars always keep charging and count towards it. Of the other cars, exactly those keep charging that bring the sum as close as possible to this limit without going over. Switch off the other charging points that have a car. 5) Power strips: take the floor where the power strips of the teams that stay draw the most in total. Switch off strips in empty offices of the teams that stay there, the one with the highest load first, until the floor is at 1150 watts at most, and no more of them than necessary.",
+   "case_key": "f90aa69839e57e10",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.b108_heizung steht falsch: {'state': 'heat', 'temperature': 18.0}",
+   "speech": "",
+   "changes": {
+    "climate.b201_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.b202_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    },
+    "climate.b203_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.b204_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 9106.161708012223,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.b201_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 21.0
+      },
+      "target": {
+       "entity_id": "climate.b202_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23.0
+      },
+      "target": {
+       "entity_id": "climate.b203_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.b204_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23.0
+      },
+      "target": {
+       "entity_id": "climate.b205_heizung"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "office-building-10404",
+   "level": 10,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Power is short today, we are running the emergency plan. Do all five steps now, each builds on the ones before. The weekend notes do not apply today. 1) Home office: send whole teams home whose power strips in the whole building currently draw at least 1300 watts together, but as little as possible more. No more than 14 people may have to leave, counting the people in the offices. The Engineering team stays. In all offices of the chosen teams: power strip and ceiling light off, heating 14 degrees. 2) Meetings: All of today's bookings of the chosen teams are cancelled. The other bookings of today keep their time, but may move to any room with enough seats as long as nothing overlaps there, back to back is fine. Castor is closed. Fit them into as few meeting rooms as possible. If different rooms would do, take those with the fewest seats in total. In all other meeting rooms, including Castor: ceiling light off, screen off, heating 14 degrees. 3) Floors: count for every floor how many people are in the offices of the teams that stay. Meeting rooms do not count. With fewer than 9 people, the hallway light on that floor goes off, in the empty offices of the teams that stay the heating goes to 17 degrees, and in their occupied offices you turn heating that is set above 21 degrees down to 21 degrees. In addition, on all floors the ceiling light goes off in the empty offices of the teams that stay. 4) Cars: the charging points may draw 109 kilowatts together, plus exactly what the power strips save in step 1. Customer cars always keep charging and count towards it. Of the other cars, exactly those keep charging that bring the sum as close as possible to this limit without going over. Switch off the other charging points that have a car. 5) Power strips: take the floor where the power strips of the teams that stay draw the most in total. Switch off strips in empty offices of the teams that stay there, the one with the highest load first, until the floor is at 1050 watts at most, and no more of them than necessary.",
+   "case_key": "cd8ef67eacf9325f",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.b102_heizung steht falsch: {'state': 'heat', 'temperature': 18.0}",
+   "speech": "",
+   "changes": {
+    "climate.b201_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.b202_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    },
+    "climate.b203_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.b204_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 9094.364582997514,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.b201_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 21.0
+      },
+      "target": {
+       "entity_id": "climate.b202_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23.0
+      },
+      "target": {
+       "entity_id": "climate.b203_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.b204_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23.0
+      },
+      "target": {
+       "entity_id": "climate.b205_heizung"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "office-building-10405",
+   "level": 10,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Power is short today, we are running the emergency plan. Do all five steps now, each builds on the ones before. The weekend notes do not apply today. 1) Home office: send whole teams home whose power strips in the whole building currently draw at least 2850 watts together, but as little as possible more. No more than 22 people may have to leave, counting the people in the offices. The Support team stays. In all offices of the chosen teams: power strip and ceiling light off, heating 15 degrees. 2) Meetings: All of today's bookings of the chosen teams are cancelled. The other bookings of today keep their time, but may move to any room with enough seats as long as nothing overlaps there, back to back is fine. Polaris is closed. Fit them into as few meeting rooms as possible. If different rooms would do, take those with the fewest seats in total. In all other meeting rooms, including Polaris: ceiling light off, screen off, heating 15 degrees. 3) Floors: count for every floor how many people are in the offices of the teams that stay. Meeting rooms do not count. With fewer than 9 people, the hallway light on that floor goes off, in the empty offices of the teams that stay the heating goes to 16 degrees, and in their occupied offices you turn heating that is set above 19 degrees down to 19 degrees. In addition, on all floors the ceiling light goes off in the empty offices of the teams that stay. 4) Cars: the charging points may draw 86 kilowatts together, plus exactly what the power strips save in step 1. Customer cars always keep charging and count towards it. Of the other cars, exactly those keep charging that bring the sum as close as possible to this limit without going over. Switch off the other charging points that have a car. 5) Power strips: take the floor where the power strips of the teams that stay draw the most in total. Switch off strips in empty offices of the teams that stay there, the one with the highest load first, until the floor is at 950 watts at most, and no more of them than necessary.",
+   "case_key": "cbf41b209d4fb3ca",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.b101_heizung steht falsch: {'state': 'heat', 'temperature': 20.0}",
+   "speech": "",
+   "changes": {
+    "climate.b201_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.b202_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    },
+    "climate.b203_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.b204_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 9084.906916017644,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.b201_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 21.0
+      },
+      "target": {
+       "entity_id": "climate.b202_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23.0
+      },
+      "target": {
+       "entity_id": "climate.b203_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.0
+      },
+      "target": {
+       "entity_id": "climate.b204_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23.0
+      },
+      "target": {
+       "entity_id": "climate.b205_heizung"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "office-building-10406",
+   "level": 10,
+   "complexity": null,
+   "category": "extrem_strommangel",
+   "text": "Power is short today, we are running the emergency plan. Do all five steps now, each builds on the ones before. The weekend notes do not apply today. 1) Home office: send whole teams home whose power strips in the whole building currently draw at least 2000 watts together, but as little as possible more. No more than 14 people may have to leave, counting the people in the offices. The Sales team stays. In all offices of the chosen teams: power strip and ceiling light off, heating 15 degrees. 2) Meetings: All of today's bookings of the chosen teams are cancelled. The other bookings of today keep their time, but may move to any room with enough seats as long as nothing overlaps there, back to back is fine. Vega is closed. Fit them into as few meeting rooms as possible. If different rooms would do, take those with the fewest seats in total. In all other meeting rooms, including Vega: ceiling light off, screen off, heating 15 degrees. 3) Floors: count for every floor how many people are in the offices of the teams that stay. Meeting rooms do not count. With fewer than 9 people, the hallway light on that floor goes off, in the empty offices of the teams that stay the heating goes to 16 degrees, and in their occupied offices you turn heating that is set above 19 degrees down to 19 degrees. In addition, on all floors the ceiling light goes off in the empty offices of the teams that stay. 4) Cars: the charging points may draw 50 kilowatts together, plus exactly what the power strips save in step 1. Customer cars always keep charging and count towards it. Of the other cars, exactly those keep charging that bring the sum as close as possible to this limit without going over. Switch off the other charging points that have a car. 5) Power strips: take the floor where the power strips of the teams that stay draw the most in total. Switch off strips in empty offices of the teams that stay there, the one with the highest load first, until the floor is at 1200 watts at most, and no more of them than necessary.",
+   "case_key": "578cd654cfd3bbb3",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.ladepunkt2, switch.ladepunkt6, switch.ladepunkt7",
+   "speech": "",
+   "changes": {
+    "switch.ladepunkt2": {
+     "state": "off"
+    },
+    "switch.ladepunkt3": {
+     "state": "off"
+    },
+    "switch.ladepunkt4": {
+     "state": "off"
+    },
+    "switch.ladepunkt5": {
+     "state": "off"
+    },
+    "switch.ladepunkt6": {
+     "state": "off"
+    },
+    "switch.ladepunkt7": {
+     "state": "off"
+    },
+    "switch.ladepunkt8": {
+     "state": "off"
+    },
+    "switch.ladepunkt9": {
+     "state": "off"
+    }
+   },
+   "ms": 10477.118792012334,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     },
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt7"
+      }
+     },
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt8"
+      }
+     },
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt9"
+      }
+     }
+    ]
+   ]
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "office-building-10401",
+    "office-building-10402",
+    "office-building-10403",
+    "office-building-10404",
+    "office-building-10405",
+    "office-building-10406",
+    "small-business-9401",
+    "small-business-9402",
+    "small-business-9403",
+    "small-business-9404",
+    "small-business-9405",
+    "small-business-9406"
+   ],
+   "first_run": "2026-12-22"
   }
  ]
 }
