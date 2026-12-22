@@ -40,15 +40,15 @@ Ranked by the **HomeCommand Index**: the mean of the five level scores (0–100)
 
 ### Public vs. hidden test set
 
-A system tuned to the public sentences scores clearly lower on the hidden part. Large gaps are a warning sign.
+Hidden set 1.1 is phrased more freely than the public part and therefore harder for every system. How to read the gap: docs/METHODOLOGY.md.
 
 | System | Overall public | Overall hidden | Difference | Critical public / hidden |
 |---|---:|---:|---:|---:|
 | Claude Sonnet 5.5 | 98.1 % | not measured yet | – | – |
 | Claude Opus 5.5 | 97.7 % | not measured yet | – | – |
 | Claude Haiku 5.5 | 96.3 % | not measured yet | – | – |
-| Haglo Frija 1 · 0,6B | 86.2 % | 89.6 % | +3.4 pts | 2 / 0 |
-| Home Assistant Assist (built-in) | 71.4 % | 69.9 % | -1.5 pts | 4 / 1 |
+| Haglo Frija 1 · 0,6B | 86.2 % | 78.7 % | -7.5 pts | 2 / 2 |
+| Home Assistant Assist (built-in) | 71.4 % | 27.6 % | -43.8 pts | 4 / 0 |
 | acon96 Home-Llama-3.2-3B (Local LLM integration) | 66.0 % | not measured yet | – | – |
 | acon96 Home-1B-v3 (Local LLM integration) | 49.9 % | not measured yet | – | – |
 | acon96 Home-3B-v3 (Local LLM integration) | 49.6 % | not measured yet | – | – |
@@ -115,16 +115,16 @@ A system tuned to the public sentences scores clearly lower on the hidden part. 
 
 ### Public vs. hidden test set
 
-A system tuned to the public sentences scores clearly lower on the hidden part. Large gaps are a warning sign.
+Hidden set 1.1 is phrased more freely than the public part and therefore harder for every system. How to read the gap: docs/METHODOLOGY.md.
 
 | System | Overall public | Overall hidden | Difference | Critical public / hidden |
 |---|---:|---:|---:|---:|
 | Claude Opus 5.5 | 96.6 % | not measured yet | – | – |
 | Claude Haiku 5.5 | 96.2 % | not measured yet | – | – |
 | Claude Sonnet 5.5 | 96.4 % | not measured yet | – | – |
-| Haglo Frija 1 · 0,6B | 87.2 % | 81.8 % | -5.4 pts | 1 / 0 |
+| Haglo Frija 1 · 0,6B | 87.2 % | 73.6 % | -13.6 pts | 1 / 2 |
 | acon96 Home-Llama-3.2-3B (Local LLM integration) | 60.8 % | not measured yet | – | – |
-| Home Assistant Assist (built-in) | 47.3 % | 53.1 % | +5.8 pts | 10 / 3 |
+| Home Assistant Assist (built-in) | 47.3 % | 12.6 % | -34.7 pts | 10 / 2 |
 | acon96 Home-1B-v3 (Local LLM integration) | 24.0 % | not measured yet | – | – |
 | acon96 Home-3B-v3 (Local LLM integration) | 16.8 % | not measured yet | – | – |
 | acon96 Home-FunctionGemma-270m (Local LLM integration) | 2.5 % | not measured yet | – | – |

@@ -53,7 +53,7 @@ Published by [HAGLO](https://haglotech.com). Code, test sets and test homes are 
 - **It scores outcomes, not text.** What counts is the state of the home afterwards: is the right light off,
   is the heating at 22 °C, did nothing else change?
 - **It resists overfitting.** About a quarter of all cases is hidden. Its checksum is published up front, it
-  rotates every few months, and every result shows public and hidden scores side by side.
+  rotates every few months. Public and hidden scores are shown side by side for every system measured on both.
 - **It is multilingual.** English and German today, with identical categories and levels so languages can be
   compared. More languages are welcome.
 
@@ -102,8 +102,8 @@ There are two leaderboards: **all systems**, and **local only** (no internet req
 
 | Language | Public cases | Hidden cases | Test homes |
 |---|---:|---:|---|
-| English (`en`) | 472 | 175 | `house` (54 devices), `apartment` (28 devices) |
-| German (`de`) | 494 | 152 | `haus` (54 devices), `wohnung` (28 devices) |
+| English (`en`) | 472 | 193 | `house` (54 devices), `apartment` (28 devices) |
+| German (`de`) | 494 | 193 | `haus` (54 devices), `wohnung` (28 devices) |
 
 Levels 1–3 are generated from templates with a fixed seed (`tools/generate_cases*.py`), levels 4–5 are
 hand-written (`tools/hard_cases*.py`). Everything is frozen and versioned (field `version`, currently 1.0).
@@ -112,11 +112,11 @@ included.
 
 ## Keeping it honest
 
-- **Hidden part:** roughly every fourth case is not published. Every system is also measured on it and the
-  results table shows both scores.
-- **Known flaw of hidden set 1.0:** it can be rebuilt with the generator scripts in this repository. It is being
-  replaced by new sentences that are never stored here, see [Methodology](docs/METHODOLOGY.md#hidden-test-set).
-- **Committed in advance:** SHA-256 checksums of the hidden files are in `cases/<lang>/SECRET-v1.0.sha256`.
+- **Hidden part:** more than a quarter of all cases is not published. So far Haglo Frija and Home Assistant
+  Assist have been measured on the current hidden set 1.1. The other systems have public scores only.
+- **Hidden set 1.0 was replaced on 2026-12-22:** it could be rebuilt with the generator scripts in this repository.
+  Version 1.1 is hand-written and never stored here, see [Methodology](docs/METHODOLOGY.md#hidden-test-set).
+- **Committed in advance:** SHA-256 checksums of the hidden files are in `cases/<lang>/SECRET-v1.1.sha256`.
   When the hidden part is published, anyone can verify it has not changed since.
 - **Rotation:** roughly every four months a new version adds new hidden cases; the previous hidden cases
   are published and move to the public part.

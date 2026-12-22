@@ -123,7 +123,7 @@ def section(lang: str) -> tuple[list[str], list[dict]]:
     L += ["", f"![Quality vs. speed, {name}](charts/latency-{lang}.svg)", "",
           f"![Level profile, {name}](charts/levels-{lang}.svg)", ""]
     L += ["", "### Public vs. hidden test set", "",
-          "A system tuned to the public sentences scores clearly lower on the hidden part. Large gaps are a warning sign.", "",
+          "Hidden set 1.1 is phrased more freely than the public part and therefore harder for every system. How to read the gap: docs/METHODOLOGY.md.", "",
           "| System | Overall public | Overall hidden | Difference | Critical public / hidden |", "|---|---:|---:|---:|---:|"]
     for r in runs:
         p, g = r["summary"], r["secret"]

@@ -145,7 +145,10 @@ def main():
         desc = dict(descs[-1])
         desc["usage"] = {k: sum(d["usage"][k] for d in descs) for k in descs[0]["usage"]}
         desc["kosten_usd"] = round(sum(d.get("kosten_usd") or 0 for d in descs), 4)
-    res = {"label": args.label or name, "version": "1.0", "language": args.lang, "system": args.label or name, "details": desc, "home_assistant": ha_version,
+    version = "1.0"
+    if args.cases:  # der geheime Teil hat eine eigene Version, sie steht in jedem Fall
+        version = json.loads(next(Path(args.cases).glob("*.jsonl")).read_text(encoding="utf-8").splitlines()[0])["version"]
+    res = {"label": args.label or name, "version": version, "language": args.lang, "system": args.label or name, "details": desc, "home_assistant": ha_version,
            "date": dt.date.today().isoformat(), "hardware": args.hardware,
            "lokal": (desc or {}).get("lokal", True), "teil": "geheim" if args.cases else "öffentlich", "cases": len(rows),
            "summary": summarize(rows), "rows": rows}

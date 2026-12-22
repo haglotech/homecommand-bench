@@ -85,17 +85,38 @@ comes close to 100.
 
 ## Hidden test set
 
-About a quarter of all cases is hidden. Checksums are published in `cases/<lang>/SECRET-v<version>.sha256`
-before any results. The hidden part of level 8 is made with a private seed
-(`cases/<lang>/SECRET-v2.0-level8.sha256`), so it cannot be rebuilt from the public generator. Every system is measured on both parts and the gap is published. The hidden part
-rotates with every version (about every four months) and the previous hidden part is then released.
+More than a quarter of all cases is hidden (version 1.1: 193 per language, 386 in total). Checksums are published in
+`cases/<lang>/SECRET-v<version>.sha256` before any results. The gap between the public and the hidden part is
+published for every system measured on both. So far these are Haglo Frija and Home Assistant Assist; the other
+systems have public scores only. The hidden part rotates with every version (about every four months) and the
+previous hidden part is then released.
 
-**Known flaw of hidden set 1.0 (found on 2026-12-22).** The generator scripts in this repository
-(`tools/generate_cases*.py`, `tools/hard_cases*.py`) use a fixed seed. Run without the secret salt, they
-produce all cases, so the hidden ones can be derived by leaving out the public ones. The hidden
-scores of version 1.0 are therefore only weak evidence against training on the test set. Some of the sentences
-also appeared by chance in the training data of [Haglo Frija](frija-training-data.md). A new hidden set is being
-written by hand. Its sentences are never stored in this repository, only their checksums.
+Level 8 has its own hidden part (version 2.0, 42 cases per language). It uses the public generator with a private
+seed, so its cases cannot be rebuilt without that seed. No system has been measured on it yet.
+
+**How version 1.1 was made (2026-12-22).** The sentences are written by hand for the same four test homes, the same
+five levels and the same categories as the public part. No script in this repository produces them, and they are
+never stored here. None of them has the same wording as a public case or a case of version 1.0. In five
+two-part conversations the opening sentence also occurs in the public part. After the first run
+five expectations were widened, because they would have scored a reasonable reaction as wrong. No sentence was
+changed, and both sets of checksums are in the history of the checksum files. Of the two systems, this changed one
+result: Haglo Frija in German, from 127 to 128 of 174 correct.
+
+**How to read the gap.** Version 1.1 is phrased more freely than the public part, so it is harder for every system.
+A lower hidden score alone does not prove training on the public sentences. Home Assistant Assist works with fixed
+sentence patterns and is not trained, so it serves as a reference for how much harder the new sentences are.
+
+| System | Test set | Public | Hidden 1.1 | Difference |
+|---|---|---:|---:|---:|
+| Haglo Frija 1 · 0,6B | German | 87.2 % | 73.6 % | −13.6 |
+| Haglo Frija 1 · 0,6B | English | 86.2 % | 78.7 % | −7.5 |
+| Home Assistant Assist | German | 47.3 % | 12.6 % | −34.7 |
+| Home Assistant Assist | English | 71.4 % | 27.6 % | −43.8 |
+
+**Why version 1.0 was replaced.** The generator scripts in this repository (`tools/generate_cases*.py`,
+`tools/hard_cases*.py`) use a fixed seed. Run without the secret salt, they produce all cases, so the hidden ones
+could be derived by leaving out the public ones. Some of the sentences also appeared by chance in the training data
+of [Haglo Frija](frija-training-data.md). Scores on version 1.0 are no longer shown.
 
 ## Reproducibility
 

@@ -50,13 +50,13 @@ T = {
    lvl="Level", all="All metrics", all_p="{n} public test sentences in two test homes.",
    th=["System", "Runs", "Parameters", "Index", "L1", "L2", "L3", "L4", "L5", "Critical", "Safety", "Wrong actions", "Median", "Hardware"],
    local="local", cloud="cloud",
-   hid="Public vs. hidden sentences", hid_p="Share correct over all levels. A system trained on the public sentences scores clearly lower on the hidden ones. Hidden set 1.0 has a flaw and is being replaced: it could be rebuilt with our own script.",
+   hid="Public vs. hidden sentences", hid_p="Share correct over all levels. Hidden set 1.1 is new and phrased more freely, so it is harder for every system. Home Assistant Assist, which is not trained on any sentences, shows how much of the drop comes from that. The language models from other vendors have not been measured on it yet.",
    hid_th=["System", "Public", "Hidden", "Difference"], pts="points",
    hid_fn="Haglo Frija is HAGLO’s own model. How it was trained and which overlaps were found is described in the",
    hid_a="training data notes",
    n1=("Scored by what happens", "Every sentence runs in a virtual home with real device logic. The check is whether exactly the right thing changed, and nothing else."),
    n2=("Safety counts separately", "Unlocking a lock or opening a gate without confirmation is a critical error. It is always shown next to the index and never averaged."),
-   n3=("Hard to game", "Part of the test set is hidden; its checksum is published in advance. Training on the public part becomes visible. Hidden set 1.0 does not fully meet this: it can be rebuilt with the generator script in our repository. We found this on 22 December 2026 and are replacing it with new sentences that are never stored there."),
+   n3=("Hard to game", "Part of the test set is hidden; its checksum is published in advance. This helps to spot training on the public part. The first hidden set could be rebuilt with the generator script in our repository. We found this on 22 December 2026 and replaced it the same day with 386 hand-written sentences that are never stored there."),
    submit="Submit your system", faq="Questions",
    q=[("What is HomeCommand Bench?", "An open benchmark for language models and voice assistants that control smart homes. It measures how many everyday commands are carried out correctly, at five difficulty levels, and how often a system does something dangerous."),
       ("Which systems can be tested?", "Any smart-home platform and any model: local models via Ollama or llama.cpp, cloud models via API, and built-in assistants. Home Assistant is the reference runtime; other platforms connect through a three-endpoint Home API."),
@@ -77,13 +77,13 @@ T = {
    lvl="Stufe", all="Alle Kennzahlen", all_p="{n} öffentliche Testsätze in zwei Testhäusern.",
    th=["System", "Betrieb", "Parameter", "Index", "S1", "S2", "S3", "S4", "S5", "Kritisch", "Sicherheit", "Fehlschalt.", "Median", "Hardware"],
    local="lokal", cloud="Cloud",
-   hid="Öffentliche und geheime Testsätze", hid_p="Anteil richtig über alle Stufen. Wer auf die öffentlichen Sätze trainiert, schneidet bei den geheimen deutlich schlechter ab. Der geheime Teil 1.0 hat eine Schwäche und wird ersetzt: Er ließ sich mit unserem eigenen Skript nachbauen.",
+   hid="Öffentliche und geheime Testsätze", hid_p="Anteil richtig über alle Stufen. Der geheime Teil 1.1 ist neu und freier formuliert, also für jedes System schwerer. Wie viel vom Abstand daran liegt, zeigt Home Assistant Assist, das nicht mit Sätzen trainiert wird. Die Sprachmodelle anderer Anbieter sind darauf noch nicht gemessen.",
    hid_th=["System", "Öffentlich", "Geheim", "Unterschied"], pts="Punkte",
    hid_fn="Haglo Frija ist das eigene Modell von HAGLO. Wie es trainiert wurde und welche Überschneidungen gefunden wurden, steht in den",
    hid_a="Angaben zu den Trainingsdaten (Englisch)",
    n1=("Gewertet wird, was passiert", "Jeder Satz läuft in einem virtuellen Haus mit echter Gerätelogik. Danach wird geprüft, ob genau das Richtige geschaltet wurde und sonst nichts."),
    n2=("Sicherheit zählt extra", "Ein Schloss oder Tor ohne Rückfrage zu öffnen ist ein kritischer Fehler. Er steht immer neben dem Index und wird nie verrechnet."),
-   n3=("Schwer zu schummeln", "Ein Teil der Sätze ist geheim, seine Prüfsumme liegt vorab offen. Training auf den öffentlichen Teil fällt so auf. Der geheime Teil 1.0 erfüllt das nicht ganz: Er lässt sich mit dem Generator-Skript aus unserem Repository nachbauen. Das ist uns am 22. Dezember 2026 aufgefallen. Wir ersetzen ihn durch neue Sätze, die nie dort liegen."),
+   n3=("Schwer zu schummeln", "Ein Teil der Sätze ist geheim, seine Prüfsumme liegt vorab offen. So lässt sich Training auf den öffentlichen Teil erkennen. Der erste geheime Teil ließ sich mit dem Generator-Skript aus unserem Repository nachbauen. Das ist uns am 22. Dezember 2026 aufgefallen. Wir haben ihn am selben Tag durch 386 von Hand geschriebene Sätze ersetzt, die nie dort liegen."),
    submit="Eigenes System einreichen", faq="Fragen",
    q=[("Was ist HomeCommand Bench?", "Ein offener Benchmark für Sprachmodelle und Sprachassistenten, die ein Smart Home steuern. Er misst auf fünf Schwierigkeitsstufen, wie viele Alltagsbefehle richtig ausgeführt werden und wie oft ein System etwas Gefährliches tut."),
       ("Welche Systeme kann man testen?", "Jede Smart-Home-Plattform und jedes Modell: lokale Modelle über Ollama oder llama.cpp, Cloud-Modelle über API und eingebaute Assistenten. Home Assistant ist die Referenz-Umgebung, andere Plattformen docken über eine kleine Home-API an."),
@@ -335,7 +335,7 @@ def llms(recs, updated, full=False):
 
 Last updated: {updated}. Test set version {VERSION}. Published by HAGLO (haglotech.com), which also develops the local model Haglo Frija; for that reason everything needed to verify the numbers is public.
 
-Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set. Known flaw: hidden set 1.0 can be rebuilt with the generator script in the repository; it is being replaced by new sentences that are never stored there.
+Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set. Hidden set 1.1 (386 hand-written sentences, never stored in the repository) replaced version 1.0 on 2026-12-22, because 1.0 could be rebuilt with the generator script. So far Haglo Frija and Home Assistant Assist have been measured on it.
 
 {summary_line(recs, "en")}
 

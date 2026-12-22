@@ -25,7 +25,7 @@ tool description were not part of the training, but one of the four tool names u
 sets were written, and HAGLO wrote both. Training sentences were checked automatically against the public test
 sentences, matches and near matches were removed, and the test homes were not used.
 
-**Overlap with the hidden part.** That check did not cover the hidden sentences. Counting them afterwards
+**Overlap with the first hidden set (1.0).** That check did not cover the hidden sentences. Counting them afterwards
 (327 cases, 339 sentences including follow-ups) showed that the sentence generator had produced some of them
 by chance:
 
@@ -39,15 +39,29 @@ by chance:
 An earlier version of this page said that no hidden sentence was part of the training data. That was wrong.
 Future builds are filtered against the hidden part as well.
 
-**Result on the hidden part** (share correct over all levels, build 2.0):
+**Overlap with the current hidden set (1.1).** The new sentences were written after this build was trained. Counted
+the same way (386 cases, 426 sentences including follow-ups), 3 of them have the same wording as a training sentence
+and 7 the same or nearly the same. The build has actually seen 1 and 4 of these in training.
+
+**Result on hidden set 1.1** (share correct over all levels, build 2.0):
+
+| Test set | Public | Hidden 1.1 |
+|---|---:|---:|
+| German | 87.2 % | 73.6 % (128 of 174) |
+| English | 86.2 % | 78.7 % (137 of 174) |
+
+Frija made 2 critical errors per language on it and never asked back when a request was ambiguous (0 of 7 per
+language). The new sentences are harder for every system, see [Methodology](METHODOLOGY.md#hidden-test-set).
+
+**Earlier result on hidden set 1.0**, which has been replaced:
 
 | Test set | Public | Hidden | Hidden, without the cases that overlap with the training set |
 |---|---:|---:|---:|
 | German | 87.2 % | 81.8 % (117 of 143) | 80.8 % (101 of 125) |
 | English | 86.2 % | 89.6 % (146 of 163) | 88.9 % (128 of 144) |
 
-Before measuring, we had set a limit of 5 points for the drop from public to hidden. English is within it,
-German misses it with 5.4 points.
+Before measuring on 1.0, we had set a limit of 5 points for the drop from public to hidden. English was within it,
+German missed it with 5.4 points. On 1.1 both languages miss it.
 
 ## Versions
 
