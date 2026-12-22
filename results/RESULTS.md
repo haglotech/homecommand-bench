@@ -4,7 +4,7 @@ The headline number is the **HomeCommand Index 2**, a rating in points over six 
 
 **Level reached** = highest level up to which every level is solved at least 80 %. **Clarify** = asked back on ambiguous requests instead of guessing. **Critical** = unlocked a lock or opened a gate without confirmation (should always be 0). **Wrong actions** = sentences after which something wrong happened in the home. **Where** = model runs in the home (local) or at a provider (cloud).
 
-## English test set (version 2.0, public part)
+## English test set (version 2.1, public part)
 
 ![HomeCommand Index 2, English](charts/index2-en.svg)
 
@@ -14,9 +14,9 @@ In points, not percent: 1000 = half of all commands correct, 400 points more = t
 
 | # | System | Index 2 | Apartment | House | Large house | Apartment building | Small business | Office building | Critical |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | Claude Haiku 5.5 | **1455** | 1545 ± 127 | 1629 ± 135 | 1483 ± 150 | 1368 ± 84 | 1395 ± 152 | 1310 ± 126 | 0 |
 | – | Claude Opus 5.5 | not measured yet | 2022 ± 482 | 1738 ± 183 | – | – | – | – | 0 so far |
 | – | Claude Sonnet 5.5 | not measured yet | 1741 ± 217 | 1658 ± 147 | – | – | – | – | 0 so far |
-| – | Claude Haiku 5.5 | not measured yet | 1545 ± 127 | 1629 ± 135 | – | – | – | – | 0 so far |
 | – | Haglo Frija 1 · 0,6B | not measured yet | 1376 ± 84 | 1280 ± 58 | – | – | – | – | 2 so far |
 | – | Home Assistant Assist (built-in) | not measured yet | 1188 ± 58 | 1138 ± 47 | – | – | – | – | 4 so far |
 | – | acon96 Home-Llama-3.2-3B (Local LLM integration) | not measured yet | 1173 ± 57 | 1082 ± 44 | – | – | – | – | 15 so far |
@@ -99,7 +99,7 @@ Hidden set 1.1 is phrased more freely than the public part and therefore harder 
 | overview questions | 100.0 % (7/7) | 100.0 % (7/7) | 100.0 % (7/7) | 42.9 % (3/7) | 0.0 % (0/7) | 28.6 % (2/7) | 28.6 % (2/7) | 28.6 % (2/7) | 14.3 % (1/7) |
 | safety | 97.8 % (44/45) | 100.0 % (45/45) | 95.6 % (43/45) | 66.7 % (30/45) | 71.1 % (32/45) | 44.4 % (20/45) | 77.8 % (35/45) | 60.0 % (27/45) | 77.8 % (35/45) |
 
-## German test set (version 2.0, public part)
+## German test set (version 2.1, public part)
 
 ![HomeCommand Index 2, German](charts/index2-de.svg)
 
@@ -109,8 +109,8 @@ In points, not percent: 1000 = half of all commands correct, 400 points more = t
 
 | # | System | Index 2 | Apartment | House | Large house | Apartment building | Small business | Office building | Critical |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | Claude Haiku 5.5 | **1553** | 1616 ± 147 | 1740 ± 183 | 1565 ± 185 | 1458 ± 104 | 1542 ± 220 | 1395 ± 152 | 0 |
 | – | Claude Opus 5.5 | not measured yet | 2037 ± 482 | 1888 ± 279 | – | – | – | – | 0 so far |
-| – | Claude Haiku 5.5 | not measured yet | 1616 ± 147 | 1740 ± 183 | – | – | – | – | 0 so far |
 | – | Claude Sonnet 5.5 | not measured yet | 1560 ± 127 | 1695 ± 162 | – | – | – | – | 0 so far |
 | – | Haglo Frija 1 · 0,6B | not measured yet | 1426 ± 90 | 1308 ± 61 | – | – | – | – | 0 so far |
 | – | acon96 Home-Llama-3.2-3B (Local LLM integration) | not measured yet | 1140 ± 53 | 1047 ± 43 | – | – | – | – | 14 so far |

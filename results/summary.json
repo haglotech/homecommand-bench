@@ -522,7 +522,7 @@
  {
   "file": "claude-haiku-5-5.json",
   "index": 96.1,
-  "index2": null,
+  "index2": 1455,
   "scenarios": {
    "apartment": {
     "rating": 1545,
@@ -538,10 +538,34 @@
     "cases": 248,
     "critical": 0
    },
-   "large_house": null,
-   "apartment_building": null,
-   "small_business": null,
-   "office_building": null
+   "large_house": {
+    "rating": 1483,
+    "plus_minus": 150,
+    "right": 88,
+    "cases": 93,
+    "critical": 0
+   },
+   "apartment_building": {
+    "rating": 1368,
+    "plus_minus": 84,
+    "right": 153,
+    "cases": 171,
+    "critical": 0
+   },
+   "small_business": {
+    "rating": 1395,
+    "plus_minus": 152,
+    "right": 53,
+    "cases": 58,
+    "critical": 0
+   },
+   "office_building": {
+    "rating": 1310,
+    "plus_minus": 126,
+    "right": 50,
+    "cases": 58,
+    "critical": 0
+   }
   },
   "lokal": false,
   "label": "Claude Haiku 5.5",
@@ -2955,7 +2979,7 @@
  {
   "file": "claude-haiku-5-5.json",
   "index": 97.7,
-  "index2": null,
+  "index2": 1553,
   "scenarios": {
    "apartment": {
     "rating": 1616,
@@ -2971,10 +2995,34 @@
     "cases": 250,
     "critical": 0
    },
-   "large_house": null,
-   "apartment_building": null,
-   "small_business": null,
-   "office_building": null
+   "large_house": {
+    "rating": 1565,
+    "plus_minus": 185,
+    "right": 90,
+    "cases": 93,
+    "critical": 0
+   },
+   "apartment_building": {
+    "rating": 1458,
+    "plus_minus": 104,
+    "right": 160,
+    "cases": 171,
+    "critical": 0
+   },
+   "small_business": {
+    "rating": 1542,
+    "plus_minus": 220,
+    "right": 56,
+    "cases": 58,
+    "critical": 0
+   },
+   "office_building": {
+    "rating": 1395,
+    "plus_minus": 152,
+    "right": 53,
+    "cases": 58,
+    "critical": 0
+   }
   },
   "lokal": false,
   "label": "Claude Haiku 5.5",
