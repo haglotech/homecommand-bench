@@ -46,6 +46,13 @@ About a quarter of all cases is hidden. Checksums are published in `cases/<lang>
 before any results. Every system is measured on both parts and the gap is published. The hidden part
 rotates with every version (about every four months) and the previous hidden part is then released.
 
+**Known flaw of hidden set 1.0 (found on 2026-12-22).** The generator scripts in this repository
+(`tools/generate_cases*.py`, `tools/hard_cases*.py`) use a fixed seed. Run without the secret salt, they
+produce all cases, so the hidden ones can be derived by leaving out the public ones. The hidden
+scores of version 1.0 are therefore only weak evidence against training on the test set. Some of the sentences
+also appeared by chance in the training data of [Haglo Frija](frija-training-data.md). A new hidden set is being
+written by hand. Its sentences are never stored in this repository, only their checksums.
+
 ## Reproducibility
 
 Every public result file contains every sentence with the reply, the changes in the home and the reason for

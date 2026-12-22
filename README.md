@@ -114,6 +114,8 @@ included.
 
 - **Hidden part:** roughly every fourth case is not published. Every system is also measured on it and the
   results table shows both scores.
+- **Known flaw of hidden set 1.0:** it can be rebuilt with the generator scripts in this repository. It is being
+  replaced by new sentences that are never stored here, see [Methodology](docs/METHODOLOGY.md#hidden-test-set).
 - **Committed in advance:** SHA-256 checksums of the hidden files are in `cases/<lang>/SECRET-v1.0.sha256`.
   When the hidden part is published, anyone can verify it has not changed since.
 - **Rotation:** roughly every four months a new version adds new hidden cases; the previous hidden cases

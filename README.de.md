@@ -60,7 +60,8 @@ Gleiche Kategorien und Stufen in allen Sprachen. Alle Geräte, Namen und Werte s
 
 Etwa jeder vierte Fall ist geheim. Seine SHA-256-Prüfsumme steht vorab in `cases/<sprache>/SECRET-v1.0.sha256`,
 der geheime Teil wird etwa alle vier Monate ausgetauscht und der alte veröffentlicht. Jedes Ergebnis zeigt
-öffentlichen und geheimen Teil nebeneinander. Neue geheime Fälle aus der Community bitte vertraulich über
+öffentlichen und geheimen Teil nebeneinander. Bekannte Schwäche: Der geheime Teil 1.0 lässt sich mit den
+Generator-Skripten aus diesem Repository nachbauen. Er wird durch neue Sätze ersetzt, die nie hier liegen. Neue geheime Fälle aus der Community bitte vertraulich über
 [haglotech.com](https://haglotech.com) schicken, nicht als Pull Request. HAGLO misst auch das eigene lokale Modell
 Haglo Frija. Woher dessen Trainingsdaten stammen, steht in [docs/frija-training-data.md](docs/frija-training-data.md).
 
