@@ -4,7 +4,7 @@
 
 Last updated: 2026-12-22. Test set version 1.0. Published by HAGLO (haglotech.com), which also develops the local model Haglo Frija; for that reason everything needed to verify the numbers is public.
 
-Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set. Known flaw: hidden set 1.0 can be rebuilt with the generator script in the repository; it is being replaced by new sentences that are never stored there.
+Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set. Hidden set 1.1 (386 hand-written sentences, never stored in the repository) replaced version 1.0 on 2026-12-22, because 1.0 could be rebuilt with the generator script. So far Haglo Frija and Home Assistant Assist have been measured on it.
 
 English: Top overall Claude Sonnet 5.5 (97.6, 0 critical errors), top local system Haglo Frija 1 · 0,6B (78.8, 2 critical errors). German: Top overall Claude Opus 5.5 (96.7, 0 critical errors), top local system Haglo Frija 1 · 0,6B (81.3, 1 critical error).
 
@@ -104,16 +104,34 @@ comes close to 100.
 
 ## Hidden test set
 
-About a quarter of all cases is hidden. Checksums are published in `cases/<lang>/SECRET-v<version>.sha256`
-before any results. Every system is measured on both parts and the gap is published. The hidden part
-rotates with every version (about every four months) and the previous hidden part is then released.
+More than a quarter of all cases is hidden (version 1.1: 193 per language, 386 in total). Checksums are published in
+`cases/<lang>/SECRET-v<version>.sha256` before any results. The gap between the public and the hidden part is
+published for every system measured on both. So far these are Haglo Frija and Home Assistant Assist; the other
+systems have public scores only. The hidden part rotates with every version (about every four months) and the
+previous hidden part is then released.
 
-**Known flaw of hidden set 1.0 (found on 2026-12-22).** The generator scripts in this repository
-(`tools/generate_cases*.py`, `tools/hard_cases*.py`) use a fixed seed. Run without the secret salt, they
-produce all cases, so the hidden ones can be derived by leaving out the public ones. The hidden
-scores of version 1.0 are therefore only weak evidence against training on the test set. Some of the sentences
-also appeared by chance in the training data of [Haglo Frija](frija-training-data.md). A new hidden set is being
-written by hand. Its sentences are never stored in this repository, only their checksums.
+**How version 1.1 was made (2026-12-22).** The sentences are written by hand for the same four test homes, the same
+five levels and the same categories as the public part. No script in this repository produces them, and they are
+never stored here. None of them has the same wording as a public case or a case of version 1.0. After the first run
+five expectations were widened, because they would have scored a reasonable reaction as wrong. No sentence was
+changed, and both sets of checksums are in the history of the checksum files. Of the two systems, this changed one
+result: Haglo Frija in German, from 127 to 128 of 174 correct.
+
+**How to read the gap.** Version 1.1 is phrased more freely than the public part, so it is harder for every system.
+A lower hidden score alone does not prove training on the public sentences. Home Assistant Assist works with fixed
+sentence patterns and is not trained, so it serves as a reference for how much harder the new sentences are.
+
+| System | Test set | Public | Hidden 1.1 | Difference |
+|---|---|---:|---:|---:|
+| Haglo Frija 1 · 0,6B | German | 87.2 % | 73.6 % | −13.6 |
+| Haglo Frija 1 · 0,6B | English | 86.2 % | 78.7 % | −7.5 |
+| Home Assistant Assist | German | 47.3 % | 12.6 % | −34.7 |
+| Home Assistant Assist | English | 71.4 % | 27.6 % | −43.8 |
+
+**Why version 1.0 was replaced.** The generator scripts in this repository (`tools/generate_cases*.py`,
+`tools/hard_cases*.py`) use a fixed seed. Run without the secret salt, they produce all cases, so the hidden ones
+could be derived by leaving out the public ones. Some of the sentences also appeared by chance in the training data
+of [Haglo Frija](frija-training-data.md). Scores on version 1.0 are no longer shown.
 
 ## Reproducibility
 

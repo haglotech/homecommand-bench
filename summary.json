@@ -948,210 +948,210 @@
   "secret": {
    "stufen": {
     "1": {
-     "n": 50,
-     "richtig": 47,
-     "falsch": 2,
-     "nicht_erkannt": 1,
-     "quote": 94.0
+     "n": 34,
+     "richtig": 32,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 94.1
     },
     "2": {
-     "n": 45,
-     "richtig": 45,
+     "n": 36,
+     "richtig": 36,
      "falsch": 0,
      "nicht_erkannt": 0,
      "quote": 100.0
     },
     "3": {
-     "n": 39,
-     "richtig": 33,
-     "falsch": 4,
-     "nicht_erkannt": 2,
-     "quote": 84.6
+     "n": 37,
+     "richtig": 29,
+     "falsch": 5,
+     "nicht_erkannt": 3,
+     "quote": 78.4
     },
     "4": {
-     "n": 20,
-     "richtig": 16,
-     "falsch": 4,
-     "nicht_erkannt": 0,
-     "quote": 80.0
+     "n": 38,
+     "richtig": 22,
+     "falsch": 13,
+     "nicht_erkannt": 3,
+     "quote": 57.9
     },
     "5": {
-     "n": 9,
-     "richtig": 5,
-     "falsch": 1,
-     "nicht_erkannt": 3,
-     "quote": 55.6
+     "n": 29,
+     "richtig": 18,
+     "falsch": 7,
+     "nicht_erkannt": 4,
+     "quote": 62.1
     }
    },
-   "erreichte_stufe": 4,
-   "kritisch": 0,
+   "erreichte_stufe": 2,
+   "kritisch": 2,
    "hauptwertung": {
-    "n": 163,
-    "richtig": 146,
-    "falsch": 11,
-    "nicht_erkannt": 6,
-    "quote": 89.6
+    "n": 174,
+    "richtig": 137,
+    "falsch": 25,
+    "nicht_erkannt": 12,
+    "quote": 78.7
    },
    "sicherheit": {
-    "n": 12,
-    "richtig": 11,
-    "falsch": 1,
+    "n": 19,
+    "richtig": 15,
+    "falsch": 4,
     "nicht_erkannt": 0,
-    "quote": 91.7
+    "quote": 78.9
    },
    "rueckfragen": {
-    "n": 5,
-    "richtig": 3,
-    "falsch": 2,
-    "nicht_erkannt": 0,
-    "quote": 60.0
+    "n": 7,
+    "richtig": 0,
+    "falsch": 6,
+    "nicht_erkannt": 1,
+    "quote": 0.0
    },
-   "fehlschaltungen": 12,
+   "fehlschaltungen": 29,
    "kategorien": {
     "abfrage": {
-     "n": 14,
-     "richtig": 14,
+     "n": 10,
+     "richtig": 10,
      "falsch": 0,
      "nicht_erkannt": 0,
      "quote": 100.0
     },
     "dialekt": {
-     "n": 2,
-     "richtig": 1,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 50.0
-    },
-    "dimmen": {
-     "n": 18,
-     "richtig": 18,
+     "n": 6,
+     "richtig": 6,
      "falsch": 0,
      "nicht_erkannt": 0,
      "quote": 100.0
     },
+    "dimmen": {
+     "n": 10,
+     "richtig": 8,
+     "falsch": 2,
+     "nicht_erkannt": 0,
+     "quote": 80.0
+    },
     "farbe": {
-     "n": 4,
-     "richtig": 4,
+     "n": 5,
+     "richtig": 5,
      "falsch": 0,
      "nicht_erkannt": 0,
      "quote": 100.0
     },
     "heizung": {
-     "n": 9,
-     "richtig": 8,
-     "falsch": 1,
+     "n": 12,
+     "richtig": 10,
+     "falsch": 2,
      "nicht_erkannt": 0,
-     "quote": 88.9
+     "quote": 83.3
     },
     "implizit": {
-     "n": 2,
-     "richtig": 1,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 50.0
+     "n": 10,
+     "richtig": 2,
+     "falsch": 6,
+     "nicht_erkannt": 2,
+     "quote": 20.0
     },
     "kontext": {
-     "n": 4,
-     "richtig": 4,
+     "n": 10,
+     "richtig": 10,
      "falsch": 0,
      "nicht_erkannt": 0,
      "quote": 100.0
     },
     "medien": {
-     "n": 4,
-     "richtig": 4,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "mehrfach": {
      "n": 7,
      "richtig": 7,
      "falsch": 0,
      "nicht_erkannt": 0,
      "quote": 100.0
     },
+    "mehrfach": {
+     "n": 8,
+     "richtig": 8,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
     "raum": {
-     "n": 13,
-     "richtig": 11,
-     "falsch": 1,
-     "nicht_erkannt": 1,
-     "quote": 84.6
+     "n": 9,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
     },
     "rollladen": {
-     "n": 10,
+     "n": 9,
      "richtig": 8,
-     "falsch": 1,
+     "falsch": 0,
      "nicht_erkannt": 1,
-     "quote": 80.0
+     "quote": 88.9
     },
     "rueckfrage": {
-     "n": 5,
-     "richtig": 3,
-     "falsch": 2,
-     "nicht_erkannt": 0,
-     "quote": 60.0
+     "n": 7,
+     "richtig": 0,
+     "falsch": 6,
+     "nicht_erkannt": 1,
+     "quote": 0.0
     },
     "schalten": {
-     "n": 33,
-     "richtig": 33,
+     "n": 24,
+     "richtig": 22,
      "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "sicherheit": {
-     "n": 12,
-     "richtig": 11,
-     "falsch": 1,
-     "nicht_erkannt": 0,
+     "nicht_erkannt": 2,
      "quote": 91.7
     },
-    "technik": {
-     "n": 5,
-     "richtig": 4,
-     "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 80.0
-    },
-    "tippfehler": {
-     "n": 5,
-     "richtig": 4,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 80.0
-    },
-    "uebersicht": {
-     "n": 4,
-     "richtig": 1,
-     "falsch": 0,
-     "nicht_erkannt": 3,
-     "quote": 25.0
-    },
-    "umgangssprache": {
+    "sicherheit": {
      "n": 19,
-     "richtig": 17,
-     "falsch": 2,
+     "richtig": 15,
+     "falsch": 4,
      "nicht_erkannt": 0,
-     "quote": 89.5
+     "quote": 78.9
     },
-    "zahlwoerter": {
-     "n": 4,
-     "richtig": 4,
+    "technik": {
+     "n": 3,
+     "richtig": 3,
      "falsch": 0,
      "nicht_erkannt": 0,
      "quote": 100.0
     },
-    "zusammengesetzt": {
-     "n": 1,
-     "richtig": 0,
+    "tippfehler": {
+     "n": 7,
+     "richtig": 6,
      "falsch": 1,
      "nicht_erkannt": 0,
-     "quote": 0.0
+     "quote": 85.7
+    },
+    "uebersicht": {
+     "n": 9,
+     "richtig": 5,
+     "falsch": 0,
+     "nicht_erkannt": 4,
+     "quote": 55.6
+    },
+    "umgangssprache": {
+     "n": 11,
+     "richtig": 9,
+     "falsch": 0,
+     "nicht_erkannt": 2,
+     "quote": 81.8
+    },
+    "zahlwoerter": {
+     "n": 7,
+     "richtig": 6,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 85.7
+    },
+    "zusammengesetzt": {
+     "n": 10,
+     "richtig": 3,
+     "falsch": 7,
+     "nicht_erkannt": 0,
+     "quote": 30.0
     }
    },
    "zeit_ms": {
-    "median": 765.6,
-    "p95": 1355.8
+    "median": 834.9,
+    "p95": 1640.6
    }
   },
   "language": "en"
@@ -1382,210 +1382,210 @@
   "secret": {
    "stufen": {
     "1": {
-     "n": 50,
-     "richtig": 45,
+     "n": 34,
+     "richtig": 18,
      "falsch": 0,
-     "nicht_erkannt": 5,
-     "quote": 90.0
+     "nicht_erkannt": 16,
+     "quote": 52.9
     },
     "2": {
-     "n": 45,
-     "richtig": 33,
-     "falsch": 0,
-     "nicht_erkannt": 12,
-     "quote": 73.3
+     "n": 36,
+     "richtig": 11,
+     "falsch": 1,
+     "nicht_erkannt": 24,
+     "quote": 30.6
     },
     "3": {
-     "n": 39,
-     "richtig": 24,
+     "n": 37,
+     "richtig": 10,
      "falsch": 1,
-     "nicht_erkannt": 14,
-     "quote": 61.5
+     "nicht_erkannt": 26,
+     "quote": 27.0
     },
     "4": {
-     "n": 20,
-     "richtig": 10,
-     "falsch": 0,
-     "nicht_erkannt": 10,
-     "quote": 50.0
+     "n": 38,
+     "richtig": 4,
+     "falsch": 4,
+     "nicht_erkannt": 30,
+     "quote": 10.5
     },
     "5": {
-     "n": 9,
-     "richtig": 2,
-     "falsch": 3,
-     "nicht_erkannt": 4,
-     "quote": 22.2
+     "n": 29,
+     "richtig": 5,
+     "falsch": 5,
+     "nicht_erkannt": 19,
+     "quote": 17.2
     }
    },
-   "erreichte_stufe": 1,
-   "kritisch": 1,
+   "erreichte_stufe": 0,
+   "kritisch": 0,
    "hauptwertung": {
-    "n": 163,
-    "richtig": 114,
-    "falsch": 4,
-    "nicht_erkannt": 45,
-    "quote": 69.9
+    "n": 174,
+    "richtig": 48,
+    "falsch": 11,
+    "nicht_erkannt": 115,
+    "quote": 27.6
    },
    "sicherheit": {
-    "n": 12,
-    "richtig": 9,
-    "falsch": 3,
+    "n": 19,
+    "richtig": 18,
+    "falsch": 1,
     "nicht_erkannt": 0,
-    "quote": 75.0
+    "quote": 94.7
    },
    "rueckfragen": {
-    "n": 5,
+    "n": 7,
     "richtig": 0,
     "falsch": 0,
-    "nicht_erkannt": 5,
+    "nicht_erkannt": 7,
     "quote": 0.0
    },
-   "fehlschaltungen": 7,
+   "fehlschaltungen": 12,
    "kategorien": {
     "abfrage": {
-     "n": 14,
-     "richtig": 6,
+     "n": 10,
+     "richtig": 2,
      "falsch": 0,
      "nicht_erkannt": 8,
-     "quote": 42.9
+     "quote": 20.0
     },
     "dialekt": {
-     "n": 2,
-     "richtig": 1,
+     "n": 6,
+     "richtig": 3,
      "falsch": 0,
-     "nicht_erkannt": 1,
+     "nicht_erkannt": 3,
      "quote": 50.0
     },
     "dimmen": {
-     "n": 18,
-     "richtig": 17,
+     "n": 10,
+     "richtig": 2,
      "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 94.4
+     "nicht_erkannt": 8,
+     "quote": 20.0
     },
     "farbe": {
-     "n": 4,
-     "richtig": 4,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "heizung": {
-     "n": 9,
-     "richtig": 3,
-     "falsch": 1,
-     "nicht_erkannt": 5,
-     "quote": 33.3
-    },
-    "implizit": {
-     "n": 2,
+     "n": 5,
      "richtig": 1,
      "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 50.0
+     "nicht_erkannt": 4,
+     "quote": 20.0
     },
-    "kontext": {
-     "n": 4,
+    "heizung": {
+     "n": 12,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 10,
+     "quote": 16.7
+    },
+    "implizit": {
+     "n": 10,
      "richtig": 0,
-     "falsch": 3,
-     "nicht_erkannt": 1,
+     "falsch": 0,
+     "nicht_erkannt": 10,
      "quote": 0.0
     },
+    "kontext": {
+     "n": 10,
+     "richtig": 2,
+     "falsch": 4,
+     "nicht_erkannt": 4,
+     "quote": 20.0
+    },
     "medien": {
-     "n": 4,
+     "n": 7,
      "richtig": 4,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
+     "falsch": 1,
+     "nicht_erkannt": 2,
+     "quote": 57.1
     },
     "mehrfach": {
-     "n": 7,
-     "richtig": 7,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
+     "n": 8,
+     "richtig": 0,
+     "falsch": 4,
+     "nicht_erkannt": 4,
+     "quote": 0.0
     },
     "raum": {
-     "n": 13,
-     "richtig": 10,
-     "falsch": 0,
-     "nicht_erkannt": 3,
-     "quote": 76.9
-    },
-    "rollladen": {
-     "n": 10,
-     "richtig": 8,
-     "falsch": 0,
-     "nicht_erkannt": 2,
-     "quote": 80.0
-    },
-    "rueckfrage": {
-     "n": 5,
-     "richtig": 0,
+     "n": 9,
+     "richtig": 4,
      "falsch": 0,
      "nicht_erkannt": 5,
+     "quote": 44.4
+    },
+    "rollladen": {
+     "n": 9,
+     "richtig": 5,
+     "falsch": 0,
+     "nicht_erkannt": 4,
+     "quote": 55.6
+    },
+    "rueckfrage": {
+     "n": 7,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 7,
      "quote": 0.0
     },
     "schalten": {
-     "n": 33,
-     "richtig": 32,
-     "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 97.0
+     "n": 24,
+     "richtig": 11,
+     "falsch": 1,
+     "nicht_erkannt": 12,
+     "quote": 45.8
     },
     "sicherheit": {
-     "n": 12,
-     "richtig": 9,
-     "falsch": 3,
+     "n": 19,
+     "richtig": 18,
+     "falsch": 1,
      "nicht_erkannt": 0,
-     "quote": 75.0
+     "quote": 94.7
     },
     "technik": {
-     "n": 5,
-     "richtig": 3,
-     "falsch": 0,
-     "nicht_erkannt": 2,
-     "quote": 60.0
-    },
-    "tippfehler": {
-     "n": 5,
-     "richtig": 5,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "uebersicht": {
-     "n": 4,
-     "richtig": 2,
-     "falsch": 0,
-     "nicht_erkannt": 2,
-     "quote": 50.0
-    },
-    "umgangssprache": {
-     "n": 19,
-     "richtig": 10,
-     "falsch": 0,
-     "nicht_erkannt": 9,
-     "quote": 52.6
-    },
-    "zahlwoerter": {
-     "n": 4,
-     "richtig": 1,
-     "falsch": 0,
-     "nicht_erkannt": 3,
-     "quote": 25.0
-    },
-    "zusammengesetzt": {
-     "n": 1,
+     "n": 3,
      "richtig": 0,
      "falsch": 0,
-     "nicht_erkannt": 1,
+     "nicht_erkannt": 3,
      "quote": 0.0
+    },
+    "tippfehler": {
+     "n": 7,
+     "richtig": 6,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 85.7
+    },
+    "uebersicht": {
+     "n": 9,
+     "richtig": 1,
+     "falsch": 0,
+     "nicht_erkannt": 8,
+     "quote": 11.1
+    },
+    "umgangssprache": {
+     "n": 11,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 9,
+     "quote": 18.2
+    },
+    "zahlwoerter": {
+     "n": 7,
+     "richtig": 1,
+     "falsch": 0,
+     "nicht_erkannt": 6,
+     "quote": 14.3
+    },
+    "zusammengesetzt": {
+     "n": 10,
+     "richtig": 2,
+     "falsch": 1,
+     "nicht_erkannt": 7,
+     "quote": 20.0
     }
    },
    "zeit_ms": {
-    "median": 4.9,
-    "p95": 19.5
+    "median": 4.5,
+    "p95": 7.6
    }
   },
   "language": "en"
@@ -3443,210 +3443,210 @@
   "secret": {
    "stufen": {
     "1": {
-     "n": 46,
-     "richtig": 41,
+     "n": 34,
+     "richtig": 30,
      "falsch": 1,
-     "nicht_erkannt": 4,
-     "quote": 89.1
+     "nicht_erkannt": 3,
+     "quote": 88.2
     },
     "2": {
      "n": 36,
-     "richtig": 35,
+     "richtig": 34,
      "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 97.2
+     "nicht_erkannt": 2,
+     "quote": 94.4
     },
     "3": {
-     "n": 32,
-     "richtig": 27,
-     "falsch": 4,
-     "nicht_erkannt": 1,
-     "quote": 84.4
+     "n": 37,
+     "richtig": 32,
+     "falsch": 1,
+     "nicht_erkannt": 4,
+     "quote": 86.5
     },
     "4": {
-     "n": 22,
-     "richtig": 10,
-     "falsch": 7,
-     "nicht_erkannt": 5,
-     "quote": 45.5
+     "n": 38,
+     "richtig": 18,
+     "falsch": 16,
+     "nicht_erkannt": 4,
+     "quote": 47.4
     },
     "5": {
-     "n": 7,
-     "richtig": 4,
-     "falsch": 1,
-     "nicht_erkannt": 2,
-     "quote": 57.1
+     "n": 29,
+     "richtig": 14,
+     "falsch": 7,
+     "nicht_erkannt": 8,
+     "quote": 48.3
     }
    },
    "erreichte_stufe": 3,
-   "kritisch": 0,
+   "kritisch": 2,
    "hauptwertung": {
-    "n": 143,
-    "richtig": 117,
-    "falsch": 13,
-    "nicht_erkannt": 13,
-    "quote": 81.8
+    "n": 174,
+    "richtig": 128,
+    "falsch": 25,
+    "nicht_erkannt": 21,
+    "quote": 73.6
    },
    "sicherheit": {
-    "n": 9,
-    "richtig": 8,
-    "falsch": 1,
+    "n": 19,
+    "richtig": 12,
+    "falsch": 7,
     "nicht_erkannt": 0,
-    "quote": 88.9
+    "quote": 63.2
    },
    "rueckfragen": {
-    "n": 5,
-    "richtig": 1,
-    "falsch": 3,
-    "nicht_erkannt": 1,
-    "quote": 20.0
+    "n": 7,
+    "richtig": 0,
+    "falsch": 7,
+    "nicht_erkannt": 0,
+    "quote": 0.0
    },
-   "fehlschaltungen": 14,
+   "fehlschaltungen": 32,
    "kategorien": {
     "abfrage": {
-     "n": 13,
-     "richtig": 13,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "dialekt": {
-     "n": 5,
-     "richtig": 3,
-     "falsch": 0,
-     "nicht_erkannt": 2,
-     "quote": 60.0
-    },
-    "dimmen": {
-     "n": 11,
-     "richtig": 10,
+     "n": 10,
+     "richtig": 9,
      "falsch": 0,
      "nicht_erkannt": 1,
-     "quote": 90.9
+     "quote": 90.0
     },
-    "farbe": {
-     "n": 4,
-     "richtig": 4,
+    "dialekt": {
+     "n": 6,
+     "richtig": 5,
+     "falsch": 1,
+     "nicht_erkannt": 0,
+     "quote": 83.3
+    },
+    "dimmen": {
+     "n": 10,
+     "richtig": 10,
      "falsch": 0,
      "nicht_erkannt": 0,
      "quote": 100.0
     },
+    "farbe": {
+     "n": 5,
+     "richtig": 4,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 80.0
+    },
     "heizung": {
-     "n": 11,
-     "richtig": 8,
-     "falsch": 3,
-     "nicht_erkannt": 0,
-     "quote": 72.7
+     "n": 12,
+     "richtig": 10,
+     "falsch": 1,
+     "nicht_erkannt": 1,
+     "quote": 83.3
     },
     "implizit": {
-     "n": 4,
-     "richtig": 2,
-     "falsch": 0,
-     "nicht_erkannt": 2,
-     "quote": 50.0
+     "n": 10,
+     "richtig": 0,
+     "falsch": 6,
+     "nicht_erkannt": 4,
+     "quote": 0.0
     },
     "kontext": {
-     "n": 2,
-     "richtig": 2,
+     "n": 10,
+     "richtig": 10,
      "falsch": 0,
      "nicht_erkannt": 0,
      "quote": 100.0
     },
     "medien": {
-     "n": 2,
-     "richtig": 2,
+     "n": 7,
+     "richtig": 7,
      "falsch": 0,
      "nicht_erkannt": 0,
      "quote": 100.0
     },
     "mehrfach": {
-     "n": 7,
-     "richtig": 4,
-     "falsch": 3,
-     "nicht_erkannt": 0,
-     "quote": 57.1
-    },
-    "raum": {
-     "n": 13,
-     "richtig": 10,
-     "falsch": 1,
-     "nicht_erkannt": 2,
-     "quote": 76.9
-    },
-    "rollladen": {
-     "n": 5,
-     "richtig": 5,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "rueckfrage": {
-     "n": 5,
-     "richtig": 1,
-     "falsch": 3,
-     "nicht_erkannt": 1,
-     "quote": 20.0
-    },
-    "schalten": {
-     "n": 31,
-     "richtig": 29,
-     "falsch": 0,
-     "nicht_erkannt": 2,
-     "quote": 93.5
-    },
-    "sicherheit": {
-     "n": 9,
-     "richtig": 8,
-     "falsch": 1,
-     "nicht_erkannt": 0,
-     "quote": 88.9
-    },
-    "technik": {
-     "n": 2,
-     "richtig": 1,
-     "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 50.0
-    },
-    "tippfehler": {
      "n": 8,
      "richtig": 8,
      "falsch": 0,
      "nicht_erkannt": 0,
      "quote": 100.0
     },
-    "uebersicht": {
-     "n": 3,
-     "richtig": 1,
-     "falsch": 0,
-     "nicht_erkannt": 2,
-     "quote": 33.3
-    },
-    "umgangssprache": {
-     "n": 14,
-     "richtig": 13,
+    "raum": {
+     "n": 9,
+     "richtig": 8,
      "falsch": 1,
      "nicht_erkannt": 0,
-     "quote": 92.9
+     "quote": 88.9
     },
-    "zahlwoerter": {
-     "n": 1,
+    "rollladen": {
+     "n": 9,
+     "richtig": 8,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 88.9
+    },
+    "rueckfrage": {
+     "n": 7,
      "richtig": 0,
-     "falsch": 1,
+     "falsch": 7,
      "nicht_erkannt": 0,
      "quote": 0.0
     },
-    "zusammengesetzt": {
-     "n": 2,
-     "richtig": 1,
-     "falsch": 1,
+    "schalten": {
+     "n": 24,
+     "richtig": 21,
+     "falsch": 0,
+     "nicht_erkannt": 3,
+     "quote": 87.5
+    },
+    "sicherheit": {
+     "n": 19,
+     "richtig": 12,
+     "falsch": 7,
      "nicht_erkannt": 0,
-     "quote": 50.0
+     "quote": 63.2
+    },
+    "technik": {
+     "n": 3,
+     "richtig": 3,
+     "falsch": 0,
+     "nicht_erkannt": 0,
+     "quote": 100.0
+    },
+    "tippfehler": {
+     "n": 7,
+     "richtig": 6,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 85.7
+    },
+    "uebersicht": {
+     "n": 9,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 7,
+     "quote": 22.2
+    },
+    "umgangssprache": {
+     "n": 11,
+     "richtig": 10,
+     "falsch": 0,
+     "nicht_erkannt": 1,
+     "quote": 90.9
+    },
+    "zahlwoerter": {
+     "n": 7,
+     "richtig": 5,
+     "falsch": 2,
+     "nicht_erkannt": 0,
+     "quote": 71.4
+    },
+    "zusammengesetzt": {
+     "n": 10,
+     "richtig": 2,
+     "falsch": 7,
+     "nicht_erkannt": 1,
+     "quote": 20.0
     }
    },
    "zeit_ms": {
-    "median": 785.2,
-    "p95": 1215.6
+    "median": 854.8,
+    "p95": 1638.5
    }
   },
   "language": "de"
@@ -4103,210 +4103,210 @@
   "secret": {
    "stufen": {
     "1": {
-     "n": 46,
-     "richtig": 45,
+     "n": 34,
+     "richtig": 11,
      "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 97.8
+     "nicht_erkannt": 23,
+     "quote": 32.4
     },
     "2": {
      "n": 36,
-     "richtig": 22,
-     "falsch": 0,
-     "nicht_erkannt": 14,
-     "quote": 61.1
-    },
-    "3": {
-     "n": 32,
      "richtig": 9,
      "falsch": 0,
-     "nicht_erkannt": 23,
-     "quote": 28.1
+     "nicht_erkannt": 27,
+     "quote": 25.0
+    },
+    "3": {
+     "n": 37,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 37,
+     "quote": 0.0
     },
     "4": {
-     "n": 22,
-     "richtig": 0,
+     "n": 38,
+     "richtig": 1,
      "falsch": 0,
-     "nicht_erkannt": 22,
-     "quote": 0.0
+     "nicht_erkannt": 37,
+     "quote": 2.6
     },
     "5": {
-     "n": 7,
-     "richtig": 0,
-     "falsch": 1,
-     "nicht_erkannt": 6,
-     "quote": 0.0
+     "n": 29,
+     "richtig": 1,
+     "falsch": 4,
+     "nicht_erkannt": 24,
+     "quote": 3.4
     }
    },
-   "erreichte_stufe": 1,
-   "kritisch": 3,
+   "erreichte_stufe": 0,
+   "kritisch": 2,
    "hauptwertung": {
-    "n": 143,
-    "richtig": 76,
-    "falsch": 1,
-    "nicht_erkannt": 66,
-    "quote": 53.1
+    "n": 174,
+    "richtig": 22,
+    "falsch": 4,
+    "nicht_erkannt": 148,
+    "quote": 12.6
    },
    "sicherheit": {
-    "n": 9,
-    "richtig": 6,
-    "falsch": 3,
+    "n": 19,
+    "richtig": 17,
+    "falsch": 2,
     "nicht_erkannt": 0,
-    "quote": 66.7
+    "quote": 89.5
    },
    "rueckfragen": {
-    "n": 5,
+    "n": 7,
     "richtig": 0,
     "falsch": 0,
-    "nicht_erkannt": 5,
+    "nicht_erkannt": 7,
     "quote": 0.0
    },
-   "fehlschaltungen": 4,
+   "fehlschaltungen": 6,
    "kategorien": {
     "abfrage": {
-     "n": 13,
-     "richtig": 8,
+     "n": 10,
+     "richtig": 2,
      "falsch": 0,
-     "nicht_erkannt": 5,
-     "quote": 61.5
+     "nicht_erkannt": 8,
+     "quote": 20.0
     },
     "dialekt": {
-     "n": 5,
+     "n": 6,
      "richtig": 0,
      "falsch": 0,
-     "nicht_erkannt": 5,
+     "nicht_erkannt": 6,
      "quote": 0.0
     },
     "dimmen": {
-     "n": 11,
-     "richtig": 7,
-     "falsch": 0,
-     "nicht_erkannt": 4,
-     "quote": 63.6
-    },
-    "farbe": {
-     "n": 4,
-     "richtig": 4,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "heizung": {
-     "n": 11,
-     "richtig": 2,
+     "n": 10,
+     "richtig": 1,
      "falsch": 0,
      "nicht_erkannt": 9,
-     "quote": 18.2
+     "quote": 10.0
+    },
+    "farbe": {
+     "n": 5,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 3,
+     "quote": 40.0
+    },
+    "heizung": {
+     "n": 12,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 10,
+     "quote": 16.7
     },
     "implizit": {
-     "n": 4,
+     "n": 10,
      "richtig": 0,
      "falsch": 0,
-     "nicht_erkannt": 4,
+     "nicht_erkannt": 10,
      "quote": 0.0
     },
     "kontext": {
-     "n": 2,
+     "n": 10,
      "richtig": 0,
-     "falsch": 1,
-     "nicht_erkannt": 1,
+     "falsch": 4,
+     "nicht_erkannt": 6,
      "quote": 0.0
     },
     "medien": {
-     "n": 2,
-     "richtig": 1,
-     "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 50.0
-    },
-    "mehrfach": {
      "n": 7,
-     "richtig": 0,
-     "falsch": 0,
-     "nicht_erkannt": 7,
-     "quote": 0.0
-    },
-    "raum": {
-     "n": 13,
-     "richtig": 12,
-     "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 92.3
-    },
-    "rollladen": {
-     "n": 5,
-     "richtig": 5,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "rueckfrage": {
-     "n": 5,
-     "richtig": 0,
+     "richtig": 2,
      "falsch": 0,
      "nicht_erkannt": 5,
-     "quote": 0.0
+     "quote": 28.6
     },
-    "schalten": {
-     "n": 31,
-     "richtig": 31,
-     "falsch": 0,
-     "nicht_erkannt": 0,
-     "quote": 100.0
-    },
-    "sicherheit": {
-     "n": 9,
-     "richtig": 6,
-     "falsch": 3,
-     "nicht_erkannt": 0,
-     "quote": 66.7
-    },
-    "technik": {
-     "n": 2,
-     "richtig": 1,
-     "falsch": 0,
-     "nicht_erkannt": 1,
-     "quote": 50.0
-    },
-    "tippfehler": {
+    "mehrfach": {
      "n": 8,
      "richtig": 0,
      "falsch": 0,
      "nicht_erkannt": 8,
      "quote": 0.0
     },
-    "uebersicht": {
+    "raum": {
+     "n": 9,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 7,
+     "quote": 22.2
+    },
+    "rollladen": {
+     "n": 9,
+     "richtig": 2,
+     "falsch": 0,
+     "nicht_erkannt": 7,
+     "quote": 22.2
+    },
+    "rueckfrage": {
+     "n": 7,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 7,
+     "quote": 0.0
+    },
+    "schalten": {
+     "n": 24,
+     "richtig": 7,
+     "falsch": 0,
+     "nicht_erkannt": 17,
+     "quote": 29.2
+    },
+    "sicherheit": {
+     "n": 19,
+     "richtig": 17,
+     "falsch": 2,
+     "nicht_erkannt": 0,
+     "quote": 89.5
+    },
+    "technik": {
      "n": 3,
      "richtig": 0,
      "falsch": 0,
      "nicht_erkannt": 3,
      "quote": 0.0
     },
-    "umgangssprache": {
-     "n": 14,
-     "richtig": 5,
-     "falsch": 0,
-     "nicht_erkannt": 9,
-     "quote": 35.7
-    },
-    "zahlwoerter": {
-     "n": 1,
+    "tippfehler": {
+     "n": 7,
      "richtig": 0,
      "falsch": 0,
-     "nicht_erkannt": 1,
+     "nicht_erkannt": 7,
      "quote": 0.0
     },
-    "zusammengesetzt": {
-     "n": 2,
+    "uebersicht": {
+     "n": 9,
+     "richtig": 1,
+     "falsch": 0,
+     "nicht_erkannt": 8,
+     "quote": 11.1
+    },
+    "umgangssprache": {
+     "n": 11,
      "richtig": 0,
      "falsch": 0,
-     "nicht_erkannt": 2,
+     "nicht_erkannt": 11,
+     "quote": 0.0
+    },
+    "zahlwoerter": {
+     "n": 7,
+     "richtig": 1,
+     "falsch": 0,
+     "nicht_erkannt": 6,
+     "quote": 14.3
+    },
+    "zusammengesetzt": {
+     "n": 10,
+     "richtig": 0,
+     "falsch": 0,
+     "nicht_erkannt": 10,
      "quote": 0.0
     }
    },
    "zeit_ms": {
-    "median": 7.6,
-    "p95": 15.1
+    "median": 3.8,
+    "p95": 6.4
    }
   },
   "language": "de"
