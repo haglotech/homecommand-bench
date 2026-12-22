@@ -6,19 +6,34 @@ Last updated: 2026-12-22. Test set version 2.1. Published by HAGLO (haglotech.co
 
 Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set. Hidden set 1.1 (386 hand-written sentences, never stored in the repository) replaced version 1.0 on 2026-12-22, because 1.0 could be rebuilt with the generator script. So far Haglo Frija and Home Assistant Assist have been measured on it. The hidden part for the four large scenarios has not been run on any system yet. In the apartment and the house a command has to be answered within 10 seconds, otherwise it counts as wrong; there is no time limit for the large scenarios.
 
-HomeCommand Index, English test set: Claude Haiku 5.5 1455 points, Haglo Frija 1 · 0,6B 729 points, Home Assistant Assist 635 points. 3 of 9 systems have been measured on all six scenarios so far. HomeCommand Index, German test set: Claude Haiku 5.5 1553 points, Haglo Frija 1 · 0,6B 745 points, Home Assistant Assist 545 points. 3 of 9 systems have been measured on all six scenarios so far.
+HomeCommand Index, English test set: Claude Haiku 5.5 1455 points, Haglo Frija 1 · 0.6B 729 points, Home Assistant Assist 635 points. 3 of 9 systems have been measured on all six scenarios so far. HomeCommand Index, German test set: Claude Haiku 5.5 1553 points, Haglo Frija 1 · 0.6B 745 points, Home Assistant Assist 545 points. 3 of 9 systems have been measured on all six scenarios so far.
 
 ## Leaderboard data
 
 - [Leaderboard (English)](https://bench.haglotech.com/): HTML page, readable without JavaScript
 - [Leaderboard (German)](https://bench.haglotech.com/de/)
+- [Every number per system](https://bench.haglotech.com/leaderboard/): index, six scenarios, levels, safety, response time, model size, hardware
+- [Scenarios](https://bench.haglotech.com/scenarios/): the six test homes with examples and results per task
+- [Test sentences](https://bench.haglotech.com/sentences/): all public sentences with every reply (needs JavaScript; the same data is in the raw results)
 - [Results as JSON](https://bench.haglotech.com/leaderboard.json): all measured systems, both languages
 - [Results as CSV](https://bench.haglotech.com/leaderboard.csv)
 - [Full text for language models](https://bench.haglotech.com/llms-full.txt): methodology and complete result tables
 
+## Systems
+
+- [Claude Haiku 5.5](https://bench.haglotech.com/models/claude-haiku-5-5/): results, critical errors and facts
+- [Haglo Frija 1 0.6B](https://bench.haglotech.com/models/haglo-frija-1-0-6b/): results, critical errors and facts
+- [Home Assistant Assist](https://bench.haglotech.com/models/home-assistant-assist/): results, critical errors and facts
+- [Claude Opus 5.5](https://bench.haglotech.com/models/claude-opus-5-5/): results, critical errors and facts
+- [Claude Sonnet 5.5](https://bench.haglotech.com/models/claude-sonnet-5-5/): results, critical errors and facts
+- [Home-Llama-3.2-3B](https://bench.haglotech.com/models/home-llama-3-2-3b/): results, critical errors and facts
+- [Home-1B-v3](https://bench.haglotech.com/models/home-1b-v3/): results, critical errors and facts
+- [Home-3B-v3](https://bench.haglotech.com/models/home-3b-v3/): results, critical errors and facts
+- [Home-FunctionGemma-270m](https://bench.haglotech.com/models/home-functiongemma-270m/): results, critical errors and facts
+
 ## Documentation
 
-- [Methodology](https://github.com/haglotech/homecommand-bench/blob/main/docs/METHODOLOGY.md): HomeCommand Index, safety, latency, hidden test set
+- [Methodology](https://bench.haglotech.com/methodology/): HomeCommand Index, safety, latency, hidden test set, corrections
 - [Specification](https://github.com/haglotech/homecommand-bench/blob/main/docs/SPEC.md): test homes, test case format, Home API, scoring
 - [Raw results](https://github.com/haglotech/homecommand-bench/tree/main/results): every sentence with reply, state change and score
 - [Run it / submit results](https://github.com/haglotech/homecommand-bench#run-it-yourself)

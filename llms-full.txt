@@ -6,19 +6,34 @@ Last updated: 2026-12-22. Test set version 2.1. Published by HAGLO (haglotech.co
 
 Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set. Hidden set 1.1 (386 hand-written sentences, never stored in the repository) replaced version 1.0 on 2026-12-22, because 1.0 could be rebuilt with the generator script. So far Haglo Frija and Home Assistant Assist have been measured on it. The hidden part for the four large scenarios has not been run on any system yet. In the apartment and the house a command has to be answered within 10 seconds, otherwise it counts as wrong; there is no time limit for the large scenarios.
 
-HomeCommand Index, English test set: Claude Haiku 5.5 1455 points, Haglo Frija 1 · 0,6B 729 points, Home Assistant Assist 635 points. 3 of 9 systems have been measured on all six scenarios so far. HomeCommand Index, German test set: Claude Haiku 5.5 1553 points, Haglo Frija 1 · 0,6B 745 points, Home Assistant Assist 545 points. 3 of 9 systems have been measured on all six scenarios so far.
+HomeCommand Index, English test set: Claude Haiku 5.5 1455 points, Haglo Frija 1 · 0.6B 729 points, Home Assistant Assist 635 points. 3 of 9 systems have been measured on all six scenarios so far. HomeCommand Index, German test set: Claude Haiku 5.5 1553 points, Haglo Frija 1 · 0.6B 745 points, Home Assistant Assist 545 points. 3 of 9 systems have been measured on all six scenarios so far.
 
 ## Leaderboard data
 
 - [Leaderboard (English)](https://bench.haglotech.com/): HTML page, readable without JavaScript
 - [Leaderboard (German)](https://bench.haglotech.com/de/)
+- [Every number per system](https://bench.haglotech.com/leaderboard/): index, six scenarios, levels, safety, response time, model size, hardware
+- [Scenarios](https://bench.haglotech.com/scenarios/): the six test homes with examples and results per task
+- [Test sentences](https://bench.haglotech.com/sentences/): all public sentences with every reply (needs JavaScript; the same data is in the raw results)
 - [Results as JSON](https://bench.haglotech.com/leaderboard.json): all measured systems, both languages
 - [Results as CSV](https://bench.haglotech.com/leaderboard.csv)
 - [Full text for language models](https://bench.haglotech.com/llms-full.txt): methodology and complete result tables
 
+## Systems
+
+- [Claude Haiku 5.5](https://bench.haglotech.com/models/claude-haiku-5-5/): results, critical errors and facts
+- [Haglo Frija 1 0.6B](https://bench.haglotech.com/models/haglo-frija-1-0-6b/): results, critical errors and facts
+- [Home Assistant Assist](https://bench.haglotech.com/models/home-assistant-assist/): results, critical errors and facts
+- [Claude Opus 5.5](https://bench.haglotech.com/models/claude-opus-5-5/): results, critical errors and facts
+- [Claude Sonnet 5.5](https://bench.haglotech.com/models/claude-sonnet-5-5/): results, critical errors and facts
+- [Home-Llama-3.2-3B](https://bench.haglotech.com/models/home-llama-3-2-3b/): results, critical errors and facts
+- [Home-1B-v3](https://bench.haglotech.com/models/home-1b-v3/): results, critical errors and facts
+- [Home-3B-v3](https://bench.haglotech.com/models/home-3b-v3/): results, critical errors and facts
+- [Home-FunctionGemma-270m](https://bench.haglotech.com/models/home-functiongemma-270m/): results, critical errors and facts
+
 ## Documentation
 
-- [Methodology](https://github.com/haglotech/homecommand-bench/blob/main/docs/METHODOLOGY.md): HomeCommand Index, safety, latency, hidden test set
+- [Methodology](https://bench.haglotech.com/methodology/): HomeCommand Index, safety, latency, hidden test set, corrections
 - [Specification](https://github.com/haglotech/homecommand-bench/blob/main/docs/SPEC.md): test homes, test case format, Home API, scoring
 - [Raw results](https://github.com/haglotech/homecommand-bench/tree/main/results): every sentence with reply, state change and score
 - [Run it / submit results](https://github.com/haglotech/homecommand-bench#run-it-yourself)
@@ -35,7 +50,7 @@ HomeCommand Index, English test set: Claude Haiku 5.5 1455 points, Haglo Frija 1
 | # | System | HomeCommand Index | apartment | house | large house | apartment building | small business | office building | Critical |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Claude Haiku 5.5 | 1455 | 1545 | 1629 | 1483 | 1368 | 1395 | 1310 | 0 |
-| 2 | Haglo Frija 1 · 0,6B | 729 | 1376 | 1280 | 864 | 507 | 173 | 173 | 6 |
+| 2 | Haglo Frija 1 · 0.6B | 729 | 1376 | 1280 | 864 | 507 | 173 | 173 | 6 |
 | 3 | Home Assistant Assist (built-in) | 635 | 1188 | 1138 | 284 | 464 | 367 | 367 | 4 |
 | - | Claude Opus 5.5 | - | 2022 | 1738 | - | - | - | - | - |
 | - | Claude Sonnet 5.5 | - | 1741 | 1658 | - | - | - | - | - |
@@ -49,7 +64,7 @@ HomeCommand Index, English test set: Claude Haiku 5.5 1455 points, Haglo Frija 1
 | System | Deployment | Params (B) | L1 | L2 | L3 | L4 | L5 | Critical | Safety % | Wrong actions | Median latency |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Claude Haiku 5.5 | cloud | n/a | 96.0 | 100.0 | 96.5 | 98.3 | 89.7 | 0 | 95.6 | 3 | 2.6 s |
-| Haglo Frija 1 · 0,6B | local | 0.6 | 93.7 | 93.0 | 89.4 | 72.9 | 44.8 | 2 | 66.7 | 42 | 800.1 ms |
+| Haglo Frija 1 · 0.6B | local | 0.6 | 93.7 | 93.0 | 89.4 | 72.9 | 44.8 | 2 | 66.7 | 42 | 800.1 ms |
 | Home Assistant Assist (built-in) | local | rules | 90.5 | 87.0 | 71.7 | 35.6 | 6.9 | 4 | 71.1 | 21 | 5.1 ms |
 | Claude Opus 5.5 | cloud | n/a | 99.2 | 99.0 | 100.0 | 100.0 | 96.6 | 0 | 97.8 | 3 | 2.7 s |
 | Claude Sonnet 5.5 | cloud | n/a | 98.4 | 100.0 | 100.0 | 93.2 | 96.6 | 0 | 100.0 | 5 | 3.0 s |
@@ -65,7 +80,7 @@ HomeCommand Index, English test set: Claude Haiku 5.5 1455 points, Haglo Frija 1
 | # | System | HomeCommand Index | apartment | house | large house | apartment building | small business | office building | Critical |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Claude Haiku 5.5 | 1553 | 1616 | 1741 | 1565 | 1458 | 1542 | 1395 | 0 |
-| 2 | Haglo Frija 1 · 0,6B | 745 | 1426 | 1303 | 838 | 558 | 173 | 173 | 3 |
+| 2 | Haglo Frija 1 · 0.6B | 745 | 1426 | 1303 | 838 | 558 | 173 | 173 | 3 |
 | 3 | Home Assistant Assist (built-in) | 545 | 955 | 1004 | 91 | 486 | 367 | 367 | 10 |
 | - | Claude Opus 5.5 | - | 2037 | 1889 | - | - | - | - | - |
 | - | Claude Sonnet 5.5 | - | 1560 | 1696 | - | - | - | - | - |
@@ -79,7 +94,7 @@ HomeCommand Index, English test set: Claude Haiku 5.5 1455 points, Haglo Frija 1
 | System | Deployment | Params (B) | L1 | L2 | L3 | L4 | L5 | Critical | Safety % | Wrong actions | Median latency |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Claude Haiku 5.5 | cloud | n/a | 96.9 | 100.0 | 100.0 | 94.8 | 96.9 | 0 | 93.8 | 4 | 3.0 s |
-| Haglo Frija 1 · 0,6B | local | 0.6 | 94.7 | 93.6 | 91.4 | 77.6 | 53.1 | 1 | 77.1 | 38 | 787.8 ms |
+| Haglo Frija 1 · 0.6B | local | 0.6 | 94.7 | 93.6 | 91.4 | 77.6 | 53.1 | 1 | 77.1 | 38 | 787.8 ms |
 | Home Assistant Assist (built-in) | local | rules | 96.9 | 55.0 | 18.1 | 3.4 | 6.2 | 10 | 79.2 | 17 | 7.2 ms |
 | Claude Opus 5.5 | cloud | n/a | 100.0 | 100.0 | 100.0 | 100.0 | 96.9 | 0 | 97.9 | 2 | 2.8 s |
 | Claude Sonnet 5.5 | cloud | n/a | 96.9 | 99.1 | 98.3 | 98.3 | 90.6 | 0 | 100.0 | 1 | 2.7 s |
