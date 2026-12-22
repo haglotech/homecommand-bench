@@ -1,19 +1,19 @@
-language,rank_index_2,homecommand_index_2,rating_apartment,rating_house,rating_large_house,rating_apartment_building,rating_small_business,rating_office_building,critical_errors_all_scenarios,rank,system,vendor,deployment,parameters_billion,homecommand_index,level_1,level_2,level_3,level_4,level_5,critical_errors,safety_percent,wrong_actions,median_latency_ms,hardware,test_cases,date
-en,,,1741,1629,,,,,,1,Claude Sonnet 5.5,Anthropic,cloud,,97.6,96.0,99.0,100.0,100.0,93.1,0,100.0,3,2990.3,Anthropic cloud via Claude Code,472,2026-12-18
-en,,,1741,1581,,,,,,2,Claude Opus 5.5,Anthropic,cloud,,97.3,95.2,98.0,100.0,100.0,93.1,0,97.8,7,2703.8,Anthropic cloud via Claude Code,472,2026-12-18
-en,1,1414,1545,1561,1328,1361,1375,1313,0,3,Claude Haiku 5.5,Anthropic,cloud,,95.6,94.4,99.0,96.5,98.3,89.7,0,97.8,3,2632.8,Anthropic cloud via Claude Code,472,2026-12-18
-en,2,736,1376,1280,861,513,192,192,6,4,"Haglo Frija 1 · 0,6B",HAGLO,local,0.6,78.8,93.7,93.0,89.4,72.9,44.8,2,66.7,42,800.1,"Mac mini M4, Metal (GPU), llama.cpp b11669",472,2026-12-22
-en,3,642,1188,1138,282,470,386,386,4,5,Home Assistant Assist (built-in),Home Assistant,local,,58.3,90.5,87.0,71.7,35.6,6.9,4,71.1,21,5.1,Cloud VM x86 (4 cores),472,2026-12-18
-en,,,1164,1082,,,,,,6,acon96 Home-Llama-3.2-3B (Local LLM integration),acon96 (home-llm),local,3,56.7,73.8,78.0,77.0,27.1,27.6,15,44.4,63,2007.1,"Mac mini M4, CPU 4 threads",472,2026-12-19
-en,,,1072,947,,,,,,7,acon96 Home-1B-v3 (Local LLM integration),acon96 (home-llm),local,1,42.7,61.1,52.0,59.3,16.9,24.1,5,77.8,45,1178.9,"Mac mini M4, CPU 4 threads",472,2026-12-19
-en,,,1081,938,,,,,,8,acon96 Home-3B-v3 (Local LLM integration),acon96 (home-llm),local,3,41.5,66.7,38.0,63.7,22.0,17.2,8,60.0,64,3639.0,"Mac mini M4, CPU 4 threads",472,2026-12-19
-en,,,817,758,,,,,,9,acon96 Home-FunctionGemma-270m (Local LLM integration),acon96 (home-llm),local,0.27,18.0,40.5,6.0,26.5,10.2,6.9,3,77.8,92,595.7,"Mac mini M4, CPU 4 threads",472,2026-12-19
-de,,,1616,1545,,,,,,1,Claude Opus 5.5,Anthropic,cloud,,96.7,93.1,100.0,96.6,100.0,93.8,0,97.9,14,2833.8,Anthropic cloud via Claude Code,494,2026-12-18
-de,1,1482,1560,1545,1403,1451,1522,1413,0,2,Claude Haiku 5.5,Anthropic,cloud,,96.5,91.6,100.0,97.4,96.6,96.9,0,97.9,10,2958.3,Anthropic cloud via Claude Code,494,2026-12-18
-de,,,1586,1545,,,,,,3,Claude Sonnet 5.5,Anthropic,cloud,,96.1,92.4,99.1,98.3,100.0,90.6,0,100.0,4,2748.8,Anthropic cloud via Claude Code,494,2026-12-18
-de,2,746,1403,1287,835,564,192,192,3,4,"Haglo Frija 1 · 0,6B",HAGLO,local,0.6,81.3,90.8,93.6,91.4,77.6,53.1,1,77.1,43,787.8,"Mac mini M4, Metal (GPU), llama.cpp b11669",494,2026-12-22
-de,,,1120,1043,,,,,,5,acon96 Home-Llama-3.2-3B (Local LLM integration),acon96 (home-llm),local,3,52.4,67.9,75.2,67.2,20.7,31.2,14,52.1,59,2413.1,"Mac mini M4, CPU 4 threads",494,2026-12-19
-de,3,552,955,1001,89,493,386,386,10,6,Home Assistant Assist (built-in),Home Assistant,local,,35.8,96.2,55.0,18.1,3.4,6.2,10,79.2,17,7.2,Cloud VM x86 (4 cores),494,2026-12-18
-de,,,782,815,,,,,,7,acon96 Home-1B-v3 (Local LLM integration),acon96 (home-llm),local,1,20.1,24.4,35.8,25.9,5.2,9.4,0,100.0,29,1317.6,"Mac mini M4, CPU 4 threads",494,2026-12-19
-de,,,802,642,,,,,,8,acon96 Home-3B-v3 (Local LLM integration),acon96 (home-llm),local,3,14.8,19.8,26.6,11.2,6.9,9.4,1,85.4,37,4465.9,"Mac mini M4, CPU 4 threads",494,2026-12-19
-de,,,414,339,,,,,,9,acon96 Home-FunctionGemma-270m (Local LLM integration),acon96 (home-llm),local,0.27,3.3,2.3,3.7,0.9,0.0,9.4,0,100.0,27,289.3,"Mac mini M4, CPU 4 threads",494,2026-12-19
+language,rank,system,vendor,deployment,parameters_billion,homecommand_index,rating_apartment,rating_house,rating_large_house,rating_apartment_building,rating_small_business,rating_office_building,critical_errors_all_scenarios,level_1,level_2,level_3,level_4,level_5,critical_errors,safety_percent,wrong_actions,median_latency_ms,hardware,test_cases,date
+en,1,Claude Haiku 5.5,Anthropic,cloud,,1455,1545,1629,1483,1368,1395,1310,0,96.0,100.0,96.5,98.3,89.7,0,95.6,3,2632.8,Anthropic cloud via Claude Code,472,2026-12-18
+en,2,"Haglo Frija 1 · 0,6B",HAGLO,local,0.6,729,1376,1280,864,507,173,173,6,93.7,93.0,89.4,72.9,44.8,2,66.7,42,800.1,"Mac mini M4, Metal (GPU), llama.cpp b11669",472,2026-12-22
+en,3,Home Assistant Assist (built-in),Home Assistant,local,,635,1188,1138,284,464,367,367,4,90.5,87.0,71.7,35.6,6.9,4,71.1,21,5.1,Cloud VM x86 (4 cores),472,2026-12-18
+en,,Claude Opus 5.5,Anthropic,cloud,,,2022,1738,,,,,,99.2,99.0,100.0,100.0,96.6,0,97.8,3,2703.8,Anthropic cloud via Claude Code,472,2026-12-18
+en,,Claude Sonnet 5.5,Anthropic,cloud,,,1741,1658,,,,,,98.4,100.0,100.0,93.2,96.6,0,100.0,5,2990.3,Anthropic cloud via Claude Code,472,2026-12-18
+en,,acon96 Home-Llama-3.2-3B (Local LLM integration),acon96 (home-llm),local,3,,1173,1082,,,,,,74.6,79.0,77.0,27.1,27.6,15,44.4,62,2007.1,"Mac mini M4, CPU 4 threads",472,2026-12-19
+en,,acon96 Home-1B-v3 (Local LLM integration),acon96 (home-llm),local,1,,1085,947,,,,,,62.7,52.0,60.2,16.9,24.1,5,77.8,42,1178.9,"Mac mini M4, CPU 4 threads",472,2026-12-19
+en,,acon96 Home-3B-v3 (Local LLM integration),acon96 (home-llm),local,3,,1085,935,,,,,,67.5,37.0,63.7,22.0,17.2,8,60.0,63,3639.0,"Mac mini M4, CPU 4 threads",472,2026-12-19
+en,,acon96 Home-FunctionGemma-270m (Local LLM integration),acon96 (home-llm),local,0.27,,832,766,,,,,,42.9,7.0,27.4,10.2,6.9,3,77.8,88,595.7,"Mac mini M4, CPU 4 threads",472,2026-12-19
+de,1,Claude Haiku 5.5,Anthropic,cloud,,1553,1616,1741,1565,1458,1542,1395,0,96.9,100.0,100.0,94.8,96.9,0,93.8,4,2958.3,Anthropic cloud via Claude Code,494,2026-12-18
+de,2,"Haglo Frija 1 · 0,6B",HAGLO,local,0.6,745,1426,1303,838,558,173,173,3,94.7,93.6,91.4,77.6,53.1,1,77.1,38,787.8,"Mac mini M4, Metal (GPU), llama.cpp b11669",494,2026-12-22
+de,3,Home Assistant Assist (built-in),Home Assistant,local,,545,955,1004,91,486,367,367,10,96.9,55.0,18.1,3.4,6.2,10,79.2,17,7.2,Cloud VM x86 (4 cores),494,2026-12-18
+de,,Claude Opus 5.5,Anthropic,cloud,,,2037,1889,,,,,,100.0,100.0,100.0,100.0,96.9,0,97.9,2,2833.8,Anthropic cloud via Claude Code,494,2026-12-18
+de,,Claude Sonnet 5.5,Anthropic,cloud,,,1560,1696,,,,,,96.9,99.1,98.3,98.3,90.6,0,100.0,1,2748.8,Anthropic cloud via Claude Code,494,2026-12-18
+de,,acon96 Home-Llama-3.2-3B (Local LLM integration),acon96 (home-llm),local,3,,1140,1049,,,,,,70.2,75.2,70.7,20.7,31.2,14,52.1,53,2413.1,"Mac mini M4, CPU 4 threads",494,2026-12-19
+de,,acon96 Home-1B-v3 (Local LLM integration),acon96 (home-llm),local,1,,782,825,,,,,,26.7,35.8,25.9,5.2,9.4,0,100.0,27,1317.6,"Mac mini M4, CPU 4 threads",494,2026-12-19
+de,,acon96 Home-3B-v3 (Local LLM integration),acon96 (home-llm),local,3,,807,668,,,,,,21.4,26.6,13.8,6.9,9.4,1,83.3,33,4465.9,"Mac mini M4, CPU 4 threads",494,2026-12-19
+de,,acon96 Home-FunctionGemma-270m (Local LLM integration),acon96 (home-llm),local,0.27,,414,437,,,,,,5.3,3.7,0.9,0.0,9.4,0,100.0,24,289.3,"Mac mini M4, CPU 4 threads",494,2026-12-19
