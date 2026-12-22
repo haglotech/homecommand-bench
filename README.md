@@ -17,6 +17,8 @@
 <p align="center">
   <a href="https://bench.haglotech.com">Live leaderboard</a> ·
   <a href="results/RESULTS.md">Results</a> ·
+  <a href="https://bench.haglotech.com/compare/">Compare systems</a> ·
+  <a href="https://bench.haglotech.com/sentences/">Browse every answer</a> ·
   <a href="docs/METHODOLOGY.md">Methodology</a> ·
   <a href="docs/SPEC.md">Specification</a> ·
   <a href="#run-it-yourself">Run it</a> ·
