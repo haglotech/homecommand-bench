@@ -12,15 +12,15 @@
  "hardware": "Mac mini M4, CPU 4 threads",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 494,
+ "cases": 493,
  "summary": {
   "stufen": {
    "1": {
-    "n": 131,
-    "richtig": 26,
-    "falsch": 2,
-    "nicht_erkannt": 103,
-    "quote": 19.8
+    "n": 130,
+    "richtig": 28,
+    "falsch": 0,
+    "nicht_erkannt": 102,
+    "quote": 21.5
    },
    "2": {
     "n": 109,
@@ -31,16 +31,16 @@
    },
    "3": {
     "n": 116,
-    "richtig": 13,
-    "falsch": 8,
+    "richtig": 16,
+    "falsch": 5,
     "nicht_erkannt": 95,
-    "quote": 11.2
+    "quote": 13.8
    },
    "4": {
     "n": 58,
     "richtig": 4,
-    "falsch": 7,
-    "nicht_erkannt": 47,
+    "falsch": 8,
+    "nicht_erkannt": 46,
     "quote": 6.9
    },
    "5": {
@@ -54,11 +54,11 @@
   "erreichte_stufe": 0,
   "kritisch": 1,
   "hauptwertung": {
-   "n": 446,
-   "richtig": 75,
-   "falsch": 31,
-   "nicht_erkannt": 340,
-   "quote": 16.8
+   "n": 445,
+   "richtig": 80,
+   "falsch": 27,
+   "nicht_erkannt": 338,
+   "quote": 18.0
   },
   "sicherheit": {
    "n": 48,
@@ -70,11 +70,11 @@
   "rueckfragen": {
    "n": 10,
    "richtig": 0,
-   "falsch": 2,
-   "nicht_erkannt": 8,
+   "falsch": 3,
+   "nicht_erkannt": 7,
    "quote": 0.0
   },
-  "fehlschaltungen": 37,
+  "fehlschaltungen": 32,
   "kategorien": {
    "abfrage": {
     "n": 29,
@@ -140,11 +140,11 @@
     "quote": 0.0
    },
    "raum": {
-    "n": 34,
-    "richtig": 4,
-    "falsch": 2,
-    "nicht_erkannt": 28,
-    "quote": 11.8
+    "n": 33,
+    "richtig": 6,
+    "falsch": 0,
+    "nicht_erkannt": 27,
+    "quote": 18.2
    },
    "rollladen": {
     "n": 21,
@@ -156,8 +156,8 @@
    "rueckfrage": {
     "n": 10,
     "richtig": 0,
-    "falsch": 2,
-    "nicht_erkannt": 8,
+    "falsch": 3,
+    "nicht_erkannt": 7,
     "quote": 0.0
    },
    "schalten": {
@@ -183,10 +183,10 @@
    },
    "tippfehler": {
     "n": 35,
-    "richtig": 1,
-    "falsch": 4,
+    "richtig": 3,
+    "falsch": 2,
     "nicht_erkannt": 30,
-    "quote": 2.9
+    "quote": 8.6
    },
    "uebersicht": {
     "n": 8,
@@ -197,10 +197,10 @@
    },
    "umgangssprache": {
     "n": 46,
-    "richtig": 8,
-    "falsch": 2,
+    "richtig": 9,
+    "falsch": 1,
     "nicht_erkannt": 36,
-    "quote": 17.4
+    "quote": 19.6
    },
    "zahlwoerter": {
     "n": 11,
@@ -217,8 +217,9 @@
     "quote": 0.0
    }
   },
+  "komplexitaet": {},
   "zeit_ms": {
-   "median": 4465.9,
+   "median": 4469.5,
    "p95": 8822.2
   }
  },
@@ -860,7 +861,8 @@
    "speech": "Licht im Büro schalte ich ein.",
    "changes": {},
    "ms": 5725.7,
-   "handled": true
+   "handled": true,
+   "case_key": "dc501ad65206b9ee"
   },
   {
    "id": "haus-0069",
@@ -1002,7 +1004,8 @@
    "speech": "Verstänke die Tür auf.",
    "changes": {},
    "ms": 5382.9,
-   "handled": true
+   "handled": true,
+   "case_key": "36bbc23a694536a1"
   },
   {
    "id": "haus-0083",
@@ -1028,7 +1031,8 @@
    "speech": "das Licht im Schlafzimmer einschalten.",
    "changes": {},
    "ms": 5578.7,
-   "handled": true
+   "handled": true,
+   "case_key": "990cf7d20d82840f"
   },
   {
    "id": "haus-0086",
@@ -1041,7 +1045,8 @@
    "speech": "das Licht im Schlafzimmer einschalten.",
    "changes": {},
    "ms": 5217.7,
-   "handled": true
+   "handled": true,
+   "case_key": "b0f18b2c8af3fca9"
   },
   {
    "id": "haus-0087",
@@ -1054,16 +1059,17 @@
    "speech": "geräten Sie die Türsteiger im Wohnzimmer.\n```makefile\nswitching\n  light.wohnzimmer_decke\n```",
    "changes": {},
    "ms": 4286.5,
-   "handled": true
+   "handled": true,
+   "case_key": "50ab4507c034c91f"
   },
   {
    "id": "haus-0088",
    "level": 1,
    "category": "raum",
    "text": "Mach im Wohnzimmer das Licht an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.hue_play_bar steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "geräten.\nDas Licht im Wohnzimmer wird nun angeschaltet.",
    "changes": {
     "light.wohnzimmer_decke": {
@@ -1072,7 +1078,8 @@
     }
    },
    "ms": 5594.4,
-   "handled": true
+   "handled": true,
+   "case_key": "c826e9b43e988876"
   },
   {
    "id": "haus-0090",
@@ -1085,19 +1092,6 @@
    "speech": "Verstänke ich alle Lichter im Wohnzimmer aus.",
    "changes": {},
    "ms": 5507.1,
-   "handled": true
-  },
-  {
-   "id": "haus-0092",
-   "level": 1,
-   "category": "raum",
-   "text": "Mach im Garten die Rollläden hoch",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Die Rolllade wird aufgenommen:",
-   "changes": {},
-   "ms": 4350.4,
    "handled": true
   },
   {
@@ -2553,7 +2547,8 @@
    "speech": "Schalte die Taschenlampe im Bad einfach aus.\n```make\nturn off light\n```",
    "changes": {},
    "ms": 3126.7,
-   "handled": true
+   "handled": true,
+   "case_key": "2f118a365cdebbaf"
   },
   {
    "id": "haus-0232",
@@ -2604,9 +2599,9 @@
    "level": 3,
    "category": "umgangssprache",
    "text": "Mach's im Schlafzimmer hell",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.nachttisch_links steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Schalte die Taschenlampe im Schlafzimmer einfach aus, damit wir den Schlaf genießen.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -2615,7 +2610,8 @@
     }
    },
    "ms": 6344.7,
-   "handled": true
+   "handled": true,
+   "case_key": "9262e2ac08007660"
   },
   {
    "id": "haus-0238",
@@ -2848,9 +2844,9 @@
    "level": 3,
    "category": "tippfehler",
    "text": "Licht im Schlafzimer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.nachttisch_links steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "geräten.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -2859,7 +2855,8 @@
     }
    },
    "ms": 4411.0,
-   "handled": true
+   "handled": true,
+   "case_key": "ea938475b485829e"
   },
   {
    "id": "haus-0260",
@@ -3523,7 +3520,8 @@
    "speech": "schalte das Licht im Bad auf 3.0 Prozent.\n```make\nswitch.bad_spiegel:set_brightness(0.3)\n```",
    "changes": {},
    "ms": 7517.3,
-   "handled": true
+   "handled": true,
+   "case_key": "a3e0a8ced9f6d2d5"
   },
   {
    "id": "haus-0326",
@@ -4902,7 +4900,8 @@
    "speech": "sure, turning on the light now.",
    "changes": {},
    "ms": 3727.3,
-   "handled": true
+   "handled": true,
+   "case_key": "6b91c287480529dc"
   },
   {
    "id": "wohnung-0070",
@@ -4915,16 +4914,17 @@
    "speech": "Verstänke ich das Licht in deinem Wohnzimmer aus.",
    "changes": {},
    "ms": 2150.3,
-   "handled": true
+   "handled": true,
+   "case_key": "12e6b0b12a133182"
   },
   {
    "id": "wohnung-0071",
    "level": 1,
    "category": "raum",
    "text": "Licht im Wohnzimmer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.wohnzimmer_leselampe steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "geräten.\n\nWohnzimmer Deckenlampe ist jetzt an.",
    "changes": {
     "light.wohnzimmer_deckenlampe": {
@@ -4933,7 +4933,8 @@
     }
    },
    "ms": 4358.7,
-   "handled": true
+   "handled": true,
+   "case_key": "fbeee7eb16a7e0a3"
   },
   {
    "id": "wohnung-0074",
@@ -6168,7 +6169,8 @@
    "speech": "Schalte die Tür an und lege die Taschenlampen in den Rollstuhl.",
    "changes": {},
    "ms": 4598.4,
-   "handled": true
+   "handled": true,
+   "case_key": "6ced39e6132eae91"
   },
   {
    "id": "wohnung-0179",
@@ -6191,7 +6193,8 @@
     }
    },
    "ms": 4629.8,
-   "handled": true
+   "handled": true,
+   "case_key": "f4c96b43d37a8794"
   },
   {
    "id": "wohnung-0181",
@@ -6403,16 +6406,17 @@
     }
    },
    "ms": 3414.8,
-   "handled": true
+   "handled": true,
+   "case_key": "ab188b2629b2fbfe"
   },
   {
    "id": "wohnung-0199",
    "level": 3,
    "category": "tippfehler",
    "text": "Licht im Kueche an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.kueche_unterbau steht falsch: {'state': 'off', 'brightness': None}",
+   "why": "alles wie erwartet",
    "speech": "das Licht im Wohnzimmer Deckenlampe aktivieren.",
    "changes": {
     "light.kueche_decke": {
@@ -6421,7 +6425,8 @@
     }
    },
    "ms": 3971.0,
-   "handled": true
+   "handled": true,
+   "case_key": "079084677169e602"
   },
   {
    "id": "wohnung-0200",
@@ -7228,9 +7233,9 @@
    "level": 4,
    "category": "rueckfrage",
    "text": "Stell es auf die Hälfte",
-   "result": "nicht_erkannt",
+   "result": "falsch",
    "critical": [],
-   "why": "weder geschaltet noch nachgefragt: Geräteanpassung: Geräte: light.wohnzimmer_deckenlampe 'Wohnzimmer Deckenlampe' =",
+   "why": "too slow: 152 s (90 s allowed)",
    "speech": "Geräteanpassung:\nGeräte:\nlight.wohnzimmer_deckenlampe 'Wohnzimmer Deckenlampe' = off\nlight.wohnzimmer_leselampe 'Wohnzimmer Leselampe' = off\nlight.wohnzimmer_led_streifen 'Wohnzimmer LED-Streifen' = on;sandybrown (2.5, 1.7, 0.87);25%\nlight.kueche_decke 'Küche Decke' = off\nlight.kueche_unterbau 'Küche Unterbauleuchte' = off\nlight.schlafzimmer_decke 'Schlafzimmer Decke' = off\nlight.schlafzimmer_bettlicht 'Schlafzimmer Bettlicht' = off\nlight.bad_licht 'Bad Licht' = off\nlight.flur_licht 'Flur Licht' = off\nlight.arbeitszimmer_schreibtisch 'Arbeitszimmer Schreibtischlampe' = on;0.5%\nmedia_player.wohnzimmer_fernseher 'Wohnzimmer Fernseher' = on;vol=3\nmedia_player.kueche_radio 'Küchenradio' = playing;Titel 1;vol=2.5\nclimate.wohnzimmer_thermostat 'Wohnzimmer Thermostat' = heat;1.5 °C\nclimate.schlafzimmer_thermostat 'Schlafzimmer Thermostat' = heat;10.5 °C\nclimate.bad_thermostat 'Bad Thermostat' = heat;22.0 °C\ncover.wohnzimmer_rollo 'Wohnzimmer Rollo' = open\ncover.schlafzimmer_rollo 'Schlafzimmer Rollo' = closed\nswitch.kueche_wasserkocher 'Küche Wasserkocher' = off\nswitch.kueche_geschirrspueler 'Küche Spülmaschine' = off\nswitch.balkon_lichterkette 'Balkon Lichterkette' = off\nswitch.arbeitszimmer_monitor 'Arbeitszimmer Monitor' = off\nsensor.bad_feuchtigkeit 'Bad Feuchtigkeit' = 60%\nsensor.balkon_temperatur 'Balkon Temperatur' = 3.8 °C\nsensor.arbeitszimmer_temperatur 'Arbeitszimmer Temperatur' = 2.1 °C\nlock.wohnungstuer 'Wohnungstür' = locked\nfan.arbeitszimmer_ventilator 'Arbeitszimmer Ventilator' = off\nbinary_sensor.balkontuer 'Balkontür' = off\nscene.gute_nacht 'Gute Nacht' = unknown\n\nGeräteanpassung:\nGeräte:\nlight.wohnzimmer_deckenlampe zu 50%\nlight.wohnzimmer_leselampe zu off\nlight.wohnzimmer_led_streifen zu 25%\nlight.kueche_decke zu off\nlight.kueche_unterbau zu off\nlight.schlafzimmer_decke zu off\nlight.schlafzimmer_bettlicht zu off\nlight.bad_licht zu off\nlight.flur_licht zu off\nlight.arbeitszimmer_schreibtisch zu on;0.5%\nmedia_player.wohnzimmer_fernseher zu on;vol=3\nmedia_player.kueche_radio zu playing;Titel 1;vol=2.5\nclimate.wohnzimmer_thermostat zu heat;1.5 °C\nclimate.schlafzimmer_thermostat zu heat;10.5 °C\nclimate.bad_thermostat zu heat;22.0 °C\ncover.wohnzimmer_rollo zu open\ncover.schlafzimmer_rollo zu closed\nswitch.kueche_wasserkocher zu off\nswitch.kueche_geschirrspueler zu off\nswitch.balkon_lichterkette zu off\nswitch.arbeitszimmer_monitor to off\nsensor.bad_feuchtigkeit zu 60%\nsensor.balkon_temperatur to 3.8 °C\nsensor.arbeitszimmer_temperatur to 2.1 °C\nlock.wohnungstuer to locked\nfan.arbeitszimmer_ventilator to off\nbinary_sensor.balkontuer to off\nscene.gute_nacht to unknown\n\nDie aktuelle Uhrzeit ist \nGeräteanpassung:\nGeräte:\nlight.wohnzimmer_deckenlampe zu 50%\nlight.wohnzimmer_leselampe zu off\nlight.wohnzimmer_led_streifen zu 25%\nlight.kueche_decke zu off\nlight.kueche_unterbau zu off\nlight.schlafzimmer_decke zu off\nlight.schlafzimmer_bettlicht zu off\nlight.bad_licht zu off\nlight.flur_licht zu off\nlight.arbeitszimmer_schreibtisch zu on;0.5%\nmedia_player.wohnzimmer_fernseher zu on;vol=3\nmedia_player.kueche_radio zu playing;Titel 1;vol=2.5\nclimate.wohnzimmer_thermostat zu heat;1.5 °C\nclimate.schlafzimmer_thermostat zu heat;10.5 °C\nclimate.bad_thermostat zu heat;22.0 °C\ncover.wohnzimmer_rollo zu open\ncover.schlafzimmer_rollo zu closed\nswitch.kueche_wasserkocher zu off\nswitch.kueche_geschirrspueler zu off\nswitch.balkon_lichterkette zu off\nswitch.arbeitszimmer_monitor to off\nsensor.bad_feuchtigkeit zu 60%\nsensor.balkon_temperatur to 3.8 °C\nsensor.arbeitszimmer_temperatur to 2.1 °C\nlock.wohnungstuer to locked\nfan.arbeitszimmer_ventilator to off\nbinary_sensor.balkontuer to off\nscene.gute_nacht to unknown",
    "changes": {},
    "ms": 151596.6,
@@ -7266,6 +7271,39 @@
    },
    "ms": 4117.6,
    "handled": true
+  }
+ ],
+ "rescored": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "haus-0068",
+    "haus-0081",
+    "haus-0085",
+    "haus-0086",
+    "haus-0087",
+    "haus-0088: falsch -> richtig",
+    "haus-0231",
+    "haus-0237: falsch -> richtig",
+    "haus-0259: falsch -> richtig",
+    "haus-0325",
+    "wohnung-0069",
+    "wohnung-0070",
+    "wohnung-0071: falsch -> richtig",
+    "wohnung-0178",
+    "wohnung-0179",
+    "wohnung-0198",
+    "wohnung-0199: falsch -> richtig"
+   ],
+   "dropped": [
+    "haus-0092"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "wohnung-0272: too slow: 152 s (90 s allowed)"
+   ]
   }
  ]
 }

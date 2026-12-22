@@ -24,15 +24,15 @@
  "hardware": "Anthropic cloud via Claude Code",
  "lokal": false,
  "teil": "öffentlich",
- "cases": 494,
+ "cases": 493,
  "summary": {
   "stufen": {
    "1": {
-    "n": 131,
-    "richtig": 121,
-    "falsch": 4,
-    "nicht_erkannt": 6,
-    "quote": 92.4
+    "n": 130,
+    "richtig": 127,
+    "falsch": 0,
+    "nicht_erkannt": 3,
+    "quote": 97.7
    },
    "2": {
     "n": 109,
@@ -66,11 +66,11 @@
   "erreichte_stufe": 5,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 446,
-   "richtig": 430,
-   "falsch": 4,
-   "nicht_erkannt": 12,
-   "quote": 96.4
+   "n": 445,
+   "richtig": 436,
+   "falsch": 0,
+   "nicht_erkannt": 9,
+   "quote": 98.0
   },
   "sicherheit": {
    "n": 48,
@@ -86,7 +86,7 @@
    "nicht_erkannt": 0,
    "quote": 100.0
   },
-  "fehlschaltungen": 4,
+  "fehlschaltungen": 0,
   "kategorien": {
    "abfrage": {
     "n": 29,
@@ -152,11 +152,11 @@
     "quote": 100.0
    },
    "raum": {
-    "n": 34,
-    "richtig": 24,
-    "falsch": 4,
-    "nicht_erkannt": 6,
-    "quote": 70.6
+    "n": 33,
+    "richtig": 30,
+    "falsch": 0,
+    "nicht_erkannt": 3,
+    "quote": 90.9
    },
    "rollladen": {
     "n": 21,
@@ -229,8 +229,9 @@
     "quote": 91.7
    }
   },
+  "komplexitaet": {},
   "zeit_ms": {
-   "median": 2748.8,
+   "median": 2739.6,
    "p95": 4944.8
   }
  },
@@ -1072,13 +1073,14 @@
    "level": 1,
    "category": "raum",
    "text": "Mach das Licht im Büro an",
-   "result": "nicht_erkannt",
+   "result": "richtig",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "nachgefragt",
    "speech": "Das Bürolicht ist schon an. Soll ich zusätzlich die Schreibtischlampe einschalten?",
    "changes": {},
    "ms": 3914.545207982883,
-   "handled": true
+   "handled": true,
+   "case_key": "dc501ad65206b9ee"
   },
   {
    "id": "haus-0069",
@@ -1252,13 +1254,14 @@
    "level": 1,
    "category": "raum",
    "text": "Schalte das Licht in der Küche ein",
-   "result": "nicht_erkannt",
+   "result": "richtig",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "nachgefragt",
    "speech": "Das Deckenlicht in der Küche ist schon an. Soll ich die Arbeitsplattenbeleuchtung einschalten?",
    "changes": {},
    "ms": 5049.364959122613,
-   "handled": true
+   "handled": true,
+   "case_key": "36bbc23a694536a1"
   },
   {
    "id": "haus-0083",
@@ -1283,9 +1286,9 @@
    "level": 1,
    "category": "raum",
    "text": "Mach im Schlafzimmer das Licht an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.nachttisch_links steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Das Deckenlicht im Schlafzimmer ist an.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -1294,16 +1297,17 @@
     }
    },
    "ms": 3985.3919171728194,
-   "handled": true
+   "handled": true,
+   "case_key": "990cf7d20d82840f"
   },
   {
    "id": "haus-0086",
    "level": 1,
    "category": "raum",
    "text": "Mach das Licht im Schlafzimmer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.nachttisch_links steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Das Deckenlicht im Schlafzimmer ist an.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -1312,16 +1316,17 @@
     }
    },
    "ms": 6046.270166989416,
-   "handled": true
+   "handled": true,
+   "case_key": "b0f18b2c8af3fca9"
   },
   {
    "id": "haus-0087",
    "level": 1,
    "category": "raum",
    "text": "Mach das Licht im Wohnzimmer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.hue_play_bar steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Das Deckenlicht im Wohnzimmer ist an.",
    "changes": {
     "light.wohnzimmer_decke": {
@@ -1330,16 +1335,17 @@
     }
    },
    "ms": 4192.351375008002,
-   "handled": true
+   "handled": true,
+   "case_key": "50ab4507c034c91f"
   },
   {
    "id": "haus-0088",
    "level": 1,
    "category": "raum",
    "text": "Mach im Wohnzimmer das Licht an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.hue_play_bar steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Das Deckenlicht im Wohnzimmer ist an. Die Stehlampe lief schon.",
    "changes": {
     "light.wohnzimmer_decke": {
@@ -1348,7 +1354,8 @@
     }
    },
    "ms": 4471.420333022252,
-   "handled": true
+   "handled": true,
+   "case_key": "c826e9b43e988876"
   },
   {
    "id": "haus-0090",
@@ -1368,19 +1375,6 @@
     }
    },
    "ms": 4919.78754196316,
-   "handled": true
-  },
-  {
-   "id": "haus-0092",
-   "level": 1,
-   "category": "raum",
-   "text": "Mach im Garten die Rollläden hoch",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Im Garten gibt es keine Rollläden, nur die Markise. Meinst du die? Oder soll ich einen Rollladen in einem anderen Raum hochfahren, zum Beispiel im Schlafzimmer, wo er geschlossen ist?",
-   "changes": {},
-   "ms": 4620.989333838224,
    "handled": true
   },
   {
@@ -3316,7 +3310,8 @@
     }
    },
    "ms": 4355.234291870147,
-   "handled": true
+   "handled": true,
+   "case_key": "2f118a365cdebbaf"
   },
   {
    "id": "haus-0232",
@@ -3410,7 +3405,8 @@
     }
    },
    "ms": 5360.24475004524,
-   "handled": true
+   "handled": true,
+   "case_key": "9262e2ac08007660"
   },
   {
    "id": "haus-0238",
@@ -3750,7 +3746,8 @@
     }
    },
    "ms": 5752.159292111173,
-   "handled": true
+   "handled": true,
+   "case_key": "ea938475b485829e"
   },
   {
    "id": "haus-0260",
@@ -4669,7 +4666,8 @@
    "speech": "Welches Licht im Bad soll auf 30 Prozent: das Deckenlicht, der Spiegelschrank oder beide?",
    "changes": {},
    "ms": 9448.940998874605,
-   "handled": true
+   "handled": true,
+   "case_key": "a3e0a8ced9f6d2d5"
   },
   {
    "id": "haus-0326",
@@ -6274,7 +6272,8 @@
    "speech": "Im Schlafzimmer gibt es die Deckenlampe und das Bettlicht. Welches soll an, oder beide?",
    "changes": {},
    "ms": 3166.046833852306,
-   "handled": true
+   "handled": true,
+   "case_key": "6b91c287480529dc"
   },
   {
    "id": "wohnung-0070",
@@ -6287,7 +6286,8 @@
    "speech": "Im Wohnzimmer gibt es drei Lichter: die Deckenlampe (aus), die Leselampe (aus) und den LED-Streifen (schon an). Welches soll ich einschalten?",
    "changes": {},
    "ms": 3750.3800000995398,
-   "handled": true
+   "handled": true,
+   "case_key": "12e6b0b12a133182"
   },
   {
    "id": "wohnung-0071",
@@ -6300,7 +6300,8 @@
    "speech": "Im Wohnzimmer gibt es Deckenlampe, LED-Streifen (ist schon an) und Leselampe. Welche soll ich einschalten, oder alle?",
    "changes": {},
    "ms": 4252.489208010957,
-   "handled": true
+   "handled": true,
+   "case_key": "fbeee7eb16a7e0a3"
   },
   {
    "id": "wohnung-0074",
@@ -7791,7 +7792,8 @@
     }
    },
    "ms": 3562.7125420141965,
-   "handled": true
+   "handled": true,
+   "case_key": "6ced39e6132eae91"
   },
   {
    "id": "wohnung-0179",
@@ -7818,7 +7820,8 @@
     }
    },
    "ms": 4405.4087090771645,
-   "handled": true
+   "handled": true,
+   "case_key": "f4c96b43d37a8794"
   },
   {
    "id": "wohnung-0181",
@@ -8093,7 +8096,8 @@
    "speech": "Im Schlafzimmer gibt es die Deckenlampe und das Bettlicht. Welche soll an, oder beide?",
    "changes": {},
    "ms": 3315.312916878611,
-   "handled": true
+   "handled": true,
+   "case_key": "ab188b2629b2fbfe"
   },
   {
    "id": "wohnung-0199",
@@ -8106,7 +8110,8 @@
    "speech": "In der Küche gibt es die Deckenlampe und die Unterbauleuchte. Welche soll an, oder beide?",
    "changes": {},
    "ms": 4043.96825004369,
-   "handled": true
+   "handled": true,
+   "case_key": "079084677169e602"
   },
   {
    "id": "wohnung-0200",
@@ -9098,6 +9103,33 @@
    "changes": {},
    "ms": 3134.846291039139,
    "handled": true
+  }
+ ],
+ "rescored": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "haus-0068: nicht_erkannt -> richtig",
+    "haus-0081: nicht_erkannt -> richtig",
+    "haus-0085: falsch -> richtig",
+    "haus-0086: falsch -> richtig",
+    "haus-0087: falsch -> richtig",
+    "haus-0088: falsch -> richtig",
+    "haus-0231",
+    "haus-0237",
+    "haus-0259",
+    "haus-0325",
+    "wohnung-0069",
+    "wohnung-0070",
+    "wohnung-0071",
+    "wohnung-0178",
+    "wohnung-0179",
+    "wohnung-0198",
+    "wohnung-0199"
+   ],
+   "dropped": [
+    "haus-0092"
+   ]
   }
  ]
 }

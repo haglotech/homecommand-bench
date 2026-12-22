@@ -226,6 +226,7 @@
     "quote": 23.1
    }
   },
+  "komplexitaet": {},
   "zeit_ms": {
    "median": 800.1,
    "p95": 1347.5
@@ -1327,7 +1328,8 @@
     }
    },
    "ms": 1033.2974590128288,
-   "handled": true
+   "handled": true,
+   "case_key": "8eea92aece6a5599"
   },
   {
    "id": "apartment-0074",
@@ -1350,7 +1352,8 @@
     }
    },
    "ms": 1070.478292007465,
-   "handled": true
+   "handled": true,
+   "case_key": "c2a385dd4fc5d0a9"
   },
   {
    "id": "apartment-0075",
@@ -2632,7 +2635,8 @@
     }
    },
    "ms": 1478.8228749821428,
-   "handled": true
+   "handled": true,
+   "case_key": "3a620beb386a4482"
   },
   {
    "id": "apartment-0184",
@@ -4842,7 +4846,8 @@
     }
    },
    "ms": 1299.175041000126,
-   "handled": true
+   "handled": true,
+   "case_key": "7254df5decdb76de"
   },
   {
    "id": "house-0072",
@@ -5075,7 +5080,8 @@
     }
    },
    "ms": 1133.702874998562,
-   "handled": true
+   "handled": true,
+   "case_key": "b36e80cd42f5b921"
   },
   {
    "id": "house-0085",
@@ -5151,7 +5157,8 @@
    "speech": "",
    "changes": {},
    "ms": 693.0962500046007,
-   "handled": true
+   "handled": true,
+   "case_key": "61ec3b1be292df0e"
   },
   {
    "id": "house-0093",
@@ -6660,7 +6667,8 @@
    "speech": "Office Light is on, 100%.",
    "changes": {},
    "ms": 160.6200840033125,
-   "handled": true
+   "handled": true,
+   "case_key": "b094c4db7c48e04d"
   },
   {
    "id": "house-0210",
@@ -8111,7 +8119,8 @@
    "speech": "",
    "changes": {},
    "ms": 1008.7412080029026,
-   "handled": true
+   "handled": true,
+   "case_key": "1fa4c24efd2c2b68"
   },
   {
    "id": "house-0317",
@@ -8783,6 +8792,21 @@
    "changes": {},
    "ms": 957.3884999845177,
    "handled": true
+  }
+ ],
+ "rescored": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "apartment-0072",
+    "apartment-0074",
+    "apartment-0183",
+    "house-0071",
+    "house-0084",
+    "house-0092",
+    "house-0209",
+    "house-0316"
+   ]
   }
  ]
 }

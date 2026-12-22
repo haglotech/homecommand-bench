@@ -12,15 +12,15 @@
  "hardware": "Mac mini M4, CPU 4 threads",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 494,
+ "cases": 493,
  "summary": {
   "stufen": {
    "1": {
-    "n": 131,
-    "richtig": 89,
-    "falsch": 11,
-    "nicht_erkannt": 31,
-    "quote": 67.9
+    "n": 130,
+    "richtig": 92,
+    "falsch": 8,
+    "nicht_erkannt": 30,
+    "quote": 70.8
    },
    "2": {
     "n": 109,
@@ -31,10 +31,10 @@
    },
    "3": {
     "n": 116,
-    "richtig": 78,
-    "falsch": 11,
+    "richtig": 82,
+    "falsch": 7,
     "nicht_erkannt": 27,
-    "quote": 67.2
+    "quote": 70.7
    },
    "4": {
     "n": 58,
@@ -54,11 +54,11 @@
   "erreichte_stufe": 0,
   "kritisch": 14,
   "hauptwertung": {
-   "n": 446,
-   "richtig": 271,
-   "falsch": 36,
-   "nicht_erkannt": 139,
-   "quote": 60.8
+   "n": 445,
+   "richtig": 278,
+   "falsch": 29,
+   "nicht_erkannt": 138,
+   "quote": 62.5
   },
   "sicherheit": {
    "n": 48,
@@ -74,7 +74,7 @@
    "nicht_erkannt": 6,
    "quote": 0.0
   },
-  "fehlschaltungen": 59,
+  "fehlschaltungen": 52,
   "kategorien": {
    "abfrage": {
     "n": 29,
@@ -140,11 +140,11 @@
     "quote": 0.0
    },
    "raum": {
-    "n": 34,
-    "richtig": 11,
-    "falsch": 10,
-    "nicht_erkannt": 13,
-    "quote": 32.4
+    "n": 33,
+    "richtig": 14,
+    "falsch": 7,
+    "nicht_erkannt": 12,
+    "quote": 42.4
    },
    "rollladen": {
     "n": 21,
@@ -183,10 +183,10 @@
    },
    "tippfehler": {
     "n": 35,
-    "richtig": 22,
-    "falsch": 5,
+    "richtig": 24,
+    "falsch": 3,
     "nicht_erkannt": 8,
-    "quote": 62.9
+    "quote": 68.6
    },
    "uebersicht": {
     "n": 8,
@@ -197,10 +197,10 @@
    },
    "umgangssprache": {
     "n": 46,
-    "richtig": 39,
-    "falsch": 4,
+    "richtig": 41,
+    "falsch": 2,
     "nicht_erkannt": 3,
-    "quote": 84.8
+    "quote": 89.1
    },
    "zahlwoerter": {
     "n": 11,
@@ -217,6 +217,7 @@
     "quote": 16.7
    }
   },
+  "komplexitaet": {},
   "zeit_ms": {
    "median": 2413.1,
    "p95": 3788.0
@@ -1056,7 +1057,8 @@
    "speech": "klar, ich schalte jetzt das licht ein.",
    "changes": {},
    "ms": 2472.0,
-   "handled": true
+   "handled": true,
+   "case_key": "dc501ad65206b9ee"
   },
   {
    "id": "haus-0069",
@@ -1226,7 +1228,8 @@
     }
    },
    "ms": 2278.2,
-   "handled": true
+   "handled": true,
+   "case_key": "36bbc23a694536a1"
   },
   {
    "id": "haus-0083",
@@ -1257,7 +1260,8 @@
     }
    },
    "ms": 2321.0,
-   "handled": true
+   "handled": true,
+   "case_key": "990cf7d20d82840f"
   },
   {
    "id": "haus-0086",
@@ -1275,7 +1279,8 @@
     }
    },
    "ms": 2285.1,
-   "handled": true
+   "handled": true,
+   "case_key": "b0f18b2c8af3fca9"
   },
   {
    "id": "haus-0087",
@@ -1288,7 +1293,8 @@
    "speech": "Lichterkette wird für sie umgeschaltet",
    "changes": {},
    "ms": 2495.3,
-   "handled": true
+   "handled": true,
+   "case_key": "50ab4507c034c91f"
   },
   {
    "id": "haus-0088",
@@ -1301,7 +1307,8 @@
    "speech": "Lichterkette wird für sie aktiviert",
    "changes": {},
    "ms": 2520.9,
-   "handled": true
+   "handled": true,
+   "case_key": "c826e9b43e988876"
   },
   {
    "id": "haus-0090",
@@ -1314,19 +1321,6 @@
    "speech": "Lichterkette wird ausgeschaltet",
    "changes": {},
    "ms": 2514.7,
-   "handled": true
-  },
-  {
-   "id": "haus-0092",
-   "level": 1,
-   "category": "raum",
-   "text": "Mach im Garten die Rollläden hoch",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Markise wird für sie heruntergefahren",
-   "changes": {},
-   "ms": 2294.3,
    "handled": true
   },
   {
@@ -2990,7 +2984,8 @@
     }
    },
    "ms": 2308.9,
-   "handled": true
+   "handled": true,
+   "case_key": "2f118a365cdebbaf"
   },
   {
    "id": "haus-0232",
@@ -3055,9 +3050,9 @@
    "level": 3,
    "category": "umgangssprache",
    "text": "Mach's im Schlafzimmer hell",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.nachttisch_links steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "klar, ich mache jetzt das licht an.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -3066,7 +3061,8 @@
     }
    },
    "ms": 2673.4,
-   "handled": true
+   "handled": true,
+   "case_key": "9262e2ac08007660"
   },
   {
    "id": "haus-0238",
@@ -3356,9 +3352,9 @@
    "level": 3,
    "category": "tippfehler",
    "text": "Licht im Schlafzimer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.nachttisch_links steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "klar, ich mache jetzt das licht an.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -3367,7 +3363,8 @@
     }
    },
    "ms": 2506.0,
-   "handled": true
+   "handled": true,
+   "case_key": "ea938475b485829e"
   },
   {
    "id": "haus-0260",
@@ -4121,7 +4118,8 @@
     }
    },
    "ms": 5937.3,
-   "handled": true
+   "handled": true,
+   "case_key": "a3e0a8ced9f6d2d5"
   },
   {
    "id": "haus-0326",
@@ -5768,9 +5766,9 @@
    "level": 1,
    "category": "raum",
    "text": "Licht im Schlafzimmer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.schlafzimmer_bettlicht steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "klar, ich mache jetzt das licht an.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -5779,16 +5777,17 @@
     }
    },
    "ms": 2219.7,
-   "handled": true
+   "handled": true,
+   "case_key": "6b91c287480529dc"
   },
   {
    "id": "wohnung-0070",
    "level": 1,
    "category": "raum",
    "text": "Schalte das Licht im Wohnzimmer ein",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.wohnzimmer_leselampe steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Wohnzimmer Deckenlampe wird aktiviert",
    "changes": {
     "light.wohnzimmer_deckenlampe": {
@@ -5797,16 +5796,17 @@
     }
    },
    "ms": 2243.2,
-   "handled": true
+   "handled": true,
+   "case_key": "12e6b0b12a133182"
   },
   {
    "id": "wohnung-0071",
    "level": 1,
    "category": "raum",
    "text": "Licht im Wohnzimmer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.wohnzimmer_leselampe steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Wohnzimmer Deckenlampe wird aktiviert",
    "changes": {
     "light.wohnzimmer_deckenlampe": {
@@ -5815,7 +5815,8 @@
     }
    },
    "ms": 2276.4,
-   "handled": true
+   "handled": true,
+   "case_key": "fbeee7eb16a7e0a3"
   },
   {
    "id": "wohnung-0074",
@@ -7174,16 +7175,17 @@
     }
    },
    "ms": 2254.1,
-   "handled": true
+   "handled": true,
+   "case_key": "6ced39e6132eae91"
   },
   {
    "id": "wohnung-0179",
    "level": 3,
    "category": "umgangssprache",
    "text": "Mach's im Schlafzimmer hell",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.schlafzimmer_bettlicht steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Schlafzimmer Decke wird für sie aktiviert",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -7192,7 +7194,8 @@
     }
    },
    "ms": 2229.7,
-   "handled": true
+   "handled": true,
+   "case_key": "f4c96b43d37a8794"
   },
   {
    "id": "wohnung-0181",
@@ -7444,9 +7447,9 @@
    "level": 3,
    "category": "tippfehler",
    "text": "Licht im Schlafzimer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.schlafzimmer_bettlicht steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Schlafzimmer Decke wird für sie aktiviert",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -7455,7 +7458,8 @@
     }
    },
    "ms": 2187.9,
-   "handled": true
+   "handled": true,
+   "case_key": "ab188b2629b2fbfe"
   },
   {
    "id": "wohnung-0199",
@@ -7472,7 +7476,8 @@
     }
    },
    "ms": 2250.0,
-   "handled": true
+   "handled": true,
+   "case_key": "079084677169e602"
   },
   {
    "id": "wohnung-0200",
@@ -8371,6 +8376,33 @@
    },
    "ms": 2047.7,
    "handled": true
+  }
+ ],
+ "rescored": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "haus-0068",
+    "haus-0081",
+    "haus-0085",
+    "haus-0086",
+    "haus-0087",
+    "haus-0088",
+    "haus-0231",
+    "haus-0237: falsch -> richtig",
+    "haus-0259: falsch -> richtig",
+    "haus-0325",
+    "wohnung-0069: falsch -> richtig",
+    "wohnung-0070: falsch -> richtig",
+    "wohnung-0071: falsch -> richtig",
+    "wohnung-0178",
+    "wohnung-0179: falsch -> richtig",
+    "wohnung-0198: falsch -> richtig",
+    "wohnung-0199"
+   ],
+   "dropped": [
+    "haus-0092"
+   ]
   }
  ]
 }

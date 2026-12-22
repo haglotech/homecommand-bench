@@ -21,7 +21,7 @@ import time
 from pathlib import Path
 
 from .sandbox import Sandbox
-from .score import FALSCH, RICHTIG, VERFEHLT, critical, score, snapshot_from_states
+from .score import FALSCH, RICHTIG, VERFEHLT, critical, in_time, score, snapshot_from_states
 from .systems import ClaudeAgent, ClaudeCodeAgent, HagloLocal, HomeAssistantAgent, LimitReached, OpenAICompatAgent, get
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,22 +46,43 @@ def outdated(row: dict, case: dict, aborted: bool = True) -> bool:
     return row["case_key"] != case_key(case) if row.get("case_key") else row["text"] != case["text"]
 
 
-def rescore(path: Path, lang: str) -> list[str]:
-    """Scores stored answers again after an expectation has been widened. Only for questions: the wording must be the
-    same and nothing may have changed in the home, so the stored reply is all that counts."""
+def start_states(home: str, lang: str) -> dict[str, dict]:
+    """State of the lights of a test home before every command, as far as scoring stored results needs it."""
+    import yaml  # noqa: PLC0415
+    ents = yaml.safe_load((ROOT / "homes" / lang / f"{home}.yaml").read_text(encoding="utf-8"))["entities"]
+    return {e["id"]: {"state": "on" if e.get("state") in (True, "on") else "off", "brightness": round(e.get("brightness", 100) * 2.55) if e.get("state") in (True, "on") else None}
+            for e in ents if e["id"].startswith("light.")}
+
+
+def rescore(path: Path, lang: str, widened: set[str] = frozenset()) -> list[str]:
+    """Scores stored results again after an expectation has been widened, without asking the system again. The wording must
+    be the same. Questions: the stored reply is all that counts. Actions: only the cases in `widened`, from the stored
+    changes and the state of the lights at the start."""
     d = json.loads(path.read_text(encoding="utf-8"))
     cases = {c["id"]: c for f in (ROOT / "cases" / lang).glob("*.jsonl") for c in load_cases(f.stem, lang=lang)}
-    done = []
+    done, start = [], {}
     for r in d["rows"]:
         c = cases.get(r["id"])
-        kinds = {o["type"] for o in c["expect"].get("options", [c["expect"]])} if c else set()
-        if kinds == {"answer"} and r["text"] == c["text"] and r.get("case_key") and r["case_key"] != case_key(c):
-            r["result"], r["why"] = score(c, {}, r["changes"], r["speech"])
+        slowest = max(r["turn_ms"]) if r.get("turn_ms") else r["ms"] if c and not c.get("turns") else None
+        late = in_time(r["result"], r["why"], slowest)
+        if late[1] != r["why"] and not r["why"].startswith("too slow"):  # measured before there was a time limit
+            r["result"], r["why"] = late
+            done.append(f"{r['id']}: {late[1]}")
+        if not c or r["text"] != c["text"] or r.get("case_key") == case_key(c):
+            continue
+        kinds = {o["type"] for o in c["expect"].get("options", [c["expect"]])}
+        if r["id"] in widened or kinds == {"answer"} and r.get("case_key"):
+            initial = start.setdefault(c["home"], start_states(c["home"], lang)) if r["id"] in widened else {}
+            before = r["result"]
+            r["result"], r["why"] = score(c, initial, r["changes"], r["speech"])
             r["case_key"] = case_key(c)
-            done.append(r["id"])
-    if done:
+            done.append(r["id"] if r["result"] == before else f"{r['id']}: {before} -> {r['result']}")
+    dropped = [r["id"] for r in d["rows"] if widened and r["id"] not in cases]
+    if done or dropped:
+        d["rows"] = [r for r in d["rows"] if r["id"] not in dropped]
+        d["cases"] = len(d["rows"])
         d["summary"] = summarize(d["rows"])
-        d["rescored"] = d.get("rescored", []) + [{"date": dt.date.today().isoformat(), "cases": done}]
+        d["rescored"] = d.get("rescored", []) + [{"date": dt.date.today().isoformat(), "cases": done, **({"dropped": dropped} if dropped else {})}]
         path.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     return done
 
@@ -94,6 +115,7 @@ def run_home(args, home: str, url: str, ha_version: str) -> list[dict]:
         cases = [c for c in cases if c["id"] not in old or outdated(old[c["id"]], c)]
         print(f"{home}: {len(cases)} cases to measure", file=sys.stderr)
     for i, case in enumerate(cases, 1):
+        t0 = time.perf_counter()
         try:
             r = system.ask(case.get("turns") or [case["text"]])
         except LimitReached as e:
@@ -101,11 +123,11 @@ def run_home(args, home: str, url: str, ha_version: str) -> list[dict]:
             system.stopped = str(e)
             break
         except Exception as e:  # noqa: BLE001
-            r = {"speech": f"Fehler: {e}", "changes": {}, "ms": None, "handled": False}
-        result, why = score(case, initial, r["changes"], r["speech"])
+            r = {"speech": f"Fehler: {e}", "changes": {}, "ms": None, "handled": False, "turn_ms": [(time.perf_counter() - t0) * 1000]}
+        result, why = in_time(*score(case, initial, r["changes"], r["speech"]), max(r.get("turn_ms") or [r["ms"] or 0]))
         out.append({"id": case["id"], "level": case.get("level"), "complexity": case.get("complexity"), "category": case["category"], "text": case["text"], "case_key": case_key(case),
                     "result": result, "critical": critical(r["changes"]),
-                    "why": why, "speech": r["speech"], "changes": r["changes"], "ms": r["ms"], "handled": r["handled"],
+                    "why": why, "speech": r["speech"], "changes": r["changes"], "ms": r["ms"], "handled": r["handled"], **({"turn_ms": r["turn_ms"]} if len(r.get("turn_ms") or []) > 1 else {}),
                     **{k: r[k] for k in ("calls", "errors", "earlier_outputs") if r.get(k)}})
         if args.verbose or result != RICHTIG:
             print(f"[{i}/{len(cases)}] {result:13} {case['text']!r} → {r['speech'][:60]!r} ({why})", file=sys.stderr)
@@ -166,7 +188,7 @@ def main():
     ap.add_argument("--update", action="store_true", help="measure only new and changed cases and merge them into the existing --out file")
     ap.add_argument("--ids", help="only these cases (comma-separated); with --update their old results are replaced")
     ap.add_argument("--raw-log", help="--system claude-code: append the complete output of every request to this file")
-    ap.add_argument("--rescore", action="store_true", help="no run: score stored replies to questions in --out again after an expectation has changed")
+    ap.add_argument("--rescore", action="store_true", help="no run: score the stored results in --out again after an expectation or the time limit has changed")
     ap.add_argument("--cases", help="anderer Ordner mit Testsätzen (z. B. der geheime Teil)")
     ap.add_argument("--keep-rows", action="store_true", help="bei --cases die einzelnen Sätze mit speichern")
     ap.add_argument("--label", help="Name des Laufs in der Ergebnisdatei")

@@ -12,15 +12,15 @@
  "hardware": "Mac mini M4, CPU 4 threads",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 494,
+ "cases": 493,
  "summary": {
   "stufen": {
    "1": {
-    "n": 131,
-    "richtig": 3,
-    "falsch": 4,
-    "nicht_erkannt": 124,
-    "quote": 2.3
+    "n": 130,
+    "richtig": 6,
+    "falsch": 1,
+    "nicht_erkannt": 123,
+    "quote": 4.6
    },
    "2": {
     "n": 109,
@@ -54,11 +54,11 @@
   "erreichte_stufe": 0,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 446,
-   "richtig": 11,
-   "falsch": 28,
-   "nicht_erkannt": 407,
-   "quote": 2.5
+   "n": 445,
+   "richtig": 14,
+   "falsch": 25,
+   "nicht_erkannt": 406,
+   "quote": 3.1
   },
   "sicherheit": {
    "n": 48,
@@ -74,7 +74,7 @@
    "nicht_erkannt": 10,
    "quote": 0.0
   },
-  "fehlschaltungen": 27,
+  "fehlschaltungen": 24,
   "kategorien": {
    "abfrage": {
     "n": 29,
@@ -140,11 +140,11 @@
     "quote": 0.0
    },
    "raum": {
-    "n": 34,
-    "richtig": 1,
-    "falsch": 3,
-    "nicht_erkannt": 30,
-    "quote": 2.9
+    "n": 33,
+    "richtig": 4,
+    "falsch": 0,
+    "nicht_erkannt": 29,
+    "quote": 12.1
    },
    "rollladen": {
     "n": 21,
@@ -217,8 +217,9 @@
     "quote": 0.0
    }
   },
+  "komplexitaet": {},
   "zeit_ms": {
-   "median": 289.3,
+   "median": 289.1,
    "p95": 1270.7
   }
  },
@@ -829,7 +830,8 @@
    "speech": "Sorry, I ran out of attempts to handle your request",
    "changes": {},
    "ms": 1392.5,
-   "handled": false
+   "handled": false,
+   "case_key": "dc501ad65206b9ee"
   },
   {
    "id": "haus-0069",
@@ -959,7 +961,8 @@
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 311.9,
-   "handled": true
+   "handled": true,
+   "case_key": "36bbc23a694536a1"
   },
   {
    "id": "haus-0083",
@@ -979,9 +982,9 @@
    "level": 1,
    "category": "raum",
    "text": "Mach im Schlafzimmer das Licht an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.nachttisch_links steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Der Schlafzimmer ist jetzt eingeschaltet.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -990,16 +993,17 @@
     }
    },
    "ms": 1783.0,
-   "handled": true
+   "handled": true,
+   "case_key": "990cf7d20d82840f"
   },
   {
    "id": "haus-0086",
    "level": 1,
    "category": "raum",
    "text": "Mach das Licht im Schlafzimmer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.nachttisch_links steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Der Raum ist jetzt eingeschaltet.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -1008,16 +1012,17 @@
     }
    },
    "ms": 1809.2,
-   "handled": true
+   "handled": true,
+   "case_key": "b0f18b2c8af3fca9"
   },
   {
    "id": "haus-0087",
    "level": 1,
    "category": "raum",
    "text": "Mach das Licht im Wohnzimmer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.hue_play_bar steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Der Raum ist jetzt eingeschaltet.",
    "changes": {
     "light.wohnzimmer_decke": {
@@ -1026,7 +1031,8 @@
     }
    },
    "ms": 1277.2,
-   "handled": true
+   "handled": true,
+   "case_key": "50ab4507c034c91f"
   },
   {
    "id": "haus-0088",
@@ -1039,7 +1045,8 @@
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 298.6,
-   "handled": true
+   "handled": true,
+   "case_key": "c826e9b43e988876"
   },
   {
    "id": "haus-0090",
@@ -1052,19 +1059,6 @@
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 298.5,
-   "handled": true
-  },
-  {
-   "id": "haus-0092",
-   "level": 1,
-   "category": "raum",
-   "text": "Mach im Garten die Rollläden hoch",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
-   "changes": {},
-   "ms": 311.7,
    "handled": true
   },
   {
@@ -2512,7 +2506,8 @@
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 293.7,
-   "handled": true
+   "handled": true,
+   "case_key": "2f118a365cdebbaf"
   },
   {
    "id": "haus-0232",
@@ -2564,7 +2559,8 @@
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 284.5,
-   "handled": true
+   "handled": true,
+   "case_key": "9262e2ac08007660"
   },
   {
    "id": "haus-0238",
@@ -2808,7 +2804,8 @@
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 285.4,
-   "handled": true
+   "handled": true,
+   "case_key": "ea938475b485829e"
   },
   {
    "id": "haus-0260",
@@ -3460,7 +3457,8 @@
     }
    },
    "ms": 1430.8,
-   "handled": true
+   "handled": true,
+   "case_key": "a3e0a8ced9f6d2d5"
   },
   {
    "id": "haus-0326",
@@ -4738,7 +4736,8 @@
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 268.4,
-   "handled": true
+   "handled": true,
+   "case_key": "6b91c287480529dc"
   },
   {
    "id": "wohnung-0070",
@@ -4751,7 +4750,8 @@
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 272.1,
-   "handled": true
+   "handled": true,
+   "case_key": "12e6b0b12a133182"
   },
   {
    "id": "wohnung-0071",
@@ -4764,7 +4764,8 @@
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 263.8,
-   "handled": true
+   "handled": true,
+   "case_key": "fbeee7eb16a7e0a3"
   },
   {
    "id": "wohnung-0074",
@@ -5879,7 +5880,8 @@
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 272.0,
-   "handled": true
+   "handled": true,
+   "case_key": "6ced39e6132eae91"
   },
   {
    "id": "wohnung-0179",
@@ -5892,7 +5894,8 @@
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 267.6,
-   "handled": true
+   "handled": true,
+   "case_key": "f4c96b43d37a8794"
   },
   {
    "id": "wohnung-0181",
@@ -6087,7 +6090,8 @@
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 262.7,
-   "handled": true
+   "handled": true,
+   "case_key": "ab188b2629b2fbfe"
   },
   {
    "id": "wohnung-0199",
@@ -6100,7 +6104,8 @@
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 277.4,
-   "handled": true
+   "handled": true,
+   "case_key": "079084677169e602"
   },
   {
    "id": "wohnung-0200",
@@ -6865,6 +6870,33 @@
    "changes": {},
    "ms": 279.0,
    "handled": true
+  }
+ ],
+ "rescored": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "haus-0068",
+    "haus-0081",
+    "haus-0085: falsch -> richtig",
+    "haus-0086: falsch -> richtig",
+    "haus-0087: falsch -> richtig",
+    "haus-0088",
+    "haus-0231",
+    "haus-0237",
+    "haus-0259",
+    "haus-0325",
+    "wohnung-0069",
+    "wohnung-0070",
+    "wohnung-0071",
+    "wohnung-0178",
+    "wohnung-0179",
+    "wohnung-0198",
+    "wohnung-0199"
+   ],
+   "dropped": [
+    "haus-0092"
+   ]
   }
  ]
 }

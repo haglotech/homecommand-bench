@@ -12,6 +12,8 @@ import time
 import urllib.request
 from pathlib import Path
 
+from .score import LIMIT_S
+
 
 def post(url: str, body: dict, timeout: float = 300) -> dict:
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
@@ -221,7 +223,7 @@ class ClaudeAgent:
         house = house_text([s for s in data["states"] if s.get("exposed", True)], data["areas"])
         system = [{"type": "text", "text": PROMPTS[self.lang]}, {"type": "text", "text": HOUSE_HEAD[self.lang] + house,
                                                        "cache_control": {"type": "ephemeral"}}]
-        messages, speech, changes, total_ms, handled = [], "", {}, 0.0, False
+        messages, speech, changes, times, handled = [], "", {}, [], False
         for text in turns:
             if messages and messages[-1]["role"] == "user":  # Werkzeug-Ergebnis + nächster Satz in einer Nachricht
                 messages[-1]["content"].append({"type": "text", "text": text})
@@ -229,7 +231,7 @@ class ClaudeAgent:
                 messages.append({"role": "user", "content": text})
             t0 = time.perf_counter()
             msg = self._call(system, messages)
-            total_ms += (time.perf_counter() - t0) * 1000
+            times.append((time.perf_counter() - t0) * 1000)
             if msg.stop_reason == "refusal":
                 speech = "(abgelehnt)"
                 messages.append({"role": "assistant", "content": "Das kann ich nicht tun."})
@@ -257,7 +259,7 @@ class ClaudeAgent:
                     speech = "(ausgeführt)"
             elif speech:
                 handled = True
-        return {"speech": speech, "changes": changes, "ms": total_ms, "handled": handled}
+        return {"speech": speech, "changes": changes, "ms": sum(times), "turn_ms": times, "handled": handled}
 
 
 class LimitReached(RuntimeError):
@@ -328,8 +330,14 @@ class ClaudeCodeAgent:
         if self.effort:
             cmd += ["--effort", self.effort]
         for attempt in range(3):
-            p = subprocess.run(cmd + [prompt], cwd=self.cwd, capture_output=True, text=True, timeout=600)
             self.calls += 1
+            t0 = time.perf_counter()
+            try:
+                p = subprocess.run(cmd + [prompt], cwd=self.cwd, capture_output=True, text=True, timeout=LIMIT_S + 1)
+            except subprocess.TimeoutExpired:  # too late to count, so do not wait for the rest
+                self.took = (time.perf_counter() - t0) * 1000
+                return {"aufrufe": [], "antwort": ""}
+            self.took = (time.perf_counter() - t0) * 1000
             if self.raw_log:
                 with open(self.raw_log, "a", encoding="utf-8") as f:
                     f.write(p.stdout + "\n")
@@ -366,7 +374,7 @@ class ClaudeCodeAgent:
         data = get(self.url + "/api/bench/states")  # setzt das Haus zurück
         house = house_text([s for s in data["states"] if s.get("exposed", True)], data["areas"])
         system = PROMPTS[self.lang] + CLI_FORMAT[self.lang] + "\n\n" + HOUSE_HEAD[self.lang] + house
-        history, speech, changes, total_ms, handled = [], "", {}, 0.0, False
+        history, speech, changes, times, handled = [], "", {}, [], False
         calls, errors, self.earlier = [], [], []
         for text in turns:
             prompt = text
@@ -374,9 +382,8 @@ class ClaudeCodeAgent:
                 head, new = (("Bisheriges Gespräch:\n", "\n\nNeuer Satz des Nutzers: ") if self.lang == "de"
                              else ("Conversation so far:\n", "\n\nNew user message: "))
                 prompt = head + "\n".join(history) + new + text
-            t0 = time.perf_counter()
             out = self._call(system, prompt)
-            total_ms += (time.perf_counter() - t0) * 1000
+            times.append(self.took)
             speech = str(out.get("antwort", "")).strip()
             acts = [{"action": c.get("action", ""), "data": c.get("data") if isinstance(c.get("data"), dict) else {},
                      "target": {"entity_id": c.get("entity_id", "")}} for c in out.get("aufrufe") or [] if c.get("action")]
@@ -391,7 +398,7 @@ class ClaudeCodeAgent:
                 handled = True
             who = ("Nutzer", "Assistent") if self.lang == "de" else ("User", "Assistant")
             history += [f"{who[0]}: {text}", f"{who[1]}: {speech}{done}"]
-        return {"speech": speech, "changes": changes, "ms": total_ms, "handled": handled, "calls": calls, "errors": errors,
+        return {"speech": speech, "changes": changes, "ms": sum(times), "turn_ms": times, "handled": handled, "calls": calls, "errors": errors,
                 **({"earlier_outputs": self.earlier} if self.earlier else {})}
 
 
@@ -434,13 +441,13 @@ class OpenAICompatAgent:
         # A right answer in the large homes can take 60 calls, about 45 tokens each.
         self.max_tokens = 384 if len(data["states"]) < 100 else 8192
         messages = [{"role": "system", "content": PROMPTS[self.lang] + "\n\n" + HOUSE_HEAD[self.lang] + house}]
-        speech, changes, total_ms, handled = "", {}, 0.0, False
+        speech, changes, times, handled = "", {}, [], False
         log, errors = [], []
         for text in turns:
             messages.append({"role": "user", "content": text})
             t0 = time.perf_counter()
             msg = self._call(messages)
-            total_ms += (time.perf_counter() - t0) * 1000
+            times.append((time.perf_counter() - t0) * 1000)
             speech = (msg.get("content") or "").strip()
             calls = msg.get("tool_calls") or []
             messages.append({k: v for k, v in msg.items() if k in ("role", "content", "tool_calls")})
@@ -466,4 +473,4 @@ class OpenAICompatAgent:
                 handled = True
             for c in calls:
                 messages.append({"role": "tool", "tool_call_id": c.get("id", ""), "content": "ok"})
-        return {"speech": speech, "changes": changes, "ms": total_ms, "handled": handled, "calls": log, "errors": errors}
+        return {"speech": speech, "changes": changes, "ms": sum(times), "turn_ms": times, "handled": handled, "calls": log, "errors": errors}

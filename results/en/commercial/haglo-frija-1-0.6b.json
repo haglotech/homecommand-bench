@@ -5080,7 +5080,7 @@
    "case_key": "934ef3301d22951b",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: light.kueche1_licht, light.kueche3_licht, light.kueche5_licht",
+   "why": "too slow: 106 s (90 s allowed)",
    "speech": "",
    "changes": {
     "light.kueche1_licht": {
@@ -7177,6 +7177,14 @@
     "sensor.set_position: Action sensor.set_position not found",
     "sensor.set_position: Action sensor.set_position not found",
     "sensor.set_position: Action sensor.set_position not found"
+   ]
+  }
+ ],
+ "rescored": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "office-building-10073: too slow: 106 s (90 s allowed)"
    ]
   }
  ]

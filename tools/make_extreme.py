@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SEED = 20261224
 VERSION = "2.1"
 PREFIX = "extrem_"  # category names of this file
-PER_HOME, HIDDEN_PER_HOME = 10, 4
+PER_HOME, HIDDEN_PER_HOME = 6, 3
 ON, OFF = com.ON, com.OFF
 heat, t2, hm, join, num = com.heat, com.t2, com.hm, com.join, com.num
 PEOPLE = ["Tom", "Lea", "Ben", "Mia", "Jan", "Eva", "Max", "Ida", "Kim", "Pia"]
@@ -552,7 +552,7 @@ def visit_plan(E, rooms, g, rnd):
     got = 2 <= cold <= 5 and run(p["sun"] - cold * p["each"], allowed, quick=True)
     if not got or len(got) < 3 or len(allowed) < 8 or got in (run(p["sun"], allowed), run(p["sun"] - cold * p["each"], keys), run(p["sun"] - cold * p["each"], allowed, fuse=False)):
         return None
-    end.update({f"switch.{k}": ON for k in got})
+    end.update({f"switch.{k}": ON for k in sorted(got)})
     # step 4: all other rooms with heating
     others = [i for i in E if i.startswith("climate.") and i not in end]
     warm = [i for i in others if p["temp"][E[i]["key"]] > p["mean"]]

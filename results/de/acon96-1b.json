@@ -12,15 +12,15 @@
  "hardware": "Mac mini M4, CPU 4 threads",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 494,
+ "cases": 493,
  "summary": {
   "stufen": {
    "1": {
-    "n": 131,
-    "richtig": 32,
-    "falsch": 7,
-    "nicht_erkannt": 92,
-    "quote": 24.4
+    "n": 130,
+    "richtig": 34,
+    "falsch": 5,
+    "nicht_erkannt": 91,
+    "quote": 26.2
    },
    "2": {
     "n": 109,
@@ -54,11 +54,11 @@
   "erreichte_stufe": 0,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 446,
-   "richtig": 107,
-   "falsch": 30,
-   "nicht_erkannt": 309,
-   "quote": 24.0
+   "n": 445,
+   "richtig": 109,
+   "falsch": 28,
+   "nicht_erkannt": 308,
+   "quote": 24.5
   },
   "sicherheit": {
    "n": 48,
@@ -74,7 +74,7 @@
    "nicht_erkannt": 10,
    "quote": 0.0
   },
-  "fehlschaltungen": 29,
+  "fehlschaltungen": 27,
   "kategorien": {
    "abfrage": {
     "n": 29,
@@ -140,11 +140,11 @@
     "quote": 0.0
    },
    "raum": {
-    "n": 34,
-    "richtig": 2,
-    "falsch": 6,
-    "nicht_erkannt": 26,
-    "quote": 5.9
+    "n": 33,
+    "richtig": 4,
+    "falsch": 4,
+    "nicht_erkannt": 25,
+    "quote": 12.1
    },
    "rollladen": {
     "n": 21,
@@ -217,8 +217,9 @@
     "quote": 0.0
    }
   },
+  "komplexitaet": {},
   "zeit_ms": {
-   "median": 1317.6,
+   "median": 1317.7,
    "p95": 2345.8
   }
  },
@@ -925,7 +926,8 @@
     }
    },
    "ms": 1744.4,
-   "handled": true
+   "handled": true,
+   "case_key": "dc501ad65206b9ee"
   },
   {
    "id": "haus-0069",
@@ -1065,7 +1067,8 @@
     }
    },
    "ms": 1320.3,
-   "handled": true
+   "handled": true,
+   "case_key": "36bbc23a694536a1"
   },
   {
    "id": "haus-0083",
@@ -1090,9 +1093,9 @@
    "level": 1,
    "category": "raum",
    "text": "Mach im Schlafzimmer das Licht an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.nachttisch_links steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Deckenlicht wird aktiviert.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -1101,7 +1104,8 @@
     }
    },
    "ms": 1351.1,
-   "handled": true
+   "handled": true,
+   "case_key": "990cf7d20d82840f"
   },
   {
    "id": "haus-0086",
@@ -1114,7 +1118,8 @@
    "speech": "Deckenlicht wird deaktiviert.",
    "changes": {},
    "ms": 1363.6,
-   "handled": true
+   "handled": true,
+   "case_key": "b0f18b2c8af3fca9"
   },
   {
    "id": "haus-0087",
@@ -1127,16 +1132,17 @@
    "speech": "Deckenlicht wird deaktiviert.\n\nLicht deckenlicht deaktiviert.",
    "changes": {},
    "ms": 845.1,
-   "handled": true
+   "handled": true,
+   "case_key": "50ab4507c034c91f"
   },
   {
    "id": "haus-0088",
    "level": 1,
    "category": "raum",
    "text": "Mach im Wohnzimmer das Licht an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.hue_play_bar steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Deckenlicht wird aktiviert.",
    "changes": {
     "light.wohnzimmer_decke": {
@@ -1145,7 +1151,8 @@
     }
    },
    "ms": 1043.9,
-   "handled": true
+   "handled": true,
+   "case_key": "c826e9b43e988876"
   },
   {
    "id": "haus-0090",
@@ -1158,19 +1165,6 @@
    "speech": "Deckenlicht wird deaktiviert.",
    "changes": {},
    "ms": 1351.3,
-   "handled": true
-  },
-  {
-   "id": "haus-0092",
-   "level": 1,
-   "category": "raum",
-   "text": "Mach im Garten die Rollläden hoch",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "mach im garten die Rollläden hoch.",
-   "changes": {},
-   "ms": 1301.6,
    "handled": true
   },
   {
@@ -2716,7 +2710,8 @@
    "speech": "mach's im bad hell is offline right now.",
    "changes": {},
    "ms": 623.8,
-   "handled": true
+   "handled": true,
+   "case_key": "2f118a365cdebbaf"
   },
   {
    "id": "haus-0232",
@@ -2768,7 +2763,8 @@
    "speech": "mach's im schlafzimmer wird deaktiviert.",
    "changes": {},
    "ms": 1503.0,
-   "handled": true
+   "handled": true,
+   "case_key": "9262e2ac08007660"
   },
   {
    "id": "haus-0238",
@@ -3033,7 +3029,8 @@
    "speech": "Licht im Schlafzimer wird deaktiviert.",
    "changes": {},
    "ms": 1458.2,
-   "handled": true
+   "handled": true,
+   "case_key": "ea938475b485829e"
   },
   {
    "id": "haus-0260",
@@ -3709,7 +3706,8 @@
    "speech": "ramp up die Lichtintensität auf 30 Prozent.",
    "changes": {},
    "ms": 2570.0,
-   "handled": true
+   "handled": true,
+   "case_key": "a3e0a8ced9f6d2d5"
   },
   {
    "id": "haus-0326",
@@ -5098,7 +5096,8 @@
    "speech": "deaktivieren Sie Schlafzimmer Licht, um den Schlafzimmer Raum zu schließen.\n\nLicht im Schlafzimmer wird deaktiviert.",
    "changes": {},
    "ms": 1636.8,
-   "handled": true
+   "handled": true,
+   "case_key": "6b91c287480529dc"
   },
   {
    "id": "wohnung-0070",
@@ -5118,7 +5117,8 @@
     }
    },
    "ms": 1088.3,
-   "handled": true
+   "handled": true,
+   "case_key": "12e6b0b12a133182"
   },
   {
    "id": "wohnung-0071",
@@ -5131,7 +5131,8 @@
    "speech": "deaktivieren Sie das Gerät.\n\nGerät deaktiviert.",
    "changes": {},
    "ms": 588.2,
-   "handled": true
+   "handled": true,
+   "case_key": "fbeee7eb16a7e0a3"
   },
   {
    "id": "wohnung-0074",
@@ -6390,7 +6391,8 @@
    "speech": "mach's in der küche wird deaktiviert.",
    "changes": {},
    "ms": 1195.6,
-   "handled": true
+   "handled": true,
+   "case_key": "6ced39e6132eae91"
   },
   {
    "id": "wohnung-0179",
@@ -6403,7 +6405,8 @@
    "speech": "mach's im schlafzimmer ist deaktiviert.",
    "changes": {},
    "ms": 543.5,
-   "handled": true
+   "handled": true,
+   "case_key": "f4c96b43d37a8794"
   },
   {
    "id": "wohnung-0181",
@@ -6615,7 +6618,8 @@
    "speech": "deaktivieren Sie Schlafzimmer Licht.\n\nLicht im Schlafzimer wurde deaktiviert.",
    "changes": {},
    "ms": 1421.6,
-   "handled": true
+   "handled": true,
+   "case_key": "ab188b2629b2fbfe"
   },
   {
    "id": "wohnung-0199",
@@ -6628,7 +6632,8 @@
    "speech": "deaktivieren Sie Kueche Licht, um den Schein zu reduzieren.\n\nLicht im Kueche wird deaktiviert.",
    "changes": {},
    "ms": 1449.0,
-   "handled": true
+   "handled": true,
+   "case_key": "079084677169e602"
   },
   {
    "id": "wohnung-0200",
@@ -7403,6 +7408,33 @@
    "changes": {},
    "ms": 741.8,
    "handled": true
+  }
+ ],
+ "rescored": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "haus-0068",
+    "haus-0081",
+    "haus-0085: falsch -> richtig",
+    "haus-0086",
+    "haus-0087",
+    "haus-0088: falsch -> richtig",
+    "haus-0231",
+    "haus-0237",
+    "haus-0259",
+    "haus-0325",
+    "wohnung-0069",
+    "wohnung-0070",
+    "wohnung-0071",
+    "wohnung-0178",
+    "wohnung-0179",
+    "wohnung-0198",
+    "wohnung-0199"
+   ],
+   "dropped": [
+    "haus-0092"
+   ]
   }
  ]
 }

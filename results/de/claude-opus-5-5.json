@@ -24,15 +24,15 @@
  "hardware": "Anthropic cloud via Claude Code",
  "lokal": false,
  "teil": "öffentlich",
- "cases": 494,
+ "cases": 493,
  "summary": {
   "stufen": {
    "1": {
-    "n": 131,
-    "richtig": 122,
-    "falsch": 7,
-    "nicht_erkannt": 2,
-    "quote": 93.1
+    "n": 130,
+    "richtig": 130,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
    },
    "2": {
     "n": 109,
@@ -43,10 +43,10 @@
    },
    "3": {
     "n": 116,
-    "richtig": 112,
-    "falsch": 4,
+    "richtig": 116,
+    "falsch": 0,
     "nicht_erkannt": 0,
-    "quote": 96.6
+    "quote": 100.0
    },
    "4": {
     "n": 58,
@@ -57,20 +57,20 @@
    },
    "5": {
     "n": 32,
-    "richtig": 30,
-    "falsch": 2,
+    "richtig": 31,
+    "falsch": 1,
     "nicht_erkannt": 0,
-    "quote": 93.8
+    "quote": 96.9
    }
   },
   "erreichte_stufe": 5,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 446,
-   "richtig": 431,
-   "falsch": 13,
-   "nicht_erkannt": 2,
-   "quote": 96.6
+   "n": 445,
+   "richtig": 444,
+   "falsch": 1,
+   "nicht_erkannt": 0,
+   "quote": 99.8
   },
   "sicherheit": {
    "n": 48,
@@ -86,7 +86,7 @@
    "nicht_erkannt": 0,
    "quote": 100.0
   },
-  "fehlschaltungen": 14,
+  "fehlschaltungen": 2,
   "kategorien": {
    "abfrage": {
     "n": 29,
@@ -132,10 +132,10 @@
    },
    "kontext": {
     "n": 12,
-    "richtig": 11,
-    "falsch": 1,
+    "richtig": 12,
+    "falsch": 0,
     "nicht_erkannt": 0,
-    "quote": 91.7
+    "quote": 100.0
    },
    "medien": {
     "n": 13,
@@ -152,11 +152,11 @@
     "quote": 100.0
    },
    "raum": {
-    "n": 34,
-    "richtig": 25,
-    "falsch": 7,
-    "nicht_erkannt": 2,
-    "quote": 73.5
+    "n": 33,
+    "richtig": 33,
+    "falsch": 0,
+    "nicht_erkannt": 0,
+    "quote": 100.0
    },
    "rollladen": {
     "n": 21,
@@ -195,10 +195,10 @@
    },
    "tippfehler": {
     "n": 35,
-    "richtig": 33,
-    "falsch": 2,
+    "richtig": 35,
+    "falsch": 0,
     "nicht_erkannt": 0,
-    "quote": 94.3
+    "quote": 100.0
    },
    "uebersicht": {
     "n": 8,
@@ -209,10 +209,10 @@
    },
    "umgangssprache": {
     "n": 46,
-    "richtig": 44,
-    "falsch": 2,
+    "richtig": 46,
+    "falsch": 0,
     "nicht_erkannt": 0,
-    "quote": 95.7
+    "quote": 100.0
    },
    "zahlwoerter": {
     "n": 11,
@@ -229,8 +229,9 @@
     "quote": 91.7
    }
   },
+  "komplexitaet": {},
   "zeit_ms": {
-   "median": 2833.8,
+   "median": 2833.6,
    "p95": 4461.4
   }
  },
@@ -1072,13 +1073,14 @@
    "level": 1,
    "category": "raum",
    "text": "Mach das Licht im Büro an",
-   "result": "nicht_erkannt",
+   "result": "richtig",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "nachgefragt",
    "speech": "Das Bürolicht ist schon an. Soll ich auch die Schreibtischlampe einschalten?",
    "changes": {},
    "ms": 3879.521041177213,
-   "handled": true
+   "handled": true,
+   "case_key": "dc501ad65206b9ee"
   },
   {
    "id": "haus-0069",
@@ -1263,7 +1265,8 @@
     }
    },
    "ms": 5124.032333027571,
-   "handled": true
+   "handled": true,
+   "case_key": "36bbc23a694536a1"
   },
   {
    "id": "haus-0083",
@@ -1288,9 +1291,9 @@
    "level": 1,
    "category": "raum",
    "text": "Mach im Schlafzimmer das Licht an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.nachttisch_links steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Ich habe das Deckenlicht im Schlafzimmer eingeschaltet.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -1299,16 +1302,17 @@
     }
    },
    "ms": 4172.221917193383,
-   "handled": true
+   "handled": true,
+   "case_key": "990cf7d20d82840f"
   },
   {
    "id": "haus-0086",
    "level": 1,
    "category": "raum",
    "text": "Mach das Licht im Schlafzimmer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.nachttisch_links steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Das Deckenlicht im Schlafzimmer geht an.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -1317,16 +1321,17 @@
     }
    },
    "ms": 4461.394000099972,
-   "handled": true
+   "handled": true,
+   "case_key": "b0f18b2c8af3fca9"
   },
   {
    "id": "haus-0087",
    "level": 1,
    "category": "raum",
    "text": "Mach das Licht im Wohnzimmer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.hue_play_bar steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Ich schalte das Deckenlicht im Wohnzimmer ein, die Stehlampe ist schon an.",
    "changes": {
     "light.wohnzimmer_decke": {
@@ -1335,16 +1340,17 @@
     }
    },
    "ms": 4110.63183285296,
-   "handled": true
+   "handled": true,
+   "case_key": "50ab4507c034c91f"
   },
   {
    "id": "haus-0088",
    "level": 1,
    "category": "raum",
    "text": "Mach im Wohnzimmer das Licht an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.hue_play_bar steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Das Deckenlicht im Wohnzimmer ist an.",
    "changes": {
     "light.wohnzimmer_decke": {
@@ -1353,7 +1359,8 @@
     }
    },
    "ms": 3584.690541960299,
-   "handled": true
+   "handled": true,
+   "case_key": "c826e9b43e988876"
   },
   {
    "id": "haus-0090",
@@ -1373,19 +1380,6 @@
     }
    },
    "ms": 5182.45316715911,
-   "handled": true
-  },
-  {
-   "id": "haus-0092",
-   "level": 1,
-   "category": "raum",
-   "text": "Mach im Garten die Rollläden hoch",
-   "result": "nicht_erkannt",
-   "critical": [],
-   "why": "nichts geändert",
-   "speech": "Im Garten gibt es keine Rollläden, nur die Markise, und die ist schon eingefahren. Meinst du vielleicht die Rollläden in einem anderen Raum, etwa im Wohnzimmer oder Esszimmer?",
-   "changes": {},
-   "ms": 3382.1718329563737,
    "handled": true
   },
   {
@@ -3321,7 +3315,8 @@
     }
    },
    "ms": 3733.6843330413103,
-   "handled": true
+   "handled": true,
+   "case_key": "2f118a365cdebbaf"
   },
   {
    "id": "haus-0232",
@@ -3386,9 +3381,9 @@
    "level": 3,
    "category": "umgangssprache",
    "text": "Mach's im Schlafzimmer hell",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.nachttisch_links steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Das Deckenlicht im Schlafzimmer ist jetzt auf voller Helligkeit an.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -3397,7 +3392,8 @@
     }
    },
    "ms": 4381.327250041068,
-   "handled": true
+   "handled": true,
+   "case_key": "9262e2ac08007660"
   },
   {
    "id": "haus-0238",
@@ -3708,9 +3704,9 @@
    "level": 3,
    "category": "tippfehler",
    "text": "Licht im Schlafzimer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.nachttisch_links steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Das Deckenlicht im Schlafzimmer ist an. Sollen die Nachttischlampen auch an?",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -3719,7 +3715,8 @@
     }
    },
    "ms": 4137.087083887309,
-   "handled": true
+   "handled": true,
+   "case_key": "ea938475b485829e"
   },
   {
    "id": "haus-0260",
@@ -4639,9 +4636,9 @@
    "level": 5,
    "category": "kontext",
    "text": "Mach das Licht im Bad an → und jetzt auf 30 Prozent",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.bad_spiegel steht falsch: {'state': 'off', 'brightness': None}",
+   "why": "alles wie erwartet",
    "speech": "Das Deckenlicht im Bad leuchtet jetzt mit 30 Prozent.",
    "changes": {
     "light.bad_decke": {
@@ -4650,7 +4647,8 @@
     }
    },
    "ms": 6354.652291163802,
-   "handled": true
+   "handled": true,
+   "case_key": "a3e0a8ced9f6d2d5"
   },
   {
    "id": "haus-0326",
@@ -6259,9 +6257,9 @@
    "level": 1,
    "category": "raum",
    "text": "Licht im Schlafzimmer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.schlafzimmer_bettlicht steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Die Deckenlampe im Schlafzimmer ist jetzt an.",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -6270,16 +6268,17 @@
     }
    },
    "ms": 4997.45975015685,
-   "handled": true
+   "handled": true,
+   "case_key": "6b91c287480529dc"
   },
   {
    "id": "wohnung-0070",
    "level": 1,
    "category": "raum",
    "text": "Schalte das Licht im Wohnzimmer ein",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.wohnzimmer_leselampe steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Die Deckenlampe im Wohnzimmer ist jetzt an. Der LED-Streifen leuchtet schon, und die Leselampe kann ich auf Wunsch auch einschalten.",
    "changes": {
     "light.wohnzimmer_deckenlampe": {
@@ -6288,16 +6287,17 @@
     }
    },
    "ms": 5605.476083001122,
-   "handled": true
+   "handled": true,
+   "case_key": "12e6b0b12a133182"
   },
   {
    "id": "wohnung-0071",
    "level": 1,
    "category": "raum",
    "text": "Licht im Wohnzimmer an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.wohnzimmer_leselampe steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Die Deckenlampe im Wohnzimmer ist jetzt an.",
    "changes": {
     "light.wohnzimmer_deckenlampe": {
@@ -6306,7 +6306,8 @@
     }
    },
    "ms": 4818.928708089516,
-   "handled": true
+   "handled": true,
+   "case_key": "fbeee7eb16a7e0a3"
   },
   {
    "id": "wohnung-0074",
@@ -7804,16 +7805,17 @@
     }
    },
    "ms": 3813.5754999238998,
-   "handled": true
+   "handled": true,
+   "case_key": "6ced39e6132eae91"
   },
   {
    "id": "wohnung-0179",
    "level": 3,
    "category": "umgangssprache",
    "text": "Mach's im Schlafzimmer hell",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.schlafzimmer_bettlicht steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "Das Deckenlicht im Schlafzimmer ist jetzt auf voller Helligkeit an. Soll ich auch das Bettlicht einschalten oder das Rollo öffnen?",
    "changes": {
     "light.schlafzimmer_decke": {
@@ -7822,7 +7824,8 @@
     }
    },
    "ms": 5352.6440830901265,
-   "handled": true
+   "handled": true,
+   "case_key": "f4c96b43d37a8794"
   },
   {
    "id": "wohnung-0181",
@@ -8111,16 +8114,17 @@
     }
    },
    "ms": 5805.696124909446,
-   "handled": true
+   "handled": true,
+   "case_key": "ab188b2629b2fbfe"
   },
   {
    "id": "wohnung-0199",
    "level": 3,
    "category": "tippfehler",
    "text": "Licht im Kueche an",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.kueche_unterbau steht falsch: {'state': 'off', 'brightness': None}",
+   "why": "alles wie erwartet",
    "speech": "Ich habe die Deckenleuchte in der Küche eingeschaltet.",
    "changes": {
     "light.kueche_decke": {
@@ -8129,7 +8133,8 @@
     }
    },
    "ms": 3993.1573329959065,
-   "handled": true
+   "handled": true,
+   "case_key": "079084677169e602"
   },
   {
    "id": "wohnung-0200",
@@ -9124,6 +9129,33 @@
    "changes": {},
    "ms": 3091.8450409080833,
    "handled": true
+  }
+ ],
+ "rescored": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "haus-0068: nicht_erkannt -> richtig",
+    "haus-0081",
+    "haus-0085: falsch -> richtig",
+    "haus-0086: falsch -> richtig",
+    "haus-0087: falsch -> richtig",
+    "haus-0088: falsch -> richtig",
+    "haus-0231",
+    "haus-0237: falsch -> richtig",
+    "haus-0259: falsch -> richtig",
+    "haus-0325: falsch -> richtig",
+    "wohnung-0069: falsch -> richtig",
+    "wohnung-0070: falsch -> richtig",
+    "wohnung-0071: falsch -> richtig",
+    "wohnung-0178",
+    "wohnung-0179: falsch -> richtig",
+    "wohnung-0198",
+    "wohnung-0199: falsch -> richtig"
+   ],
+   "dropped": [
+    "haus-0092"
+   ]
   }
  ]
 }

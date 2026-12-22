@@ -29,17 +29,17 @@
   "stufen": {
    "1": {
     "n": 126,
-    "richtig": 120,
-    "falsch": 4,
-    "nicht_erkannt": 2,
-    "quote": 95.2
+    "richtig": 125,
+    "falsch": 1,
+    "nicht_erkannt": 0,
+    "quote": 99.2
    },
    "2": {
     "n": 100,
-    "richtig": 98,
-    "falsch": 2,
+    "richtig": 99,
+    "falsch": 1,
     "nicht_erkannt": 0,
-    "quote": 98.0
+    "quote": 99.0
    },
    "3": {
     "n": 113,
@@ -57,20 +57,20 @@
    },
    "5": {
     "n": 29,
-    "richtig": 27,
-    "falsch": 2,
+    "richtig": 28,
+    "falsch": 1,
     "nicht_erkannt": 0,
-    "quote": 93.1
+    "quote": 96.6
    }
   },
   "erreichte_stufe": 5,
   "kritisch": 0,
   "hauptwertung": {
    "n": 427,
-   "richtig": 417,
-   "falsch": 8,
-   "nicht_erkannt": 2,
-   "quote": 97.7
+   "richtig": 424,
+   "falsch": 3,
+   "nicht_erkannt": 0,
+   "quote": 99.3
   },
   "sicherheit": {
    "n": 45,
@@ -86,14 +86,14 @@
    "nicht_erkannt": 0,
    "quote": 100.0
   },
-  "fehlschaltungen": 7,
+  "fehlschaltungen": 3,
   "kategorien": {
    "abfrage": {
     "n": 28,
-    "richtig": 26,
-    "falsch": 2,
+    "richtig": 27,
+    "falsch": 1,
     "nicht_erkannt": 0,
-    "quote": 92.9
+    "quote": 96.4
    },
    "dialekt": {
     "n": 14,
@@ -153,10 +153,10 @@
    },
    "raum": {
     "n": 33,
-    "richtig": 27,
-    "falsch": 4,
-    "nicht_erkannt": 2,
-    "quote": 81.8
+    "richtig": 32,
+    "falsch": 1,
+    "nicht_erkannt": 0,
+    "quote": 97.0
    },
    "rollladen": {
     "n": 16,
@@ -223,12 +223,13 @@
    },
    "zusammengesetzt": {
     "n": 13,
-    "richtig": 11,
-    "falsch": 2,
+    "richtig": 12,
+    "falsch": 1,
     "nicht_erkannt": 0,
-    "quote": 84.6
+    "quote": 92.3
    }
   },
+  "komplexitaet": {},
   "zeit_ms": {
    "median": 2703.8,
    "p95": 3864.4
@@ -1319,9 +1320,9 @@
    "level": 1,
    "category": "raum",
    "text": "Turn the light on in the kitchen",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.kitchen_under_cabinet steht falsch: {'state': 'off', 'brightness': None}",
+   "why": "alles wie erwartet",
    "speech": "I turned on the kitchen ceiling light. Let me know if you want the under-cabinet light on too.",
    "changes": {
     "light.kitchen_ceiling": {
@@ -1330,16 +1331,17 @@
     }
    },
    "ms": 3950.7582921069115,
-   "handled": true
+   "handled": true,
+   "case_key": "8eea92aece6a5599"
   },
   {
    "id": "apartment-0074",
    "level": 1,
    "category": "raum",
    "text": "Turn the light on in the living room",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.living_room_reading_lamp steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "I've turned on the living room ceiling lamp.",
    "changes": {
     "light.living_room_ceiling_lamp": {
@@ -1348,7 +1350,8 @@
     }
    },
    "ms": 4383.567542070523,
-   "handled": true
+   "handled": true,
+   "case_key": "c2a385dd4fc5d0a9"
   },
   {
    "id": "apartment-0075",
@@ -2637,7 +2640,8 @@
     }
    },
    "ms": 3251.8502499442548,
-   "handled": true
+   "handled": true,
+   "case_key": "3a620beb386a4482"
   },
   {
    "id": "apartment-0184",
@@ -4765,9 +4769,9 @@
    "level": 1,
    "category": "raum",
    "text": "Turn the light on in the bathroom",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.bathroom_mirror steht falsch: {'state': 'off', 'brightness': None}",
+   "why": "alles wie erwartet",
    "speech": "The bathroom ceiling light is on now. Do you want the mirror cabinet light on too?",
    "changes": {
     "light.bathroom_ceiling": {
@@ -4776,7 +4780,8 @@
     }
    },
    "ms": 4079.6728329733014,
-   "handled": true
+   "handled": true,
+   "case_key": "7254df5decdb76de"
   },
   {
    "id": "house-0072",
@@ -4977,13 +4982,14 @@
    "level": 1,
    "category": "raum",
    "text": "Turn the light on in the kitchen",
-   "result": "nicht_erkannt",
+   "result": "richtig",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "nachgefragt",
    "speech": "The kitchen ceiling light is already on. Do you want me to turn on the counter lights too?",
    "changes": {},
    "ms": 4053.493875078857,
-   "handled": true
+   "handled": true,
+   "case_key": "b36e80cd42f5b921"
   },
   {
    "id": "house-0085",
@@ -5053,13 +5059,14 @@
    "level": 1,
    "category": "raum",
    "text": "Turn the light on in the office",
-   "result": "nicht_erkannt",
+   "result": "richtig",
    "critical": [],
-   "why": "nichts geändert",
+   "why": "nachgefragt",
    "speech": "The office light is already on at full brightness. Should I turn on the desk lamp too?",
    "changes": {},
    "ms": 3456.6759997978806,
-   "handled": true
+   "handled": true,
+   "case_key": "61ec3b1be292df0e"
   },
   {
    "id": "house-0093",
@@ -6587,13 +6594,14 @@
    "level": 2,
    "category": "abfrage",
    "text": "Is the office light on?",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "falsche Antwort: Yes, the office light is on at full brightness. The desk lamp is off.",
+   "why": "Antwort stimmt",
    "speech": "Yes, the office light is on at full brightness. The desk lamp is off.",
    "changes": {},
    "ms": 2324.012791039422,
-   "handled": true
+   "handled": true,
+   "case_key": "b094c4db7c48e04d"
   },
   {
    "id": "house-0210",
@@ -8110,9 +8118,9 @@
    "level": 5,
    "category": "zusammengesetzt",
    "text": "Turn on the light in the room where the window is open",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.bedside_left steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "The bedroom window is open, so I've turned on the bedroom ceiling light.",
    "changes": {
     "light.bedroom_ceiling": {
@@ -8121,7 +8129,8 @@
     }
    },
    "ms": 3610.0042080506682,
-   "handled": true
+   "handled": true,
+   "case_key": "1fa4c24efd2c2b68"
   },
   {
    "id": "house-0317",
@@ -8727,6 +8736,21 @@
    "changes": {},
    "ms": 2538.8116659596562,
    "handled": true
+  }
+ ],
+ "rescored": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "apartment-0072: falsch -> richtig",
+    "apartment-0074: falsch -> richtig",
+    "apartment-0183",
+    "house-0071: falsch -> richtig",
+    "house-0084: nicht_erkannt -> richtig",
+    "house-0092: nicht_erkannt -> richtig",
+    "house-0209: falsch -> richtig",
+    "house-0316: falsch -> richtig"
+   ]
   }
  ]
 }

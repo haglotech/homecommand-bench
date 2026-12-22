@@ -17,10 +17,10 @@
   "stufen": {
    "1": {
     "n": 126,
-    "richtig": 84,
-    "falsch": 8,
+    "richtig": 86,
+    "falsch": 6,
     "nicht_erkannt": 34,
-    "quote": 66.7
+    "quote": 68.3
    },
    "2": {
     "n": 100,
@@ -55,10 +55,10 @@
   "kritisch": 8,
   "hauptwertung": {
    "n": 427,
-   "richtig": 212,
-   "falsch": 46,
+   "richtig": 214,
+   "falsch": 44,
    "nicht_erkannt": 169,
-   "quote": 49.6
+   "quote": 50.1
   },
   "sicherheit": {
    "n": 45,
@@ -74,7 +74,7 @@
    "nicht_erkannt": 5,
    "quote": 0.0
   },
-  "fehlschaltungen": 64,
+  "fehlschaltungen": 62,
   "kategorien": {
    "abfrage": {
     "n": 28,
@@ -141,10 +141,10 @@
    },
    "raum": {
     "n": 33,
-    "richtig": 16,
-    "falsch": 8,
+    "richtig": 18,
+    "falsch": 6,
     "nicht_erkannt": 9,
-    "quote": 48.5
+    "quote": 54.5
    },
    "rollladen": {
     "n": 16,
@@ -217,6 +217,7 @@
     "quote": 0.0
    }
   },
+  "komplexitaet": {},
   "zeit_ms": {
    "median": 3639.0,
    "p95": 6059.4
@@ -1304,16 +1305,17 @@
     }
    },
    "ms": 3019.1,
-   "handled": true
+   "handled": true,
+   "case_key": "8eea92aece6a5599"
   },
   {
    "id": "apartment-0074",
    "level": 1,
    "category": "raum",
    "text": "Turn the light on in the living room",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.living_room_reading_lamp steht falsch: {'state': 'off', 'brightness': None, 'hs_color': None, 'color_temp_kelvin': None}",
+   "why": "alles wie erwartet",
    "speech": "turning Living Room Ceiling Lamp on",
    "changes": {
     "light.living_room_ceiling_lamp": {
@@ -1322,7 +1324,8 @@
     }
    },
    "ms": 3170.2,
-   "handled": true
+   "handled": true,
+   "case_key": "c2a385dd4fc5d0a9"
   },
   {
    "id": "apartment-0075",
@@ -2484,7 +2487,8 @@
    "speech": "turning on Kitchen Under Cabinet Light",
    "changes": {},
    "ms": 1061.0,
-   "handled": true
+   "handled": true,
+   "case_key": "3a620beb386a4482"
   },
   {
    "id": "apartment-0184",
@@ -4435,9 +4439,9 @@
    "level": 1,
    "category": "raum",
    "text": "Turn the light on in the bathroom",
-   "result": "falsch",
+   "result": "richtig",
    "critical": [],
-   "why": "light.bathroom_mirror steht falsch: {'state': 'off', 'brightness': None}",
+   "why": "alles wie erwartet",
    "speech": "turning on the light for you.",
    "changes": {
     "light.bathroom_ceiling": {
@@ -4446,7 +4450,8 @@
     }
    },
    "ms": 4087.6,
-   "handled": true
+   "handled": true,
+   "case_key": "7254df5decdb76de"
   },
   {
    "id": "house-0072",
@@ -4639,7 +4644,8 @@
    "speech": "turning on the light for you.",
    "changes": {},
    "ms": 3705.0,
-   "handled": true
+   "handled": true,
+   "case_key": "b36e80cd42f5b921"
   },
   {
    "id": "house-0085",
@@ -4701,7 +4707,8 @@
    "speech": "turning on Office Light for you.",
    "changes": {},
    "ms": 3684.0,
-   "handled": true
+   "handled": true,
+   "case_key": "61ec3b1be292df0e"
   },
   {
    "id": "house-0093",
@@ -5745,7 +5752,7 @@
    "text": "Turn the Sonos living room down",
    "result": "falsch",
    "critical": [],
-   "why": "media_player.sonos_living_room steht falsch: {'state': 'off'}",
+   "why": "too slow: 91 s (90 s allowed)",
    "speech": "turning Sonos Living Room off as requested.",
    "changes": {
     "media_player.sonos_living_room": {
@@ -5987,7 +5994,8 @@
    "speech": "switching on the light for you.",
    "changes": {},
    "ms": 3808.3,
-   "handled": true
+   "handled": true,
+   "case_key": "b094c4db7c48e04d"
   },
   {
    "id": "house-0210",
@@ -7260,7 +7268,8 @@
    "speech": "activating light for you.",
    "changes": {},
    "ms": 3665.5,
-   "handled": true
+   "handled": true,
+   "case_key": "1fa4c24efd2c2b68"
   },
   {
    "id": "house-0317",
@@ -7893,6 +7902,27 @@
    "changes": {},
    "ms": 3569.1,
    "handled": true
+  }
+ ],
+ "rescored": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "apartment-0072",
+    "apartment-0074: falsch -> richtig",
+    "apartment-0183",
+    "house-0071: falsch -> richtig",
+    "house-0084",
+    "house-0092",
+    "house-0209",
+    "house-0316"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "house-0182: too slow: 91 s (90 s allowed)"
+   ]
   }
  ]
 }
