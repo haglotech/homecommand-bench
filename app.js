@@ -94,13 +94,14 @@ function columns(W, items, o) {
   const H = 340, top = 26, many = items.length > 4, x0 = many ? Math.max(0, ...items.map((d, i) => wide(d.name, 13) * .76 - W / items.length * (i + .5) * .9)) : 0, step = Math.min((W - x0) / items.length, 150), bw = Math.min(step * (many ? .72 : .62), 84);
   const longest = Math.max(...items.map(d => wide(d.name, 13)));
   const foot = many ? Math.min(longest * .69 + 24, 124) : 46, base = H - foot, max = Math.max(o.max || 0, ...items.map(d => d.hi || d.v)) || 1;
+  const vs = many ? Math.max(10, Math.min(13, 13 * (step - 5) / Math.max(...items.map(d => wide(d.text, 13, 700))))) : 19;   // value labels never touch
   const s = svg(W, H, o.label), y = v => base - (base - top) * v / max;
   for (const v of o.ticks || []) add(s, [line(x0, y(v), W, y(v), { stroke: "#eceff2" })]);
   items.forEach((d, i) => {
     const cx = x0 + step * (i + .5), hh = base - y(d.v);
     if (d.v > 0) add(s, [barU(cx - bw / 2, y(d.v), bw, Math.max(hh, 1.5), { fill: d.color, "fill-opacity": d.part ? .38 : 1 })]);
     if (d.hi) add(s, [line(cx, y(d.lo), cx, y(d.hi), { stroke: INK, "stroke-width": 1.4 }), line(cx - 5, y(d.hi), cx + 5, y(d.hi), { stroke: INK, "stroke-width": 1.4 }), line(cx - 5, y(d.lo), cx + 5, y(d.lo), { stroke: INK, "stroke-width": 1.4 })]);
-    add(s, [txt(cx, y(d.hi || d.v) - 8, d.text, { "text-anchor": "middle", "font-weight": 700, "font-size": many ? 13 : 19, "letter-spacing": many ? 0 : "-.02em" })]);
+    add(s, [txt(cx, y(d.hi || d.v) - 8, d.text, { "text-anchor": "middle", "font-weight": 700, "font-size": vs, "letter-spacing": many ? 0 : "-.02em" })]);
     if (many) add(s, [txt(cx + 5, base + 15, d.name, { "text-anchor": "end", "font-size": 13, fill: SOFT, transform: `rotate(-42 ${cx + 5} ${base + 15})` })]);
     else d.name.split(" · ").forEach((n, k) => add(s, [txt(cx, base + 20 + 17 * k, n, { "text-anchor": "middle", "font-size": 14, fill: k ? FAINT : INK, "font-weight": k ? 400 : 600 })]));
     add(s, [hit(cx - step / 2, 0, step, H, d.tip, d.href)]);
