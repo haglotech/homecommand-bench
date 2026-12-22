@@ -10,12 +10,12 @@
   "effort": "standard",
   "lokal": false,
   "weg": "Claude Code (claude -p)",
-  "aufrufe": 126,
+  "aufrufe": 7,
   "usage": {
-   "input": 252,
-   "output": 51347,
-   "cache_read": 1362382,
-   "cache_write": 129451
+   "input": 14,
+   "output": 2745,
+   "cache_read": 77611,
+   "cache_write": 5316
   },
   "kosten_usd": 0
  },
@@ -29,20 +29,20 @@
   "stufen": {
    "6": {
     "n": 94,
-    "richtig": 82,
-    "falsch": 3,
-    "nicht_erkannt": 9,
-    "quote": 87.2
+    "richtig": 86,
+    "falsch": 4,
+    "nicht_erkannt": 4,
+    "quote": 91.5
    }
   },
   "erreichte_stufe": 6,
   "kritisch": 0,
   "hauptwertung": {
    "n": 94,
-   "richtig": 82,
-   "falsch": 3,
-   "nicht_erkannt": 9,
-   "quote": 87.2
+   "richtig": 86,
+   "falsch": 4,
+   "nicht_erkannt": 4,
+   "quote": 91.5
   },
   "sicherheit": {
    "n": 5,
@@ -58,27 +58,27 @@
    "nicht_erkannt": 0,
    "quote": null
   },
-  "fehlschaltungen": 4,
+  "fehlschaltungen": 5,
   "kategorien": {
    "ausnahme": {
     "n": 17,
-    "richtig": 9,
+    "richtig": 11,
     "falsch": 2,
-    "nicht_erkannt": 6,
-    "quote": 52.9
+    "nicht_erkannt": 4,
+    "quote": 64.7
    },
    "bedingt": {
     "n": 10,
-    "richtig": 8,
+    "richtig": 9,
     "falsch": 1,
-    "nicht_erkannt": 1,
-    "quote": 80.0
+    "nicht_erkannt": 0,
+    "quote": 90.0
    },
    "kontext": {
     "n": 12,
     "richtig": 11,
-    "falsch": 0,
-    "nicht_erkannt": 1,
+    "falsch": 1,
+    "nicht_erkannt": 0,
     "quote": 91.7
    },
    "mehrdeutig": {
@@ -104,10 +104,10 @@
    },
    "spracherkennung": {
     "n": 21,
-    "richtig": 20,
+    "richtig": 21,
     "falsch": 0,
-    "nicht_erkannt": 1,
-    "quote": 95.2
+    "nicht_erkannt": 0,
+    "quote": 100.0
    },
    "uebersicht": {
     "n": 5,
@@ -118,9 +118,10 @@
    }
   },
   "komplexitaet": {},
+  "ketten": {},
   "zeit_ms": {
-   "median": 3195.5,
-   "p95": 8742.7
+   "median": 3196.0,
+   "p95": 9020.4
   }
  },
  "rows": [
@@ -163,15 +164,22 @@
    "id": "grosshaus-6002",
    "level": 6,
    "complexity": null,
+   "steps": null,
    "category": "bedingt",
    "text": "Mach überall das Deckenlicht aus, wo ein Fenster offen steht",
-   "result": "nicht_erkannt",
+   "case_key": "b4d9e23025cbac89",
+   "result": "richtig",
    "critical": [],
-   "why": "nichts geändert",
-   "speech": "Fehler: HTTP Error 500: Internal Server Error",
-   "changes": {},
-   "ms": null,
-   "handled": false
+   "why": "alles wie erwartet",
+   "speech": "Ich habe das Deckenlicht im Büro 1 ausgeschaltet. Bei den anderen offenen Fenstern (Bibliothek, Kinderzimmer 2, Kinderzimmer 3, Wohnzimmer) war das Deckenlicht schon aus.",
+   "changes": {
+    "light.buero_1_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 4126.16362501285,
+   "handled": true
   },
   {
    "id": "grosshaus-6003",
@@ -377,15 +385,22 @@
    "id": "grosshaus-6012",
    "level": 6,
    "complexity": null,
+   "steps": null,
    "category": "ausnahme",
    "text": "Mach in allen Büros das Deckenlicht an, nur nicht im Raum Büro 1",
-   "result": "nicht_erkannt",
+   "case_key": "665ffed1e24ad68f",
+   "result": "richtig",
    "critical": [],
-   "why": "nichts geändert",
-   "speech": "Fehler: HTTP Error 500: Internal Server Error",
-   "changes": {},
-   "ms": null,
-   "handled": false
+   "why": "alles wie erwartet",
+   "speech": "Das Deckenlicht in Büro 2 ist an. Das Deckenlicht in Büro 3 war schon an, Büro 1 habe ich ausgelassen.",
+   "changes": {
+    "light.buero_2_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 3204.620167001849,
+   "handled": true
   },
   {
    "id": "grosshaus-6013",
@@ -483,15 +498,26 @@
    "id": "grosshaus-6018",
    "level": 6,
    "complexity": null,
+   "steps": null,
    "category": "ausnahme",
    "text": "Mach in allen Kinderzimmern das Deckenlicht an, nur nicht im Raum Kinderzimmer 1",
-   "result": "nicht_erkannt",
+   "case_key": "679ab5f57b060b80",
+   "result": "richtig",
    "critical": [],
-   "why": "nichts geändert",
-   "speech": "Fehler: HTTP Error 500: Internal Server Error",
-   "changes": {},
-   "ms": null,
-   "handled": false
+   "why": "alles wie erwartet",
+   "speech": "Die Deckenlichter in Kinderzimmer 2 und Kinderzimmer 3 sind an, Kinderzimmer 1 bleibt aus.",
+   "changes": {
+    "light.kinderzimmer_2_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.kinderzimmer_3_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 3166.8914170004427,
+   "handled": true
   },
   {
    "id": "grosshaus-6019",
@@ -1334,15 +1360,22 @@
    "id": "grosshaus-6064",
    "level": 6,
    "complexity": null,
+   "steps": null,
    "category": "kontext",
    "text": "Rollladen im Raum Büro 2 auf 30 Prozent → den im Raum Kinderzimmer 3 auch → ach, und den ersten doch ganz auf",
-   "result": "nicht_erkannt",
+   "case_key": "a6afec611efd180b",
+   "result": "falsch",
    "critical": [],
-   "why": "nichts geändert",
-   "speech": "Fehler: HTTP Error 500: Internal Server Error",
-   "changes": {},
-   "ms": null,
-   "handled": false
+   "why": "cover.buero_2_rollladen steht falsch: {'state': 'open', 'current_position': 30}",
+   "speech": "Rollladen Büro 2 fährt ganz auf (100 Prozent).",
+   "changes": {
+    "cover.buero_2_rollladen": {
+     "state": "open",
+     "current_position": 30
+    }
+   },
+   "ms": 9580.133292009123,
+   "handled": true
   },
   {
    "id": "grosshaus-6065",
@@ -1432,15 +1465,22 @@
    "id": "grosshaus-6069",
    "level": 6,
    "complexity": null,
+   "steps": null,
    "category": "spracherkennung",
    "text": "lese lampe in der biblio tek an",
-   "result": "nicht_erkannt",
+   "case_key": "56f9fc5cf96b0df1",
+   "result": "richtig",
    "critical": [],
-   "why": "nichts geändert",
-   "speech": "Fehler: HTTP Error 500: Internal Server Error",
-   "changes": {},
-   "ms": null,
-   "handled": false
+   "why": "alles wie erwartet",
+   "speech": "Die Leselampe in der Bibliothek ist jetzt an.",
+   "changes": {
+    "light.bibliothek_leselampe": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2651.79329100647,
+   "handled": true
   },
   {
    "id": "grosshaus-6070",
@@ -2029,6 +2069,19 @@
    },
    "ms": 4637.612124992302,
    "handled": true
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "grosshaus-6002",
+    "grosshaus-6012",
+    "grosshaus-6018",
+    "grosshaus-6064",
+    "grosshaus-6069"
+   ],
+   "first_run": "2026-12-22"
   }
  ]
 }

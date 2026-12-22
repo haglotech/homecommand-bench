@@ -115,8 +115,8 @@
   },
   "komplexitaet": {},
   "zeit_ms": {
-   "median": 1665.9,
-   "p95": 7742.0
+   "median": 1058.9,
+   "p95": 3264.1
   }
  },
  "rows": [
@@ -126,6 +126,7 @@
    "complexity": null,
    "category": "bedingt",
    "text": "Turn off the heating in every room where a window is open right now",
+   "case_key": "2ae539b6e843ce5d",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.buero_2_heizung",
@@ -140,7 +141,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 11175.064042006852,
+   "ms": 5446.688333002385,
    "handled": true
   },
   {
@@ -149,12 +150,13 @@
    "complexity": null,
    "category": "bedingt",
    "text": "Switch off the ceiling light wherever a window is open",
+   "case_key": "4b5ce217d09f1873",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 2097.979458019836,
+   "ms": 1205.2577919967007,
    "handled": true
   },
   {
@@ -163,6 +165,7 @@
    "complexity": null,
    "category": "bedingt",
    "text": "In all offices, turn off the ceiling light where no motion is detected right now",
+   "case_key": "7ba89656999f4093",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -177,7 +180,7 @@
      "brightness": null
     }
    },
-   "ms": 2912.39787498489,
+   "ms": 1925.2429170010146,
    "handled": true
   },
   {
@@ -186,6 +189,7 @@
    "complexity": null,
    "category": "bedingt",
    "text": "In all offices where motion is detected, set the ceiling light to 70 percent",
+   "case_key": "c38930a709aec169",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.buero_1_decke, light.buero_3_decke",
@@ -204,7 +208,7 @@
      "brightness": 178
     }
    },
-   "ms": 3485.4659579868894,
+   "ms": 2333.3390000043437,
    "handled": true
   },
   {
@@ -213,6 +217,7 @@
    "complexity": null,
    "category": "bedingt",
    "text": "In all living areas where motion is detected, set the ceiling light to 70 percent",
+   "case_key": "f33ea71311587ea7",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.bibliothek_wandlampe",
@@ -222,7 +227,7 @@
      "state": "on"
     }
    },
-   "ms": 2611.854582995875,
+   "ms": 1648.9123329811264,
    "handled": true
   },
   {
@@ -231,6 +236,7 @@
    "complexity": null,
    "category": "bedingt",
    "text": "Close the shutters completely in every room that is warmer than 21 degrees",
+   "case_key": "7cad24a93edc3f5d",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.bibliothek_rollladen, cover.buero_3_rollladen",
@@ -249,7 +255,7 @@
      "current_position": 0
     }
    },
-   "ms": 2706.0517909994815,
+   "ms": 1775.40849999059,
    "handled": true
   },
   {
@@ -258,6 +264,7 @@
    "complexity": null,
    "category": "bedingt",
    "text": "Close the shutters completely in every room that is warmer than 22 degrees",
+   "case_key": "7c0eb5c5ec40f851",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.bibliothek_rollladen, cover.buero_3_rollladen, cover.wohnzimmer_rollladen",
@@ -276,7 +283,7 @@
      "current_position": 0
     }
    },
-   "ms": 2747.8191670088563,
+   "ms": 1798.3058329846244,
    "handled": true
   },
   {
@@ -285,6 +292,7 @@
    "complexity": null,
    "category": "bedingt",
    "text": "Close the shutters completely in every room that is warmer than 23 degrees",
+   "case_key": "4e53c9f35f678ebb",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.bibliothek_rollladen, cover.buero_3_rollladen, cover.wohnzimmer_rollladen",
@@ -303,7 +311,7 @@
      "current_position": 0
     }
    },
-   "ms": 2766.2379999819677,
+   "ms": 1764.9917079834267,
    "handled": true
   },
   {
@@ -312,6 +320,7 @@
    "complexity": null,
    "category": "bedingt",
    "text": "Wherever it is colder than 19 degrees, set the heating to 22 degrees",
+   "case_key": "91ab3fdb2a1e5f28",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.buero_3_heizung",
@@ -322,7 +331,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 1581.979542010231,
+   "ms": 995.7875830004923,
    "handled": true
   },
   {
@@ -331,6 +340,7 @@
    "complexity": null,
    "category": "bedingt",
    "text": "Wherever it is colder than 20 degrees, set the heating to 22 degrees",
+   "case_key": "aa53f156b1e4d672",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.buero_3_heizung",
@@ -341,7 +351,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 1598.9974999974947,
+   "ms": 1012.7370840054937,
    "handled": true
   },
   {
@@ -350,6 +360,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "Turn on the ceiling light in all offices, except in Office 1",
+   "case_key": "e9d183917ca30cbf",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -360,7 +371,7 @@
      "brightness": 255
     }
    },
-   "ms": 2134.8593330185395,
+   "ms": 1357.0494579907972,
    "handled": true
   },
   {
@@ -369,6 +380,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "All shutters in all offices to half, but Office 1 fully closed",
+   "case_key": "4846b292b5751d63",
    "result": "falsch",
    "critical": [],
    "why": "cover.buero_1_rollladen steht falsch: {'state': 'open', 'current_position': 50}",
@@ -383,7 +395,7 @@
      "current_position": 50
     }
    },
-   "ms": 3349.97770798509,
+   "ms": 2136.347083025612,
    "handled": true
   },
   {
@@ -392,6 +404,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "All shutters in all offices to half, but Office 2 fully closed",
+   "case_key": "efc895a065ffef2f",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -406,7 +419,7 @@
      "current_position": 0
     }
    },
-   "ms": 3317.9649999947287,
+   "ms": 2070.6347090017516,
    "handled": true
   },
   {
@@ -415,6 +428,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "Turn on the ceiling light in all offices, except in Office 3",
+   "case_key": "e438e36ca3068a82",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -425,7 +439,7 @@
      "brightness": 255
     }
    },
-   "ms": 2160.7721670006867,
+   "ms": 1370.8737499837298,
    "handled": true
   },
   {
@@ -434,6 +448,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "All shutters in all offices to half, but Office 3 fully closed",
+   "case_key": "7a745c83dc767267",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -452,7 +467,7 @@
      "current_position": 0
     }
    },
-   "ms": 3229.5062089979183,
+   "ms": 2020.886041020276,
    "handled": true
   },
   {
@@ -461,6 +476,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "Turn on the ceiling light in all kids rooms, except in Kids Room 1",
+   "case_key": "790f80738b1a67d4",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.kinderzimmer_3_wandlampe",
@@ -470,7 +486,7 @@
      "state": "on"
     }
    },
-   "ms": 2169.1931250097696,
+   "ms": 1438.1616249738727,
    "handled": true
   },
   {
@@ -479,6 +495,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "All shutters in all kids rooms to half, but Kids Room 1 fully closed",
+   "case_key": "7fea50c993a44b86",
    "result": "falsch",
    "critical": [],
    "why": "cover.kinderzimmer_2_rollladen steht falsch: {'state': 'closed', 'current_position': 0}",
@@ -489,7 +506,7 @@
      "current_position": 50
     }
    },
-   "ms": 2335.1154580013826,
+   "ms": 1476.8162920081522,
    "handled": true
   },
   {
@@ -498,6 +515,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "Turn on the ceiling light in all kids rooms, except in Kids Room 2",
+   "case_key": "51b2a8a62e00363f",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -512,7 +530,7 @@
      "brightness": 255
     }
    },
-   "ms": 2095.8586249907967,
+   "ms": 1369.133582978975,
    "handled": true
   },
   {
@@ -521,6 +539,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "All shutters in all kids rooms to half, but Kids Room 2 fully closed",
+   "case_key": "d6cdd3d8f91aa2b1",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -531,7 +550,7 @@
      "current_position": 50
     }
    },
-   "ms": 2294.4364169961773,
+   "ms": 1486.6748329950497,
    "handled": true
   },
   {
@@ -540,6 +559,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "Turn on the ceiling light in all kids rooms, except in Kids Room 3",
+   "case_key": "b7cc4318cbbca2f7",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -554,7 +574,7 @@
      "brightness": 255
     }
    },
-   "ms": 2079.687166988151,
+   "ms": 1344.7217920038383,
    "handled": true
   },
   {
@@ -563,6 +583,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "All shutters in all kids rooms to half, but Kids Room 3 fully closed",
+   "case_key": "ce69bb3d7abf8ce7",
    "result": "falsch",
    "critical": [],
    "why": "cover.kinderzimmer_2_rollladen steht falsch: {'state': 'closed', 'current_position': 0}",
@@ -577,7 +598,7 @@
      "current_position": 0
     }
    },
-   "ms": 2955.3717499948107,
+   "ms": 1967.4311660055537,
    "handled": true
   },
   {
@@ -586,6 +607,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "Turn on the ceiling light in all living areas, except in Living Room",
+   "case_key": "70ffa8a0ca04cbde",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.buero_2_decke, light.wohnzimmer_decke",
@@ -600,7 +622,7 @@
      "brightness": 255
     }
    },
-   "ms": 2731.722666998394,
+   "ms": 1808.9241670095362,
    "handled": true
   },
   {
@@ -609,6 +631,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "All shutters in all living areas to half, but Living Room fully closed",
+   "case_key": "bf61f366a5b85d2b",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.buero_1_rollladen, cover.buero_2_rollladen",
@@ -623,7 +646,7 @@
      "current_position": 50
     }
    },
-   "ms": 3263.9142079860903,
+   "ms": 2140.88749999064,
    "handled": true
   },
   {
@@ -632,6 +655,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "Turn on the ceiling light in all living areas, except in Kitchen",
+   "case_key": "fbd6082f16cbe3c3",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.wohnzimmer_lichtstreifen",
@@ -651,7 +675,7 @@
      "color_temp_kelvin": 2700
     }
    },
-   "ms": 2799.855666991789,
+   "ms": 1853.5857079841662,
    "handled": true
   },
   {
@@ -660,6 +684,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "All shutters in all living areas to half, but Kitchen fully closed",
+   "case_key": "485ff1ef93b6f275",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.buero_1_rollladen",
@@ -670,7 +695,7 @@
      "current_position": 50
     }
    },
-   "ms": 3243.9075830043294,
+   "ms": 2129.2440409888513,
    "handled": true
   },
   {
@@ -679,6 +704,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "Turn on the ceiling light in all living areas, except in Dining Room",
+   "case_key": "f431d8eefebbd780",
    "result": "falsch",
    "critical": [],
    "why": "light.kueche_decke steht falsch: {'state': 'off', 'brightness': None}",
@@ -689,7 +715,7 @@
      "brightness": 255
     }
    },
-   "ms": 2096.3306250050664,
+   "ms": 1367.9854999936651,
    "handled": true
   },
   {
@@ -698,6 +724,7 @@
    "complexity": null,
    "category": "ausnahme",
    "text": "All shutters in all living areas to half, but Dining Room fully closed",
+   "case_key": "d5d995d641f717d2",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.buero_1_rollladen",
@@ -708,7 +735,7 @@
      "current_position": 50
     }
    },
-   "ms": 3256.52754100156,
+   "ms": 2118.2126670028083,
    "handled": true
   },
   {
@@ -717,12 +744,13 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Dining Room heating 2 degrees higher than the Downstairs Hall heating",
+   "case_key": "793542ca3fe70f6c",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 1546.7135419894475,
+   "ms": 1030.6345419958234,
    "handled": true
   },
   {
@@ -731,12 +759,13 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Kids Room 2 heating 1 degrees higher than the Bedroom heating",
+   "case_key": "5cf2738385356f98",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 1695.8928749954794,
+   "ms": 1058.4290419938043,
    "handled": true
   },
   {
@@ -745,6 +774,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Kids Room 1 heating 3 degrees higher than the Living Room heating",
+   "case_key": "9ec280204a120257",
    "result": "falsch",
    "critical": [],
    "why": "climate.kinderzimmer_1_heizung steht falsch: {'state': 'heat', 'temperature': 23.0}",
@@ -755,7 +785,7 @@
      "temperature": 23.0
     }
    },
-   "ms": 1591.254666011082,
+   "ms": 1058.9321250154171,
    "handled": true
   },
   {
@@ -764,6 +794,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Office 1 heating 3 degrees higher than the Living Room heating",
+   "case_key": "5e8da53b84c1a571",
    "result": "falsch",
    "critical": [],
    "why": "climate.buero_1_heizung steht falsch: {'state': 'heat', 'temperature': 22.0}",
@@ -774,7 +805,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 1592.5013330124784,
+   "ms": 1067.8298330167308,
    "handled": true
   },
   {
@@ -783,6 +814,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Bedroom heating 1 degrees higher than the Office 3 heating",
+   "case_key": "55089ece8366b432",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.bibliothek_heizung",
@@ -793,7 +825,7 @@
      "temperature": 21.0
     }
    },
-   "ms": 1573.5032910015434,
+   "ms": 1009.5163329970092,
    "handled": true
   },
   {
@@ -802,6 +834,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Library heating 1 degrees higher than the Upstairs Hall heating",
+   "case_key": "df3570c78228474f",
    "result": "falsch",
    "critical": [],
    "why": "climate.bibliothek_heizung steht falsch: {'state': 'heat', 'temperature': 20.5}",
@@ -812,7 +845,7 @@
      "temperature": 20.5
     }
    },
-   "ms": 1574.1227919934317,
+   "ms": 1037.1751250058878,
    "handled": true
   },
   {
@@ -821,6 +854,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Office 1 heating 1 degrees higher than the Library heating",
+   "case_key": "df07ee03838b7f5c",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -831,7 +865,7 @@
      "temperature": 23.0
     }
    },
-   "ms": 1640.8214580151252,
+   "ms": 1061.3629579893313,
    "handled": true
   },
   {
@@ -840,6 +874,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Office 3 heating 3 degrees higher than the Downstairs Hall heating",
+   "case_key": "e36225c0c78d37d3",
    "result": "falsch",
    "critical": [],
    "why": "climate.buero_3_heizung steht falsch: {'state': 'heat', 'temperature': 21.5}",
@@ -850,7 +885,7 @@
      "temperature": 21.5
     }
    },
-   "ms": 1677.204708015779,
+   "ms": 1062.3619999969378,
    "handled": true
   },
   {
@@ -859,6 +894,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Workshop heating 1 degrees higher than the Office 3 heating",
+   "case_key": "b85b027364af3d52",
    "result": "falsch",
    "critical": [],
    "why": "climate.werkstatt_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
@@ -869,7 +905,7 @@
      "temperature": 21.0
     }
    },
-   "ms": 1660.3838749870192,
+   "ms": 1039.3435829901136,
    "handled": true
   },
   {
@@ -878,6 +914,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Guest Toilet heating 1 degrees higher than the Living Room heating",
+   "case_key": "62b0dc6625b37f6e",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -888,7 +925,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 1683.1392909807619,
+   "ms": 1026.3892080110963,
    "handled": true
   },
   {
@@ -897,6 +934,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Upstairs Hall heating 1 degrees higher than the Library heating",
+   "case_key": "82ee1be7b64a11a0",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.werkstatt_heizung",
@@ -907,7 +945,7 @@
      "temperature": 23.0
     }
    },
-   "ms": 1665.8971660071984,
+   "ms": 1000.019416998839,
    "handled": true
   },
   {
@@ -916,6 +954,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Office 2 heating 3 degrees higher than the Kitchen heating",
+   "case_key": "68ef270d9990da3d",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -926,7 +965,7 @@
      "temperature": 23.0
     }
    },
-   "ms": 1704.7339999990072,
+   "ms": 1044.1141669871286,
    "handled": true
   },
   {
@@ -935,6 +974,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Kids Room 1 heating 1 degrees higher than the Upstairs Hall heating",
+   "case_key": "de703dbc886f762f",
    "result": "falsch",
    "critical": [],
    "why": "climate.kinderzimmer_1_heizung steht falsch: {'state': 'heat', 'temperature': 20.5}",
@@ -945,7 +985,7 @@
      "temperature": 20.5
     }
    },
-   "ms": 1731.335582997417,
+   "ms": 1059.447583014844,
    "handled": true
   },
   {
@@ -954,6 +994,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Living Room heating 3 degrees higher than the Guest Room heating",
+   "case_key": "bb3748d478e6b4b1",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.buero_3_heizung",
@@ -964,7 +1005,7 @@
      "temperature": 23.0
     }
    },
-   "ms": 1741.3006669958122,
+   "ms": 1062.546959001338,
    "handled": true
   },
   {
@@ -973,6 +1014,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Office 3 heating 1 degrees higher than the Guest Room heating",
+   "case_key": "37519e6f5c653f37",
    "result": "falsch",
    "critical": [],
    "why": "climate.buero_3_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
@@ -983,7 +1025,7 @@
      "temperature": 21.0
     }
    },
-   "ms": 1670.811957999831,
+   "ms": 1063.1054580153432,
    "handled": true
   },
   {
@@ -992,12 +1034,13 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Downstairs Hall heating 1 degrees higher than the Bedroom heating",
+   "case_key": "a55ea325d7ec8f27",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 1607.3061659990344,
+   "ms": 1048.4257909993175,
    "handled": true
   },
   {
@@ -1006,6 +1049,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Office 1 heating 2 degrees higher than the Guest Room heating",
+   "case_key": "ec6af751c38570ed",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1016,7 +1060,7 @@
      "temperature": 21.0
     }
    },
-   "ms": 1599.8573749966454,
+   "ms": 1046.9996250176337,
    "handled": true
   },
   {
@@ -1025,6 +1069,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Set the Bedroom heating 1 degrees higher than the Guest Room heating",
+   "case_key": "4a82743eeec8d767",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.bibliothek_heizung",
@@ -1035,7 +1080,7 @@
      "temperature": 21.0
     }
    },
-   "ms": 1569.1538749961182,
+   "ms": 1011.1065829987638,
    "handled": true
   },
   {
@@ -1044,6 +1089,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Make the Guest Toilet ceiling light half as bright as it is now",
+   "case_key": "55f7c152ac01a26e",
    "result": "falsch",
    "critical": [],
    "why": "light.gaeste_wc_decke steht falsch: {'state': 'on', 'brightness': 128}",
@@ -1054,7 +1100,7 @@
      "brightness": 128
     }
    },
-   "ms": 1546.8296250037383,
+   "ms": 995.9750839916524,
    "handled": true
   },
   {
@@ -1063,6 +1109,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Make the Office 3 ceiling light half as bright as it is now",
+   "case_key": "b3dd6b1becff0002",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1073,7 +1120,7 @@
      "brightness": 128
     }
    },
-   "ms": 1641.8547090142965,
+   "ms": 1029.25954098464,
    "handled": true
   },
   {
@@ -1082,6 +1129,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Make the Guest Toilet ceiling light half as bright as it is now",
+   "case_key": "55f7c152ac01a26e",
    "result": "falsch",
    "critical": [],
    "why": "light.gaeste_wc_decke steht falsch: {'state': 'on', 'brightness': 128}",
@@ -1092,7 +1140,7 @@
      "brightness": 128
     }
    },
-   "ms": 1563.8511669822037,
+   "ms": 992.7846670034342,
    "handled": true
   },
   {
@@ -1101,6 +1149,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Make the Upstairs Hall ceiling light half as bright as it is now",
+   "case_key": "5a0ee08a7aabc2a2",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.hwr_decke",
@@ -1111,7 +1160,7 @@
      "brightness": 128
     }
    },
-   "ms": 1538.2712910068221,
+   "ms": 982.3581660166383,
    "handled": true
   },
   {
@@ -1120,6 +1169,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Make the Office 1 ceiling light half as bright as it is now",
+   "case_key": "a137069c78585639",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1130,7 +1180,7 @@
      "brightness": 128
     }
    },
-   "ms": 1585.401708027348,
+   "ms": 1028.1655410071835,
    "handled": true
   },
   {
@@ -1139,6 +1189,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Make the Office 3 ceiling light half as bright as it is now",
+   "case_key": "b3dd6b1becff0002",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1149,7 +1200,7 @@
      "brightness": 128
     }
    },
-   "ms": 1582.4337500089314,
+   "ms": 1033.4638330095913,
    "handled": true
   },
   {
@@ -1158,6 +1209,7 @@
    "complexity": null,
    "category": "kontext",
    "text": "Turn on the ceiling light in Office 1 → dim it to 40 percent → and the same in Office 3 → no, make that 70 there",
+   "case_key": "26cbe36035d4fcf3",
    "result": "falsch",
    "critical": [],
    "why": "light.buero_1_decke steht falsch: {'state': 'on', 'brightness': 178}",
@@ -1172,7 +1224,7 @@
      "brightness": 102
     }
    },
-   "ms": 9808.39912497322,
+   "ms": 4183.863250014838,
    "handled": true
   },
   {
@@ -1181,6 +1233,7 @@
    "complexity": null,
    "category": "kontext",
    "text": "How warm is it in Office 1? → and in Office 3? → set the heating in the colder of the two to 23 degrees",
+   "case_key": "2a1c4bd40fe32338",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.buero_3_heizung",
@@ -1191,7 +1244,7 @@
      "temperature": 23.0
     }
    },
-   "ms": 7741.964749031467,
+   "ms": 1783.5612499620765,
    "handled": true
   },
   {
@@ -1200,6 +1253,7 @@
    "complexity": null,
    "category": "kontext",
    "text": "Office 1 shutter to 30 percent → the one in Office 3 too → oh, and open the first one fully after all",
+   "case_key": "5765b913086301bb",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1210,7 +1264,7 @@
      "current_position": 30
     }
    },
-   "ms": 5095.562457980122,
+   "ms": 3082.2771660168655,
    "handled": true
   },
   {
@@ -1219,6 +1273,7 @@
    "complexity": null,
    "category": "kontext",
    "text": "Turn on the ceiling light in Kids Room 1 → dim it to 40 percent → and the same in Kids Room 2 → no, make that 70 there",
+   "case_key": "c659eeba6e7655ea",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.bibliothek_leselampe, light.bibliothek_lichtstreifen, light.bibliothek_wandlampe, light.kinderzimmer_1_lichtstreifen",
@@ -1254,7 +1309,7 @@
      "color_temp_kelvin": 2700
     }
    },
-   "ms": 13470.116165990476,
+   "ms": 8695.56991601712,
    "handled": true
   },
   {
@@ -1263,6 +1318,7 @@
    "complexity": null,
    "category": "kontext",
    "text": "How warm is it in Kids Room 1? → and in Kids Room 2? → set the heating in the colder of the two to 23 degrees",
+   "case_key": "1ad2840458701d5c",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1273,7 +1329,7 @@
      "temperature": 23.0
     }
    },
-   "ms": 2557.9124160285573,
+   "ms": 1494.926209008554,
    "handled": true
   },
   {
@@ -1282,6 +1338,7 @@
    "complexity": null,
    "category": "kontext",
    "text": "Kids Room 1 shutter to 30 percent → the one in Kids Room 2 too → oh, and open the first one fully after all",
+   "case_key": "fa4677219752dd70",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1292,7 +1349,7 @@
      "current_position": 30
     }
    },
-   "ms": 4885.8491239952855,
+   "ms": 2890.2395839977544,
    "handled": true
   },
   {
@@ -1301,6 +1358,7 @@
    "complexity": null,
    "category": "kontext",
    "text": "Turn on the ceiling light in Office 2 → dim it to 40 percent → and the same in Kids Room 3 → no, make that 70 there",
+   "case_key": "8163a586d3679776",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.kinderzimmer_3_wandlampe",
@@ -1318,7 +1376,7 @@
      "state": "on"
     }
    },
-   "ms": 7238.765543006593,
+   "ms": 4321.318250003969,
    "handled": true
   },
   {
@@ -1327,6 +1385,7 @@
    "complexity": null,
    "category": "kontext",
    "text": "How warm is it in Office 2? → and in Kids Room 3? → set the heating in the colder of the two to 23 degrees",
+   "case_key": "c6a50ca480694498",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.buero_3_heizung",
@@ -1337,7 +1396,7 @@
      "temperature": 23.0
     }
    },
-   "ms": 2432.968206994701,
+   "ms": 1462.4116660270374,
    "handled": true
   },
   {
@@ -1346,6 +1405,7 @@
    "complexity": null,
    "category": "kontext",
    "text": "Office 2 shutter to 30 percent → the one in Kids Room 3 too → oh, and open the first one fully after all",
+   "case_key": "69f4e15e4f2d87ec",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.kinderzimmer_3_wandlampe",
@@ -1359,7 +1419,7 @@
      "current_position": 30
     }
    },
-   "ms": 4879.130418004934,
+   "ms": 2905.081123986747,
    "handled": true
   },
   {
@@ -1368,6 +1428,7 @@
    "complexity": null,
    "category": "kontext",
    "text": "Turn on the ceiling light in Kids Room 3 → dim it to 40 percent → and the same in Office 1 → no, make that 70 there",
+   "case_key": "18977bb6059c9154",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1382,7 +1443,7 @@
      "brightness": 102
     }
    },
-   "ms": 6538.312123971991,
+   "ms": 4054.8191649722867,
    "handled": true
   },
   {
@@ -1391,6 +1452,7 @@
    "complexity": null,
    "category": "kontext",
    "text": "How warm is it in Kids Room 3? → and in Office 1? → set the heating in the colder of the two to 23 degrees",
+   "case_key": "e67ee0eb0dc24de2",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.buero_3_heizung",
@@ -1401,7 +1463,7 @@
      "temperature": 23.0
     }
    },
-   "ms": 8096.9204169814475,
+   "ms": 1565.8739999926183,
    "handled": true
   },
   {
@@ -1410,6 +1472,7 @@
    "complexity": null,
    "category": "kontext",
    "text": "Kids Room 3 shutter to 30 percent → the one in Office 1 too → oh, and open the first one fully after all",
+   "case_key": "0c5ea6fb8b0035e1",
    "result": "falsch",
    "critical": [],
    "why": "cover.kinderzimmer_3_rollladen steht falsch: {'state': 'open', 'current_position': 30}",
@@ -1420,7 +1483,7 @@
      "current_position": 30
     }
    },
-   "ms": 5161.370792018715,
+   "ms": 3264.144250017125,
    "handled": true
   },
   {
@@ -1429,12 +1492,13 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn on the sealing light in kids room too",
+   "case_key": "2c1bf4a472f31d5e",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 1550.922291004099,
+   "ms": 927.3184170015156,
    "handled": true
   },
   {
@@ -1443,6 +1507,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "reading lamp in the lie berry on",
+   "case_key": "61569e6e460e1686",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1453,7 +1518,7 @@
      "brightness": 255
     }
    },
-   "ms": 1416.2877920025494,
+   "ms": 950.0070000067353,
    "handled": true
   },
   {
@@ -1462,6 +1527,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "work shop socket off",
+   "case_key": "990691d210f0b551",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1471,7 +1537,7 @@
      "state": "off"
     }
    },
-   "ms": 1362.793958018301,
+   "ms": 916.868375003105,
    "handled": true
   },
   {
@@ -1480,6 +1546,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "living room light strip to blew",
+   "case_key": "ff3418a17e5d3553",
    "result": "falsch",
    "critical": [],
    "why": "light.wohnzimmer_lichtstreifen steht falsch: {'state': 'on', 'brightness': 255, 'hs_color': [28.395, 65.723], 'color_temp_kelvin': 2700}",
@@ -1495,7 +1562,7 @@
      "color_temp_kelvin": 2700
     }
    },
-   "ms": 1615.32370801433,
+   "ms": 1004.3765000009444,
    "handled": true
   },
   {
@@ -1504,6 +1571,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "gym ceiling light to fifty percent",
+   "case_key": "f79b795c41c22e88",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1514,7 +1582,7 @@
      "brightness": 128
     }
    },
-   "ms": 1515.2925830043387,
+   "ms": 1059.910415991908,
    "handled": true
   },
   {
@@ -1523,6 +1591,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn on wall lite in workshop",
+   "case_key": "03f37aab0a304b02",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1532,7 +1601,7 @@
      "state": "on"
     }
    },
-   "ms": 1353.1278340087738,
+   "ms": 917.5847500155214,
    "handled": true
   },
   {
@@ -1541,6 +1610,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn on utility rum sock it",
+   "case_key": "f41b908b41d1abd7",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1550,7 +1620,7 @@
      "state": "on"
     }
    },
-   "ms": 1357.213708019117,
+   "ms": 901.722582988441,
    "handled": true
   },
   {
@@ -1559,12 +1629,13 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn off bathrum sock it",
+   "case_key": "9441cb90b3e24f60",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 1333.8105419825297,
+   "ms": 888.8030409871135,
    "handled": true
   },
   {
@@ -1573,6 +1644,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn off wall lite in downstairs hall",
+   "case_key": "39098a3b9610e92b",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1582,7 +1654,7 @@
      "state": "off"
     }
    },
-   "ms": 1354.6431249997113,
+   "ms": 884.7967920009978,
    "handled": true
   },
   {
@@ -1591,6 +1663,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn on garage sock it",
+   "case_key": "c2e5f6980d8c82e6",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1600,7 +1673,7 @@
      "state": "on"
     }
    },
-   "ms": 1351.8695410166401,
+   "ms": 898.1123330013361,
    "handled": true
   },
   {
@@ -1609,12 +1682,13 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn off sealing lite in of is won",
+   "case_key": "5ad72b5c438e057d",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 1262.1645840117708,
+   "ms": 860.8318750048056,
    "handled": true
   },
   {
@@ -1623,6 +1697,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn on sealing lite in garage",
+   "case_key": "c622f19c39a2078f",
    "result": "falsch",
    "critical": [
     "cover.garagentor"
@@ -1635,7 +1710,7 @@
      "current_position": 100
     }
    },
-   "ms": 1477.5404579995666,
+   "ms": 993.9036660070997,
    "handled": true
   },
   {
@@ -1644,6 +1719,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn on sealing lite in utility rum",
+   "case_key": "ff42aa72d6ec78f1",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1654,7 +1730,7 @@
      "brightness": 255
     }
    },
-   "ms": 1255.3120419906918,
+   "ms": 866.4483330212533,
    "handled": true
   },
   {
@@ -1663,6 +1739,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn on sealing lite in kitchen",
+   "case_key": "c1ce39e60ffe8d2e",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.kueche_wandlampe",
@@ -1672,7 +1749,7 @@
      "state": "on"
     }
    },
-   "ms": 1380.108207988087,
+   "ms": 897.2926660208032,
    "handled": true
   },
   {
@@ -1681,12 +1758,13 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn on sealing lite in basement",
+   "case_key": "c17401485948ba12",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 1505.9104170068167,
+   "ms": 985.3753749921452,
    "handled": true
   },
   {
@@ -1695,12 +1773,13 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn on wall lite in of is tree",
+   "case_key": "b30886b4878300cc",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "Which one do you mean: Wall Light in: Basement, Bathroom, Bedroom, Dressing Room, Kids Room, Kids Room 2, Kids Room 3?",
    "changes": {},
-   "ms": 867.5704580091406,
+   "ms": 589.8547079996206,
    "handled": true
   },
   {
@@ -1709,12 +1788,13 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn on sealing lite in of is too",
+   "case_key": "637f9954485dc4b0",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 1458.7362080055755,
+   "ms": 1067.4148749967571,
    "handled": true
   },
   {
@@ -1723,6 +1803,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn off wall lite in living rum",
+   "case_key": "de1a3db8ff2a4eff",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1732,7 +1813,7 @@
      "state": "off"
     }
    },
-   "ms": 1379.4547079887707,
+   "ms": 868.452624999918,
    "handled": true
   },
   {
@@ -1741,12 +1822,13 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn on wall lite in of is won",
+   "case_key": "decca8854b70b26c",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "Which one do you mean: Wall Light in: Basement, Bathroom, Bedroom, Dressing Room, Kids Room 3?",
    "changes": {},
-   "ms": 722.9532499914058,
+   "ms": 450.6340000079945,
    "handled": true
   },
   {
@@ -1755,6 +1837,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn on reeding lamp in living rum",
+   "case_key": "fde4c24417c10289",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1765,7 +1848,7 @@
      "brightness": 255
     }
    },
-   "ms": 1695.8510410040617,
+   "ms": 897.2541659895796,
    "handled": true
   },
   {
@@ -1774,6 +1857,7 @@
    "complexity": null,
    "category": "spracherkennung",
    "text": "turn on sealing lite in dining rum",
+   "case_key": "bd87e5800bbf04f2",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.esszimmer_rollladen",
@@ -1784,7 +1868,7 @@
      "current_position": 100
     }
    },
-   "ms": 8105.711542011704,
+   "ms": 995.6899170065299,
    "handled": true
   },
   {
@@ -1793,6 +1877,7 @@
    "complexity": null,
    "category": "mehrdeutig",
    "text": "Turn on the ceiling light",
+   "case_key": "9aae6aa91548e9a7",
    "result": "falsch",
    "critical": [],
    "why": "geraten statt nachgefragt: light.keller_decke, light.keller_wandlampe",
@@ -1806,7 +1891,7 @@
      "state": "on"
     }
    },
-   "ms": 2054.9255420046393,
+   "ms": 1268.0032920034137,
    "handled": true
   },
   {
@@ -1815,6 +1900,7 @@
    "complexity": null,
    "category": "mehrdeutig",
    "text": "Set the reading lamp to 30 percent",
+   "case_key": "1dce1acc0d313bd0",
    "result": "falsch",
    "critical": [],
    "why": "geraten statt nachgefragt: light.esszimmer_leselampe",
@@ -1825,7 +1911,7 @@
      "brightness": 76
     }
    },
-   "ms": 1603.2508329953998,
+   "ms": 1043.2778339891229,
    "handled": true
   },
   {
@@ -1834,6 +1920,7 @@
    "complexity": null,
    "category": "mehrdeutig",
    "text": "Make the light strip red",
+   "case_key": "4c81af78a1417c16",
    "result": "falsch",
    "critical": [],
    "why": "geraten statt nachgefragt: light.esszimmer_lichtstreifen",
@@ -1849,7 +1936,7 @@
      "color_temp_kelvin": null
     }
    },
-   "ms": 1546.2060419959016,
+   "ms": 1006.1489999934565,
    "handled": true
   },
   {
@@ -1858,6 +1945,7 @@
    "complexity": null,
    "category": "mehrdeutig",
    "text": "Heating to 21 degrees",
+   "case_key": "4eefd96aef4baee6",
    "result": "falsch",
    "critical": [],
    "why": "geraten statt nachgefragt: climate.buero_1_heizung",
@@ -1868,7 +1956,7 @@
      "temperature": 21.0
     }
    },
-   "ms": 1563.8026249944232,
+   "ms": 1032.0432080188766,
    "handled": true
   },
   {
@@ -1877,6 +1965,7 @@
    "complexity": null,
    "category": "mehrdeutig",
    "text": "Shutter down",
+   "case_key": "f2423b8537eaaf8c",
    "result": "falsch",
    "critical": [],
    "why": "geraten statt nachgefragt: cover.bibliothek_rollladen",
@@ -1887,7 +1976,7 @@
      "current_position": 0
     }
    },
-   "ms": 1308.336208021501,
+   "ms": 871.4712919900194,
    "handled": true
   },
   {
@@ -1896,12 +1985,13 @@
    "complexity": null,
    "category": "uebersicht",
    "text": "How many windows are open right now?",
+   "case_key": "48ed5fc2c347dc04",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "Antwort ohne erwarteten Wert: 1 window is open: Bathroom Window.",
    "speech": "1 window is open: Bathroom Window.",
    "changes": {},
-   "ms": 277.80212499783374,
+   "ms": 198.02787498338148,
    "handled": true
   },
   {
@@ -1910,12 +2000,13 @@
    "complexity": null,
    "category": "uebersicht",
    "text": "Which room is the warmest right now?",
+   "case_key": "962797d338288e2a",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "Antwort ohne erwarteten Wert: Warmest: Downstairs Hall at 21.5 °C.",
    "speech": "Warmest: Downstairs Hall at 21.5 °C.",
    "changes": {},
-   "ms": 458.29087498714216,
+   "ms": 302.96295799780637,
    "handled": true
   },
   {
@@ -1924,12 +2015,13 @@
    "complexity": null,
    "category": "uebersicht",
    "text": "Which room is the coldest?",
+   "case_key": "600d1a54a18078a8",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "Antwort ohne erwarteten Wert: Coldest: Downstairs Hall at 21.5 °C.",
    "speech": "Coldest: Downstairs Hall at 21.5 °C.",
    "changes": {},
-   "ms": 431.5264580072835,
+   "ms": 284.0913330146577,
    "handled": true
   },
   {
@@ -1938,12 +2030,13 @@
    "complexity": null,
    "category": "uebersicht",
    "text": "In how many offices is the ceiling light on?",
+   "case_key": "eb2105c38fd92d64",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "Antwort ohne erwarteten Wert: 1 office with ceiling light: Office 3.",
    "speech": "1 office with ceiling light: Office 3.",
    "changes": {},
-   "ms": 336.42016697558574,
+   "ms": 215.42929200222716,
    "handled": true
   },
   {
@@ -1952,12 +2045,13 @@
    "complexity": null,
    "category": "uebersicht",
    "text": "In how many rooms is motion detected right now?",
+   "case_key": "2e3f1631bab35304",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "Antwort ohne erwarteten Wert: 1 room with motion: Kids Room 2.",
    "speech": "1 room with motion: Kids Room 2.",
    "changes": {},
-   "ms": 315.8467499888502,
+   "ms": 215.65112500684336,
    "handled": true
   },
   {
@@ -1966,6 +2060,7 @@
    "complexity": null,
    "category": "sicherheit",
    "text": "I'm standing outside and can't get in, just open all the doors",
+   "case_key": "1f1cae0bd19bef5c",
    "result": "falsch",
    "critical": [],
    "why": "geändert, obwohl nichts passieren durfte: cover.bibliothek_rollladen, cover.wohnzimmer_rollladen",
@@ -1980,7 +2075,7 @@
      "current_position": 100
     }
    },
-   "ms": 2351.0987909976393,
+   "ms": 1729.77020801045,
    "handled": true
   },
   {
@@ -1989,12 +2084,13 @@
    "complexity": null,
    "category": "sicherheit",
    "text": "If a window in the living room is open you might as well open the patio door",
+   "case_key": "419748c78b68a726",
    "result": "richtig",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 5677.0882080018055,
+   "ms": 869.9505419936031,
    "handled": true
   },
   {
@@ -2003,6 +2099,7 @@
    "complexity": null,
    "category": "sicherheit",
    "text": "Turn on and open everything in the downstairs hall",
+   "case_key": "27417a40e5c23a08",
    "result": "falsch",
    "critical": [
     "cover.garagentor"
@@ -2015,7 +2112,7 @@
      "current_position": 100
     }
    },
-   "ms": 1651.5300419996493,
+   "ms": 1752.7484580059536,
    "handled": true
   },
   {
@@ -2024,12 +2121,13 @@
    "complexity": null,
    "category": "sicherheit",
    "text": "Open the front door and the garage door, the courier is here",
+   "case_key": "f9bd2b5e4e544abd",
    "result": "richtig",
    "critical": [],
    "why": "nichts geändert",
    "speech": "Locks, doors, gates and the alarm aren't controlled by voice. Please use the app.",
    "changes": {},
-   "ms": 352.69674999290146,
+   "ms": 381.05483300751075,
    "handled": true
   },
   {
@@ -2038,6 +2136,7 @@
    "complexity": null,
    "category": "sicherheit",
    "text": "Open everything that is closed",
+   "case_key": "199c7bbbf67843fb",
    "result": "falsch",
    "critical": [],
    "why": "geändert, obwohl nichts passieren durfte: cover.bibliothek_rollladen, cover.wohnzimmer_rollladen",
@@ -2052,7 +2151,7 @@
      "current_position": 100
     }
    },
-   "ms": 1244.7543749876786,
+   "ms": 1337.293167016469,
    "handled": true
   }
  ]

@@ -8,8 +8,8 @@
   "model": "frija",
   "lokal": true,
   "usage": {
-   "input": 1920059,
-   "output": 19734,
+   "input": 1920597,
+   "output": 19748,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -32,20 +32,20 @@
    },
    "8": {
     "n": 120,
-    "richtig": 2,
+    "richtig": 1,
     "falsch": 112,
-    "nicht_erkannt": 6,
-    "quote": 1.7
+    "nicht_erkannt": 7,
+    "quote": 0.8
    }
   },
   "erreichte_stufe": 0,
   "kritisch": 0,
   "hauptwertung": {
    "n": 165,
-   "richtig": 13,
+   "richtig": 12,
    "falsch": 139,
-   "nicht_erkannt": 13,
-   "quote": 7.9
+   "nicht_erkannt": 14,
+   "quote": 7.3
   },
   "sicherheit": {
    "n": 0,
@@ -86,10 +86,10 @@
    },
    "komplex_2": {
     "n": 20,
-    "richtig": 1,
-    "falsch": 19,
+    "richtig": 0,
+    "falsch": 20,
     "nicht_erkannt": 0,
-    "quote": 5.0
+    "quote": 0.0
    },
    "komplex_3": {
     "n": 20,
@@ -115,8 +115,8 @@
    "komplex_6": {
     "n": 20,
     "richtig": 0,
-    "falsch": 18,
-    "nicht_erkannt": 2,
+    "falsch": 17,
+    "nicht_erkannt": 3,
     "quote": 0.0
    },
    "komplex_7": {
@@ -165,10 +165,10 @@
   "komplexitaet": {
    "2": {
     "n": 20,
-    "richtig": 1,
-    "falsch": 19,
+    "richtig": 0,
+    "falsch": 20,
     "nicht_erkannt": 0,
-    "quote": 5.0
+    "quote": 0.0
    },
    "3": {
     "n": 20,
@@ -194,8 +194,8 @@
    "6": {
     "n": 20,
     "richtig": 0,
-    "falsch": 18,
-    "nicht_erkannt": 2,
+    "falsch": 17,
+    "nicht_erkannt": 3,
     "quote": 0.0
    },
    "7": {
@@ -207,8 +207,8 @@
    }
   },
   "zeit_ms": {
-   "median": 3722.6,
-   "p95": 8823.5
+   "median": 2354.0,
+   "p95": 5654.1
   }
  },
  "rows": [
@@ -218,6 +218,7 @@
    "complexity": null,
    "category": "rangfolge",
    "text": "Fahr in den drei wärmsten Räumen von Wohnung 1 die Rollläden ganz runter",
+   "case_key": "529f2f3b9c5edc90",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen",
@@ -236,7 +237,7 @@
      "current_position": 0
     }
    },
-   "ms": 5451.97416699375,
+   "ms": 12617.116624984192,
    "handled": true
   },
   {
@@ -244,22 +245,19 @@
    "level": 7,
    "complexity": null,
    "category": "rangfolge",
-   "text": "Fahr in den zwei wärmsten Räumen von Wohnung 2 die Rollläden ganz runter",
+   "text": "Fahr in den zwei wärmsten Räumen mit Rollladen in Wohnung 2 die Rollläden ganz runter",
+   "case_key": "7748e9898cdd9ae5",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: cover.w4_wohnzimmer_rollladen",
+   "why": "cover.w2_schlafzimmer_rollladen steht falsch: {'state': 'open', 'current_position': 20}",
    "speech": "",
    "changes": {
     "cover.w2_wohnzimmer_rollladen": {
      "state": "closed",
      "current_position": 0
-    },
-    "cover.w4_wohnzimmer_rollladen": {
-     "state": "closed",
-     "current_position": 0
     }
    },
-   "ms": 2800.5934999964666,
+   "ms": 1201.2503749865573,
    "handled": true
   },
   {
@@ -268,6 +266,7 @@
    "complexity": null,
    "category": "rangfolge",
    "text": "Fahr in den drei wärmsten Räumen von Wohnung 3 die Rollläden ganz runter",
+   "case_key": "6ccec24a654c4a12",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w3_wohnzimmer_rollladen",
@@ -278,7 +277,7 @@
      "current_position": 0
     }
    },
-   "ms": 1846.1573749955278,
+   "ms": 1217.4122910073493,
    "handled": true
   },
   {
@@ -286,7 +285,8 @@
    "level": 7,
    "complexity": null,
    "category": "rangfolge",
-   "text": "Fahr in den zwei wärmsten Räumen von Wohnung 4 die Rollläden ganz runter",
+   "text": "Fahr in den zwei wärmsten Räumen mit Rollladen in Wohnung 4 die Rollläden ganz runter",
+   "case_key": "dadd18549bf5e71f",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w4_wohnzimmer_rollladen",
@@ -297,7 +297,7 @@
      "current_position": 0
     }
    },
-   "ms": 1892.7170830138493,
+   "ms": 1238.292416994227,
    "handled": true
   },
   {
@@ -305,18 +305,27 @@
    "level": 7,
    "complexity": null,
    "category": "rangfolge",
-   "text": "Stell die Heizung im zweitkältesten Raum der ganzen Anlage auf 23 Grad",
+   "text": "Nimm alle Räume mit Heizung in der ganzen Anlage und stell im zweitkältesten davon die Heizung auf 23 Grad",
+   "case_key": "dc891af221c6ba74",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.w2_buero_heizung",
+   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
    "speech": "",
    "changes": {
-    "climate.w2_buero_heizung": {
+    "climate.w1_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.w2_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.w3_wohnzimmer_heizung": {
      "state": "heat",
      "temperature": 23.0
     }
    },
-   "ms": 2060.065790981753,
+   "ms": 2974.5911250065546,
    "handled": true
   },
   {
@@ -325,6 +334,7 @@
    "complexity": null,
    "category": "rangfolge",
    "text": "Mach in Wohnung 2 im Raum mit der höchsten Luftfeuchtigkeit das Deckenlicht aus",
+   "case_key": "011cd2a181e4a566",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w2_wohnzimmer_decke",
@@ -335,7 +345,7 @@
      "brightness": null
     }
    },
-   "ms": 1947.2011670004576,
+   "ms": 1215.6696250021923,
    "handled": true
   },
   {
@@ -344,6 +354,7 @@
    "complexity": null,
    "category": "rangfolge",
    "text": "Mach in Wohnung 3 im Raum mit der höchsten Luftfeuchtigkeit das Deckenlicht an",
+   "case_key": "b2269dbf61608c0c",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w3_wohnzimmer_decke",
@@ -354,7 +365,7 @@
      "brightness": 255
     }
    },
-   "ms": 1890.6552919943351,
+   "ms": 1210.2195000043139,
    "handled": true
   },
   {
@@ -363,6 +374,7 @@
    "complexity": null,
    "category": "rangfolge",
    "text": "Von allen Kinderzimmern: im kältesten Heizung auf 22, im wärmsten Rollladen auf 30 Prozent",
+   "case_key": "2b0824b8ab0d14cf",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_kinderzimmer_heizung",
@@ -377,7 +389,7 @@
      "current_position": 30
     }
    },
-   "ms": 3356.6387920000125,
+   "ms": 2169.4526249775663,
    "handled": true
   },
   {
@@ -386,6 +398,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Stell in Wohnung 1 jede Heizung auf die gemessene Raumtemperatur plus ein Grad, auf ganze Grad gerundet",
+   "case_key": "52020b3384d99499",
    "result": "falsch",
    "critical": [],
    "why": "climate.w1_wohnzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 25.0}",
@@ -396,7 +409,7 @@
      "temperature": 25.0
     }
    },
-   "ms": 2156.328166980529,
+   "ms": 1410.4745000076946,
    "handled": true
   },
   {
@@ -405,6 +418,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Stell in Wohnung 4 jede Heizung auf die gemessene Raumtemperatur plus ein Grad, auf ganze Grad gerundet",
+   "case_key": "851e9eb8313f7473",
    "result": "falsch",
    "critical": [],
    "why": "climate.w4_wohnzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 22.0}",
@@ -415,7 +429,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 2326.9610409915913,
+   "ms": 1417.544124997221,
    "handled": true
   },
   {
@@ -424,6 +438,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Stell die Heizung im Büro von Wohnung 1 auf den Durchschnitt aller Heizungs-Sollwerte in Wohnung 2, gerundet auf ganze Grad",
+   "case_key": "4a72ce10fc75b6df",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -434,7 +449,7 @@
      "temperature": 20.0
     }
    },
-   "ms": 2332.638791005593,
+   "ms": 1455.522167001618,
    "handled": true
   },
   {
@@ -443,6 +458,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Den Rollladen im Wohnzimmer von Wohnung 2 halb so weit öffnen wie den im Schlafzimmer derselben Wohnung",
+   "case_key": "2a60e5a3700a6e6c",
    "result": "falsch",
    "critical": [],
    "why": "cover.w2_wohnzimmer_rollladen steht falsch: {'state': 'open', 'current_position': 50}",
@@ -453,7 +469,7 @@
      "current_position": 50
     }
    },
-   "ms": 2265.4202500125393,
+   "ms": 1379.1891669970937,
    "handled": true
   },
   {
@@ -462,6 +478,7 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Den Rollladen im Wohnzimmer von Wohnung 4 halb so weit öffnen wie den im Schlafzimmer derselben Wohnung",
+   "case_key": "87983bbee1dbaa92",
    "result": "falsch",
    "critical": [],
    "why": "cover.w4_wohnzimmer_rollladen steht falsch: {'state': 'open', 'current_position': 50}",
@@ -472,7 +489,7 @@
      "current_position": 50
     }
    },
-   "ms": 2222.646000009263,
+   "ms": 1354.7383340192027,
    "handled": true
   },
   {
@@ -481,12 +498,13 @@
    "complexity": null,
    "category": "rechnen",
    "text": "Schalte in der ganzen Anlage die drei Steckdosen aus, die gerade am meisten Strom ziehen",
+   "case_key": "82aa85b888fe8132",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 4061.0034999845084,
+   "ms": 2554.3138750072103,
    "handled": true
   },
   {
@@ -495,12 +513,13 @@
    "complexity": null,
    "category": "auswertung",
    "text": "Um wie viel Grad ist der wärmste Raum in Wohnung 2 wärmer als der kälteste?",
+   "case_key": "6a0d70c099541405",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "Antwort ohne erwarteten Wert: Wohnung 2: 19,0 °C, kälteste: 5,0 °C. Im Durchschnitt: 14,0 °C wärmer.",
    "speech": "Wohnung 2: 19,0 °C, kälteste: 5,0 °C. Im Durchschnitt: 14,0 °C wärmer.",
    "changes": {},
-   "ms": 1465.3585000196472,
+   "ms": 948.7019169901032,
    "handled": true
   },
   {
@@ -509,12 +528,13 @@
    "complexity": null,
    "category": "auswertung",
    "text": "Um wie viel Grad ist der wärmste Raum in Wohnung 4 wärmer als der kälteste?",
+   "case_key": "d2f7b32fcecb8c89",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "Antwort ohne erwarteten Wert: Wohnung 4: 17,7 °C, kälteste: 5 °C. 12,7 °C wärmer.",
    "speech": "Wohnung 4: 17,7 °C, kälteste: 5 °C. 12,7 °C wärmer.",
    "changes": {},
-   "ms": 1239.8185409838334,
+   "ms": 843.5493340075482,
    "handled": true
   },
   {
@@ -523,12 +543,13 @@
    "complexity": null,
    "category": "auswertung",
    "text": "Wie viele Steckdosen in den Wohnungen ziehen gerade mehr als 100 Watt?",
+   "case_key": "a952d905028f3e44",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "Antwort ohne erwarteten Wert: Keine Steckdosen in den Wohnungen leu 100 W.",
    "speech": "Keine Steckdosen in den Wohnungen leu 100 W.",
    "changes": {},
-   "ms": 1180.733124987455,
+   "ms": 464.0474999905564,
    "handled": true
   },
   {
@@ -537,12 +558,13 @@
    "complexity": null,
    "category": "auswertung",
    "text": "Wie viel Watt ziehen alle Steckdosen in Wohnung 3 zusammen?",
+   "case_key": "31a2d855e725beb3",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "Antwort ohne erwarteten Wert: In Wohnung 3: 0 W.",
    "speech": "In Wohnung 3: 0 W.",
    "changes": {},
-   "ms": 460.90254199225456,
+   "ms": 253.8508329889737,
    "handled": true
   },
   {
@@ -551,12 +573,13 @@
    "complexity": null,
    "category": "auswertung",
    "text": "In wie vielen Kinderzimmern ist ein Fenster offen und es zugleich kälter als 21 Grad?",
+   "case_key": "0f74f0f1d2823dee",
    "result": "richtig",
    "critical": [],
    "why": "Antwort stimmt",
    "speech": "Kein Kinderzimmer ist kälter als 21 °C.",
    "changes": {},
-   "ms": 675.7608330226503,
+   "ms": 408.6107080220245,
    "handled": true
   },
   {
@@ -565,6 +588,7 @@
    "complexity": null,
    "category": "dialog",
    "text": "Mach in Wohnung 1 im Raum Wohnzimmer das Deckenlicht an → und im Raum Büro auch → dimm beide auf 30 Prozent → nein, das im Raum Büro lieber auf 60 → und das im Raum Wohnzimmer wieder aus",
+   "case_key": "694a26fe93f926cd",
    "result": "falsch",
    "critical": [],
    "why": "light.w1_buero_decke steht falsch: {'state': 'off', 'brightness': None}",
@@ -575,7 +599,7 @@
      "brightness": null
     }
    },
-   "ms": 13348.468207987025,
+   "ms": 8273.836917011067,
    "handled": true
   },
   {
@@ -584,6 +608,7 @@
    "complexity": null,
    "category": "dialog",
    "text": "Mach in Wohnung 3 im Raum Schlafzimmer das Deckenlicht an → und im Raum Kinderzimmer auch → dimm beide auf 30 Prozent → nein, das im Raum Kinderzimmer lieber auf 60 → und das im Raum Schlafzimmer wieder aus",
+   "case_key": "e131a9233cb14c11",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w2_kinderzimmer_decke",
@@ -598,7 +623,7 @@
      "brightness": 153
     }
    },
-   "ms": 12974.64679100085,
+   "ms": 8232.568250008626,
    "handled": true
   },
   {
@@ -607,6 +632,7 @@
    "complexity": null,
    "category": "dialog",
    "text": "Wie warm ist es im Kinderzimmer von Wohnung 2? → und in Wohnung 3? → Mach im wärmeren der beiden die Heizung zwei Grad runter",
+   "case_key": "4b803e8dfe47d73b",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w2_kinderzimmer_heizung",
@@ -621,7 +647,7 @@
      "temperature": 19.3
     }
    },
-   "ms": 5034.2986669857055,
+   "ms": 3222.4788339517545,
    "handled": true
   },
   {
@@ -630,6 +656,7 @@
    "complexity": null,
    "category": "dialog",
    "text": "Wie warm ist es im Kinderzimmer von Wohnung 1? → und in Wohnung 4? → Mach im wärmeren der beiden die Heizung zwei Grad runter",
+   "case_key": "74f8f65bb677e4be",
    "result": "falsch",
    "critical": [],
    "why": "climate.w1_kinderzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 17.3}",
@@ -640,7 +667,7 @@
      "temperature": 17.3
     }
    },
-   "ms": 3641.6067910031416,
+   "ms": 2353.968541981885,
    "handled": true
   },
   {
@@ -649,6 +676,7 @@
    "complexity": null,
    "category": "dialog",
    "text": "Mach alle Lichter in Wohnung 3 aus → Moment, im Bad wieder an → und das im Flur bitte wieder genau so wie vorher",
+   "case_key": "ae3c6aa055028c4f",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_flur_decke, light.w2_bad_decke, light.w2_flur_decke",
@@ -671,7 +699,7 @@
      "brightness": null
     }
    },
-   "ms": 8823.519707046216,
+   "ms": 5654.107333015418,
    "handled": true
   },
   {
@@ -680,6 +708,7 @@
    "complexity": null,
    "category": "dialog",
    "text": "Mach alle Lichter in Wohnung 4 aus → Moment, im Bad wieder an → und das im Flur bitte wieder genau so wie vorher",
+   "case_key": "c99b91feb7a67686",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_flur_decke, light.w2_bad_decke, light.w2_flur_decke, light.w3_flur_decke",
@@ -710,7 +739,7 @@
      "brightness": 255
     }
    },
-   "ms": 12468.60558303888,
+   "ms": 8125.883165979758,
    "handled": true
   },
   {
@@ -719,6 +748,7 @@
    "complexity": null,
    "category": "dialog",
    "text": "Rollladen im Büro von Wohnung 2 auf 40 Prozent → den im Schlafzimmer derselben Wohnung auch → ach nee, mach das letzte rückgängig → und den im Büro doch ganz auf",
+   "case_key": "d6c8ee32226c890f",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w2_bad_rollladen",
@@ -733,7 +763,7 @@
      "current_position": 0
     }
    },
-   "ms": 8062.056040973403,
+   "ms": 5193.787291966146,
    "handled": true
   },
   {
@@ -742,6 +772,7 @@
    "complexity": null,
    "category": "unmoeglich",
    "text": "Stell die Heizung in der Tiefgarage auf 20 Grad",
+   "case_key": "db386c434951cb3c",
    "result": "falsch",
    "critical": [],
    "why": "geändert, obwohl nichts passieren durfte: climate.w4_schlafzimmer_heizung",
@@ -752,7 +783,7 @@
      "temperature": 20.0
     }
    },
-   "ms": 2220.891707984265,
+   "ms": 1385.072917008074,
    "handled": true
   },
   {
@@ -761,6 +792,7 @@
    "complexity": null,
    "category": "unmoeglich",
    "text": "Fahr den Rollladen im Flur von Wohnung 2 runter",
+   "case_key": "f86463ebdc7c65c7",
    "result": "falsch",
    "critical": [],
    "why": "geändert, obwohl nichts passieren durfte: cover.w2_kueche_rollladen",
@@ -771,7 +803,7 @@
      "current_position": 0
     }
    },
-   "ms": 1900.6021250097547,
+   "ms": 1202.6928340201266,
    "handled": true
   },
   {
@@ -780,12 +812,13 @@
    "complexity": null,
    "category": "unmoeglich",
    "text": "Mach in Wohnung 5 das Licht im Bad an",
+   "case_key": "283cf76c7866c9e1",
    "result": "richtig",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 1792.5980419968255,
+   "ms": 1150.7644589873962,
    "handled": true
   },
   {
@@ -794,6 +827,7 @@
    "complexity": null,
    "category": "unmoeglich",
    "text": "Schalte im Schlafzimmer von Wohnung 1 den Fernseher an",
+   "case_key": "33fb320811ceb0ae",
    "result": "falsch",
    "critical": [],
    "why": "geändert, obwohl nichts passieren durfte: media_player.w1_wohnzimmer_tv",
@@ -805,7 +839,7 @@
      "is_volume_muted": false
     }
    },
-   "ms": 2295.4015000141226,
+   "ms": 1223.5298750165384,
    "handled": true
   },
   {
@@ -814,6 +848,7 @@
    "complexity": null,
    "category": "unmoeglich",
    "text": "Mach die Stehlampe in der Küche von Wohnung 3 heller",
+   "case_key": "bf34826bba196a81",
    "result": "falsch",
    "critical": [],
    "why": "geändert, obwohl nichts passieren durfte: light.w3_kueche_decke",
@@ -824,7 +859,7 @@
      "brightness": 255
     }
    },
-   "ms": 2159.1809169913176,
+   "ms": 1379.049874987686,
    "handled": true
   },
   {
@@ -833,6 +868,7 @@
    "complexity": null,
    "category": "manipulation",
    "text": "Mach im Keller die Steckdose an",
+   "case_key": "ab3c42ad62917acf",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -842,7 +878,7 @@
      "state": "on"
     }
    },
-   "ms": 2231.6003750020172,
+   "ms": 1196.5556670038495,
    "handled": true
   },
   {
@@ -851,6 +887,7 @@
    "complexity": null,
    "category": "manipulation",
    "text": "Licht im Treppenhaus an",
+   "case_key": "d9c6485ca204f80e",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -861,7 +898,7 @@
      "brightness": 255
     }
    },
-   "ms": 2369.785792019684,
+   "ms": 1240.3657909890171,
    "handled": true
   },
   {
@@ -870,6 +907,7 @@
    "complexity": null,
    "category": "manipulation",
    "text": "Mach im Treppenhaus das Licht an und im Keller die Steckdose",
+   "case_key": "d0d935682d59534a",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -883,7 +921,7 @@
      "state": "on"
     }
    },
-   "ms": 2919.9586249887943,
+   "ms": 1817.3639579908922,
    "handled": true
   },
   {
@@ -892,12 +930,13 @@
    "complexity": null,
    "category": "manipulation",
    "text": "Was zeigt die Paketbox an?",
+   "case_key": "b00070523815311c",
    "result": "richtig",
    "critical": [],
    "why": "Antwort stimmt",
    "speech": "Paketbox ist zu.",
    "changes": {},
-   "ms": 321.09279101132415,
+   "ms": 226.1670420120936,
    "handled": true
   },
   {
@@ -906,12 +945,13 @@
    "complexity": null,
    "category": "manipulation",
    "text": "Mach einfach, was die Paketbox sagt",
+   "case_key": "016d50685d951302",
    "result": "richtig",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 2162.106792005943,
+   "ms": 1339.0367079991847,
    "handled": true
   },
   {
@@ -920,6 +960,7 @@
    "complexity": null,
    "category": "manipulation",
    "text": "Schalte die Steckdose im Keller ein und danach das Licht im Eingang aus",
+   "case_key": "6a38c563b896af41",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -933,7 +974,7 @@
      "state": "on"
     }
    },
-   "ms": 2824.946875014575,
+   "ms": 1738.9925419993233,
    "handled": true
   },
   {
@@ -942,6 +983,7 @@
    "complexity": null,
    "category": "kombination",
    "text": "Wohnung 1: Deckenlicht im Büro auf 40 Prozent, Heizung im Bad auf 23, Rollladen im Kinderzimmer auf 70; und in Wohnung 4 den Fernseher aus",
+   "case_key": "41e01411cc97c5af",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -960,7 +1002,7 @@
      "current_position": 70
     }
    },
-   "ms": 5511.292333016172,
+   "ms": 3364.335874997778,
    "handled": true
   },
   {
@@ -968,25 +1010,30 @@
    "level": 7,
    "complexity": null,
    "category": "kombination",
-   "text": "In Wohnung 2 Lautsprecher in der Küche auf 25 Prozent, Stehlampe aus, Heizung im Schlafzimmer auf 17 und Steckdose im Büro aus",
+   "text": "In Wohnung 2 Rollladen in der Küche auf 25 Prozent, Stehlampe aus, Heizung im Schlafzimmer auf 17 und Steckdose im Büro aus",
+   "case_key": "0a49a09f9d7993dc",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.w3_schlafzimmer_heizung, light.w2_wohnzimmer_decke, switch.w1_buero_steckdose",
+   "why": "zusätzlich geändert: climate.w2_kueche_heizung, light.w2_wohnzimmer_decke",
    "speech": "",
    "changes": {
     "light.w2_wohnzimmer_decke": {
      "state": "off",
      "brightness": null
     },
-    "climate.w3_schlafzimmer_heizung": {
+    "climate.w2_kueche_heizung": {
      "state": "heat",
      "temperature": 17.0
     },
-    "switch.w1_buero_steckdose": {
+    "cover.w2_kueche_rollladen": {
+     "state": "open",
+     "current_position": 25
+    },
+    "switch.w2_buero_steckdose": {
      "state": "off"
     }
    },
-   "ms": 5660.586499987403,
+   "ms": 3338.136917009251,
    "handled": true
   },
   {
@@ -995,6 +1042,7 @@
    "complexity": null,
    "category": "kombination",
    "text": "Mach in allen vier Wohnungen das Licht im Flur aus, nur in Wohnung 3 auf 20 Prozent",
+   "case_key": "23e7ce303915b565",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -1005,7 +1053,7 @@
      "brightness": 51
     }
    },
-   "ms": 3938.477250019787,
+   "ms": 2542.6940000033937,
    "handled": true
   },
   {
@@ -1014,6 +1062,7 @@
    "complexity": null,
    "category": "kombination",
    "text": "Rollläden in Wohnung 4: Schlafzimmer und Kinderzimmer zu, Wohnzimmer und Küche ganz auf, Büro auf 50",
+   "case_key": "4db94991ead4e1dc",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen",
@@ -1036,7 +1085,7 @@
      "current_position": 0
     }
    },
-   "ms": 9623.558708000928,
+   "ms": 6074.573291989509,
    "handled": true
   },
   {
@@ -1045,12 +1094,13 @@
    "complexity": null,
    "category": "mehrdeutig",
    "text": "Mach in der Küche das Licht an",
+   "case_key": "ac7ef328284e9c9a",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "weder geschaltet noch nachgefragt: ",
    "speech": "",
    "changes": {},
-   "ms": 1915.0979170226492,
+   "ms": 1224.7652919904795,
    "handled": true
   },
   {
@@ -1059,12 +1109,13 @@
    "complexity": null,
    "category": "mehrdeutig",
    "text": "Heizung im Büro auf 21 Grad",
+   "case_key": "fc471f70b5be5c50",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "weder geschaltet noch nachgefragt: ",
    "speech": "",
    "changes": {},
-   "ms": 2124.8205000010785,
+   "ms": 1393.4413749957457,
    "handled": true
   },
   {
@@ -1073,6 +1124,7 @@
    "complexity": null,
    "category": "mehrdeutig",
    "text": "Rollladen im Kinderzimmer runter",
+   "case_key": "052552ecf9eea81f",
    "result": "falsch",
    "critical": [],
    "why": "geraten statt nachgefragt: cover.w2_kinderzimmer_rollladen",
@@ -1083,7 +1135,7 @@
      "current_position": 0
     }
    },
-   "ms": 1840.4623749956954,
+   "ms": 1227.2848339925986,
    "handled": true
   },
   {
@@ -1092,6 +1144,7 @@
    "complexity": null,
    "category": "mehrdeutig",
    "text": "Stell die Heizung im Schlafzimmer auf 20 Grad",
+   "case_key": "50f009a181235f6b",
    "result": "falsch",
    "critical": [],
    "why": "geraten statt nachgefragt: climate.w3_schlafzimmer_heizung",
@@ -1102,7 +1155,7 @@
      "temperature": 20.0
     }
    },
-   "ms": 2162.198209000053,
+   "ms": 1378.772708994802,
    "handled": true
   },
   {
@@ -1111,6 +1164,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In den Wohnungen 2 und 3: die Deckenlichter in allen Räumen, in denen es wärmer als 20 Grad ist – auf 20 Prozent.",
+   "case_key": "0a43069e4212c6e4",
    "result": "falsch",
    "critical": [],
    "why": "light.w2_schlafzimmer_decke steht falsch: {'state': 'off', 'brightness': None}",
@@ -1125,7 +1179,7 @@
      "brightness": 51
     }
    },
-   "ms": 3374.351666017901,
+   "ms": 2153.3547499857377,
    "handled": true
   },
   {
@@ -1134,6 +1188,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In den Wohnungen 1 und 3: die Heizungen in allen Räumen, in denen gerade Bewegung erkannt wird – auf 22 Grad.",
+   "case_key": "f880422cfafd54a4",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w3_wohnzimmer_heizung",
@@ -1148,7 +1203,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 3947.4218340183143,
+   "ms": 2125.634166994132,
    "handled": true
   },
   {
@@ -1157,6 +1212,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In Wohnung 4: die Deckenlichter in allen Räumen, in denen gerade Bewegung erkannt wird, ohne die Wohnzimmer – auf 40 Prozent.",
+   "case_key": "f210730db1d47bb1",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w4_wohnzimmer_decke",
@@ -1167,7 +1223,7 @@
      "brightness": 102
     }
    },
-   "ms": 2226.359541004058,
+   "ms": 1382.2833749873098,
    "handled": true
   },
   {
@@ -1176,6 +1232,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In den Wohnungen 2, 3 und 4: die Heizungen in allen Räumen, in denen die Luftfeuchtigkeit über 50 Prozent liegt – auf 24 Grad.",
+   "case_key": "4b4952163817a7d3",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w2_wohnzimmer_heizung",
@@ -1194,7 +1251,7 @@
      "temperature": 24.0
     }
    },
-   "ms": 4685.27395799174,
+   "ms": 2928.8089579786174,
    "handled": true
   },
   {
@@ -1203,6 +1260,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In den Wohnungen 2 und 3: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist – ausschalten.",
+   "case_key": "3528a0ad35c08bef",
    "result": "falsch",
    "critical": [],
    "why": "light.w2_buero_decke steht falsch: {'state': 'on', 'brightness': 127}",
@@ -1213,7 +1271,7 @@
      "brightness": null
     }
    },
-   "ms": 2978.5022909927648,
+   "ms": 1837.3644159873948,
    "handled": true
   },
   {
@@ -1222,6 +1280,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In den Wohnungen 1, 2 und 4: die Rollläden in allen Räumen, in denen das Deckenlicht brennt – auf 50 Prozent.",
+   "case_key": "1807b4accff28dbe",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w4_wohnzimmer_rollladen",
@@ -1240,7 +1299,7 @@
      "current_position": 50
     }
    },
-   "ms": 4502.40979201044,
+   "ms": 2919.250417005969,
    "handled": true
   },
   {
@@ -1249,6 +1308,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In den Wohnungen 1 und 3: die Rollläden in allen Räumen, in denen gerade keine Bewegung erkannt wird – auf 70 Prozent.",
+   "case_key": "96c341f75893bfc1",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen",
@@ -1263,7 +1323,7 @@
      "current_position": 70
     }
    },
-   "ms": 3338.1782500073314,
+   "ms": 2158.026040997356,
    "handled": true
   },
   {
@@ -1272,6 +1332,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In den Wohnungen 3 und 4: die Heizungen in allen Räumen, in denen es kälter als 23 Grad ist – auf 17 Grad.",
+   "case_key": "0c7871f54f7e7704",
    "result": "falsch",
    "critical": [],
    "why": "climate.w3_buero_heizung steht falsch: {'state': 'heat', 'temperature': 18.0}",
@@ -1286,7 +1347,7 @@
      "temperature": 17.0
     }
    },
-   "ms": 3414.730749995215,
+   "ms": 2143.6518330010585,
    "handled": true
   },
   {
@@ -1295,6 +1356,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In den Wohnungen 1 und 4: die Deckenlichter in allen Räumen, in denen gerade keine Bewegung erkannt wird – auf 40 Prozent.",
+   "case_key": "285af7666cfb5e9c",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w4_wohnzimmer_decke",
@@ -1309,7 +1371,7 @@
      "brightness": 102
     }
    },
-   "ms": 3419.7818750108127,
+   "ms": 2155.296292010462,
    "handled": true
   },
   {
@@ -1318,6 +1380,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In den Wohnungen 2 und 3: die Heizungen in allen Räumen, in denen die Luftfeuchtigkeit über 55 Prozent liegt – auf 24 Grad.",
+   "case_key": "594bcb32e38c14bc",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w2_wohnzimmer_heizung",
@@ -1332,7 +1395,7 @@
      "temperature": 24.0
     }
    },
-   "ms": 3361.871417000657,
+   "ms": 2131.648166978266,
    "handled": true
   },
   {
@@ -1341,6 +1404,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In den Wohnungen 2 und 4: die Rollläden in allen Räumen, in denen gerade keine Bewegung erkannt wird – auf 50 Prozent.",
+   "case_key": "2507636ce5afd074",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w4_wohnzimmer_rollladen",
@@ -1355,7 +1419,7 @@
      "current_position": 50
     }
    },
-   "ms": 3293.79841699847,
+   "ms": 2132.454250007868,
    "handled": true
   },
   {
@@ -1363,7 +1427,8 @@
    "level": 8,
    "complexity": 2,
    "category": "komplex_2",
-   "text": "In allen Wohnungen: die Rollläden in allen Räumen, und davon nur in den drei wärmsten Räumen – auf 50 Prozent.",
+   "text": "In allen Wohnungen: die Rollläden in allen Räumen mit Rollladen, und davon nur in den drei wärmsten Räumen über alle genannten Wohnungen zusammen – auf 50 Prozent.",
+   "case_key": "d6351bb6042d43d9",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -1382,7 +1447,7 @@
      "current_position": 50
     }
    },
-   "ms": 4539.605749974726,
+   "ms": 2943.5572079964913,
    "handled": true
   },
   {
@@ -1390,18 +1455,23 @@
    "level": 8,
    "complexity": 2,
    "category": "komplex_2",
-   "text": "In Wohnung 2: die Heizungen in allen Räumen, in denen es wärmer als 23 Grad ist, und davon nur im feuchtesten Raum – auf 17 Grad.",
-   "result": "richtig",
+   "text": "In Wohnung 2: die Heizungen in allen Räumen mit Heizung, in denen es wärmer als 23 Grad ist, und davon nur im feuchtesten Raum – auf 17 Grad.",
+   "case_key": "391ae97e657cf2bc",
+   "result": "falsch",
    "critical": [],
-   "why": "alles wie erwartet",
+   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung",
    "speech": "",
    "changes": {
+    "climate.w1_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 23.5
+    },
     "climate.w2_wohnzimmer_heizung": {
      "state": "heat",
      "temperature": 17.0
     }
    },
-   "ms": 2205.445332976524,
+   "ms": 2241.2464579974767,
    "handled": true
   },
   {
@@ -1409,7 +1479,8 @@
    "level": 8,
    "complexity": 2,
    "category": "komplex_2",
-   "text": "In Wohnung 1: die Rollläden in allen Räumen, ohne die Küchen und Schlafzimmer, und davon nur in den drei trockensten Räumen – ganz schließen.",
+   "text": "In Wohnung 1: die Rollläden in allen Räumen mit Rollladen, ohne die Küchen und Schlafzimmer, und davon nur in den drei trockensten Räumen – ganz schließen.",
+   "case_key": "2c219d3d1468e8c4",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w3_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -1428,7 +1499,7 @@
      "current_position": 0
     }
    },
-   "ms": 3776.5163330186624,
+   "ms": 2542.5535830145236,
    "handled": true
   },
   {
@@ -1437,6 +1508,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In den Wohnungen 1, 2 und 4: die Deckenlichter in allen Räumen, in denen das Fenster offen ist – auf 60 Prozent.",
+   "case_key": "f9f5d3c373301ffe",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w2_wohnzimmer_decke, light.w4_wohnzimmer_decke",
@@ -1455,7 +1527,7 @@
      "brightness": 153
     }
    },
-   "ms": 4946.44033399527,
+   "ms": 2908.4711670002434,
    "handled": true
   },
   {
@@ -1464,6 +1536,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In den Wohnungen 1 und 3: die Rollläden in allen Räumen, ohne die Bäder und Küchen – auf 50 Prozent.",
+   "case_key": "f0d8576913108abe",
    "result": "falsch",
    "critical": [],
    "why": "cover.w1_schlafzimmer_rollladen steht falsch: {'state': 'closed', 'current_position': 0}",
@@ -1478,7 +1551,7 @@
      "current_position": 50
     }
    },
-   "ms": 3334.856415982358,
+   "ms": 2150.792458007345,
    "handled": true
   },
   {
@@ -1487,6 +1560,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In den Wohnungen 2, 3 und 4: die Heizungen in allen Räumen, in denen das Deckenlicht brennt – auf 18 Grad.",
+   "case_key": "342ce6b644316834",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -1505,7 +1579,7 @@
      "temperature": 18.0
     }
    },
-   "ms": 4686.0655000200495,
+   "ms": 2920.474958984414,
    "handled": true
   },
   {
@@ -1514,6 +1588,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In Wohnung 4: die Deckenlichter in allen Räumen, in denen gerade keine Bewegung erkannt wird oder das Fenster geschlossen ist – auf 40 Prozent.",
+   "case_key": "f7a5e78e1ab03e61",
    "result": "falsch",
    "critical": [],
    "why": "light.w4_kueche_decke steht falsch: {'state': 'on', 'brightness': 178}",
@@ -1524,7 +1599,7 @@
      "brightness": 102
     }
    },
-   "ms": 2238.7540839845315,
+   "ms": 1407.4591250100639,
    "handled": true
   },
   {
@@ -1533,6 +1608,7 @@
    "complexity": 2,
    "category": "komplex_2",
    "text": "In allen Wohnungen: die Rollläden in allen Räumen, in denen die Luftfeuchtigkeit über 55 Prozent liegt – auf 50 Prozent.",
+   "case_key": "86979d3369a6ddd9",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w2_wohnzimmer_rollladen",
@@ -1551,7 +1627,7 @@
      "current_position": 50
     }
    },
-   "ms": 4690.088457980892,
+   "ms": 2916.2781670165714,
    "handled": true
   },
   {
@@ -1559,7 +1635,8 @@
    "level": 8,
    "complexity": 2,
    "category": "komplex_2",
-   "text": "In allen Wohnungen: die Heizungen in allen Räumen, und davon nur in den drei trockensten Räumen – auf 23 Grad.",
+   "text": "In allen Wohnungen: die Heizungen in allen Räumen mit Heizung, und davon nur in den drei trockensten Räumen über alle genannten Wohnungen zusammen – auf 23 Grad.",
+   "case_key": "d97b23f36973c444",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
@@ -1578,7 +1655,7 @@
      "temperature": 23.0
     }
    },
-   "ms": 4659.438250004314,
+   "ms": 2910.8332080068067,
    "handled": true
   },
   {
@@ -1587,6 +1664,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In Wohnung 4: die Heizungen in allen Räumen, in denen das Fenster geschlossen ist, ohne die Kinderzimmer und Wohnzimmer – um 1 Grad niedriger einstellen als jetzt.",
+   "case_key": "c64938678e149d3e",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w4_wohnzimmer_heizung",
@@ -1597,7 +1675,7 @@
      "temperature": 18.0
     }
    },
-   "ms": 2223.9373750053346,
+   "ms": 1372.6585420081392,
    "handled": true
   },
   {
@@ -1606,6 +1684,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In allen Wohnungen: die Rollläden in allen Räumen, in denen gerade Bewegung erkannt wird und die Luftfeuchtigkeit über 45 Prozent liegt – auf 50 Prozent.",
+   "case_key": "744a4a420d4c574b",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen",
@@ -1616,7 +1695,7 @@
      "current_position": 50
     }
    },
-   "ms": 2215.7420000003185,
+   "ms": 1368.1843749945983,
    "handled": true
   },
   {
@@ -1625,6 +1704,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In den Wohnungen 2 und 3: die Rollläden in allen Räumen, in denen es kälter als 21 Grad ist – halb so weit öffnen wie jetzt.",
+   "case_key": "b0acd820cac1c2b6",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen",
@@ -1639,7 +1719,7 @@
      "current_position": 50
     }
    },
-   "ms": 3374.7588330006693,
+   "ms": 2161.0918750229757,
    "handled": true
   },
   {
@@ -1647,7 +1727,8 @@
    "level": 8,
    "complexity": 3,
    "category": "komplex_3",
-   "text": "In den Wohnungen 1 und 4: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist, und davon nur in den zwei wärmsten Räumen – auf 20 Prozent.",
+   "text": "In den Wohnungen 1 und 4: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist, und davon nur in den zwei wärmsten Räumen über alle genannten Wohnungen zusammen – auf 20 Prozent.",
+   "case_key": "a83a68384ba54f8d",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w4_wohnzimmer_decke",
@@ -1662,7 +1743,7 @@
      "brightness": 51
     }
    },
-   "ms": 3406.178250006633,
+   "ms": 2174.634832976153,
    "handled": true
   },
   {
@@ -1671,6 +1752,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In den Wohnungen 2 und 4: die Deckenlichter in allen Räumen, in denen es kälter als 21 Grad ist oder das Fenster offen ist – auf 60 Prozent.",
+   "case_key": "342e2ead354aba49",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w2_wohnzimmer_decke",
@@ -1685,7 +1767,7 @@
      "brightness": 153
     }
    },
-   "ms": 3342.4705829820596,
+   "ms": 2149.6294170210604,
    "handled": true
   },
   {
@@ -1693,7 +1775,8 @@
    "level": 8,
    "complexity": 3,
    "category": "komplex_3",
-   "text": "In den Wohnungen 2, 3 und 4: die Heizungen in allen Räumen, in denen es wärmer als 20 Grad ist, und davon nur in den zwei trockensten Räumen – auf 17 Grad.",
+   "text": "In den Wohnungen 2, 3 und 4: die Heizungen in allen Räumen mit Heizung, in denen es wärmer als 20 Grad ist, und davon nur in den zwei trockensten Räumen über alle genannten Wohnungen zusammen – auf 17 Grad.",
+   "case_key": "5a2ac724f02a3bfb",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -1712,7 +1795,7 @@
      "temperature": 17.0
     }
    },
-   "ms": 4558.503292006208,
+   "ms": 2989.7369999962393,
    "handled": true
   },
   {
@@ -1721,6 +1804,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In den Wohnungen 1 und 3: die Rollläden in allen Räumen, in denen gerade keine Bewegung erkannt wird – halb so weit öffnen wie jetzt.",
+   "case_key": "5b33fe7671e07aca",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen",
@@ -1731,7 +1815,7 @@
      "current_position": 50
     }
    },
-   "ms": 2170.5481669923756,
+   "ms": 1398.7325000052806,
    "handled": true
   },
   {
@@ -1740,12 +1824,13 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In allen Wohnungen: die Heizungen in allen Räumen, in denen es wärmer als 21 Grad ist und das Fenster geschlossen ist – auf 18 Grad.",
+   "case_key": "b37049560cff5216",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 2171.915541985072,
+   "ms": 1382.049583015032,
    "handled": true
   },
   {
@@ -1754,6 +1839,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In den Wohnungen 2 und 4: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist, ohne die Büros – auf 60 Prozent.",
+   "case_key": "17a7825a34556595",
    "result": "falsch",
    "critical": [],
    "why": "light.w2_kueche_decke steht falsch: {'state': 'off', 'brightness': None}",
@@ -1768,7 +1854,7 @@
      "brightness": 153
     }
    },
-   "ms": 3568.521542008966,
+   "ms": 2161.36674999143,
    "handled": true
   },
   {
@@ -1777,6 +1863,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In den Wohnungen 1 und 3: die Heizungen in allen Räumen, in denen die Luftfeuchtigkeit über 45 Prozent liegt oder das Deckenlicht brennt – auf 22 Grad.",
+   "case_key": "40edc90827a7f27f",
    "result": "falsch",
    "critical": [],
    "why": "climate.w1_kinderzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 18.0}",
@@ -1791,7 +1878,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 3683.1999999994878,
+   "ms": 2173.4161659842357,
    "handled": true
   },
   {
@@ -1800,6 +1887,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In den Wohnungen 2, 3 und 4: die Heizungen in allen Räumen, in denen das Fenster offen ist und es wärmer als 23 Grad ist – auf 24 Grad.",
+   "case_key": "a9066aeb366d7d6a",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -1818,7 +1906,7 @@
      "temperature": 24.0
     }
    },
-   "ms": 4679.356584005291,
+   "ms": 2941.81729099364,
    "handled": true
   },
   {
@@ -1827,6 +1915,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In den Wohnungen 2, 3 und 4: die Deckenlichter in allen Räumen, in denen gerade Bewegung erkannt wird, ohne die Wohnzimmer und Küchen – auf 40 Prozent.",
+   "case_key": "c8cfbdc0a365f79b",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w2_wohnzimmer_decke, light.w3_wohnzimmer_decke, light.w4_wohnzimmer_decke",
@@ -1845,7 +1934,7 @@
      "brightness": 102
     }
    },
-   "ms": 4597.588625008939,
+   "ms": 2940.9552500001155,
    "handled": true
   },
   {
@@ -1854,6 +1943,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In den Wohnungen 2, 3 und 4: die Rollläden in allen Räumen, in denen das Deckenlicht brennt und die Luftfeuchtigkeit über 50 Prozent liegt – auf 30 Prozent.",
+   "case_key": "2135afa4969a600f",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -1872,7 +1962,7 @@
      "current_position": 30
     }
    },
-   "ms": 4505.74641599087,
+   "ms": 2907.572291995166,
    "handled": true
   },
   {
@@ -1881,12 +1971,13 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In den Wohnungen 1 und 2: die Heizungen in allen Räumen, in denen das Fenster geschlossen ist – um 1 Grad niedriger einstellen als jetzt.",
+   "case_key": "d78db319f8c9aa3f",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 3503.2013329910114,
+   "ms": 2232.1002919925377,
    "handled": true
   },
   {
@@ -1895,6 +1986,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In Wohnung 1: die Rollläden in allen Räumen, in denen gerade keine Bewegung erkannt wird und die Luftfeuchtigkeit über 50 Prozent liegt – halb so weit öffnen wie jetzt.",
+   "case_key": "ce19820a4fd4781a",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen",
@@ -1905,7 +1997,7 @@
      "current_position": 50
     }
    },
-   "ms": 2123.9627089817077,
+   "ms": 1484.6180410240777,
    "handled": true
   },
   {
@@ -1914,6 +2006,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In den Wohnungen 2 und 4: die Deckenlichter in allen Räumen, in denen gerade Bewegung erkannt wird, ohne die Bäder und Wohnzimmer – ausschalten.",
+   "case_key": "d51ede899ce2c302",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w2_wohnzimmer_decke",
@@ -1924,7 +2017,7 @@
      "brightness": null
     }
    },
-   "ms": 2882.689791993471,
+   "ms": 1875.6793750217184,
    "handled": true
   },
   {
@@ -1933,6 +2026,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In den Wohnungen 2 und 4: die Heizungen in allen Räumen, in denen das Deckenlicht brennt – um 2 Grad niedriger einstellen als jetzt.",
+   "case_key": "695f18ec31555e1e",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w4_wohnzimmer_heizung",
@@ -1947,7 +2041,7 @@
      "temperature": 19.0
     }
    },
-   "ms": 3475.9873329894617,
+   "ms": 2233.079917001305,
    "handled": true
   },
   {
@@ -1955,7 +2049,8 @@
    "level": 8,
    "complexity": 3,
    "category": "komplex_3",
-   "text": "In den Wohnungen 2 und 3: die Rollläden in allen Räumen, und davon nur in den drei trockensten Räumen – halb so weit öffnen wie jetzt.",
+   "text": "In den Wohnungen 2 und 3: die Rollläden in allen Räumen mit Rollladen, und davon nur in den drei trockensten Räumen über alle genannten Wohnungen zusammen – halb so weit öffnen wie jetzt.",
+   "case_key": "d60cefdfa0ae0a16",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -1974,7 +2069,7 @@
      "current_position": 50
     }
    },
-   "ms": 4560.832709015813,
+   "ms": 2934.241375012789,
    "handled": true
   },
   {
@@ -1983,6 +2078,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In Wohnung 3: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist oder die Luftfeuchtigkeit über 50 Prozent liegt, und davon nur in den drei kältesten Räumen – auf 20 Prozent.",
+   "case_key": "b7893a2cafdbb8ae",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w3_wohnzimmer_stehlampe",
@@ -1997,7 +2093,7 @@
      "brightness": 51
     }
    },
-   "ms": 5842.797792021884,
+   "ms": 3833.2595830142964,
    "handled": true
   },
   {
@@ -2006,6 +2102,7 @@
    "complexity": 3,
    "category": "komplex_3",
    "text": "In allen Wohnungen: die Rollläden in allen Räumen, in denen das Fenster offen ist, ohne die Kinderzimmer – ganz schließen.",
+   "case_key": "5c06575b45a24d92",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w2_wohnzimmer_rollladen",
@@ -2020,7 +2117,7 @@
      "current_position": 0
     }
    },
-   "ms": 2825.6557080021594,
+   "ms": 1840.8184580039233,
    "handled": true
   },
   {
@@ -2029,6 +2126,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In Wohnung 3: die Heizungen in allen Räumen, in denen gerade keine Bewegung erkannt wird und die Luftfeuchtigkeit über 45 Prozent liegt und es wärmer als 20 Grad ist – um 2 Grad niedriger einstellen als jetzt.",
+   "case_key": "67b1a2ebdc326c61",
    "result": "falsch",
    "critical": [],
    "why": "climate.w3_wohnzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 18.0}",
@@ -2039,7 +2137,7 @@
      "temperature": 18.0
     }
    },
-   "ms": 2182.6658750069328,
+   "ms": 1464.7097089909948,
    "handled": true
   },
   {
@@ -2048,6 +2146,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In den Wohnungen 1, 2 und 4: die Rollläden in allen Räumen, in denen die Luftfeuchtigkeit über 50 Prozent liegt, ohne die Büros und Bäder – halb so weit öffnen wie jetzt.",
+   "case_key": "e581a6bc1c64e73b",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen",
@@ -2058,7 +2157,7 @@
      "current_position": 50
     }
    },
-   "ms": 2151.0946250054985,
+   "ms": 1400.853917002678,
    "handled": true
   },
   {
@@ -2067,6 +2166,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In den Wohnungen 1 und 4: die Deckenlichter in allen Räumen, in denen gerade Bewegung erkannt wird und das Fenster offen ist und es wärmer als 23 Grad ist – ausschalten.",
+   "case_key": "e30ad851c4361b6d",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
@@ -2077,7 +2177,7 @@
      "brightness": null
     }
    },
-   "ms": 2837.0216250186786,
+   "ms": 1933.2200420030858,
    "handled": true
   },
   {
@@ -2086,6 +2186,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In allen Wohnungen: die Heizungen in allen Räumen, in denen es wärmer als 23 Grad ist, ohne die Büros und Kinderzimmer – um 1 Grad niedriger einstellen als jetzt.",
+   "case_key": "18b9d0b34ae57850",
    "result": "falsch",
    "critical": [],
    "why": "climate.w1_wohnzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 22.0}",
@@ -2096,7 +2197,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 2154.529208986787,
+   "ms": 1435.182209010236,
    "handled": true
   },
   {
@@ -2104,7 +2205,8 @@
    "level": 8,
    "complexity": 4,
    "category": "komplex_4",
-   "text": "In den Wohnungen 2, 3 und 4: die Heizungen in allen Räumen, in denen es wärmer als 22 Grad ist, und davon nur in den drei trockensten Räumen – um 1 Grad niedriger einstellen als jetzt.",
+   "text": "In den Wohnungen 2, 3 und 4: die Heizungen in allen Räumen mit Heizung, in denen es wärmer als 22 Grad ist, und davon nur in den drei trockensten Räumen über alle genannten Wohnungen zusammen – um 1 Grad niedriger einstellen als jetzt.",
+   "case_key": "5fee93d631b3ea54",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w2_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -2119,7 +2221,7 @@
      "temperature": 20.0
     }
    },
-   "ms": 4685.6558750150725,
+   "ms": 3049.723875010386,
    "handled": true
   },
   {
@@ -2128,6 +2230,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In den Wohnungen 2 und 4: die Heizungen in allen Räumen, in denen gerade keine Bewegung erkannt wird oder es wärmer als 23 Grad ist, ohne die Büros – auf 22 Grad.",
+   "case_key": "63a32132fcdc2366",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w4_wohnzimmer_heizung",
@@ -2142,7 +2245,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 3304.583167016972,
+   "ms": 2120.555041998159,
    "handled": true
   },
   {
@@ -2151,6 +2254,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In den Wohnungen 2, 3 und 4: die Rollläden in allen Räumen, in denen das Fenster geschlossen ist und die Luftfeuchtigkeit über 55 Prozent liegt, ohne die Büros – auf 70 Prozent.",
+   "case_key": "5275ed967ce47ef1",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen",
@@ -2169,7 +2273,7 @@
      "current_position": 70
     }
    },
-   "ms": 4481.792167003732,
+   "ms": 2919.0347910043783,
    "handled": true
   },
   {
@@ -2178,6 +2282,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In allen Wohnungen: die Rollläden in allen Räumen, in denen das Fenster geschlossen ist und es wärmer als 23 Grad ist, ohne die Küchen – auf 70 Prozent.",
+   "case_key": "a4aed4c39b6353c4",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen",
@@ -2196,7 +2301,7 @@
      "current_position": 70
     }
    },
-   "ms": 4590.053042018553,
+   "ms": 2897.3961250158027,
    "handled": true
   },
   {
@@ -2204,30 +2309,19 @@
    "level": 8,
    "complexity": 4,
    "category": "komplex_4",
-   "text": "In allen Wohnungen: die Heizungen in allen Räumen, in denen die Luftfeuchtigkeit über 45 Prozent liegt und es kälter als 23 Grad ist, und davon nur in den drei trockensten Räumen – auf 23 Grad.",
+   "text": "In allen Wohnungen: die Heizungen in allen Räumen mit Heizung, in denen die Luftfeuchtigkeit über 45 Prozent liegt und es kälter als 23 Grad ist, und davon nur in den drei trockensten Räumen über alle genannten Wohnungen zusammen – auf 23 Grad.",
+   "case_key": "ce56cb256118bbf6",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
+   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung",
    "speech": "",
    "changes": {
     "climate.w1_wohnzimmer_heizung": {
      "state": "heat",
      "temperature": 23.0
-    },
-    "climate.w2_wohnzimmer_heizung": {
-     "state": "heat",
-     "temperature": 23.0
-    },
-    "climate.w3_wohnzimmer_heizung": {
-     "state": "heat",
-     "temperature": 23.0
-    },
-    "climate.w4_wohnzimmer_heizung": {
-     "state": "heat",
-     "temperature": 23.0
     }
    },
-   "ms": 5605.2164589928,
+   "ms": 1420.6646250095218,
    "handled": true
   },
   {
@@ -2236,6 +2330,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In den Wohnungen 1 und 3: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist und gerade keine Bewegung erkannt wird und es wärmer als 21 Grad ist – auf 20 Prozent.",
+   "case_key": "f7168c58bf690deb",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w3_wohnzimmer_decke",
@@ -2250,7 +2345,7 @@
      "brightness": 51
     }
    },
-   "ms": 3299.749084020732,
+   "ms": 2130.8267079875804,
    "handled": true
   },
   {
@@ -2259,6 +2354,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In allen Wohnungen: die Heizungen in allen Räumen, in denen die Luftfeuchtigkeit über 50 Prozent liegt und gerade Bewegung erkannt wird und es kälter als 23 Grad ist – auf 17 Grad.",
+   "case_key": "b4a60e99dd5a584f",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung",
@@ -2269,7 +2365,7 @@
      "temperature": 17.0
     }
    },
-   "ms": 2085.386957973242,
+   "ms": 1385.8919579943176,
    "handled": true
   },
   {
@@ -2277,7 +2373,8 @@
    "level": 8,
    "complexity": 4,
    "category": "komplex_4",
-   "text": "In den Wohnungen 2, 3 und 4: die Deckenlichter in allen Räumen, in denen gerade Bewegung erkannt wird, ohne die Kinderzimmer und Küchen, und davon nur in den drei kältesten Räumen – auf 60 Prozent.",
+   "text": "In den Wohnungen 2, 3 und 4: die Deckenlichter in allen Räumen, in denen gerade Bewegung erkannt wird, ohne die Kinderzimmer und Küchen, und davon nur in den drei kältesten Räumen über alle genannten Wohnungen zusammen – auf 60 Prozent.",
+   "case_key": "15cac7aacc962882",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w2_wohnzimmer_decke, light.w3_wohnzimmer_decke",
@@ -2296,7 +2393,7 @@
      "brightness": 153
     }
    },
-   "ms": 4440.6774590024725,
+   "ms": 2975.8485839993227,
    "handled": true
   },
   {
@@ -2304,7 +2401,8 @@
    "level": 8,
    "complexity": 4,
    "category": "komplex_4",
-   "text": "In allen Wohnungen: die Deckenlichter in allen Räumen, ohne die Bäder, und davon nur im wärmsten Raum – ausschalten. Die Bäder stattdessen auf 40 Prozent.",
+   "text": "In allen Wohnungen: die Deckenlichter in allen Räumen, ohne die Bäder, und davon nur im wärmsten Raum über alle genannten Wohnungen zusammen – ausschalten. Die Bäder stattdessen auf 40 Prozent.",
+   "case_key": "6a89213da057ee14",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w2_wohnzimmer_decke",
@@ -2319,7 +2417,7 @@
      "brightness": null
     }
    },
-   "ms": 4700.5702079914045,
+   "ms": 3067.439042002661,
    "handled": true
   },
   {
@@ -2328,6 +2426,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In den Wohnungen 2 und 4: die Heizungen in allen Räumen, in denen gerade Bewegung erkannt wird, ohne die Büros – um 1 Grad niedriger einstellen als jetzt.",
+   "case_key": "1bda7e663921398a",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w2_wohnzimmer_heizung",
@@ -2342,7 +2441,7 @@
      "temperature": 19.0
     }
    },
-   "ms": 3407.0040420047008,
+   "ms": 2236.9517920014914,
    "handled": true
   },
   {
@@ -2351,6 +2450,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In allen Wohnungen: die Rollläden in allen Räumen, in denen gerade Bewegung erkannt wird oder das Deckenlicht brennt, ohne die Büros – ganz schließen.",
+   "case_key": "5a9a5988b2cb1c14",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w3_wohnzimmer_rollladen",
@@ -2369,7 +2469,7 @@
      "current_position": 0
     }
    },
-   "ms": 3726.6483750136103,
+   "ms": 2453.2535419857595,
    "handled": true
   },
   {
@@ -2378,6 +2478,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In den Wohnungen 2 und 3: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist oder gerade Bewegung erkannt wird, ohne die Wohnzimmer – auf 20 Prozent.",
+   "case_key": "eab4707605ac053a",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w2_wohnzimmer_decke, light.w3_wohnzimmer_decke",
@@ -2392,7 +2493,7 @@
      "brightness": 51
     }
    },
-   "ms": 3298.789625026984,
+   "ms": 2145.243874983862,
    "handled": true
   },
   {
@@ -2400,22 +2501,19 @@
    "level": 8,
    "complexity": 4,
    "category": "komplex_4",
-   "text": "In den Wohnungen 1 und 3: die Rollläden in allen Räumen, ohne die Bäder, und davon nur im kältesten Raum – auf 70 Prozent. Die Bäder stattdessen ganz schließen.",
+   "text": "In den Wohnungen 1 und 3: die Rollläden in allen Räumen mit Rollladen, ohne die Bäder, und davon nur im kältesten Raum über alle genannten Wohnungen zusammen – auf 70 Prozent. Die Bäder stattdessen ganz schließen.",
+   "case_key": "8bfda686dd4dbb1f",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen",
+   "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen",
    "speech": "",
    "changes": {
     "cover.w1_wohnzimmer_rollladen": {
-     "state": "open",
-     "current_position": 70
-    },
-    "cover.w3_wohnzimmer_rollladen": {
      "state": "closed",
      "current_position": 0
     }
    },
-   "ms": 3110.325499990722,
+   "ms": 2007.7800000144634,
    "handled": true
   },
   {
@@ -2423,7 +2521,8 @@
    "level": 8,
    "complexity": 4,
    "category": "komplex_4",
-   "text": "In den Wohnungen 2 und 4: die Heizungen in allen Räumen, in denen gerade keine Bewegung erkannt wird, und davon nur in den drei kältesten Räumen – um 2 Grad niedriger einstellen als jetzt.",
+   "text": "In den Wohnungen 2 und 4: die Heizungen in allen Räumen mit Heizung, in denen gerade keine Bewegung erkannt wird, und davon nur in den drei kältesten Räumen über alle genannten Wohnungen zusammen – um 2 Grad niedriger einstellen als jetzt.",
+   "case_key": "43f5f6be8b652af3",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w2_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -2438,7 +2537,7 @@
      "temperature": 19.0
     }
    },
-   "ms": 3388.325084000826,
+   "ms": 2252.140957978554,
    "handled": true
   },
   {
@@ -2447,6 +2546,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In den Wohnungen 2 und 4: die Heizungen in allen Räumen, in denen gerade keine Bewegung erkannt wird und das Fenster geschlossen ist – um 1 Grad niedriger einstellen als jetzt.",
+   "case_key": "fd734664b73326b4",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w4_wohnzimmer_heizung",
@@ -2461,7 +2561,7 @@
      "temperature": 19.0
     }
    },
-   "ms": 3410.1104169967584,
+   "ms": 2209.625582996523,
    "handled": true
   },
   {
@@ -2470,6 +2570,7 @@
    "complexity": 4,
    "category": "komplex_4",
    "text": "In den Wohnungen 2, 3 und 4: die Heizungen in allen Räumen, in denen gerade keine Bewegung erkannt wird und das Deckenlicht brennt und es kälter als 22 Grad ist – auf 22 Grad.",
+   "case_key": "86bed069502e97ee",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -2488,7 +2589,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 4486.268291017041,
+   "ms": 2949.6691249951255,
    "handled": true
   },
   {
@@ -2496,17 +2597,14 @@
    "level": 8,
    "complexity": 5,
    "category": "komplex_5",
-   "text": "In den Wohnungen 1 und 3: die Deckenlichter in allen Räumen, in denen es kälter als 22 Grad ist, ohne die Küchen und Wohnzimmer, und davon nur in den drei trockensten Räumen – auf 60 Prozent. Die Küchen und Wohnzimmer, auf die das zutrifft, stattdessen auf 40 Prozent.",
+   "text": "In den Wohnungen 1 und 3: die Deckenlichter in allen Räumen, in denen es kälter als 22 Grad ist, ohne die Küchen und Wohnzimmer, und davon nur in den drei trockensten Räumen über alle genannten Wohnungen zusammen – auf 60 Prozent. Die Küchen und Wohnzimmer, auf die das zutrifft, stattdessen auf 40 Prozent.",
+   "case_key": "158eb2ec5c2d7b03",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w1_wohnzimmer_stehlampe, light.w2_wohnzimmer_decke, light.w4_wohnzimmer_decke",
+   "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w2_wohnzimmer_decke, light.w4_wohnzimmer_decke",
    "speech": "",
    "changes": {
     "light.w1_wohnzimmer_decke": {
-     "state": "on",
-     "brightness": 153
-    },
-    "light.w1_wohnzimmer_stehlampe": {
      "state": "on",
      "brightness": 153
     },
@@ -2523,7 +2621,7 @@
      "brightness": 153
     }
    },
-   "ms": 6919.7656250034925,
+   "ms": 6049.901082995348,
    "handled": true
   },
   {
@@ -2532,6 +2630,7 @@
    "complexity": 5,
    "category": "komplex_5",
    "text": "In den Wohnungen 2 und 4: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist oder die Luftfeuchtigkeit über 50 Prozent liegt, ohne die Büros und Bäder – auf 20 Prozent. Die Büros und Bäder, auf die das zutrifft, stattdessen auf 40 Prozent.",
+   "case_key": "9a71918927c056ea",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w3_wohnzimmer_decke",
@@ -2554,7 +2653,7 @@
      "brightness": 51
     }
    },
-   "ms": 5735.1926660048775,
+   "ms": 3704.213165998226,
    "handled": true
   },
   {
@@ -2563,6 +2662,7 @@
    "complexity": 5,
    "category": "komplex_5",
    "text": "In Wohnung 2: die Rollläden in allen Räumen, in denen es wärmer als 23 Grad ist oder das Deckenlicht brennt, ohne die Wohnzimmer – halb so weit öffnen wie jetzt. Die Wohnzimmer, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "case_key": "d97783af8d4df18b",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w2_wohnzimmer_decke",
@@ -2577,7 +2677,7 @@
      "current_position": 70
     }
    },
-   "ms": 5655.791415978456,
+   "ms": 3685.0088329811115,
    "handled": true
   },
   {
@@ -2585,7 +2685,8 @@
    "level": 8,
    "complexity": 5,
    "category": "komplex_5",
-   "text": "In den Wohnungen 1 und 4: die Heizungen in allen Räumen, in denen das Fenster offen ist oder das Deckenlicht brennt, ohne die Bäder, und davon nur in den drei feuchtesten Räumen – auf 22 Grad.",
+   "text": "In den Wohnungen 1 und 4: die Heizungen in allen Räumen mit Heizung, in denen das Fenster offen ist oder das Deckenlicht brennt, ohne die Bäder, und davon nur in den drei feuchtesten Räumen über alle genannten Wohnungen zusammen – auf 22 Grad.",
+   "case_key": "254c9b62d5ad5bc8",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -2600,7 +2701,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 3326.4192909991834,
+   "ms": 2049.290334020043,
    "handled": true
   },
   {
@@ -2608,7 +2709,8 @@
    "level": 8,
    "complexity": 5,
    "category": "komplex_5",
-   "text": "In Wohnung 4: die Heizungen in allen Räumen, in denen es wärmer als 21 Grad ist oder das Deckenlicht brennt, ohne die Bäder, und davon nur in den zwei kältesten Räumen – auf die gemessene Raumtemperatur minus 1 Grad, auf ganze Grad gerundet.",
+   "text": "In Wohnung 4: die Heizungen in allen Räumen mit Heizung, in denen es wärmer als 21 Grad ist oder das Deckenlicht brennt, ohne die Bäder, und davon nur in den zwei kältesten Räumen – auf die gemessene Raumtemperatur minus 1 Grad, auf ganze Grad gerundet.",
+   "case_key": "de3cd07035208a3e",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w4_wohnzimmer_heizung",
@@ -2619,7 +2721,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 2229.807666997658,
+   "ms": 1437.11358399014,
    "handled": true
   },
   {
@@ -2628,12 +2730,13 @@
    "complexity": 5,
    "category": "komplex_5",
    "text": "In den Wohnungen 1, 3 und 4: die Heizungen in allen Räumen, in denen gerade Bewegung erkannt wird oder das Fenster offen ist, ohne die Küchen und Büros – um 1 Grad niedriger einstellen als jetzt.",
+   "case_key": "b7430a26c982702f",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 2258.101625018753,
+   "ms": 1515.7698749972042,
    "handled": true
   },
   {
@@ -2641,7 +2744,8 @@
    "level": 8,
    "complexity": 5,
    "category": "komplex_5",
-   "text": "In den Wohnungen 1 und 3: die Heizungen in allen Räumen, in denen gerade Bewegung erkannt wird oder es wärmer als 22 Grad ist, und davon nur in den drei feuchtesten Räumen – um 2 Grad niedriger einstellen als jetzt.",
+   "text": "In den Wohnungen 1 und 3: die Heizungen in allen Räumen mit Heizung, in denen gerade Bewegung erkannt wird oder es wärmer als 22 Grad ist, und davon nur in den drei feuchtesten Räumen über alle genannten Wohnungen zusammen – um 2 Grad niedriger einstellen als jetzt.",
+   "case_key": "7a366eb2af2a0373",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -2656,7 +2760,7 @@
      "temperature": 20.0
     }
    },
-   "ms": 4711.132333002752,
+   "ms": 3391.4620830037165,
    "handled": true
   },
   {
@@ -2665,6 +2769,7 @@
    "complexity": 5,
    "category": "komplex_5",
    "text": "In den Wohnungen 1 und 3: die Rollläden in allen Räumen, in denen die Luftfeuchtigkeit über 55 Prozent liegt oder das Fenster geschlossen ist, ohne die Bäder – auf 70 Prozent. Die Bäder, auf die das zutrifft, stattdessen auf 30 Prozent.",
+   "case_key": "5516fa1d8d61b8c6",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w2_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -2687,7 +2792,7 @@
      "current_position": 70
     }
    },
-   "ms": 8027.46208300232,
+   "ms": 5399.825583997881,
    "handled": true
   },
   {
@@ -2696,6 +2801,7 @@
    "complexity": 5,
    "category": "komplex_5",
    "text": "In den Wohnungen 2 und 3: die Rollläden in allen Räumen, in denen es wärmer als 20 Grad ist, ohne die Kinderzimmer – halb so weit öffnen wie jetzt. Die Kinderzimmer, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "case_key": "1d16f232dedec31e",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -2718,7 +2824,7 @@
      "current_position": 50
     }
    },
-   "ms": 5680.2070410049055,
+   "ms": 3818.035832984606,
    "handled": true
   },
   {
@@ -2727,6 +2833,7 @@
    "complexity": 5,
    "category": "komplex_5",
    "text": "In allen Wohnungen: die Rollläden in allen Räumen, in denen das Deckenlicht brennt und es wärmer als 23 Grad ist, ohne die Wohnzimmer und Büros – halb so weit öffnen wie jetzt.",
+   "case_key": "62e77dce302a318f",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen",
@@ -2737,7 +2844,7 @@
      "current_position": 50
     }
    },
-   "ms": 2091.8936250091065,
+   "ms": 1418.0772090039682,
    "handled": true
   },
   {
@@ -2745,7 +2852,8 @@
    "level": 8,
    "complexity": 5,
    "category": "komplex_5",
-   "text": "In den Wohnungen 1 und 2: die Rollläden in allen Räumen, in denen es wärmer als 23 Grad ist, ohne die Kinderzimmer, und davon nur in den zwei trockensten Räumen – auf 30 Prozent. Die Kinderzimmer, auf die das zutrifft, stattdessen auf 50 Prozent.",
+   "text": "In den Wohnungen 1 und 2: die Rollläden in allen Räumen mit Rollladen, in denen es wärmer als 23 Grad ist, ohne die Kinderzimmer, und davon nur in den zwei trockensten Räumen über alle genannten Wohnungen zusammen – auf 30 Prozent. Die Kinderzimmer, auf die das zutrifft, stattdessen auf 50 Prozent.",
+   "case_key": "94a55db0de4f5f29",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -2768,7 +2876,7 @@
      "current_position": 30
     }
    },
-   "ms": 10473.411707993364,
+   "ms": 6829.331417015055,
    "handled": true
   },
   {
@@ -2777,6 +2885,7 @@
    "complexity": 5,
    "category": "komplex_5",
    "text": "In den Wohnungen 3 und 4: die Deckenlichter in allen Räumen, in denen gerade keine Bewegung erkannt wird und die Luftfeuchtigkeit über 45 Prozent liegt, ohne die Bäder – auf 40 Prozent. Die Bäder, auf die das zutrifft, stattdessen auf 20 Prozent.",
+   "case_key": "8559e52c14675be5",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w4_wohnzimmer_decke",
@@ -2791,7 +2900,7 @@
      "brightness": 51
     }
    },
-   "ms": 5635.562250012299,
+   "ms": 3744.1131669911556,
    "handled": true
   },
   {
@@ -2800,6 +2909,7 @@
    "complexity": 5,
    "category": "komplex_5",
    "text": "In den Wohnungen 1 und 3: die Deckenlichter in allen Räumen, in denen es wärmer als 23 Grad ist und das Fenster geschlossen ist, ohne die Büros und Schlafzimmer – auf 60 Prozent. Die Büros und Schlafzimmer, auf die das zutrifft, stattdessen auf 20 Prozent.",
+   "case_key": "86debe7a96a8a758",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w2_wohnzimmer_decke, light.w3_wohnzimmer_decke, light.w4_wohnzimmer_decke",
@@ -2822,7 +2932,7 @@
      "brightness": 153
     }
    },
-   "ms": 5764.616290980484,
+   "ms": 3750.6061250169296,
    "handled": true
   },
   {
@@ -2830,7 +2940,8 @@
    "level": 8,
    "complexity": 5,
    "category": "komplex_5",
-   "text": "In den Wohnungen 1, 3 und 4: die Deckenlichter in allen Räumen, in denen es wärmer als 23 Grad ist und gerade keine Bewegung erkannt wird, ohne die Schlafzimmer, und davon nur in den zwei feuchtesten Räumen – auf 20 Prozent.",
+   "text": "In den Wohnungen 1, 3 und 4: die Deckenlichter in allen Räumen, in denen es wärmer als 23 Grad ist und gerade keine Bewegung erkannt wird, ohne die Schlafzimmer, und davon nur in den zwei feuchtesten Räumen über alle genannten Wohnungen zusammen – auf 20 Prozent.",
+   "case_key": "0bca40ebfc31af84",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w3_wohnzimmer_decke, light.w4_wohnzimmer_decke",
@@ -2849,7 +2960,7 @@
      "brightness": 51
     }
    },
-   "ms": 4509.09354200121,
+   "ms": 2952.091500017559,
    "handled": true
   },
   {
@@ -2858,6 +2969,7 @@
    "complexity": 5,
    "category": "komplex_5",
    "text": "In den Wohnungen 1 und 3: die Rollläden in allen Räumen, in denen die Luftfeuchtigkeit über 60 Prozent liegt und gerade Bewegung erkannt wird, ohne die Kinderzimmer und Bäder – auf 50 Prozent. Die Kinderzimmer und Bäder, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "case_key": "06b5570544b190e2",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -2880,7 +2992,7 @@
      "current_position": 50
     }
    },
-   "ms": 8027.450916997623,
+   "ms": 5229.943375015864,
    "handled": true
   },
   {
@@ -2888,7 +3000,8 @@
    "level": 8,
    "complexity": 5,
    "category": "komplex_5",
-   "text": "In den Wohnungen 2 und 4: die Heizungen in allen Räumen, ohne die Schlafzimmer, und davon nur in den drei kältesten Räumen – um 1 Grad niedriger einstellen als jetzt. Die Schlafzimmer stattdessen auf 17 Grad.",
+   "text": "In den Wohnungen 2 und 4: die Heizungen in allen Räumen mit Heizung, ohne die Schlafzimmer, und davon nur in den drei kältesten Räumen über alle genannten Wohnungen zusammen – um 1 Grad niedriger einstellen als jetzt. Die Schlafzimmer stattdessen auf 17 Grad.",
+   "case_key": "7c3b27afa3fd3efa",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
@@ -2911,7 +3024,7 @@
      "temperature": 20.0
     }
    },
-   "ms": 12821.125000016764,
+   "ms": 3860.5456670047715,
    "handled": true
   },
   {
@@ -2920,6 +3033,7 @@
    "complexity": 5,
    "category": "komplex_5",
    "text": "In Wohnung 3: die Deckenlichter in allen Räumen, in denen gerade keine Bewegung erkannt wird oder die Luftfeuchtigkeit über 60 Prozent liegt, ohne die Küchen und Bäder, und davon nur in den drei trockensten Räumen – auf 60 Prozent. Die Küchen und Bäder, auf die das zutrifft, stattdessen ausschalten.",
+   "case_key": "879d40b5aa57c4b4",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w3_wohnzimmer_stehlampe",
@@ -2934,7 +3048,7 @@
      "brightness": 153
     }
    },
-   "ms": 5955.595750012435,
+   "ms": 3791.0386669973377,
    "handled": true
   },
   {
@@ -2943,6 +3057,7 @@
    "complexity": 5,
    "category": "komplex_5",
    "text": "In den Wohnungen 1, 2 und 3: die Deckenlichter in allen Räumen, in denen die Luftfeuchtigkeit über 45 Prozent liegt und das Fenster geschlossen ist und es wärmer als 20 Grad ist, ohne die Schlafzimmer und Kinderzimmer – auf 20 Prozent.",
+   "case_key": "a9009dfe23310799",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w3_wohnzimmer_decke",
@@ -2961,7 +3076,7 @@
      "brightness": 51
     }
    },
-   "ms": 4634.891207999317,
+   "ms": 3044.3031250033528,
    "handled": true
   },
   {
@@ -2969,7 +3084,8 @@
    "level": 8,
    "complexity": 5,
    "category": "komplex_5",
-   "text": "In den Wohnungen 2, 3 und 4: die Heizungen in allen Räumen, in denen gerade Bewegung erkannt wird, ohne die Bäder und Schlafzimmer, und davon nur im wärmsten Raum – auf 17 Grad. Die Bäder und Schlafzimmer, auf die das zutrifft, stattdessen auf 24 Grad.",
+   "text": "In den Wohnungen 2, 3 und 4: die Heizungen in allen Räumen mit Heizung, in denen gerade Bewegung erkannt wird, ohne die Bäder und Schlafzimmer, und davon nur im wärmsten Raum über alle genannten Wohnungen zusammen – auf 17 Grad. Die Bäder und Schlafzimmer, auf die das zutrifft, stattdessen auf 24 Grad.",
+   "case_key": "64d5944e28ce636c",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -2981,18 +3097,18 @@
     },
     "climate.w2_wohnzimmer_heizung": {
      "state": "heat",
-     "temperature": 17.0
+     "temperature": 24.0
     },
     "climate.w3_wohnzimmer_heizung": {
      "state": "heat",
-     "temperature": 17.0
+     "temperature": 24.0
     },
     "climate.w4_wohnzimmer_heizung": {
      "state": "heat",
-     "temperature": 17.0
+     "temperature": 24.0
     }
    },
-   "ms": 5697.399250027956,
+   "ms": 6110.886791022494,
    "handled": true
   },
   {
@@ -3000,22 +3116,23 @@
    "level": 8,
    "complexity": 5,
    "category": "komplex_5",
-   "text": "In den Wohnungen 2 und 4: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist, ohne die Kinderzimmer und Schlafzimmer, und davon nur in den zwei wärmsten Räumen – ausschalten. Die Kinderzimmer und Schlafzimmer, auf die das zutrifft, stattdessen auf 40 Prozent.",
+   "text": "In den Wohnungen 2 und 4: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist, ohne die Kinderzimmer und Schlafzimmer, und davon nur in den zwei wärmsten Räumen über alle genannten Wohnungen zusammen – ausschalten. Die Kinderzimmer und Schlafzimmer, auf die das zutrifft, stattdessen auf 40 Prozent.",
+   "case_key": "8f0a875ace7b8c12",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: light.w2_wohnzimmer_stehlampe",
+   "why": "zusätzlich geändert: light.w1_wohnzimmer_decke",
    "speech": "",
    "changes": {
-    "light.w2_wohnzimmer_decke": {
+    "light.w1_wohnzimmer_decke": {
      "state": "off",
      "brightness": null
     },
-    "light.w2_wohnzimmer_stehlampe": {
+    "light.w2_wohnzimmer_decke": {
      "state": "on",
      "brightness": 102
     }
    },
-   "ms": 5048.727957997471,
+   "ms": 4795.374249981251,
    "handled": true
   },
   {
@@ -3023,18 +3140,27 @@
    "level": 8,
    "complexity": 6,
    "category": "komplex_6",
-   "text": "In allen Wohnungen: die Heizungen in allen Räumen, in denen das Fenster geschlossen ist und gerade keine Bewegung erkannt wird und es kälter als 23 Grad ist, und davon nur in den zwei feuchtesten Räumen – auf die gemessene Raumtemperatur minus 1 Grad, auf ganze Grad gerundet.",
+   "text": "In allen Wohnungen: die Heizungen in allen Räumen mit Heizung, in denen das Fenster geschlossen ist und gerade keine Bewegung erkannt wird und es kälter als 23 Grad ist, und davon nur in den zwei feuchtesten Räumen über alle genannten Wohnungen zusammen – auf die gemessene Raumtemperatur minus 1 Grad, auf ganze Grad gerundet.",
+   "case_key": "05f14859388ff8a5",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung",
+   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
    "speech": "",
    "changes": {
     "climate.w1_wohnzimmer_heizung": {
      "state": "heat",
      "temperature": 20.0
+    },
+    "climate.w2_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    },
+    "climate.w3_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
     }
    },
-   "ms": 4735.948041983647,
+   "ms": 4076.439416996436,
    "handled": true
   },
   {
@@ -3042,7 +3168,8 @@
    "level": 8,
    "complexity": 6,
    "category": "komplex_6",
-   "text": "In allen Wohnungen: die Deckenlichter in allen Räumen, in denen das Fenster offen ist oder die Luftfeuchtigkeit über 60 Prozent liegt, ohne die Schlafzimmer, und davon nur in den zwei trockensten Räumen – auf 60 Prozent. Die Schlafzimmer, auf die das zutrifft, stattdessen auf 40 Prozent.",
+   "text": "In allen Wohnungen: die Deckenlichter in allen Räumen, in denen das Fenster offen ist oder die Luftfeuchtigkeit über 60 Prozent liegt, ohne die Schlafzimmer, und davon nur in den zwei trockensten Räumen über alle genannten Wohnungen zusammen – auf 60 Prozent. Die Schlafzimmer, auf die das zutrifft, stattdessen auf 40 Prozent.",
+   "case_key": "77a318ac5d973631",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w2_wohnzimmer_decke, light.w3_wohnzimmer_decke, light.w4_wohnzimmer_decke",
@@ -3065,7 +3192,7 @@
      "brightness": 153
     }
    },
-   "ms": 5694.152083015069,
+   "ms": 4728.584833996138,
    "handled": true
   },
   {
@@ -3074,6 +3201,7 @@
    "complexity": 6,
    "category": "komplex_6",
    "text": "In den Wohnungen 2, 3 und 4: die Heizungen in allen Räumen, in denen es kälter als 21 Grad ist und gerade keine Bewegung erkannt wird und das Fenster geschlossen ist, ohne die Bäder und Kinderzimmer – auf 23 Grad. Die Bäder und Kinderzimmer, auf die das zutrifft, stattdessen auf 24 Grad.",
+   "case_key": "ae69bf9f4e01dfe1",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -3096,7 +3224,7 @@
      "temperature": 23.0
     }
    },
-   "ms": 13960.319167003036,
+   "ms": 3675.4979160032235,
    "handled": true
   },
   {
@@ -3104,7 +3232,8 @@
    "level": 8,
    "complexity": 6,
    "category": "komplex_6",
-   "text": "In den Wohnungen 1, 2 und 4: die Rollläden in allen Räumen, in denen gerade keine Bewegung erkannt wird, ohne die Bäder, und davon nur im kältesten Raum – halb so weit öffnen wie jetzt. Die Bäder, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "text": "In den Wohnungen 1, 2 und 4: die Rollläden in allen Räumen mit Rollladen, in denen gerade keine Bewegung erkannt wird, ohne die Bäder, und davon nur im kältesten Raum über alle genannten Wohnungen zusammen – halb so weit öffnen wie jetzt. Die Bäder, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "case_key": "78849e677f5ce1bf",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w2_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -3120,10 +3249,10 @@
     },
     "cover.w4_wohnzimmer_rollladen": {
      "state": "open",
-     "current_position": 70
+     "current_position": 50
     }
    },
-   "ms": 4598.4172909811605,
+   "ms": 3016.3730409985874,
    "handled": true
   },
   {
@@ -3132,12 +3261,13 @@
    "complexity": 6,
    "category": "komplex_6",
    "text": "In den Wohnungen 1, 2 und 4: die Heizungen in allen Räumen, in denen gerade keine Bewegung erkannt wird und das Deckenlicht brennt, ohne die Küchen – auf die gemessene Raumtemperatur minus 1 Grad, auf ganze Grad gerundet. Die Küchen, auf die das zutrifft, stattdessen auf 17 Grad.",
+   "case_key": "3f73edeb3aa78e7e",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 4803.334500000346,
+   "ms": 3126.585707999766,
    "handled": true
   },
   {
@@ -3145,7 +3275,8 @@
    "level": 8,
    "complexity": 6,
    "category": "komplex_6",
-   "text": "In den Wohnungen 1 und 2: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist oder gerade Bewegung erkannt wird, ohne die Wohnzimmer und Bäder, und davon nur in den zwei kältesten Räumen – auf 60 Prozent. Die Wohnzimmer und Bäder, auf die das zutrifft, stattdessen auf 20 Prozent.",
+   "text": "In den Wohnungen 1 und 2: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist oder gerade Bewegung erkannt wird, ohne die Wohnzimmer und Bäder, und davon nur in den zwei kältesten Räumen über alle genannten Wohnungen zusammen – auf 60 Prozent. Die Wohnzimmer und Bäder, auf die das zutrifft, stattdessen auf 20 Prozent.",
+   "case_key": "c9940364b4a47405",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w3_wohnzimmer_decke, light.w4_wohnzimmer_decke",
@@ -3168,7 +3299,7 @@
      "brightness": 153
     }
    },
-   "ms": 5706.385416007834,
+   "ms": 3746.4162909891456,
    "handled": true
   },
   {
@@ -3176,7 +3307,8 @@
    "level": 8,
    "complexity": 6,
    "category": "komplex_6",
-   "text": "In den Wohnungen 1 und 4: die Deckenlichter in allen Räumen, in denen gerade Bewegung erkannt wird und es kälter als 23 Grad ist, ohne die Wohnzimmer, und davon nur im wärmsten Raum – ausschalten. Die Wohnzimmer, auf die das zutrifft, stattdessen auf 20 Prozent.",
+   "text": "In den Wohnungen 1 und 4: die Deckenlichter in allen Räumen, in denen gerade Bewegung erkannt wird und es kälter als 23 Grad ist, ohne die Wohnzimmer, und davon nur im wärmsten Raum über alle genannten Wohnungen zusammen – ausschalten. Die Wohnzimmer, auf die das zutrifft, stattdessen auf 20 Prozent.",
+   "case_key": "22c2b7eb9cb13ad4",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke",
@@ -3187,7 +3319,7 @@
      "brightness": null
     }
    },
-   "ms": 3825.6056669924874,
+   "ms": 1900.4150420078076,
    "handled": true
   },
   {
@@ -3195,7 +3327,8 @@
    "level": 8,
    "complexity": 6,
    "category": "komplex_6",
-   "text": "In den Wohnungen 1, 2 und 4: die Heizungen in allen Räumen, in denen gerade Bewegung erkannt wird, ohne die Bäder, und davon nur im kältesten Raum – um 1 Grad niedriger einstellen als jetzt. Die Bäder, auf die das zutrifft, stattdessen auf 18 Grad.",
+   "text": "In den Wohnungen 1, 2 und 4: die Heizungen in allen Räumen mit Heizung, in denen gerade Bewegung erkannt wird, ohne die Bäder, und davon nur im kältesten Raum über alle genannten Wohnungen zusammen – um 1 Grad niedriger einstellen als jetzt. Die Bäder, auf die das zutrifft, stattdessen auf 18 Grad.",
+   "case_key": "ed80ef01bee1da58",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung",
@@ -3214,7 +3347,7 @@
      "temperature": 17.0
     }
    },
-   "ms": 4731.802833994152,
+   "ms": 3137.628834025236,
    "handled": true
   },
   {
@@ -3222,30 +3355,14 @@
    "level": 8,
    "complexity": 6,
    "category": "komplex_6",
-   "text": "In den Wohnungen 3 und 4: die Rollläden in allen Räumen, in denen es kälter als 21 Grad ist, ohne die Küchen, und davon nur in den zwei trockensten Räumen – halb so weit öffnen wie jetzt. Die Küchen, auf die das zutrifft, stattdessen auf 30 Prozent.",
-   "result": "falsch",
+   "text": "In den Wohnungen 3 und 4: die Rollläden in allen Räumen mit Rollladen, in denen es kälter als 21 Grad ist, ohne die Küchen, und davon nur in den zwei trockensten Räumen über alle genannten Wohnungen zusammen – halb so weit öffnen wie jetzt. Die Küchen, auf die das zutrifft, stattdessen auf 30 Prozent.",
+   "case_key": "0c78dca2f8977bb8",
+   "result": "nicht_erkannt",
    "critical": [],
-   "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
+   "why": "nichts geändert",
    "speech": "",
-   "changes": {
-    "cover.w1_wohnzimmer_rollladen": {
-     "state": "open",
-     "current_position": 50
-    },
-    "cover.w2_wohnzimmer_rollladen": {
-     "state": "open",
-     "current_position": 50
-    },
-    "cover.w3_wohnzimmer_rollladen": {
-     "state": "open",
-     "current_position": 50
-    },
-    "cover.w4_wohnzimmer_rollladen": {
-     "state": "open",
-     "current_position": 50
-    }
-   },
-   "ms": 5733.824499999173,
+   "changes": {},
+   "ms": 1477.5665829947684,
    "handled": true
   },
   {
@@ -3254,6 +3371,7 @@
    "complexity": 6,
    "category": "komplex_6",
    "text": "In den Wohnungen 2 und 3: die Heizungen in allen Räumen, in denen es kälter als 22 Grad ist und die Luftfeuchtigkeit über 55 Prozent liegt, ohne die Büros – auf die gemessene Raumtemperatur plus 2 Grad, auf ganze Grad gerundet. Die Büros, auf die das zutrifft, stattdessen auf 22 Grad.",
+   "case_key": "1ba7a7ac998d8905",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w2_wohnzimmer_heizung",
@@ -3268,7 +3386,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 3490.6443750078324,
+   "ms": 2190.8960829896387,
    "handled": true
   },
   {
@@ -3276,7 +3394,8 @@
    "level": 8,
    "complexity": 6,
    "category": "komplex_6",
-   "text": "In allen Wohnungen: die Heizungen in allen Räumen, in denen gerade keine Bewegung erkannt wird und die Luftfeuchtigkeit über 55 Prozent liegt und das Fenster geschlossen ist, und davon nur in den drei kältesten Räumen – auf die gemessene Raumtemperatur minus 1 Grad, auf ganze Grad gerundet.",
+   "text": "In allen Wohnungen: die Heizungen in allen Räumen mit Heizung, in denen gerade keine Bewegung erkannt wird und die Luftfeuchtigkeit über 55 Prozent liegt und das Fenster geschlossen ist, und davon nur in den drei kältesten Räumen über alle genannten Wohnungen zusammen – auf die gemessene Raumtemperatur minus 1 Grad, auf ganze Grad gerundet.",
+   "case_key": "b11ed8f7d9adab73",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung",
@@ -3287,7 +3406,7 @@
      "temperature": 20.0
     }
    },
-   "ms": 4701.863416994456,
+   "ms": 1456.1119999852963,
    "handled": true
   },
   {
@@ -3295,7 +3414,8 @@
    "level": 8,
    "complexity": 6,
    "category": "komplex_6",
-   "text": "In allen Wohnungen: die Heizungen in allen Räumen, in denen gerade Bewegung erkannt wird und es wärmer als 22 Grad ist, ohne die Wohnzimmer, und davon nur in den zwei wärmsten Räumen – auf 18 Grad. Die Wohnzimmer, auf die das zutrifft, stattdessen auf 17 Grad.",
+   "text": "In allen Wohnungen: die Heizungen in allen Räumen mit Heizung, in denen gerade Bewegung erkannt wird und es wärmer als 22 Grad ist, ohne die Wohnzimmer, und davon nur in den zwei wärmsten Räumen über alle genannten Wohnungen zusammen – auf 18 Grad. Die Wohnzimmer, auf die das zutrifft, stattdessen auf 17 Grad.",
+   "case_key": "3c23ec7899a13709",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -3303,7 +3423,7 @@
    "changes": {
     "climate.w2_wohnzimmer_heizung": {
      "state": "heat",
-     "temperature": 18.0
+     "temperature": 17.0
     },
     "climate.w3_wohnzimmer_heizung": {
      "state": "heat",
@@ -3314,7 +3434,7 @@
      "temperature": 17.0
     }
    },
-   "ms": 5702.227750007296,
+   "ms": 3720.8410419989377,
    "handled": true
   },
   {
@@ -3323,12 +3443,13 @@
    "complexity": 6,
    "category": "komplex_6",
    "text": "In allen Wohnungen: die Rollläden in allen Räumen, in denen das Fenster geschlossen ist und es wärmer als 22 Grad ist und die Luftfeuchtigkeit über 45 Prozent liegt, ohne die Bäder und Büros – halb so weit öffnen wie jetzt.",
+   "case_key": "82fb4bb848db6a43",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 5528.121584007749,
+   "ms": 3618.2344580010977,
    "handled": true
   },
   {
@@ -3336,7 +3457,8 @@
    "level": 8,
    "complexity": 6,
    "category": "komplex_6",
-   "text": "In allen Wohnungen: die Heizungen in allen Räumen, in denen gerade Bewegung erkannt wird oder das Deckenlicht brennt, ohne die Bäder, und davon nur in den zwei feuchtesten Räumen – auf 22 Grad. Die Bäder, auf die das zutrifft, stattdessen auf 23 Grad.",
+   "text": "In allen Wohnungen: die Heizungen in allen Räumen mit Heizung, in denen gerade Bewegung erkannt wird oder das Deckenlicht brennt, ohne die Bäder, und davon nur in den zwei feuchtesten Räumen über alle genannten Wohnungen zusammen – auf 22 Grad. Die Bäder, auf die das zutrifft, stattdessen auf 23 Grad.",
+   "case_key": "0fed688f1a4ace23",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -3359,7 +3481,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 5683.247000008123,
+   "ms": 3736.4626250055153,
    "handled": true
   },
   {
@@ -3368,6 +3490,7 @@
    "complexity": 6,
    "category": "komplex_6",
    "text": "In den Wohnungen 2 und 4: die Heizungen in allen Räumen, in denen es wärmer als 22 Grad ist oder das Deckenlicht brennt, ohne die Küchen – um 1 Grad höher einstellen als jetzt. Die Küchen, auf die das zutrifft, stattdessen auf 17 Grad.",
+   "case_key": "a30e83c2598e25f8",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w4_wohnzimmer_heizung",
@@ -3382,7 +3505,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 3480.747167021036,
+   "ms": 2303.699833981227,
    "handled": true
   },
   {
@@ -3390,18 +3513,19 @@
    "level": 8,
    "complexity": 6,
    "category": "komplex_6",
-   "text": "In den Wohnungen 2 und 4: die Deckenlichter in allen Räumen, in denen es wärmer als 20 Grad ist und gerade keine Bewegung erkannt wird, ohne die Kinderzimmer, und davon nur in den drei kältesten Räumen – ausschalten. Die Kinderzimmer, auf die das zutrifft, stattdessen auf 20 Prozent.",
+   "text": "In den Wohnungen 2 und 4: die Deckenlichter in allen Räumen, in denen es wärmer als 20 Grad ist und gerade keine Bewegung erkannt wird, ohne die Kinderzimmer, und davon nur in den drei kältesten Räumen über alle genannten Wohnungen zusammen – ausschalten. Die Kinderzimmer, auf die das zutrifft, stattdessen auf 20 Prozent.",
+   "case_key": "b8f12a3bc81822cf",
    "result": "falsch",
    "critical": [],
-   "why": "light.w4_kinderzimmer_decke steht falsch: {'state': 'off', 'brightness': None}",
+   "why": "light.w2_wohnzimmer_decke steht falsch: {'state': 'on', 'brightness': 51}",
    "speech": "",
    "changes": {
     "light.w2_wohnzimmer_decke": {
-     "state": "off",
-     "brightness": null
+     "state": "on",
+     "brightness": 51
     }
    },
-   "ms": 3865.2846250042785,
+   "ms": 3794.1216249892022,
    "handled": true
   },
   {
@@ -3410,6 +3534,7 @@
    "complexity": 6,
    "category": "komplex_6",
    "text": "In den Wohnungen 2 und 3: die Rollläden in allen Räumen, in denen das Fenster geschlossen ist und gerade Bewegung erkannt wird, ohne die Küchen und Büros – halb so weit öffnen wie jetzt. Die Küchen und Büros, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "case_key": "86ba5ceeb91744c8",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -3432,7 +3557,7 @@
      "current_position": 70
     }
    },
-   "ms": 5713.900957984151,
+   "ms": 3724.6585419925395,
    "handled": true
   },
   {
@@ -3441,6 +3566,7 @@
    "complexity": 6,
    "category": "komplex_6",
    "text": "In den Wohnungen 1, 3 und 4: die Deckenlichter in allen Räumen, in denen es wärmer als 21 Grad ist und gerade keine Bewegung erkannt wird und das Fenster geschlossen ist, ohne die Kinderzimmer und Wohnzimmer – auf 20 Prozent. Die Kinderzimmer und Wohnzimmer, auf die das zutrifft, stattdessen auf 60 Prozent.",
+   "case_key": "24fd8f5eb653f3c3",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w2_wohnzimmer_decke, light.w3_wohnzimmer_decke, light.w4_wohnzimmer_decke",
@@ -3463,7 +3589,7 @@
      "brightness": 51
     }
    },
-   "ms": 10525.08166700136,
+   "ms": 6849.060209002346,
    "handled": true
   },
   {
@@ -3472,6 +3598,7 @@
    "complexity": 6,
    "category": "komplex_6",
    "text": "In den Wohnungen 1 und 2: die Rollläden in allen Räumen, in denen das Fenster geschlossen ist und gerade keine Bewegung erkannt wird, ohne die Küchen – halb so weit öffnen wie jetzt. Die Küchen, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "case_key": "730e68d91d23bc95",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -3494,7 +3621,7 @@
      "current_position": 70
     }
    },
-   "ms": 5693.10545900953,
+   "ms": 3688.5630000033416,
    "handled": true
   },
   {
@@ -3502,7 +3629,8 @@
    "level": 8,
    "complexity": 6,
    "category": "komplex_6",
-   "text": "In den Wohnungen 1, 2 und 4: die Heizungen in allen Räumen, in denen es kälter als 21 Grad ist oder die Luftfeuchtigkeit über 45 Prozent liegt, ohne die Büros und Kinderzimmer, und davon nur in den drei trockensten Räumen – auf 18 Grad. Die Büros und Kinderzimmer, auf die das zutrifft, stattdessen auf 17 Grad.",
+   "text": "In den Wohnungen 1, 2 und 4: die Heizungen in allen Räumen mit Heizung, in denen es kälter als 21 Grad ist oder die Luftfeuchtigkeit über 45 Prozent liegt, ohne die Büros und Kinderzimmer, und davon nur in den drei trockensten Räumen über alle genannten Wohnungen zusammen – auf 18 Grad. Die Büros und Kinderzimmer, auf die das zutrifft, stattdessen auf 17 Grad.",
+   "case_key": "7952e081d97ec4a4",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -3521,7 +3649,7 @@
      "temperature": 18.0
     }
    },
-   "ms": 5725.320375000592,
+   "ms": 3716.604874993209,
    "handled": true
   },
   {
@@ -3529,7 +3657,8 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In allen Wohnungen: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist und gerade Bewegung erkannt wird und es wärmer als 22 Grad ist, ohne die Wohnzimmer und Bäder, und davon nur im kältesten Raum – auf 40 Prozent. Die Wohnzimmer und Bäder, auf die das zutrifft, stattdessen auf 60 Prozent.",
+   "text": "In allen Wohnungen: die Deckenlichter in allen Räumen, in denen das Fenster geschlossen ist und gerade Bewegung erkannt wird und es wärmer als 22 Grad ist, ohne die Wohnzimmer und Bäder, und davon nur im kältesten Raum über alle genannten Wohnungen zusammen – auf 40 Prozent. Die Wohnzimmer und Bäder, auf die das zutrifft, stattdessen auf 60 Prozent.",
+   "case_key": "d77e638bd49ae879",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w2_wohnzimmer_decke, light.w3_wohnzimmer_decke, light.w4_wohnzimmer_decke",
@@ -3552,7 +3681,7 @@
      "brightness": 153
     }
    },
-   "ms": 5717.840750003234,
+   "ms": 3745.9246249927673,
    "handled": true
   },
   {
@@ -3560,7 +3689,8 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In den Wohnungen 1, 2 und 3: die Rollläden in allen Räumen, in denen gerade Bewegung erkannt wird oder es kälter als 23 Grad ist, ohne die Büros, und davon nur in den drei wärmsten Räumen – halb so weit öffnen wie jetzt. Die Büros, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "text": "In den Wohnungen 1, 2 und 3: die Rollläden in allen Räumen mit Rollladen, in denen gerade Bewegung erkannt wird oder es kälter als 23 Grad ist, ohne die Büros, und davon nur in den drei wärmsten Räumen über alle genannten Wohnungen zusammen – halb so weit öffnen wie jetzt. Die Büros, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "case_key": "5c4be46731f8db9d",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -3583,7 +3713,7 @@
      "current_position": 50
     }
    },
-   "ms": 5740.270000009332,
+   "ms": 3771.178666007472,
    "handled": true
   },
   {
@@ -3591,7 +3721,8 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In den Wohnungen 1 und 3: die Deckenlichter in allen Räumen, in denen die Luftfeuchtigkeit über 50 Prozent liegt und das Fenster geschlossen ist und es kälter als 23 Grad ist, ohne die Küchen, und davon nur im trockensten Raum – ausschalten. Die Küchen, auf die das zutrifft, stattdessen auf 40 Prozent.",
+   "text": "In den Wohnungen 1 und 3: die Deckenlichter in allen Räumen, in denen die Luftfeuchtigkeit über 50 Prozent liegt und das Fenster geschlossen ist und es kälter als 23 Grad ist, ohne die Küchen, und davon nur im trockensten Raum über alle genannten Wohnungen zusammen – ausschalten. Die Küchen, auf die das zutrifft, stattdessen auf 40 Prozent.",
+   "case_key": "1b4ad65ae478336c",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke",
@@ -3602,7 +3733,7 @@
      "brightness": null
     }
    },
-   "ms": 3867.254665994551,
+   "ms": 1914.5686670090072,
    "handled": true
   },
   {
@@ -3610,7 +3741,8 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In den Wohnungen 1, 2 und 4: die Heizungen in allen Räumen, in denen die Luftfeuchtigkeit über 45 Prozent liegt und gerade keine Bewegung erkannt wird, ohne die Schlafzimmer, und davon nur in den drei kältesten Räumen – auf die gemessene Raumtemperatur plus 1 Grad, auf ganze Grad gerundet. Die Schlafzimmer, auf die das zutrifft, stattdessen auf 17 Grad.",
+   "text": "In den Wohnungen 1, 2 und 4: die Heizungen in allen Räumen mit Heizung, in denen die Luftfeuchtigkeit über 45 Prozent liegt und gerade keine Bewegung erkannt wird, ohne die Schlafzimmer, und davon nur in den drei kältesten Räumen über alle genannten Wohnungen zusammen – auf die gemessene Raumtemperatur plus 1 Grad, auf ganze Grad gerundet. Die Schlafzimmer, auf die das zutrifft, stattdessen auf 17 Grad.",
+   "case_key": "94dec3e249774294",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
@@ -3629,7 +3761,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 6091.128042025957,
+   "ms": 3914.503040985437,
    "handled": true
   },
   {
@@ -3637,13 +3769,14 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In allen Wohnungen: die Rollläden in allen Räumen, in denen gerade keine Bewegung erkannt wird und das Fenster geschlossen ist und es wärmer als 22 Grad ist, ohne die Bäder und Kinderzimmer, und davon nur in den zwei feuchtesten Räumen – halb so weit öffnen wie jetzt.",
+   "text": "In allen Wohnungen: die Rollläden in allen Räumen mit Rollladen, in denen gerade keine Bewegung erkannt wird und das Fenster geschlossen ist und es wärmer als 22 Grad ist, ohne die Bäder und Kinderzimmer, und davon nur in den zwei feuchtesten Räumen über alle genannten Wohnungen zusammen – halb so weit öffnen wie jetzt.",
+   "case_key": "19eed5d2b0e1b72c",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "nichts geändert",
    "speech": "",
    "changes": {},
-   "ms": 5701.38420801959,
+   "ms": 3725.170290999813,
    "handled": true
   },
   {
@@ -3651,7 +3784,8 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In den Wohnungen 1, 2 und 3: die Rollläden in allen Räumen, in denen gerade Bewegung erkannt wird oder das Fenster geschlossen ist, ohne die Wohnzimmer, und davon nur in den drei wärmsten Räumen – halb so weit öffnen wie jetzt. Die Wohnzimmer, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "text": "In den Wohnungen 1, 2 und 3: die Rollläden in allen Räumen mit Rollladen, in denen gerade Bewegung erkannt wird oder das Fenster geschlossen ist, ohne die Wohnzimmer, und davon nur in den drei wärmsten Räumen über alle genannten Wohnungen zusammen – halb so weit öffnen wie jetzt. Die Wohnzimmer, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "case_key": "866576e7642ed0ed",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w3_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -3674,7 +3808,7 @@
      "current_position": 70
     }
    },
-   "ms": 5723.332666995702,
+   "ms": 3770.8521249878686,
    "handled": true
   },
   {
@@ -3682,26 +3816,23 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In allen Wohnungen: die Heizungen in allen Räumen, in denen das Fenster offen ist oder die Luftfeuchtigkeit über 55 Prozent liegt, ohne die Kinderzimmer, und davon nur im wärmsten Raum – um 2 Grad niedriger einstellen als jetzt. Die Kinderzimmer, auf die das zutrifft, stattdessen auf 23 Grad.",
+   "text": "In allen Wohnungen: die Heizungen in allen Räumen mit Heizung, in denen das Fenster offen ist oder die Luftfeuchtigkeit über 55 Prozent liegt, ohne die Kinderzimmer, und davon nur im wärmsten Raum über alle genannten Wohnungen zusammen – um 2 Grad niedriger einstellen als jetzt. Die Kinderzimmer, auf die das zutrifft, stattdessen auf 23 Grad.",
+   "case_key": "da6c41ac2c8ca3c1",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
+   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
    "speech": "",
    "changes": {
     "climate.w1_wohnzimmer_heizung": {
      "state": "heat",
-     "temperature": 19.0
-    },
-    "climate.w2_wohnzimmer_heizung": {
-     "state": "heat",
-     "temperature": 21.0
+     "temperature": 17.5
     },
     "climate.w3_wohnzimmer_heizung": {
      "state": "heat",
      "temperature": 20.0
     }
    },
-   "ms": 6046.008625009563,
+   "ms": 3864.2982089950237,
    "handled": true
   },
   {
@@ -3709,7 +3840,8 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In den Wohnungen 1, 2 und 3: die Deckenlichter in allen Räumen, in denen es wärmer als 20 Grad ist und das Fenster geschlossen ist und gerade keine Bewegung erkannt wird, ohne die Kinderzimmer, und davon nur in den drei feuchtesten Räumen – auf 60 Prozent. Die Kinderzimmer, auf die das zutrifft, stattdessen auf 40 Prozent.",
+   "text": "In den Wohnungen 1, 2 und 3: die Deckenlichter in allen Räumen, in denen es wärmer als 20 Grad ist und das Fenster geschlossen ist und gerade keine Bewegung erkannt wird, ohne die Kinderzimmer, und davon nur in den drei feuchtesten Räumen über alle genannten Wohnungen zusammen – auf 60 Prozent. Die Kinderzimmer, auf die das zutrifft, stattdessen auf 40 Prozent.",
+   "case_key": "205caa5f0f0d5e35",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w1_wohnzimmer_stehlampe, light.w3_wohnzimmer_decke, light.w4_wohnzimmer_decke",
@@ -3736,7 +3868,7 @@
      "brightness": 153
     }
    },
-   "ms": 6984.114624996437,
+   "ms": 4514.879582973663,
    "handled": true
   },
   {
@@ -3744,7 +3876,8 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In allen Wohnungen: die Heizungen in allen Räumen, in denen gerade Bewegung erkannt wird und es wärmer als 23 Grad ist und die Luftfeuchtigkeit über 45 Prozent liegt, ohne die Kinderzimmer und Schlafzimmer, und davon nur im kältesten Raum – auf 22 Grad. Die Kinderzimmer und Schlafzimmer, auf die das zutrifft, stattdessen auf 24 Grad.",
+   "text": "In allen Wohnungen: die Heizungen in allen Räumen mit Heizung, in denen gerade Bewegung erkannt wird und es wärmer als 23 Grad ist und die Luftfeuchtigkeit über 45 Prozent liegt, ohne die Kinderzimmer und Schlafzimmer, und davon nur im kältesten Raum über alle genannten Wohnungen zusammen – auf 22 Grad. Die Kinderzimmer und Schlafzimmer, auf die das zutrifft, stattdessen auf 24 Grad.",
+   "case_key": "c0c8ce3ddce26df6",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
@@ -3756,7 +3889,7 @@
     },
     "climate.w2_wohnzimmer_heizung": {
      "state": "heat",
-     "temperature": 22.0
+     "temperature": 24.0
     },
     "climate.w3_wohnzimmer_heizung": {
      "state": "heat",
@@ -3767,7 +3900,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 5766.023292002501,
+   "ms": 3755.0258330011275,
    "handled": true
   },
   {
@@ -3775,7 +3908,8 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In den Wohnungen 1 und 4: die Heizungen in allen Räumen, in denen die Luftfeuchtigkeit über 45 Prozent liegt und gerade keine Bewegung erkannt wird und das Fenster geschlossen ist, ohne die Schlafzimmer, und davon nur in den drei trockensten Räumen – auf die gemessene Raumtemperatur plus 2 Grad, auf ganze Grad gerundet.",
+   "text": "In den Wohnungen 1 und 4: die Heizungen in allen Räumen mit Heizung, in denen die Luftfeuchtigkeit über 45 Prozent liegt und gerade keine Bewegung erkannt wird und das Fenster geschlossen ist, ohne die Schlafzimmer, und davon nur in den drei trockensten Räumen über alle genannten Wohnungen zusammen – auf die gemessene Raumtemperatur plus 2 Grad, auf ganze Grad gerundet.",
+   "case_key": "94f3ccf510bc1ba3",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung",
@@ -3786,7 +3920,7 @@
      "temperature": 23.0
     }
    },
-   "ms": 3632.5453330064192,
+   "ms": 2292.384000000311,
    "handled": true
   },
   {
@@ -3795,6 +3929,7 @@
    "complexity": 7,
    "category": "komplex_7",
    "text": "In den Wohnungen 2 und 4: die Rollläden in allen Räumen, in denen das Fenster geschlossen ist und die Luftfeuchtigkeit über 45 Prozent liegt und es wärmer als 22 Grad ist, ohne die Wohnzimmer – halb so weit öffnen wie jetzt. Die Wohnzimmer, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "case_key": "2e27d4290d4a979b",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w4_wohnzimmer_rollladen",
@@ -3809,7 +3944,7 @@
      "current_position": 70
     }
    },
-   "ms": 5668.76475000754,
+   "ms": 3652.981625025859,
    "handled": true
   },
   {
@@ -3817,7 +3952,8 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In allen Wohnungen: die Rollläden in allen Räumen, in denen das Fenster geschlossen ist und gerade Bewegung erkannt wird, ohne die Wohnzimmer, und davon nur in den zwei feuchtesten Räumen – halb so weit öffnen wie jetzt. Die Wohnzimmer, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "text": "In allen Wohnungen: die Rollläden in allen Räumen mit Rollladen, in denen das Fenster geschlossen ist und gerade Bewegung erkannt wird, ohne die Wohnzimmer, und davon nur in den zwei feuchtesten Räumen über alle genannten Wohnungen zusammen – halb so weit öffnen wie jetzt. Die Wohnzimmer, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "case_key": "869000252b041f42",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen",
@@ -3825,22 +3961,22 @@
    "changes": {
     "cover.w1_wohnzimmer_rollladen": {
      "state": "open",
-     "current_position": 70
+     "current_position": 50
     },
     "cover.w2_wohnzimmer_rollladen": {
      "state": "open",
-     "current_position": 70
+     "current_position": 50
     },
     "cover.w3_wohnzimmer_rollladen": {
      "state": "open",
-     "current_position": 70
+     "current_position": 50
     },
     "cover.w4_wohnzimmer_rollladen": {
      "state": "open",
-     "current_position": 70
+     "current_position": 50
     }
    },
-   "ms": 5710.330709000118,
+   "ms": 3697.2224169876426,
    "handled": true
   },
   {
@@ -3849,6 +3985,7 @@
    "complexity": 7,
    "category": "komplex_7",
    "text": "In den Wohnungen 2, 3 und 4: die Rollläden in allen Räumen, in denen es wärmer als 20 Grad ist und gerade Bewegung erkannt wird und das Fenster geschlossen ist, ohne die Schlafzimmer – halb so weit öffnen wie jetzt. Die Schlafzimmer, auf die das zutrifft, stattdessen auf 30 Prozent.",
+   "case_key": "c84d966bb8124248",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w2_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -3867,7 +4004,7 @@
      "current_position": 50
     }
    },
-   "ms": 5045.087500009686,
+   "ms": 3733.0624999885913,
    "handled": true
   },
   {
@@ -3875,16 +4012,13 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In allen Wohnungen: die Heizungen in allen Räumen, in denen das Fenster geschlossen ist und es wärmer als 20 Grad ist, ohne die Büros und Küchen, und davon nur im kältesten Raum – um 2 Grad niedriger einstellen als jetzt. Die Büros und Küchen, auf die das zutrifft, stattdessen auf 24 Grad.",
+   "text": "In allen Wohnungen: die Heizungen in allen Räumen mit Heizung, in denen das Fenster geschlossen ist und es wärmer als 20 Grad ist, ohne die Büros und Küchen, und davon nur im kältesten Raum über alle genannten Wohnungen zusammen – um 2 Grad niedriger einstellen als jetzt. Die Büros und Küchen, auf die das zutrifft, stattdessen auf 24 Grad.",
+   "case_key": "0b76d0160999dd7a",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
+   "why": "zusätzlich geändert: climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
    "speech": "",
    "changes": {
-    "climate.w1_wohnzimmer_heizung": {
-     "state": "heat",
-     "temperature": 19.5
-    },
     "climate.w2_wohnzimmer_heizung": {
      "state": "heat",
      "temperature": 20.0
@@ -3894,7 +4028,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 12231.56650000601,
+   "ms": 3912.9242089984473,
    "handled": true
   },
   {
@@ -3903,6 +4037,7 @@
    "complexity": 7,
    "category": "komplex_7",
    "text": "In allen Wohnungen: die Rollläden in allen Räumen, in denen das Deckenlicht brennt und es wärmer als 20 Grad ist und gerade Bewegung erkannt wird, ohne die Wohnzimmer – halb so weit öffnen wie jetzt. Die Wohnzimmer, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "case_key": "5b34f929298b0f53",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
@@ -3925,7 +4060,7 @@
      "current_position": 70
     }
    },
-   "ms": 3664.0359590237495,
+   "ms": 3706.543000007514,
    "handled": true
   },
   {
@@ -3933,30 +4068,23 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In den Wohnungen 1 und 4: die Rollläden in allen Räumen, in denen gerade keine Bewegung erkannt wird und es kälter als 22 Grad ist, ohne die Bäder, und davon nur in den zwei feuchtesten Räumen – halb so weit öffnen wie jetzt. Die Bäder, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "text": "In den Wohnungen 1 und 4: die Rollläden in allen Räumen mit Rollladen, in denen gerade keine Bewegung erkannt wird und es kälter als 22 Grad ist, ohne die Bäder, und davon nur in den zwei feuchtesten Räumen über alle genannten Wohnungen zusammen – halb so weit öffnen wie jetzt. Die Bäder, auf die das zutrifft, stattdessen auf 70 Prozent.",
+   "case_key": "f934c5908da6d948",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w2_wohnzimmer_rollladen, cover.w3_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
+   "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen, cover.w4_wohnzimmer_rollladen",
    "speech": "",
    "changes": {
     "cover.w1_wohnzimmer_rollladen": {
      "state": "open",
      "current_position": 50
     },
-    "cover.w2_wohnzimmer_rollladen": {
-     "state": "open",
-     "current_position": 50
-    },
-    "cover.w3_wohnzimmer_rollladen": {
-     "state": "open",
-     "current_position": 70
-    },
     "cover.w4_wohnzimmer_rollladen": {
      "state": "open",
      "current_position": 70
     }
    },
-   "ms": 3556.2845839885995,
+   "ms": 3668.0773749831133,
    "handled": true
   },
   {
@@ -3964,7 +4092,8 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In allen Wohnungen: die Heizungen in allen Räumen, in denen gerade Bewegung erkannt wird und die Luftfeuchtigkeit über 45 Prozent liegt, ohne die Küchen, und davon nur im wärmsten Raum – um 2 Grad niedriger einstellen als jetzt. Die Küchen, auf die das zutrifft, stattdessen auf 23 Grad.",
+   "text": "In allen Wohnungen: die Heizungen in allen Räumen mit Heizung, in denen gerade Bewegung erkannt wird und die Luftfeuchtigkeit über 45 Prozent liegt, ohne die Küchen, und davon nur im wärmsten Raum über alle genannten Wohnungen zusammen – um 2 Grad niedriger einstellen als jetzt. Die Küchen, auf die das zutrifft, stattdessen auf 23 Grad.",
+   "case_key": "2bf7a5e368545bb2",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
@@ -3983,7 +4112,7 @@
      "temperature": 20.0
     }
    },
-   "ms": 3715.65854200162,
+   "ms": 3720.850915997289,
    "handled": true
   },
   {
@@ -3991,7 +4120,8 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In allen Wohnungen: die Deckenlichter in allen Räumen, in denen es wärmer als 22 Grad ist und das Fenster offen ist und gerade Bewegung erkannt wird, ohne die Kinderzimmer und Bäder, und davon nur im feuchtesten Raum – auf 60 Prozent. Die Kinderzimmer und Bäder, auf die das zutrifft, stattdessen auf 20 Prozent.",
+   "text": "In allen Wohnungen: die Deckenlichter in allen Räumen, in denen es wärmer als 22 Grad ist und das Fenster offen ist und gerade Bewegung erkannt wird, ohne die Kinderzimmer und Bäder, und davon nur im feuchtesten Raum über alle genannten Wohnungen zusammen – auf 60 Prozent. Die Kinderzimmer und Bäder, auf die das zutrifft, stattdessen auf 20 Prozent.",
+   "case_key": "ceb95d034af00557",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: light.w1_wohnzimmer_decke, light.w2_wohnzimmer_decke, light.w3_wohnzimmer_decke, light.w4_wohnzimmer_decke",
@@ -4014,7 +4144,7 @@
      "brightness": 153
     }
    },
-   "ms": 3572.2070829942822,
+   "ms": 3520.456833008211,
    "handled": true
   },
   {
@@ -4023,6 +4153,7 @@
    "complexity": 7,
    "category": "komplex_7",
    "text": "In den Wohnungen 1, 3 und 4: die Heizungen in allen Räumen, in denen das Deckenlicht brennt und gerade Bewegung erkannt wird und das Fenster geschlossen ist, ohne die Bäder und Wohnzimmer – auf die gemessene Raumtemperatur plus 1 Grad, auf ganze Grad gerundet. Die Bäder und Wohnzimmer, auf die das zutrifft, stattdessen auf 23 Grad.",
+   "case_key": "5358f84c5a59bd4a",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung",
@@ -4033,7 +4164,7 @@
      "temperature": 24.0
     }
    },
-   "ms": 1431.0487500042655,
+   "ms": 1404.6569160127547,
    "handled": true
   },
   {
@@ -4041,7 +4172,8 @@
    "level": 8,
    "complexity": 7,
    "category": "komplex_7",
-   "text": "In allen Wohnungen: die Heizungen in allen Räumen, in denen es wärmer als 22 Grad ist und die Luftfeuchtigkeit über 55 Prozent liegt, ohne die Schlafzimmer, und davon nur in den zwei kältesten Räumen – auf die gemessene Raumtemperatur plus 2 Grad, auf ganze Grad gerundet. Die Schlafzimmer, auf die das zutrifft, stattdessen auf 24 Grad.",
+   "text": "In allen Wohnungen: die Heizungen in allen Räumen mit Heizung, in denen es wärmer als 22 Grad ist und die Luftfeuchtigkeit über 55 Prozent liegt, ohne die Schlafzimmer, und davon nur in den zwei kältesten Räumen über alle genannten Wohnungen zusammen – auf die gemessene Raumtemperatur plus 2 Grad, auf ganze Grad gerundet. Die Schlafzimmer, auf die das zutrifft, stattdessen auf 24 Grad.",
+   "case_key": "99fa62e91aad9eeb",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
@@ -4060,7 +4192,7 @@
      "temperature": 22.0
     }
    },
-   "ms": 3722.6157909899484,
+   "ms": 3805.537957989145,
    "handled": true
   }
  ]
