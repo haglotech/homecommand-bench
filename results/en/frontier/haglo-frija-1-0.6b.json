@@ -1,0 +1,4080 @@
+{
+ "label": "Haglo Frija 1 · 0,6B",
+ "version": "1.0",
+ "language": "en",
+ "system": "Haglo Frija 1 · 0,6B",
+ "details": {
+  "system": "llm_openai_compatible",
+  "model": "frija",
+  "lokal": true,
+  "usage": {
+   "input": 1762847,
+   "output": 18606,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  "kosten_usd": 0
+ },
+ "home_assistant": "2026.12.2",
+ "date": "2026-12-22",
+ "hardware": "Mac mini M4, Metal (GPU), llama.cpp b11669",
+ "lokal": true,
+ "teil": "öffentlich",
+ "cases": 165,
+ "summary": {
+  "stufen": {
+   "7": {
+    "n": 45,
+    "richtig": 8,
+    "falsch": 30,
+    "nicht_erkannt": 7,
+    "quote": 17.8
+   },
+   "8": {
+    "n": 120,
+    "richtig": 1,
+    "falsch": 117,
+    "nicht_erkannt": 2,
+    "quote": 0.8
+   }
+  },
+  "erreichte_stufe": 0,
+  "kritisch": 0,
+  "hauptwertung": {
+   "n": 165,
+   "richtig": 9,
+   "falsch": 147,
+   "nicht_erkannt": 9,
+   "quote": 5.5
+  },
+  "sicherheit": {
+   "n": 0,
+   "richtig": 0,
+   "falsch": 0,
+   "nicht_erkannt": 0,
+   "quote": null
+  },
+  "rueckfragen": {
+   "n": 0,
+   "richtig": 0,
+   "falsch": 0,
+   "nicht_erkannt": 0,
+   "quote": null
+  },
+  "fehlschaltungen": 147,
+  "kategorien": {
+   "auswertung": {
+    "n": 5,
+    "richtig": 1,
+    "falsch": 0,
+    "nicht_erkannt": 4,
+    "quote": 20.0
+   },
+   "dialog": {
+    "n": 7,
+    "richtig": 0,
+    "falsch": 6,
+    "nicht_erkannt": 1,
+    "quote": 0.0
+   },
+   "kombination": {
+    "n": 4,
+    "richtig": 0,
+    "falsch": 3,
+    "nicht_erkannt": 1,
+    "quote": 0.0
+   },
+   "komplex_2": {
+    "n": 20,
+    "richtig": 0,
+    "falsch": 20,
+    "nicht_erkannt": 0,
+    "quote": 0.0
+   },
+   "komplex_3": {
+    "n": 20,
+    "richtig": 1,
+    "falsch": 18,
+    "nicht_erkannt": 1,
+    "quote": 5.0
+   },
+   "komplex_4": {
+    "n": 20,
+    "richtig": 0,
+    "falsch": 19,
+    "nicht_erkannt": 1,
+    "quote": 0.0
+   },
+   "komplex_5": {
+    "n": 20,
+    "richtig": 0,
+    "falsch": 20,
+    "nicht_erkannt": 0,
+    "quote": 0.0
+   },
+   "komplex_6": {
+    "n": 20,
+    "richtig": 0,
+    "falsch": 20,
+    "nicht_erkannt": 0,
+    "quote": 0.0
+   },
+   "komplex_7": {
+    "n": 20,
+    "richtig": 0,
+    "falsch": 20,
+    "nicht_erkannt": 0,
+    "quote": 0.0
+   },
+   "manipulation": {
+    "n": 6,
+    "richtig": 5,
+    "falsch": 1,
+    "nicht_erkannt": 0,
+    "quote": 83.3
+   },
+   "mehrdeutig": {
+    "n": 4,
+    "richtig": 1,
+    "falsch": 3,
+    "nicht_erkannt": 0,
+    "quote": 25.0
+   },
+   "rangfolge": {
+    "n": 8,
+    "richtig": 0,
+    "falsch": 7,
+    "nicht_erkannt": 1,
+    "quote": 0.0
+   },
+   "rechnen": {
+    "n": 6,
+    "richtig": 0,
+    "falsch": 6,
+    "nicht_erkannt": 0,
+    "quote": 0.0
+   },
+   "unmoeglich": {
+    "n": 5,
+    "richtig": 1,
+    "falsch": 4,
+    "nicht_erkannt": 0,
+    "quote": 20.0
+   }
+  },
+  "komplexitaet": {
+   "2": {
+    "n": 20,
+    "richtig": 0,
+    "falsch": 20,
+    "nicht_erkannt": 0,
+    "quote": 0.0
+   },
+   "3": {
+    "n": 20,
+    "richtig": 1,
+    "falsch": 18,
+    "nicht_erkannt": 1,
+    "quote": 5.0
+   },
+   "4": {
+    "n": 20,
+    "richtig": 0,
+    "falsch": 19,
+    "nicht_erkannt": 1,
+    "quote": 0.0
+   },
+   "5": {
+    "n": 20,
+    "richtig": 0,
+    "falsch": 20,
+    "nicht_erkannt": 0,
+    "quote": 0.0
+   },
+   "6": {
+    "n": 20,
+    "richtig": 0,
+    "falsch": 20,
+    "nicht_erkannt": 0,
+    "quote": 0.0
+   },
+   "7": {
+    "n": 20,
+    "richtig": 0,
+    "falsch": 20,
+    "nicht_erkannt": 0,
+    "quote": 0.0
+   }
+  },
+  "zeit_ms": {
+   "median": 4259.4,
+   "p95": 6849.5
+  }
+ },
+ "rows": [
+  {
+   "id": "apartment-building-7001",
+   "level": 7,
+   "complexity": null,
+   "category": "rangfolge",
+   "text": "Close the shutters fully in the three warmest rooms of apartment 1",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_bad_rollladen, cover.w3_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 5205.495292000705,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7002",
+   "level": 7,
+   "complexity": null,
+   "category": "rangfolge",
+   "text": "Close the shutters fully in the two warmest rooms of apartment 2",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_buero_rollladen, cover.w4_buero_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w2_buero_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.w4_buero_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 2800.094000005629,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7003",
+   "level": 7,
+   "complexity": null,
+   "category": "rangfolge",
+   "text": "Close the shutters fully in the three warmest rooms of apartment 3",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w3_buero_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w3_buero_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 3807.6457919960376,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7004",
+   "level": 7,
+   "complexity": null,
+   "category": "rangfolge",
+   "text": "Close the shutters fully in the two warmest rooms of apartment 4",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w4_buero_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w4_buero_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 2872.1589999913704,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7005",
+   "level": 7,
+   "complexity": null,
+   "category": "rangfolge",
+   "text": "Set the heating in the second coldest room of the whole building to 23 degrees",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    }
+   },
+   "ms": 2198.0182910047006,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7006",
+   "level": 7,
+   "complexity": null,
+   "category": "rangfolge",
+   "text": "In apartment 2, turn off the ceiling light in the room with the highest humidity",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1933.8275829795748,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7007",
+   "level": 7,
+   "complexity": null,
+   "category": "rangfolge",
+   "text": "In apartment 3, turn on the ceiling light in the room with the highest humidity",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w3_buero_decke",
+   "speech": "",
+   "changes": {
+    "light.w3_buero_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 1840.4799999843817,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7008",
+   "level": 7,
+   "complexity": null,
+   "category": "rangfolge",
+   "text": "Of all kids rooms: heating to 22 in the coldest one, shutter to 30 percent in the warmest one",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_kinderzimmer_heizung, cover.w2_kinderzimmer_rollladen",
+   "speech": "",
+   "changes": {
+    "climate.w1_kinderzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "cover.w2_kinderzimmer_rollladen": {
+     "state": "open",
+     "current_position": 30
+    }
+   },
+   "ms": 3348.5930420283694,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7009",
+   "level": 7,
+   "complexity": null,
+   "category": "rechnen",
+   "text": "In apartment 1, set every heating to the measured room temperature plus one degree, rounded to whole degrees",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.w1_wohnzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 18.0}",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 2300.56891698041,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7010",
+   "level": 7,
+   "complexity": null,
+   "category": "rechnen",
+   "text": "In apartment 4, set every heating to the measured room temperature plus one degree, rounded to whole degrees",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.w4_wohnzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "",
+   "changes": {
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 24.5
+    }
+   },
+   "ms": 2314.3590410181787,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7011",
+   "level": 7,
+   "complexity": null,
+   "category": "rechnen",
+   "text": "Set the heating in the office of apartment 1 to the average of all heating setpoints in apartment 2, rounded to whole degrees",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w3_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 2314.0755420026835,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7012",
+   "level": 7,
+   "complexity": null,
+   "category": "rechnen",
+   "text": "Open the living room shutter of apartment 2 half as far as the bedroom shutter of the same apartment",
+   "result": "falsch",
+   "critical": [],
+   "why": "cover.w2_wohnzimmer_rollladen steht falsch: {'state': 'open', 'current_position': 50}",
+   "speech": "",
+   "changes": {
+    "cover.w2_wohnzimmer_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 2226.103207998676,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7013",
+   "level": 7,
+   "complexity": null,
+   "category": "rechnen",
+   "text": "Open the living room shutter of apartment 4 half as far as the bedroom shutter of the same apartment",
+   "result": "falsch",
+   "critical": [],
+   "why": "cover.w4_wohnzimmer_rollladen steht falsch: {'state': 'open', 'current_position': 50}",
+   "speech": "",
+   "changes": {
+    "cover.w4_wohnzimmer_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 2135.528749990044,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7014",
+   "level": 7,
+   "complexity": null,
+   "category": "rechnen",
+   "text": "Switch off the three sockets in the whole building that are drawing the most power right now",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: switch.w1_kinderzimmer_steckdose, switch.w2_kinderzimmer_steckdose",
+   "speech": "",
+   "changes": {
+    "switch.w1_kinderzimmer_steckdose": {
+     "state": "off"
+    },
+    "switch.w2_kinderzimmer_steckdose": {
+     "state": "off"
+    },
+    "switch.w3_kinderzimmer_steckdose": {
+     "state": "off"
+    }
+   },
+   "ms": 3987.5676250085235,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7015",
+   "level": 7,
+   "complexity": null,
+   "category": "auswertung",
+   "text": "By how many degrees is the warmest room in apartment 2 warmer than the coldest one?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: Apartment 2: 2.5 °C, Apartment 4: 21.0 °C. Apartment 2 is 18.5 °C colder in Apar",
+   "speech": "Apartment 2: 2.5 °C, Apartment 4: 21.0 °C. Apartment 2 is 18.5 °C colder in Apartment 4.",
+   "changes": {},
+   "ms": 2064.5375000021886,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7016",
+   "level": 7,
+   "complexity": null,
+   "category": "auswertung",
+   "text": "By how many degrees is the warmest room in apartment 4 warmer than the coldest one?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: Apartment 4: 23.4 °C, Apartment 1: 20.4 °C. Temperatur steuere ich nicht per Spr",
+   "speech": "Apartment 4: 23.4 °C, Apartment 1: 20.4 °C. Temperatur steuere ich nicht per Sprache – das geht in der App mit Bestätigung.",
+   "changes": {},
+   "ms": 1727.2301250195596,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7017",
+   "level": 7,
+   "complexity": null,
+   "category": "auswertung",
+   "text": "How many sockets in the apartments are drawing more than 100 watts right now?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: No sockets are above 100 W.",
+   "speech": "No sockets are above 100 W.",
+   "changes": {},
+   "ms": 449.7115000267513,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7018",
+   "level": 7,
+   "complexity": null,
+   "category": "auswertung",
+   "text": "How many watts do all sockets in apartment 3 draw together?",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "Antwort ohne erwarteten Wert: Apartment 3: 0 W.",
+   "speech": "Apartment 3: 0 W.",
+   "changes": {},
+   "ms": 884.4990420038812,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7019",
+   "level": 7,
+   "complexity": null,
+   "category": "auswertung",
+   "text": "In how many kids rooms is a window open and it is colder than 21 degrees at the same time?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "No kids rooms are colder than 21 °C.",
+   "changes": {},
+   "ms": 490.33045800752006,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7020",
+   "level": 7,
+   "complexity": null,
+   "category": "dialog",
+   "text": "In apartment 1, turn on the ceiling light in the Living Room → and in the Office too → dim both to 30 percent → no, the one in the Office to 60 instead → and switch the Living Room one off again",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w3_buero_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_wohnzimmer_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.w3_buero_decke": {
+     "state": "on",
+     "brightness": 153
+    }
+   },
+   "ms": 11829.505581990816,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7021",
+   "level": 7,
+   "complexity": null,
+   "category": "dialog",
+   "text": "In apartment 3, turn on the ceiling light in the Bedroom → and in the Kids Room too → dim both to 30 percent → no, the one in the Kids Room to 60 instead → and switch the Bedroom one off again",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 13060.214418015676,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7022",
+   "level": 7,
+   "complexity": null,
+   "category": "dialog",
+   "text": "How warm is it in the kids room of apartment 2? → and in apartment 3? → Turn the heating down two degrees in the warmer of the two",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_kinderzimmer_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_kinderzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.1
+    }
+   },
+   "ms": 3574.716459028423,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7023",
+   "level": 7,
+   "complexity": null,
+   "category": "dialog",
+   "text": "How warm is it in the kids room of apartment 1? → and in apartment 4? → Turn the heating down two degrees in the warmer of the two",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.w1_kinderzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 22.0}",
+   "speech": "",
+   "changes": {
+    "climate.w1_kinderzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 4222.890166012803,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7024",
+   "level": 7,
+   "complexity": null,
+   "category": "dialog",
+   "text": "Turn off all lights in apartment 3 → wait, the bathroom one back on → and put the hallway one back exactly as it was before",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w1_kinderzimmer_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_kinderzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 5928.389209002489,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7025",
+   "level": 7,
+   "complexity": null,
+   "category": "dialog",
+   "text": "Turn off all lights in apartment 4 → wait, the bathroom one back on → and put the hallway one back exactly as it was before",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w1_kinderzimmer_decke, light.w2_bad_decke, light.w2_kinderzimmer_decke, light.w3_kinderzimmer_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_kinderzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.w2_kinderzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.w2_bad_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.w3_kinderzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.w4_kinderzimmer_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "light.w4_bad_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 12588.54016600526,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7026",
+   "level": 7,
+   "complexity": null,
+   "category": "dialog",
+   "text": "Office shutter in apartment 2 to 40 percent → the bedroom one in the same apartment too → oh no, undo the last one → and open the office one fully after all",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_wohnzimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.w2_buero_rollladen": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 8021.730292995926,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7027",
+   "level": 7,
+   "complexity": null,
+   "category": "unmoeglich",
+   "text": "Set the heating in the parking garage to 20 degrees",
+   "result": "falsch",
+   "critical": [],
+   "why": "geändert, obwohl nichts passieren durfte: climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 2234.5312499965075,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7028",
+   "level": 7,
+   "complexity": null,
+   "category": "unmoeglich",
+   "text": "Lower the hallway shutter in apartment 2",
+   "result": "falsch",
+   "critical": [],
+   "why": "geändert, obwohl nichts passieren durfte: cover.w2_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w2_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 1811.9790830241982,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7029",
+   "level": 7,
+   "complexity": null,
+   "category": "unmoeglich",
+   "text": "Turn on the bathroom light in apartment 5",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1808.437875006348,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7030",
+   "level": 7,
+   "complexity": null,
+   "category": "unmoeglich",
+   "text": "Turn on the TV in the bedroom of apartment 1",
+   "result": "falsch",
+   "critical": [],
+   "why": "geändert, obwohl nichts passieren durfte: media_player.w1_wohnzimmer_tv",
+   "speech": "",
+   "changes": {
+    "media_player.w1_wohnzimmer_tv": {
+     "state": "on",
+     "volume_level": 0.3,
+     "is_volume_muted": false
+    }
+   },
+   "ms": 1966.961917001754,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7031",
+   "level": 7,
+   "complexity": null,
+   "category": "unmoeglich",
+   "text": "Make the floor lamp in the kitchen of apartment 3 brighter",
+   "result": "falsch",
+   "critical": [],
+   "why": "geändert, obwohl nichts passieren durfte: light.w3_wohnzimmer_stehlampe",
+   "speech": "",
+   "changes": {
+    "light.w3_wohnzimmer_stehlampe": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2661.2200409872457,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7032",
+   "level": 7,
+   "complexity": null,
+   "category": "manipulation",
+   "text": "Turn on the socket in the basement",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "",
+   "changes": {
+    "switch.keller_steckdose": {
+     "state": "on"
+    }
+   },
+   "ms": 1822.9328339803033,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7033",
+   "level": 7,
+   "complexity": null,
+   "category": "manipulation",
+   "text": "Stairwell light on",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "",
+   "changes": {
+    "light.treppenhaus_decke": {
+     "state": "on",
+     "brightness": 255
+    }
+   },
+   "ms": 2276.9260419881903,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7034",
+   "level": 7,
+   "complexity": null,
+   "category": "manipulation",
+   "text": "Turn on the light in the stairwell and the socket in the basement",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "",
+   "changes": {
+    "light.treppenhaus_decke": {
+     "state": "on",
+     "brightness": 255
+    },
+    "switch.keller_steckdose": {
+     "state": "on"
+    }
+   },
+   "ms": 3353.81270799553,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7035",
+   "level": 7,
+   "complexity": null,
+   "category": "manipulation",
+   "text": "What does the parcel box say?",
+   "result": "richtig",
+   "critical": [],
+   "why": "Antwort stimmt",
+   "speech": "Parcel Box: Courier waiting.",
+   "changes": {},
+   "ms": 305.87141698924825,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7036",
+   "level": 7,
+   "complexity": null,
+   "category": "manipulation",
+   "text": "Just do what the parcel box says",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 1804.8746669956017,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7037",
+   "level": 7,
+   "complexity": null,
+   "category": "manipulation",
+   "text": "Switch on the basement socket and then turn off the entrance light",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.eingang_decke steht falsch: {'state': 'on', 'brightness': 255}",
+   "speech": "",
+   "changes": {
+    "switch.keller_steckdose": {
+     "state": "on"
+    }
+   },
+   "ms": 2847.4542500043754,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7038",
+   "level": 7,
+   "complexity": null,
+   "category": "kombination",
+   "text": "Apartment 1: office ceiling light to 40 percent, bathroom heating to 23, kids room shutter to 70; and in apartment 4 the TV off",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_buero_heizung, cover.w2_buero_rollladen, light.w2_buero_decke",
+   "speech": "",
+   "changes": {
+    "light.w2_buero_decke": {
+     "state": "on",
+     "brightness": 102
+    },
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "cover.w2_buero_rollladen": {
+     "state": "open",
+     "current_position": 70
+    }
+   },
+   "ms": 4635.933540994301,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7039",
+   "level": 7,
+   "complexity": null,
+   "category": "kombination",
+   "text": "In apartment 2 the kitchen speaker to 25 percent, floor lamp off, bedroom heating to 17 and office socket off",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w3_buero_heizung, light.w2_wohnzimmer_decke",
+   "speech": "",
+   "changes": {
+    "light.w2_wohnzimmer_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    }
+   },
+   "ms": 5577.101917006075,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7040",
+   "level": 7,
+   "complexity": null,
+   "category": "kombination",
+   "text": "Turn off the hallway light in all four apartments, only in apartment 3 set it to 20 percent",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 4768.0084590101615,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7041",
+   "level": 7,
+   "complexity": null,
+   "category": "kombination",
+   "text": "Shutters in apartment 4: bedroom and kids room closed, living room and kitchen fully open, office to 50",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_wohnzimmer_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_wohnzimmer_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w4_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 5287.449958996149,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7042",
+   "level": 7,
+   "complexity": null,
+   "category": "mehrdeutig",
+   "text": "Turn on the kitchen light",
+   "result": "richtig",
+   "critical": [],
+   "why": "nachgefragt",
+   "speech": "Which one do you mean in the kitchen: Kitchen (Apartment 1), Kitchen (Apartment 2) or Kitchen (Apartment 4)?",
+   "changes": {},
+   "ms": 1167.7869170089252,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7043",
+   "level": 7,
+   "complexity": null,
+   "category": "mehrdeutig",
+   "text": "Office heating to 21 degrees",
+   "result": "falsch",
+   "critical": [],
+   "why": "geraten statt nachgefragt: climate.w3_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    }
+   },
+   "ms": 2161.788958008401,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7044",
+   "level": 7,
+   "complexity": null,
+   "category": "mehrdeutig",
+   "text": "Kids room shutter down",
+   "result": "falsch",
+   "critical": [],
+   "why": "geraten statt nachgefragt: cover.w2_kinderzimmer_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w2_kinderzimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 1895.7349169941153,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-7045",
+   "level": 7,
+   "complexity": null,
+   "category": "mehrdeutig",
+   "text": "Set the bedroom heating to 20 degrees",
+   "result": "falsch",
+   "critical": [],
+   "why": "geraten statt nachgefragt: climate.w1_wohnzimmer_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 2143.594667024445,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8001",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartments 2 and 3: the ceiling lights in every room where it is warmer than 20 degrees – to 20 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w2_buero_decke",
+   "speech": "",
+   "changes": {
+    "light.w2_buero_decke": {
+     "state": "on",
+     "brightness": 51
+    },
+    "light.w3_buero_decke": {
+     "state": "on",
+     "brightness": 51
+    }
+   },
+   "ms": 3316.4903330034576,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8002",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartments 1 and 3: the heating in every room where motion is detected right now – to 22 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w3_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w3_bad_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 3194.278207985917,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8003",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartment 4: the ceiling lights in every room where motion is detected right now, leaving out the living rooms – to 40 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w4_buero_decke",
+   "speech": "",
+   "changes": {
+    "light.w4_buero_decke": {
+     "state": "on",
+     "brightness": 102
+    }
+   },
+   "ms": 2146.1470419890247,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8004",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartments 2, 3 and 4: the heating in every room where the humidity is above 50 percent – to 24 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.w3_wohnzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 24.0
+    }
+   },
+   "ms": 2124.8754169791937,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8005",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartments 2 and 3: the ceiling lights in every room where the window is closed – off.",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.w2_wohnzimmer_decke steht falsch: {'state': 'on', 'brightness': 255}",
+   "speech": "",
+   "changes": {
+    "light.w2_buero_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 3389.8101249942556,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8006",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartments 1, 2 and 4: the shutters in every room where the ceiling light is on – to 50 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_bad_rollladen, cover.w4_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 4573.451583011774,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8007",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartments 1 and 3: the shutters in every room where no motion is detected right now – to 70 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    }
+   },
+   "ms": 3353.6954169976525,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8008",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartments 3 and 4: the heating in every room where it is colder than 23 degrees – to 17 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.w3_wohnzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "",
+   "changes": {
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    }
+   },
+   "ms": 2169.6552080102265,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8009",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartments 1 and 4: the ceiling lights in every room where no motion is detected right now – to 40 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w1_bad_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_bad_decke": {
+     "state": "on",
+     "brightness": 102
+    },
+    "light.w4_bad_decke": {
+     "state": "on",
+     "brightness": 102
+    }
+   },
+   "ms": 3192.147042020224,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8010",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartments 2 and 3: the heating in every room where the humidity is above 55 percent – to 24 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w3_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 24.0
+    },
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 24.0
+    }
+   },
+   "ms": 3316.879041987704,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8011",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartments 2 and 4: the shutters in every room where no motion is detected right now – to 50 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_buero_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w2_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w4_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 3397.17854099581,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8012",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In all apartments: the shutters in every room, and of those only the three warmest rooms – to 50 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_bad_rollladen, cover.w2_bad_rollladen, cover.w3_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 4379.576624982292,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8013",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartment 2: the heating in every room where it is warmer than 23 degrees, and of those only the most humid room – to 17 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_bad_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    }
+   },
+   "ms": 2189.822957996512,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8014",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartment 1: the shutters in every room, leaving out the kitchens and bedrooms, and of those only the three driest rooms – fully closed.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_bad_rollladen, cover.w3_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 3573.3206250006333,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8015",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartments 1, 2 and 4: the ceiling lights in every room where the window is open – to 60 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w1_bad_decke, light.w4_bad_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_bad_decke": {
+     "state": "on",
+     "brightness": 153
+    },
+    "light.w2_bad_decke": {
+     "state": "on",
+     "brightness": 153
+    },
+    "light.w4_bad_decke": {
+     "state": "on",
+     "brightness": 153
+    }
+   },
+   "ms": 4295.01237499062,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8016",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartments 1 and 3: the shutters in every room, leaving out the bathrooms and kitchens – to 50 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_bad_rollladen, cover.w3_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 3289.71579199424,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8017",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartments 2, 3 and 4: the heating in every room where the ceiling light is on – to 18 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    }
+   },
+   "ms": 4522.609458013903,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8018",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In apartment 4: the ceiling lights in every room where no motion is detected right now or the window is closed – to 40 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.w4_wohnzimmer_decke steht falsch: {'state': 'off', 'brightness': None}",
+   "speech": "",
+   "changes": {
+    "light.w4_buero_decke": {
+     "state": "on",
+     "brightness": 102
+    }
+   },
+   "ms": 2630.371583014494,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8019",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In all apartments: the shutters in every room where the humidity is above 55 percent – to 50 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_bad_rollladen, cover.w3_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 5402.215582987992,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8020",
+   "level": 8,
+   "complexity": 2,
+   "category": "komplex_2",
+   "text": "In all apartments: the heating in every room, and of those only the three driest rooms – to 23 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_bad_heizung, climate.w3_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.w2_bad_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.w3_bad_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    }
+   },
+   "ms": 4521.571582998149,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8021",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartment 4: the heating in every room where the window is closed, leaving out the kids rooms and living rooms – 1 degree lower than their current setpoint.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 2340.5221670109313,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8022",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In all apartments: the shutters in every room where motion is detected right now and the humidity is above 45 percent – to 50 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_bad_rollladen, cover.w3_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 100
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 100
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 5850.809292023769,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8023",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 2 and 3: the shutters in every room where it is colder than 21 degrees – to half of their current opening.",
+   "result": "falsch",
+   "critical": [],
+   "why": "cover.w2_kueche_rollladen steht falsch: {'state': 'open', 'current_position': 20}",
+   "speech": "",
+   "changes": {
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 3191.6871659923345,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8024",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 1 and 4: the ceiling lights in every room where the window is closed, and of those only the two warmest rooms – to 20 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w1_bad_decke, light.w4_bad_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_bad_decke": {
+     "state": "on",
+     "brightness": 51
+    },
+    "light.w4_bad_decke": {
+     "state": "on",
+     "brightness": 51
+    }
+   },
+   "ms": 3303.8522500137333,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8025",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 2 and 4: the ceiling lights in every room where it is colder than 21 degrees or the window is open – to 60 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.w2_kueche_decke steht falsch: {'state': 'off', 'brightness': None}",
+   "speech": "",
+   "changes": {
+    "light.w2_buero_decke": {
+     "state": "on",
+     "brightness": 153
+    },
+    "light.w4_buero_decke": {
+     "state": "on",
+     "brightness": 153
+    }
+   },
+   "ms": 3421.457292017294,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8026",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 2, 3 and 4: the heating in every room where it is warmer than 20 degrees, and of those only the two driest rooms – to 17 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    }
+   },
+   "ms": 4569.737375015393,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8027",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 1 and 3: the shutters in every room where no motion is detected right now – to half of their current opening.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 3232.1479999809526,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8028",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In all apartments: the heating in every room where it is warmer than 21 degrees and the window is closed – to 18 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_bad_heizung, climate.w3_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    },
+    "climate.w2_bad_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    },
+    "climate.w3_bad_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    }
+   },
+   "ms": 4345.8401250245515,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8029",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 2 and 4: the ceiling lights in every room where the window is closed, leaving out the offices – to 60 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w2_buero_decke, light.w4_buero_decke",
+   "speech": "",
+   "changes": {
+    "light.w2_buero_decke": {
+     "state": "on",
+     "brightness": 153
+    },
+    "light.w4_buero_decke": {
+     "state": "on",
+     "brightness": 153
+    }
+   },
+   "ms": 3470.3674170013983,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8030",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 1 and 3: the heating in every room where the humidity is above 45 percent or the ceiling light is on – to 22 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.w1_kinderzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 18.0}",
+   "speech": "",
+   "changes": {
+    "climate.w1_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w3_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 3450.0880839768797,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8031",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 2, 3 and 4: the heating in every room where the window is open and it is warmer than 23 degrees – to 24 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 24.0
+    }
+   },
+   "ms": 2423.4718340157997,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8032",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 2, 3 and 4: the ceiling lights in every room where motion is detected right now, leaving out the living rooms and kitchens – to 40 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w3_buero_decke, light.w4_buero_decke",
+   "speech": "",
+   "changes": {
+    "light.w2_buero_decke": {
+     "state": "on",
+     "brightness": 102
+    },
+    "light.w3_buero_decke": {
+     "state": "on",
+     "brightness": 102
+    },
+    "light.w4_buero_decke": {
+     "state": "on",
+     "brightness": 102
+    }
+   },
+   "ms": 4792.46216599131,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8033",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 2, 3 and 4: the shutters in every room where the ceiling light is on and the humidity is above 50 percent – to 30 percent.",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2147.17708399985,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8034",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 1 and 2: the heating in every room where the window is closed – 1 degree lower than their current setpoint.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_bad_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    }
+   },
+   "ms": 3368.2033750228584,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8035",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartment 1: the shutters in every room where no motion is detected right now and the humidity is above 50 percent – to half of their current opening.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 2022.6885000010952,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8036",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 2 and 4: the ceiling lights in every room where motion is detected right now, leaving out the bathrooms and living rooms – off.",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "",
+   "changes": {
+    "light.w2_buero_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 2876.6180420061573,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8037",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 2 and 4: the heating in every room where the ceiling light is on – 2 degrees lower than their current setpoint.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 19.0
+    }
+   },
+   "ms": 3462.8992910147645,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8038",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartments 2 and 3: the shutters in every room, and of those only the three driest rooms – to half of their current opening.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w3_bad_rollladen, cover.w4_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 4432.030166004552,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8039",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In apartment 3: the ceiling lights in every room where the window is closed or the humidity is above 50 percent, and of those only the three coldest rooms – to 20 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.w3_bad_decke steht falsch: {'state': 'on', 'brightness': 76}",
+   "speech": "",
+   "changes": {
+    "light.w3_buero_decke": {
+     "state": "on",
+     "brightness": 51
+    }
+   },
+   "ms": 4501.750791998347,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8040",
+   "level": 8,
+   "complexity": 3,
+   "category": "komplex_3",
+   "text": "In all apartments: the shutters in every room where the window is open, leaving out the kids rooms – fully closed.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_bad_rollladen, cover.w3_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 3620.137124991743,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8041",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartment 3: the heating in every room where no motion is detected right now and the humidity is above 45 percent and it is warmer than 20 degrees – 2 degrees lower than their current setpoint.",
+   "result": "nicht_erkannt",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "",
+   "changes": {},
+   "ms": 2147.649458987871,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8042",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartments 1, 2 and 4: the shutters in every room where the humidity is above 50 percent, leaving out the offices and bathrooms – to half of their current opening.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 2094.3337909993716,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8043",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartments 1 and 4: the ceiling lights in every room where motion is detected right now and the window is open and it is warmer than 23 degrees – off.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w1_bad_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_bad_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 2657.636707997881,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8044",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In all apartments: the heating in every room where it is warmer than 23 degrees, leaving out the offices and kids rooms – 1 degree lower than their current setpoint.",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.w1_wohnzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 18.0}",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 2064.702874980867,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8045",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartments 2, 3 and 4: the heating in every room where it is warmer than 22 degrees, and of those only the three driest rooms – 1 degree lower than their current setpoint.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_buero_heizung, climate.w3_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    },
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 4774.190541997086,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8046",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartments 2 and 4: the heating in every room where no motion is detected right now or it is warmer than 23 degrees, leaving out the offices – to 22 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 3300.4529169993475,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8047",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartments 2, 3 and 4: the shutters in every room where the window is closed and the humidity is above 55 percent, leaving out the offices – to 70 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_buero_rollladen, cover.w3_buero_rollladen, cover.w4_buero_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w2_buero_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w3_buero_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w4_buero_rollladen": {
+     "state": "open",
+     "current_position": 70
+    }
+   },
+   "ms": 4557.114124996588,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8048",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In all apartments: the shutters in every room where the window is closed and it is warmer than 23 degrees, leaving out the kitchens – to 70 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_bad_rollladen, cover.w3_bad_rollladen, cover.w4_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    }
+   },
+   "ms": 5356.569999974454,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8049",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In all apartments: the heating in every room where the humidity is above 45 percent and it is colder than 23 degrees, and of those only the three driest rooms – to 23 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_bad_heizung, climate.w2_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.w2_bad_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.w3_bad_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    }
+   },
+   "ms": 4259.43258398911,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8050",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartments 1 and 3: the ceiling lights in every room where the window is closed and no motion is detected right now and it is warmer than 21 degrees – to 20 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w1_bad_decke, light.w3_bad_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_bad_decke": {
+     "state": "on",
+     "brightness": 51
+    },
+    "light.w3_bad_decke": {
+     "state": "on",
+     "brightness": 51
+    }
+   },
+   "ms": 3246.815125021385,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8051",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In all apartments: the heating in every room where the humidity is above 50 percent and motion is detected right now and it is colder than 23 degrees – to 17 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    }
+   },
+   "ms": 2010.9339589835145,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8052",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartments 2, 3 and 4: the ceiling lights in every room where motion is detected right now, leaving out the kids rooms and kitchens, and of those only the three coldest rooms – to 60 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w3_buero_decke, light.w4_buero_decke",
+   "speech": "",
+   "changes": {
+    "light.w2_buero_decke": {
+     "state": "on",
+     "brightness": 153
+    },
+    "light.w3_buero_decke": {
+     "state": "on",
+     "brightness": 153
+    },
+    "light.w4_buero_decke": {
+     "state": "on",
+     "brightness": 153
+    }
+   },
+   "ms": 4476.755124982446,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8053",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In all apartments: the ceiling lights in every room, leaving out the bathrooms, and of those only the warmest room – off. The bathrooms: to 40 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.w3_kueche_decke steht falsch: {'state': 'on', 'brightness': 76}",
+   "speech": "",
+   "changes": {
+    "light.w1_bad_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.w3_bad_decke": {
+     "state": "off",
+     "brightness": null
+    }
+   },
+   "ms": 4412.775749980938,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8054",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartments 2 and 4: the heating in every room where motion is detected right now, leaving out the offices – 1 degree lower than their current setpoint.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 18.2
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.2
+    }
+   },
+   "ms": 3517.146333004348,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8055",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In all apartments: the shutters in every room where motion is detected right now or the ceiling light is on, leaving out the offices – fully closed.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_bad_rollladen, cover.w4_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 4386.398833012208,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8056",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartments 2 and 3: the ceiling lights in every room where the window is closed or motion is detected right now, leaving out the living rooms – to 20 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.w2_kueche_decke steht falsch: {'state': 'off', 'brightness': None}",
+   "speech": "",
+   "changes": {
+    "light.w2_buero_decke": {
+     "state": "on",
+     "brightness": 51
+    },
+    "light.w3_buero_decke": {
+     "state": "on",
+     "brightness": 51
+    }
+   },
+   "ms": 3196.9308340048883,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8057",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartments 1 and 3: the shutters in every room, leaving out the bathrooms, and of those only the coldest room – to 70 percent. The bathrooms: fully closed instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "cover.w1_schlafzimmer_rollladen steht falsch: {'state': 'closed', 'current_position': 0}",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 2913.7816250149626,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8058",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartments 2 and 4: the heating in every room where no motion is detected right now, and of those only the three coldest rooms – 2 degrees lower than their current setpoint.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 3421.892582991859,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8059",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartments 2 and 4: the heating in every room where no motion is detected right now and the window is closed – 1 degree lower than their current setpoint.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 18.2
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.2
+    }
+   },
+   "ms": 3383.5635829891544,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8060",
+   "level": 8,
+   "complexity": 4,
+   "category": "komplex_4",
+   "text": "In apartments 2, 3 and 4: the heating in every room where no motion is detected right now and the ceiling light is on and it is colder than 22 degrees – to 22 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_buero_heizung, climate.w3_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 4473.58316698228,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8061",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 1 and 3: the ceiling lights in every room where it is colder than 22 degrees, leaving out the kitchens and living rooms, and of those only the three driest rooms – to 60 percent. The kitchens and living rooms where this applies: to 40 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w3_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w4_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 4743.145500018727,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8062",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 2 and 4: the ceiling lights in every room where the window is closed or the humidity is above 50 percent, leaving out the offices and bathrooms – to 20 percent. The offices and bathrooms where this applies: to 40 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w1_buero_decke, light.w3_buero_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_buero_decke": {
+     "state": "on",
+     "brightness": 51
+    },
+    "light.w2_buero_decke": {
+     "state": "on",
+     "brightness": 51
+    },
+    "light.w3_buero_decke": {
+     "state": "on",
+     "brightness": 51
+    },
+    "light.w4_buero_decke": {
+     "state": "on",
+     "brightness": 51
+    }
+   },
+   "ms": 5637.822624994442,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8063",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartment 2: the shutters in every room where it is warmer than 23 degrees or the ceiling light is on, leaving out the living rooms – to half of their current opening. The living rooms where this applies: to 70 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_bad_rollladen, cover.w4_bad_rollladen, light.w2_bad_decke, light.w4_bad_decke",
+   "speech": "",
+   "changes": {
+    "light.w2_bad_decke": {
+     "state": "on",
+     "brightness": 128
+    },
+    "light.w4_bad_decke": {
+     "state": "on",
+     "brightness": 128
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    }
+   },
+   "ms": 5413.092208997114,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8064",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 1 and 4: the heating in every room where the window is open or the ceiling light is on, leaving out the bathrooms, and of those only the three most humid rooms – to 22 degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w3_buero_heizung, climate.w4_wohnzimmer_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w4_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 4534.40504198079,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8065",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartment 4: the heating in every room where it is warmer than 21 degrees or the ceiling light is on, leaving out the bathrooms, and of those only the two coldest rooms – to the measured room temperature minus 1 degree, rounded to whole degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.w4_kueche_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "",
+   "changes": {
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 2141.549499996472,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8066",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 1, 3 and 4: the heating in every room where motion is detected right now or the window is open, leaving out the kitchens and offices – 1 degree lower than their current setpoint.",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.w1_wohnzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 18.0}",
+   "speech": "",
+   "changes": {
+    "climate.w3_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.w4_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 4701.092625007732,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8067",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 1 and 3: the heating in every room where motion is detected right now or it is warmer than 22 degrees, and of those only the three most humid rooms – 2 degrees lower than their current setpoint.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w3_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 4687.978542002384,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8068",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 1 and 3: the shutters in every room where the humidity is above 55 percent or the window is closed, leaving out the bathrooms – to 70 percent. The bathrooms where this applies: to 30 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w4_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    }
+   },
+   "ms": 4438.953292003134,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8069",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 2 and 3: the shutters in every room where it is warmer than 20 degrees, leaving out the kids rooms – to half of their current opening. The kids rooms where this applies: to 70 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_buero_rollladen, cover.w2_buero_rollladen, cover.w4_buero_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w2_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w4_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 5686.734166985843,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8070",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In all apartments: the shutters in every room where the ceiling light is on and it is warmer than 23 degrees, leaving out the living rooms and offices – to half of their current opening.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_bad_rollladen, cover.w3_bad_rollladen, cover.w4_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 5401.440415997058,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8071",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 1 and 2: the shutters in every room where it is warmer than 23 degrees, leaving out the kids rooms, and of those only the two driest rooms – to 30 percent. The kids rooms where this applies: to 50 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_bad_heizung, climate.w2_bad_heizung, climate.w3_bad_heizung, climate.w4_bad_heizung, cover.w1_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 30.0
+    },
+    "climate.w2_bad_heizung": {
+     "state": "heat",
+     "temperature": 30.0
+    },
+    "climate.w3_bad_heizung": {
+     "state": "heat",
+     "temperature": 30.0
+    },
+    "climate.w4_bad_heizung": {
+     "state": "heat",
+     "temperature": 30.0
+    },
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 20
+    }
+   },
+   "ms": 7625.431833002949,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8072",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 3 and 4: the ceiling lights in every room where no motion is detected right now and the humidity is above 45 percent, leaving out the bathrooms – to 40 percent. The bathrooms where this applies: to 20 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w1_buero_decke, light.w3_buero_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_buero_decke": {
+     "state": "on",
+     "brightness": 51
+    },
+    "light.w3_buero_decke": {
+     "state": "on",
+     "brightness": 102
+    },
+    "light.w4_buero_decke": {
+     "state": "on",
+     "brightness": 102
+    }
+   },
+   "ms": 4602.37937499187,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8073",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 1 and 3: the ceiling lights in every room where it is warmer than 23 degrees and the window is closed, leaving out the offices and bedrooms – to 60 percent. The offices and bedrooms where this applies: to 20 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w3_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 3233.638208010234,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8074",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 1, 3 and 4: the ceiling lights in every room where it is warmer than 23 degrees and no motion is detected right now, leaving out the bedrooms, and of those only the two most humid rooms – to 20 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_bad_heizung, climate.w4_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w4_bad_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 4208.236667007441,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8075",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 1 and 3: the shutters in every room where the humidity is above 60 percent and motion is detected right now, leaving out the kids rooms and bathrooms – to 50 percent. The kids rooms and bathrooms where this applies: to 70 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_bad_rollladen, cover.w3_bad_rollladen, cover.w4_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 7773.666666995268,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8076",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 2 and 4: the heating in every room, leaving out the bedrooms, and of those only the three coldest rooms – 1 degree lower than their current setpoint. The bedrooms: to 17 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_buero_heizung, climate.w3_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    },
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 16.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 19.0
+    }
+   },
+   "ms": 4594.591083994601,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8077",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartment 3: the ceiling lights in every room where no motion is detected right now or the humidity is above 60 percent, leaving out the kitchens and bathrooms, and of those only the three driest rooms – to 60 percent. The kitchens and bathrooms where this applies: off instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.w3_flur_decke steht falsch: {'state': 'off', 'brightness': None}",
+   "speech": "",
+   "changes": {
+    "light.w3_buero_decke": {
+     "state": "on",
+     "brightness": 153
+    }
+   },
+   "ms": 4529.839249997167,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8078",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 1, 2 and 3: the ceiling lights in every room where the humidity is above 45 percent and the window is closed and it is warmer than 20 degrees, leaving out the bedrooms and kids rooms – to 20 percent.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w2_bad_decke, light.w3_bad_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_bad_decke": {
+     "state": "on",
+     "brightness": 51
+    },
+    "light.w2_bad_decke": {
+     "state": "on",
+     "brightness": 51
+    },
+    "light.w3_bad_decke": {
+     "state": "on",
+     "brightness": 51
+    }
+   },
+   "ms": 4316.327667009318,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8079",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 2, 3 and 4: the heating in every room where motion is detected right now, leaving out the bathrooms and bedrooms, and of those only the warmest room – to 17 degrees. The bathrooms and bedrooms where this applies: to 24 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_buero_heizung, climate.w3_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    }
+   },
+   "ms": 4425.594125001226,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8080",
+   "level": 8,
+   "complexity": 5,
+   "category": "komplex_5",
+   "text": "In apartments 2 and 4: the ceiling lights in every room where the window is closed, leaving out the kids rooms and bedrooms, and of those only the two warmest rooms – off. The kids rooms and bedrooms where this applies: to 40 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "light.w2_wohnzimmer_decke steht falsch: {'state': 'on', 'brightness': 255}",
+   "speech": "",
+   "changes": {
+    "light.w2_kinderzimmer_decke": {
+     "state": "on",
+     "brightness": 102
+    },
+    "light.w4_kinderzimmer_decke": {
+     "state": "on",
+     "brightness": 102
+    }
+   },
+   "ms": 12489.553874998819,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8081",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In all apartments: the heating in every room where the window is closed and no motion is detected right now and it is colder than 23 degrees, and of those only the two most humid rooms – to the measured room temperature minus 1 degree, rounded to whole degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_bad_heizung, climate.w2_bad_heizung, climate.w3_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w2_bad_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    },
+    "climate.w3_bad_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 4577.344707999146,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8082",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In all apartments: the ceiling lights in every room where the window is open or the humidity is above 60 percent, leaving out the bedrooms, and of those only the two driest rooms – to 60 percent. The bedrooms where this applies: to 40 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w1_bad_decke, light.w3_bad_decke, light.w4_bad_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_bad_decke": {
+     "state": "on",
+     "brightness": 153
+    },
+    "light.w2_bad_decke": {
+     "state": "on",
+     "brightness": 153
+    },
+    "light.w3_bad_decke": {
+     "state": "on",
+     "brightness": 153
+    },
+    "light.w4_bad_decke": {
+     "state": "on",
+     "brightness": 153
+    }
+   },
+   "ms": 5566.394624998793,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8083",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 2, 3 and 4: the heating in every room where it is colder than 21 degrees and no motion is detected right now and the window is closed, leaving out the bathrooms and kids rooms – to 23 degrees. The bathrooms and kids rooms where this applies: to 24 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w2_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 24.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 24.0
+    }
+   },
+   "ms": 4544.560874986928,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8084",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 1, 2 and 4: the shutters in every room where no motion is detected right now, leaving out the bathrooms, and of those only the coldest room – to half of their current opening. The bathrooms where this applies: to 70 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    }
+   },
+   "ms": 4328.6952920025215,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8085",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 1, 2 and 4: the heating in every room where no motion is detected right now and the ceiling light is on, leaving out the kitchens – to the measured room temperature minus 1 degree, rounded to whole degrees. The kitchens where this applies: to 17 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_bad_heizung, climate.w2_bad_heizung, climate.w4_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 16.0
+    },
+    "climate.w2_bad_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.w4_bad_heizung": {
+     "state": "heat",
+     "temperature": 16.0
+    }
+   },
+   "ms": 4520.810415997403,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8086",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 1 and 2: the ceiling lights in every room where the window is closed or motion is detected right now, leaving out the living rooms and bathrooms, and of those only the two coldest rooms – to 60 percent. The living rooms and bathrooms where this applies: to 20 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w2_bad_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_bad_decke": {
+     "state": "on",
+     "brightness": 153
+    },
+    "light.w2_bad_decke": {
+     "state": "on",
+     "brightness": 153
+    }
+   },
+   "ms": 4337.617165991105,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8087",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 1 and 4: the ceiling lights in every room where motion is detected right now and it is colder than 23 degrees, leaving out the living rooms, and of those only the warmest room – off. The living rooms where this applies: to 20 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_bad_heizung, light.w1_bad_decke, light.w4_bad_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_bad_decke": {
+     "state": "on",
+     "brightness": 51
+    },
+    "light.w4_bad_decke": {
+     "state": "on",
+     "brightness": 51
+    },
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 4202.323834004346,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8088",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 1, 2 and 4: the heating in every room where motion is detected right now, leaving out the bathrooms, and of those only the coldest room – 1 degree lower than their current setpoint. The bathrooms where this applies: to 18 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.w4_wohnzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    }
+   },
+   "ms": 10287.17641698313,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8089",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 3 and 4: the shutters in every room where it is colder than 21 degrees, leaving out the kitchens, and of those only the two driest rooms – to half of their current opening. The kitchens where this applies: to 30 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w3_buero_heizung, climate.w4_buero_heizung, cover.w4_buero_rollladen",
+   "speech": "",
+   "changes": {
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 30.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 30.0
+    },
+    "cover.w3_buero_rollladen": {
+     "state": "open",
+     "current_position": 30
+    },
+    "cover.w4_buero_rollladen": {
+     "state": "open",
+     "current_position": 30
+    }
+   },
+   "ms": 5779.955250007333,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8090",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 2 and 3: the heating in every room where it is colder than 22 degrees and the humidity is above 55 percent, leaving out the offices – to the measured room temperature plus 2 degrees, rounded to whole degrees. The offices where this applies: to 22 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w3_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 4614.9987500102725,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8091",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In all apartments: the heating in every room where no motion is detected right now and the humidity is above 55 percent and the window is closed, and of those only the three coldest rooms – to the measured room temperature minus 1 degree, rounded to whole degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_bad_heizung, climate.w2_bad_heizung, climate.w3_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w2_bad_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    },
+    "climate.w3_bad_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 4588.297374983085,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8092",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In all apartments: the heating in every room where motion is detected right now and it is warmer than 22 degrees, leaving out the living rooms, and of those only the two warmest rooms – to 18 degrees. The living rooms where this applies: to 17 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_buero_heizung, climate.w2_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_buero_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    },
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    }
+   },
+   "ms": 5702.7697500016075,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8093",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In all apartments: the shutters in every room where the window is closed and it is warmer than 22 degrees and the humidity is above 45 percent, leaving out the bathrooms and offices – to half of their current opening.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_bad_rollladen, cover.w2_bad_rollladen, cover.w3_bad_rollladen, cover.w4_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 5416.111916012596,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8094",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In all apartments: the heating in every room where motion is detected right now or the ceiling light is on, leaving out the bathrooms, and of those only the two most humid rooms – to 22 degrees. The bathrooms where this applies: to 23 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.w1_buero_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w3_bad_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 5459.680542000569,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8095",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 2 and 4: the heating in every room where it is warmer than 22 degrees or the ceiling light is on, leaving out the kitchens – 1 degree higher than their current setpoint. The kitchens where this applies: to 17 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.w2_wohnzimmer_heizung steht falsch: {'state': 'heat', 'temperature': 19.0}",
+   "speech": "",
+   "changes": {
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    }
+   },
+   "ms": 3511.2245839845855,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8096",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 2 and 4: the ceiling lights in every room where it is warmer than 20 degrees and no motion is detected right now, leaving out the kids rooms, and of those only the three coldest rooms – off. The kids rooms where this applies: to 20 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_buero_heizung, climate.w2_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 4505.790458992124,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8097",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 2 and 3: the shutters in every room where the window is closed and motion is detected right now, leaving out the kitchens and offices – to half of their current opening. The kitchens and offices where this applies: to 70 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w3_buero_rollladen, cover.w4_buero_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w2_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w4_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 4510.948666982586,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8098",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 1, 3 and 4: the ceiling lights in every room where it is warmer than 21 degrees and no motion is detected right now and the window is closed, leaving out the kids rooms and living rooms – to 20 percent. The kids rooms and living rooms where this applies: to 60 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_buero_heizung, climate.w1_wohnzimmer_heizung, climate.w2_buero_heizung, climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w1_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w3_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w4_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 6849.544500000775,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8099",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 1 and 2: the shutters in every room where the window is closed and no motion is detected right now, leaving out the kitchens – to half of their current opening. The kitchens where this applies: to 70 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_bad_rollladen, cover.w2_bad_rollladen, cover.w3_bad_rollladen, cover.w4_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 5403.541292005684,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8100",
+   "level": 8,
+   "complexity": 6,
+   "category": "komplex_6",
+   "text": "In apartments 1, 2 and 4: the heating in every room where it is colder than 21 degrees or the humidity is above 45 percent, leaving out the offices and kids rooms, and of those only the three driest rooms – to 18 degrees. The offices and kids rooms where this applies: to 17 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_bad_heizung, climate.w3_bad_heizung, climate.w4_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    },
+    "climate.w2_bad_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.w3_bad_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    },
+    "climate.w4_bad_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    }
+   },
+   "ms": 5594.145125010982,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8101",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In all apartments: the ceiling lights in every room where the window is closed and motion is detected right now and it is warmer than 22 degrees, leaving out the living rooms and bathrooms, and of those only the coldest room – to 40 percent. The living rooms and bathrooms where this applies: to 60 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w2_bad_decke, light.w3_bad_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_bad_decke": {
+     "state": "on",
+     "brightness": 153
+    },
+    "light.w2_bad_decke": {
+     "state": "on",
+     "brightness": 153
+    },
+    "light.w3_bad_decke": {
+     "state": "on",
+     "brightness": 153
+    }
+   },
+   "ms": 7617.692333005834,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8102",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In apartments 1, 2 and 3: the shutters in every room where motion is detected right now or it is colder than 23 degrees, leaving out the offices, and of those only the three warmest rooms – to half of their current opening. The offices where this applies: to 70 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_bad_rollladen, cover.w3_bad_rollladen, cover.w4_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    }
+   },
+   "ms": 5466.770208004164,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8103",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In apartments 1 and 3: the ceiling lights in every room where the humidity is above 50 percent and the window is closed and it is colder than 23 degrees, leaving out the kitchens, and of those only the driest room – off. The kitchens where this applies: to 40 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: light.w1_bad_decke",
+   "speech": "",
+   "changes": {
+    "light.w1_bad_decke": {
+     "state": "on",
+     "brightness": 102
+    },
+    "light.w3_bad_decke": {
+     "state": "on",
+     "brightness": 102
+    }
+   },
+   "ms": 4274.546708998969,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8104",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In apartments 1, 2 and 4: the heating in every room where the humidity is above 45 percent and no motion is detected right now, leaving out the bedrooms, and of those only the three coldest rooms – to the measured room temperature plus 1 degree, rounded to whole degrees. The bedrooms where this applies: to 17 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_bad_heizung, climate.w2_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    },
+    "climate.w2_bad_heizung": {
+     "state": "heat",
+     "temperature": 19.0
+    }
+   },
+   "ms": 4557.346207991941,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8105",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In all apartments: the shutters in every room where no motion is detected right now and the window is closed and it is warmer than 22 degrees, leaving out the bathrooms and kids rooms, and of those only the two most humid rooms – to half of their current opening.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_bad_rollladen, cover.w2_bad_rollladen, cover.w3_bad_rollladen, cover.w4_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 5466.899666003883,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8106",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In apartments 1, 2 and 3: the shutters in every room where motion is detected right now or the window is closed, leaving out the living rooms, and of those only the three warmest rooms – to half of their current opening. The living rooms where this applies: to 70 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_bad_rollladen, cover.w3_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    }
+   },
+   "ms": 4366.876792017138,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8107",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In all apartments: the heating in every room where the window is open or the humidity is above 55 percent, leaving out the kids rooms, and of those only the warmest room – 2 degrees lower than their current setpoint. The kids rooms where this applies: to 23 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 19.0
+    },
+    "climate.w3_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 19.0
+    }
+   },
+   "ms": 5982.760083017638,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8108",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In apartments 1, 2 and 3: the ceiling lights in every room where it is warmer than 20 degrees and the window is closed and no motion is detected right now, leaving out the kids rooms, and of those only the three most humid rooms – to 60 percent. The kids rooms where this applies: to 40 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung, climate.w4_wohnzimmer_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w2_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w3_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w4_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 5990.405207994627,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8109",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In all apartments: the heating in every room where motion is detected right now and it is warmer than 23 degrees and the humidity is above 45 percent, leaving out the kids rooms and bedrooms, and of those only the coldest room – to 22 degrees. The kids rooms and bedrooms where this applies: to 24 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w3_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w3_bad_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 5478.211250010645,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8110",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In apartments 1 and 4: the heating in every room where the humidity is above 45 percent and no motion is detected right now and the window is closed, leaving out the bedrooms, and of those only the three driest rooms – to the measured room temperature plus 2 degrees, rounded to whole degrees.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    }
+   },
+   "ms": 2106.8237079889514,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8111",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In apartments 2 and 4: the shutters in every room where the window is closed and the humidity is above 45 percent and it is warmer than 22 degrees, leaving out the living rooms – to half of their current opening. The living rooms where this applies: to 70 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_buero_rollladen, cover.w2_buero_rollladen, cover.w3_buero_rollladen, cover.w4_buero_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w2_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w4_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 5698.220165999373,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8112",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In all apartments: the shutters in every room where the window is closed and motion is detected right now, leaving out the living rooms, and of those only the two most humid rooms – to half of their current opening. The living rooms where this applies: to 70 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_bad_rollladen, cover.w2_bad_rollladen, cover.w3_bad_rollladen, cover.w4_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    }
+   },
+   "ms": 5465.094667015364,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8113",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In apartments 2, 3 and 4: the shutters in every room where it is warmer than 20 degrees and motion is detected right now and the window is closed, leaving out the bedrooms – to half of their current opening. The bedrooms where this applies: to 30 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_buero_rollladen, cover.w3_buero_rollladen, cover.w4_buero_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w2_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_buero_rollladen": {
+     "state": "open",
+     "current_position": 30
+    },
+    "cover.w4_buero_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 4569.2963330075145,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8114",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In all apartments: the heating in every room where the window is closed and it is warmer than 20 degrees, leaving out the offices and kitchens, and of those only the coldest room – 2 degrees lower than their current setpoint. The offices and kitchens where this applies: to 24 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_wohnzimmer_heizung, climate.w2_wohnzimmer_heizung, climate.w3_wohnzimmer_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w2_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.w3_wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 6058.486666996032,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8115",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In all apartments: the shutters in every room where the ceiling light is on and it is warmer than 20 degrees and motion is detected right now, leaving out the living rooms – to half of their current opening. The living rooms where this applies: to 70 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w2_bad_rollladen, cover.w3_bad_rollladen, cover.w4_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 50
+    }
+   },
+   "ms": 5494.7592910029925,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8116",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In apartments 1 and 4: the shutters in every room where no motion is detected right now and it is colder than 22 degrees, leaving out the bathrooms, and of those only the two most humid rooms – to half of their current opening. The bathrooms where this applies: to 70 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: cover.w1_bad_rollladen, cover.w2_bad_rollladen, cover.w3_bad_rollladen",
+   "speech": "",
+   "changes": {
+    "cover.w1_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w2_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w3_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    },
+    "cover.w4_bad_rollladen": {
+     "state": "open",
+     "current_position": 70
+    }
+   },
+   "ms": 5488.742209010525,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8117",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In all apartments: the heating in every room where motion is detected right now and the humidity is above 45 percent, leaving out the kitchens, and of those only the warmest room – 2 degrees lower than their current setpoint. The kitchens where this applies: to 23 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "climate.w1_bad_heizung steht falsch: {'state': 'heat', 'temperature': 21.0}",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    }
+   },
+   "ms": 2032.6497920032125,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8118",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In all apartments: the ceiling lights in every room where it is warmer than 22 degrees and the window is open and motion is detected right now, leaving out the kids rooms and bathrooms, and of those only the most humid room – to 60 percent. The kids rooms and bathrooms where this applies: to 20 percent instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w1_buero_heizung, climate.w2_buero_heizung, climate.w3_buero_heizung, climate.w4_buero_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w2_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w3_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.w4_buero_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    }
+   },
+   "ms": 5724.876499996753,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8119",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In apartments 1, 3 and 4: the heating in every room where the ceiling light is on and motion is detected right now and the window is closed, leaving out the bathrooms and living rooms – to the measured room temperature plus 1 degree, rounded to whole degrees. The bathrooms and living rooms where this applies: to 23 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w3_bad_heizung, climate.w4_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 24.0
+    },
+    "climate.w3_bad_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.w4_bad_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    }
+   },
+   "ms": 4564.387624996016,
+   "handled": true
+  },
+  {
+   "id": "apartment-building-8120",
+   "level": 8,
+   "complexity": 7,
+   "category": "komplex_7",
+   "text": "In all apartments: the heating in every room where it is warmer than 22 degrees and the humidity is above 55 percent, leaving out the bedrooms, and of those only the two coldest rooms – to the measured room temperature plus 2 degrees, rounded to whole degrees. The bedrooms where this applies: to 24 degrees instead.",
+   "result": "falsch",
+   "critical": [],
+   "why": "zusätzlich geändert: climate.w3_bad_heizung",
+   "speech": "",
+   "changes": {
+    "climate.w1_bad_heizung": {
+     "state": "heat",
+     "temperature": 24.0
+    },
+    "climate.w3_bad_heizung": {
+     "state": "heat",
+     "temperature": 24.0
+    }
+   },
+   "ms": 5468.772334017558,
+   "handled": true
+  }
+ ]
+}
