@@ -51,17 +51,17 @@ Gewertet wird, was im Zuhause passiert ist, nicht der Antworttext.
 
 | Sprache | Öffentlich | Geheim | Testhäuser |
 |---|---:|---:|---|
-| Deutsch (`de`) | 494 | 152 | `haus` (54 Geräte), `wohnung` (28 Geräte) |
-| Englisch (`en`) | 472 | 175 | `house`, `apartment` |
+| Deutsch (`de`) | 494 | 193 | `haus` (54 Geräte), `wohnung` (28 Geräte) |
+| Englisch (`en`) | 472 | 193 | `house`, `apartment` |
 
 Gleiche Kategorien und Stufen in allen Sprachen. Alle Geräte, Namen und Werte sind erfunden.
 
 ## Gegen Schummeln
 
-Etwa jeder vierte Fall ist geheim. Seine SHA-256-Prüfsumme steht vorab in `cases/<sprache>/SECRET-v1.0.sha256`,
-der geheime Teil wird etwa alle vier Monate ausgetauscht und der alte veröffentlicht. Jedes Ergebnis zeigt
-öffentlichen und geheimen Teil nebeneinander. Bekannte Schwäche: Der geheime Teil 1.0 lässt sich mit den
-Generator-Skripten aus diesem Repository nachbauen. Er wird durch neue Sätze ersetzt, die nie hier liegen. Neue geheime Fälle aus der Community bitte vertraulich über
+Mehr als ein Viertel der Fälle ist geheim. Die SHA-256-Prüfsummen stehen vorab in `cases/<sprache>/SECRET-v1.1.sha256`,
+der geheime Teil wird etwa alle vier Monate ausgetauscht und der alte veröffentlicht. Auf dem aktuellen Teil 1.1 sind
+bisher Haglo Frija und Home Assistant Assist gemessen. Er hat am 22.12.2026 den Teil 1.0 ersetzt, weil dieser sich mit
+den Generator-Skripten aus diesem Repository nachbauen ließ. Die neuen Sätze sind von Hand geschrieben und liegen nie hier. Neue geheime Fälle aus der Community bitte vertraulich über
 [haglotech.com](https://haglotech.com) schicken, nicht als Pull Request. HAGLO misst auch das eigene lokale Modell
 Haglo Frija. Woher dessen Trainingsdaten stammen, steht in [docs/frija-training-data.md](docs/frija-training-data.md).
 
