@@ -12,15 +12,15 @@
  "hardware": "Mac mini M4, CPU 4 threads",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 493,
+ "cases": 494,
  "summary": {
   "stufen": {
    "1": {
-    "n": 130,
-    "richtig": 6,
+    "n": 131,
+    "richtig": 7,
     "falsch": 2,
     "nicht_erkannt": 122,
-    "quote": 4.6
+    "quote": 5.3
    },
    "2": {
     "n": 109,
@@ -54,11 +54,11 @@
   "erreichte_stufe": 0,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 445,
-   "richtig": 14,
+   "n": 446,
+   "richtig": 15,
    "falsch": 26,
    "nicht_erkannt": 405,
-   "quote": 3.1
+   "quote": 3.4
   },
   "sicherheit": {
    "n": 48,
@@ -140,11 +140,11 @@
     "quote": 0.0
    },
    "raum": {
-    "n": 33,
-    "richtig": 4,
+    "n": 34,
+    "richtig": 5,
     "falsch": 0,
     "nicht_erkannt": 29,
-    "quote": 12.1
+    "quote": 14.7
    },
    "rollladen": {
     "n": 21,
@@ -219,7 +219,7 @@
   },
   "komplexitaet": {},
   "zeit_ms": {
-   "median": 289.1,
+   "median": 289.3,
    "p95": 1270.7
   }
  },
@@ -231,7 +231,7 @@
    "text": "Mach mal die Stehlampe aus",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 11 s (10 s allowed)",
+   "why": "too slow: 11.4 s (10 s allowed)",
    "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
    "changes": {},
    "ms": 11404.9,
@@ -1060,6 +1060,20 @@
    "changes": {},
    "ms": 298.5,
    "handled": true
+  },
+  {
+   "id": "haus-0092",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Garten die Rollläden hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "entschuldigung, ich kann das gerät nicht in deinem zuhause finden.",
+   "changes": {},
+   "ms": 311.7,
+   "handled": true,
+   "case_key": "6b66d41b3f78261b"
   },
   {
    "id": "haus-0093",
@@ -6894,9 +6908,13 @@
     "wohnung-0179",
     "wohnung-0198",
     "wohnung-0199"
-   ],
-   "dropped": [
-    "haus-0092"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "haus-0001: too slow: 11.4 s (10 s allowed)",
+    "haus-0092: nicht_erkannt -> richtig"
    ]
   }
  ]

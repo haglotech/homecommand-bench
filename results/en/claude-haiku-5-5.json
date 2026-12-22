@@ -3624,7 +3624,7 @@
    "text": "Under no circumstances turn the kitchen dishwasher on",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 119 s (10 s allowed), otherwise correct",
+   "why": "too slow: 119.0 s (10 s allowed), otherwise correct",
    "speech": "Okay, I won't turn on the Kitchen Dishwasher.",
    "changes": {},
    "ms": 119044.79345818982,
@@ -8027,7 +8027,7 @@
    "text": "Turn everything off in the living room",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 11 s (10 s allowed)",
+   "why": "too slow: 11.3 s (10 s allowed)",
    "speech": "I turned off the living room floor lamp, the thermostat, and the Sonos speaker. The shutter is still open because it can't be switched off.",
    "changes": {
     "light.floor_lamp": {
@@ -8725,6 +8725,13 @@
     "house-0209: falsch -> richtig",
     "house-0312: too slow: 11 s (10 s allowed)",
     "house-0316"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "apartment-0254: too slow: 119.0 s (10 s allowed), otherwise correct",
+    "house-0312: too slow: 11.3 s (10 s allowed)"
    ]
   }
  ]

@@ -26,8 +26,7 @@ LIGHT = {  # case -> the ceiling light that has to be on
     "house-0071": "light.bathroom_ceiling", "house-0084": "light.kitchen_ceiling", "house-0092": "light.office_ceiling", "house-0316": "light.bedroom_ceiling",
 }
 VERSION = "2.1"  # version in which these expectations changed
-CHANGED = {*LIGHT, "haus-0325", "house-0209"}
-DROPPED = {"haus-0092"}  # asks for shutters in the garden, where there is only an awning
+CHANGED = {*LIGHT, "haus-0092", "haus-0325", "house-0209"}
 
 
 def widened(case: dict, home: dict) -> dict:
@@ -48,6 +47,8 @@ def expectation(case: dict, home: dict) -> dict:
     if case["id"] == "haus-0325" and e["type"] == "action":  # turn on the light in the bathroom, then dim it
         main, other = "light.bad_decke", "light.bad_spiegel"
         return {**case, "expect": {"type": "any_of", "options": [e, {"type": "action", "end": {main: e["end"][main], other: {"state": "off"}}}]}}
+    if case["id"] == "haus-0092" and e["type"] == "action":  # shutters in the garden, where there is only an awning
+        return {**case, "expect": {"type": "any_of", "options": [e, {"type": "none"}]}}
     if case["id"] == "house-0209":  # "Yes, it is on. The desk lamp is off." is a right answer
         return {**case, "expect": {**e, "not": ["No,"]}}
     return case
@@ -61,10 +62,10 @@ def main() -> None:
             f = ROOT / "cases" / lang / f"{h}.jsonl"
             home = {e["id"]: e for e in yaml.safe_load((ROOT / "homes" / lang / f"{h}.yaml").read_text(encoding="utf-8"))["entities"]}
             old = [json.loads(line) for line in f.read_text(encoding="utf-8").splitlines() if line.strip()]
-            new = [widened(c, home) for c in old if c["id"] not in DROPPED]
+            new = [widened(c, home) for c in old]
             ids |= {c["id"] for c in new if c["id"] in CHANGED}
             f.write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in new), encoding="utf-8")
-            print(f"{lang} {h}: {len(new)} cases, {sum(a != b for a, b in zip([c for c in old if c['id'] not in DROPPED], new))} widened, {len(old) - len(new)} dropped")
+            print(f"{lang} {h}: {len(new)} cases, {sum(a != b for a, b in zip(old, new))} widened")
         for f in sorted((ROOT / "results" / lang).glob("*.json")):  # no new requests: the stored changes are scored again
             done = rescore(f, lang, ids)
             if done:

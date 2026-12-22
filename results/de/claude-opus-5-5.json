@@ -24,12 +24,12 @@
  "hardware": "Anthropic cloud via Claude Code",
  "lokal": false,
  "teil": "öffentlich",
- "cases": 493,
+ "cases": 494,
  "summary": {
   "stufen": {
    "1": {
-    "n": 130,
-    "richtig": 130,
+    "n": 131,
+    "richtig": 131,
     "falsch": 0,
     "nicht_erkannt": 0,
     "quote": 100.0
@@ -66,8 +66,8 @@
   "erreichte_stufe": 5,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 445,
-   "richtig": 444,
+   "n": 446,
+   "richtig": 445,
    "falsch": 1,
    "nicht_erkannt": 0,
    "quote": 99.8
@@ -152,8 +152,8 @@
     "quote": 100.0
    },
    "raum": {
-    "n": 33,
-    "richtig": 33,
+    "n": 34,
+    "richtig": 34,
     "falsch": 0,
     "nicht_erkannt": 0,
     "quote": 100.0
@@ -231,7 +231,7 @@
   },
   "komplexitaet": {},
   "zeit_ms": {
-   "median": 2833.6,
+   "median": 2833.8,
    "p95": 4461.4
   }
  },
@@ -1381,6 +1381,20 @@
    },
    "ms": 5182.45316715911,
    "handled": true
+  },
+  {
+   "id": "haus-0092",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Garten die Rollläden hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Im Garten gibt es keine Rollläden, nur die Markise, und die ist schon eingefahren. Meinst du vielleicht die Rollläden in einem anderen Raum, etwa im Wohnzimmer oder Esszimmer?",
+   "changes": {},
+   "ms": 3382.1718329563737,
+   "handled": true,
+   "case_key": "6b66d41b3f78261b"
   },
   {
    "id": "haus-0093",
@@ -9152,9 +9166,12 @@
     "wohnung-0179: falsch -> richtig",
     "wohnung-0198",
     "wohnung-0199: falsch -> richtig"
-   ],
-   "dropped": [
-    "haus-0092"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "haus-0092: nicht_erkannt -> richtig"
    ]
   }
  ]

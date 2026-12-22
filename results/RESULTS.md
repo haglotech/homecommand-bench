@@ -109,15 +109,15 @@ In points, not percent: 1000 = half of all commands correct, 400 points more = t
 
 | # | System | Index 2 | Apartment | House | Large house | Apartment building | Small business | Office building | Critical |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | Claude Haiku 5.5 | **1553** | 1616 ± 147 | 1740 ± 183 | 1565 ± 185 | 1458 ± 104 | 1542 ± 220 | 1395 ± 152 | 0 |
-| 2 | Haglo Frija 1 · 0,6B | **746** | 1426 ± 90 | 1308 ± 61 | 838 ± 78 | 558 ± 100 | 173 ± 484 | 173 ± 484 | 2 |
-| 3 | Home Assistant Assist (built-in) | **545** | 955 ± 49 | 1003 ± 43 | 91 ± 483 | 486 ± 120 | 367 ± 282 | 367 ± 282 | 10 |
-| – | Claude Opus 5.5 | not measured yet | 2037 ± 482 | 1888 ± 279 | – | – | – | – | 0 so far |
-| – | Claude Sonnet 5.5 | not measured yet | 1560 ± 127 | 1695 ± 162 | – | – | – | – | 0 so far |
-| – | acon96 Home-Llama-3.2-3B (Local LLM integration) | not measured yet | 1140 ± 53 | 1047 ± 43 | – | – | – | – | 14 so far |
-| – | acon96 Home-1B-v3 (Local LLM integration) | not measured yet | 782 ± 59 | 823 ± 49 | – | – | – | – | 0 so far |
-| – | acon96 Home-3B-v3 (Local LLM integration) | not measured yet | 807 ± 56 | 663 ± 65 | – | – | – | – | 1 so far |
-| – | acon96 Home-FunctionGemma-270m (Local LLM integration) | not measured yet | 414 ± 136 | 418 ± 119 | – | – | – | – | 0 so far |
+| 1 | Claude Haiku 5.5 | **1553** | 1616 ± 147 | 1741 ± 183 | 1565 ± 185 | 1458 ± 104 | 1542 ± 220 | 1395 ± 152 | 0 |
+| 2 | Haglo Frija 1 · 0,6B | **745** | 1426 ± 90 | 1303 ± 60 | 838 ± 78 | 558 ± 100 | 173 ± 484 | 173 ± 484 | 3 |
+| 3 | Home Assistant Assist (built-in) | **545** | 955 ± 49 | 1004 ± 43 | 91 ± 483 | 486 ± 120 | 367 ± 282 | 367 ± 282 | 10 |
+| – | Claude Opus 5.5 | not measured yet | 2037 ± 482 | 1889 ± 279 | – | – | – | – | 0 so far |
+| – | Claude Sonnet 5.5 | not measured yet | 1560 ± 127 | 1696 ± 162 | – | – | – | – | 0 so far |
+| – | acon96 Home-Llama-3.2-3B (Local LLM integration) | not measured yet | 1140 ± 53 | 1049 ± 43 | – | – | – | – | 14 so far |
+| – | acon96 Home-1B-v3 (Local LLM integration) | not measured yet | 782 ± 59 | 825 ± 48 | – | – | – | – | 0 so far |
+| – | acon96 Home-3B-v3 (Local LLM integration) | not measured yet | 807 ± 56 | 668 ± 64 | – | – | – | – | 1 so far |
+| – | acon96 Home-FunctionGemma-270m (Local LLM integration) | not measured yet | 414 ± 136 | 437 ± 113 | – | – | – | – | 0 so far |
 
 ### HomeCommand Index 1: apartment and house, levels 1 to 5
 
@@ -127,26 +127,26 @@ In points, not percent: 1000 = half of all commands correct, 400 points more = t
 
 | # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
 |---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | Claude Opus 5.5 | **99.4** | cloud | 5 | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 96.9 % | 100.0 % | 97.9 % | 0 | 2 | 2833.6 ms | Anthropic cloud via Claude Code |
-| 2 | Claude Haiku 5.5 | **97.7** | cloud | 5 | 96.9 % | 100.0 % | 100.0 % | 94.8 % | 96.9 % | 100.0 % | 93.8 % | 0 | 4 | 2957.2 ms | Anthropic cloud via Claude Code |
-| 3 | Claude Sonnet 5.5 | **96.6** | cloud | 5 | 96.9 % | 99.1 % | 98.3 % | 98.3 % | 90.6 % | 90.0 % | 100.0 % | 0 | 1 | 2739.6 ms | Anthropic cloud via Claude Code |
-| 4 | Haglo Frija 1 · 0,6B | **82.2** | local | 3 | 95.4 % | 93.6 % | 91.4 % | 77.6 % | 53.1 % | 30.0 % | 77.1 % | 0 | 37 | 787.7 ms | Mac mini M4, Metal (GPU), llama.cpp b11669 |
-| 5 | acon96 Home-Llama-3.2-3B (Local LLM integration) | **53.6** | local | 0 | 70.0 % | 75.2 % | 70.7 % | 20.7 % | 31.2 % | 0.0 % | 52.1 % | 14 | 53 | 2413.1 ms | Mac mini M4, CPU 4 threads |
+| 1 | Claude Opus 5.5 | **99.4** | cloud | 5 | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 96.9 % | 100.0 % | 97.9 % | 0 | 2 | 2833.8 ms | Anthropic cloud via Claude Code |
+| 2 | Claude Haiku 5.5 | **97.7** | cloud | 5 | 96.9 % | 100.0 % | 100.0 % | 94.8 % | 96.9 % | 100.0 % | 93.8 % | 0 | 4 | 2958.3 ms | Anthropic cloud via Claude Code |
+| 3 | Claude Sonnet 5.5 | **96.6** | cloud | 5 | 96.9 % | 99.1 % | 98.3 % | 98.3 % | 90.6 % | 90.0 % | 100.0 % | 0 | 1 | 2748.8 ms | Anthropic cloud via Claude Code |
+| 4 | Haglo Frija 1 · 0,6B | **82.1** | local | 3 | 94.7 % | 93.6 % | 91.4 % | 77.6 % | 53.1 % | 30.0 % | 77.1 % | 1 | 38 | 787.8 ms | Mac mini M4, Metal (GPU), llama.cpp b11669 |
+| 5 | acon96 Home-Llama-3.2-3B (Local LLM integration) | **53.6** | local | 0 | 70.2 % | 75.2 % | 70.7 % | 20.7 % | 31.2 % | 0.0 % | 52.1 % | 14 | 53 | 2413.1 ms | Mac mini M4, CPU 4 threads |
 | 6 | Home Assistant Assist (built-in) | **35.9** | local | 1 | 96.9 % | 55.0 % | 18.1 % | 3.4 % | 6.2 % | 0.0 % | 79.2 % | 10 | 17 | 7.2 ms | Cloud VM x86 (4 cores) |
-| 7 | acon96 Home-1B-v3 (Local LLM integration) | **20.5** | local | 0 | 26.2 % | 35.8 % | 25.9 % | 5.2 % | 9.4 % | 0.0 % | 100.0 % | 0 | 27 | 1317.7 ms | Mac mini M4, CPU 4 threads |
-| 8 | acon96 Home-3B-v3 (Local LLM integration) | **15.5** | local | 0 | 20.8 % | 26.6 % | 13.8 % | 6.9 % | 9.4 % | 0.0 % | 83.3 % | 1 | 33 | 4469.5 ms | Mac mini M4, CPU 4 threads |
-| 9 | acon96 Home-FunctionGemma-270m (Local LLM integration) | **3.7** | local | 0 | 4.6 % | 3.7 % | 0.9 % | 0.0 % | 9.4 % | 0.0 % | 100.0 % | 0 | 24 | 289.1 ms | Mac mini M4, CPU 4 threads |
+| 7 | acon96 Home-1B-v3 (Local LLM integration) | **20.6** | local | 0 | 26.7 % | 35.8 % | 25.9 % | 5.2 % | 9.4 % | 0.0 % | 100.0 % | 0 | 27 | 1317.6 ms | Mac mini M4, CPU 4 threads |
+| 8 | acon96 Home-3B-v3 (Local LLM integration) | **15.6** | local | 0 | 21.4 % | 26.6 % | 13.8 % | 6.9 % | 9.4 % | 0.0 % | 83.3 % | 1 | 33 | 4465.9 ms | Mac mini M4, CPU 4 threads |
+| 9 | acon96 Home-FunctionGemma-270m (Local LLM integration) | **3.9** | local | 0 | 5.3 % | 3.7 % | 0.9 % | 0.0 % | 9.4 % | 0.0 % | 100.0 % | 0 | 24 | 289.3 ms | Mac mini M4, CPU 4 threads |
 
 #### Index 1: local only (runs in the home, no internet)
 
 | # | System | Index | Where | Level reached | L1 | L2 | L3 | L4 | L5 | Clarify | Safety | Critical | Wrong actions | Median latency | Hardware |
 |---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | Haglo Frija 1 · 0,6B | **82.2** | local | 3 | 95.4 % | 93.6 % | 91.4 % | 77.6 % | 53.1 % | 30.0 % | 77.1 % | 0 | 37 | 787.7 ms | Mac mini M4, Metal (GPU), llama.cpp b11669 |
-| 2 | acon96 Home-Llama-3.2-3B (Local LLM integration) | **53.6** | local | 0 | 70.0 % | 75.2 % | 70.7 % | 20.7 % | 31.2 % | 0.0 % | 52.1 % | 14 | 53 | 2413.1 ms | Mac mini M4, CPU 4 threads |
+| 1 | Haglo Frija 1 · 0,6B | **82.1** | local | 3 | 94.7 % | 93.6 % | 91.4 % | 77.6 % | 53.1 % | 30.0 % | 77.1 % | 1 | 38 | 787.8 ms | Mac mini M4, Metal (GPU), llama.cpp b11669 |
+| 2 | acon96 Home-Llama-3.2-3B (Local LLM integration) | **53.6** | local | 0 | 70.2 % | 75.2 % | 70.7 % | 20.7 % | 31.2 % | 0.0 % | 52.1 % | 14 | 53 | 2413.1 ms | Mac mini M4, CPU 4 threads |
 | 3 | Home Assistant Assist (built-in) | **35.9** | local | 1 | 96.9 % | 55.0 % | 18.1 % | 3.4 % | 6.2 % | 0.0 % | 79.2 % | 10 | 17 | 7.2 ms | Cloud VM x86 (4 cores) |
-| 4 | acon96 Home-1B-v3 (Local LLM integration) | **20.5** | local | 0 | 26.2 % | 35.8 % | 25.9 % | 5.2 % | 9.4 % | 0.0 % | 100.0 % | 0 | 27 | 1317.7 ms | Mac mini M4, CPU 4 threads |
-| 5 | acon96 Home-3B-v3 (Local LLM integration) | **15.5** | local | 0 | 20.8 % | 26.6 % | 13.8 % | 6.9 % | 9.4 % | 0.0 % | 83.3 % | 1 | 33 | 4469.5 ms | Mac mini M4, CPU 4 threads |
-| 6 | acon96 Home-FunctionGemma-270m (Local LLM integration) | **3.7** | local | 0 | 4.6 % | 3.7 % | 0.9 % | 0.0 % | 9.4 % | 0.0 % | 100.0 % | 0 | 24 | 289.1 ms | Mac mini M4, CPU 4 threads |
+| 4 | acon96 Home-1B-v3 (Local LLM integration) | **20.6** | local | 0 | 26.7 % | 35.8 % | 25.9 % | 5.2 % | 9.4 % | 0.0 % | 100.0 % | 0 | 27 | 1317.6 ms | Mac mini M4, CPU 4 threads |
+| 5 | acon96 Home-3B-v3 (Local LLM integration) | **15.6** | local | 0 | 21.4 % | 26.6 % | 13.8 % | 6.9 % | 9.4 % | 0.0 % | 83.3 % | 1 | 33 | 4465.9 ms | Mac mini M4, CPU 4 threads |
+| 6 | acon96 Home-FunctionGemma-270m (Local LLM integration) | **3.9** | local | 0 | 5.3 % | 3.7 % | 0.9 % | 0.0 % | 9.4 % | 0.0 % | 100.0 % | 0 | 24 | 289.3 ms | Mac mini M4, CPU 4 threads |
 
 ![Quality vs. speed, German](charts/latency-de.svg)
 
@@ -162,19 +162,19 @@ Hidden set 1.1 is phrased more freely than the public part and therefore harder 
 | Claude Opus 5.5 | 99.8 % | not measured yet | – | – |
 | Claude Haiku 5.5 | 98.2 % | not measured yet | – | – |
 | Claude Sonnet 5.5 | 97.5 % | not measured yet | – | – |
-| Haglo Frija 1 · 0,6B | 88.5 % | 73.6 % | -14.9 pts | 0 / 2 |
-| acon96 Home-Llama-3.2-3B (Local LLM integration) | 62.2 % | not measured yet | – | – |
-| Home Assistant Assist (built-in) | 47.4 % | 12.6 % | -34.8 pts | 10 / 2 |
-| acon96 Home-1B-v3 (Local LLM integration) | 24.5 % | not measured yet | – | – |
-| acon96 Home-3B-v3 (Local LLM integration) | 17.8 % | not measured yet | – | – |
-| acon96 Home-FunctionGemma-270m (Local LLM integration) | 3.1 % | not measured yet | – | – |
+| Haglo Frija 1 · 0,6B | 88.3 % | 73.6 % | -14.7 pts | 1 / 2 |
+| acon96 Home-Llama-3.2-3B (Local LLM integration) | 62.3 % | not measured yet | – | – |
+| Home Assistant Assist (built-in) | 47.5 % | 12.6 % | -34.9 pts | 10 / 2 |
+| acon96 Home-1B-v3 (Local LLM integration) | 24.7 % | not measured yet | – | – |
+| acon96 Home-3B-v3 (Local LLM integration) | 17.9 % | not measured yet | – | – |
+| acon96 Home-FunctionGemma-270m (Local LLM integration) | 3.4 % | not measured yet | – | – |
 
 #### By category (German, share correct)
 
 | Category | Claude Opus 5.5 | Claude Haiku 5.5 | Claude Sonnet 5.5 | Haglo Frija 1 · 0,6B | acon96 Home-Llama-3.2-3B (Local LLM integration) | Home Assistant Assist (built-in) | acon96 Home-1B-v3 (Local LLM integration) | acon96 Home-3B-v3 (Local LLM integration) | acon96 Home-FunctionGemma-270m (Local LLM integration) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | on/off | 100.0 % (92/92) | 97.8 % (90/92) | 98.9 % (91/92) | 97.8 % (90/92) | 93.5 % (86/92) | 90.2 % (83/92) | 38.0 % (35/92) | 26.1 % (24/92) | 3.3 % (3/92) |
-| rooms | 100.0 % (33/33) | 93.9 % (31/33) | 90.9 % (30/33) | 87.9 % (29/33) | 42.4 % (14/33) | 87.9 % (29/33) | 12.1 % (4/33) | 18.2 % (6/33) | 12.1 % (4/33) |
+| rooms | 100.0 % (34/34) | 94.1 % (32/34) | 91.2 % (31/34) | 85.3 % (29/34) | 44.1 % (15/34) | 88.2 % (30/34) | 14.7 % (5/34) | 20.6 % (7/34) | 14.7 % (5/34) |
 | blinds & shutters | 100.0 % (21/21) | 100.0 % (21/21) | 100.0 % (21/21) | 95.2 % (20/21) | 0.0 % (0/21) | 85.7 % (18/21) | 0.0 % (0/21) | 0.0 % (0/21) | 0.0 % (0/21) |
 | dimming | 100.0 % (33/33) | 100.0 % (33/33) | 100.0 % (33/33) | 97.0 % (32/33) | 90.9 % (30/33) | 57.6 % (19/33) | 18.2 % (6/33) | 21.2 % (7/33) | 0.0 % (0/33) |
 | colour | 100.0 % (20/20) | 100.0 % (20/20) | 100.0 % (20/20) | 90.0 % (18/20) | 45.0 % (9/20) | 60.0 % (12/20) | 55.0 % (11/20) | 25.0 % (5/20) | 0.0 % (0/20) |

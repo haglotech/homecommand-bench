@@ -3672,7 +3672,7 @@
    "text": "Floor Lamp off",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 11 s (10 s allowed), otherwise correct",
+   "why": "too slow: 11.2 s (10 s allowed), otherwise correct",
    "speech": "switching off Floor Lamp now",
    "changes": {
     "light.floor_lamp": {
@@ -4852,7 +4852,7 @@
    "text": "Switch off all lights in the office",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 16 s (10 s allowed)",
+   "why": "too slow: 16.3 s (10 s allowed)",
    "speech": "switching off all lights.",
    "changes": {},
    "ms": 16314.7,
@@ -7492,7 +7492,7 @@
    "text": "Turn off every light in the whole house",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 34 s (10 s allowed)",
+   "why": "too slow: 33.7 s (10 s allowed)",
    "speech": "deactivating all lights.",
    "changes": {},
    "ms": 33715.5,
@@ -8230,6 +8230,14 @@
     "house-0209: falsch -> richtig",
     "house-0311: too slow: 34 s (10 s allowed)",
     "house-0316"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "house-0002: too slow: 11.2 s (10 s allowed), otherwise correct",
+    "house-0094: too slow: 16.3 s (10 s allowed)",
+    "house-0311: too slow: 33.7 s (10 s allowed)"
    ]
   }
  ]

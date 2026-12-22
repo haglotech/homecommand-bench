@@ -3341,7 +3341,7 @@
    "text": "Set it to half",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 38 s (10 s allowed)",
+   "why": "too slow: 37.9 s (10 s allowed)",
    "speech": "Sorry, there was a problem talking to the backend: HomeAssistantError('Failed to communicate with the API! Could not parse response content as the length limit was reached')",
    "changes": {},
    "ms": 37885.9,
@@ -7458,6 +7458,12 @@
     "house-0092",
     "house-0209: falsch -> richtig",
     "house-0316"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "apartment-0273: too slow: 37.9 s (10 s allowed)"
    ]
   }
  ]

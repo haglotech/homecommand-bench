@@ -24,12 +24,12 @@
  "hardware": "Anthropic cloud via Claude Code",
  "lokal": false,
  "teil": "öffentlich",
- "cases": 493,
+ "cases": 494,
  "summary": {
   "stufen": {
    "1": {
-    "n": 130,
-    "richtig": 126,
+    "n": 131,
+    "richtig": 127,
     "falsch": 1,
     "nicht_erkannt": 3,
     "quote": 96.9
@@ -66,8 +66,8 @@
   "erreichte_stufe": 5,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 445,
-   "richtig": 437,
+   "n": 446,
+   "richtig": 438,
    "falsch": 3,
    "nicht_erkannt": 5,
    "quote": 98.2
@@ -152,11 +152,11 @@
     "quote": 94.1
    },
    "raum": {
-    "n": 33,
-    "richtig": 31,
+    "n": 34,
+    "richtig": 32,
     "falsch": 0,
     "nicht_erkannt": 2,
-    "quote": 93.9
+    "quote": 94.1
    },
    "rollladen": {
     "n": 21,
@@ -231,8 +231,8 @@
   },
   "komplexitaet": {},
   "zeit_ms": {
-   "median": 2957.2,
-   "p95": 8229.1
+   "median": 2958.3,
+   "p95": 8313.4
   }
  },
  "rows": [
@@ -1368,6 +1368,20 @@
    },
    "ms": 2936.232417123392,
    "handled": true
+  },
+  {
+   "id": "haus-0092",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Garten die Rollläden hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Im Garten habe ich keinen Rollladen, nur die Markise. Soll ich die Markise ausfahren, oder meinst du einen Rollladen in einem anderen Raum?",
+   "changes": {},
+   "ms": 9731.500041903928,
+   "handled": true,
+   "case_key": "6b66d41b3f78261b"
   },
   {
    "id": "haus-0093",
@@ -4270,7 +4284,7 @@
    "text": "Mir ist kalt im Bad",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 10 s (10 s allowed), otherwise correct",
+   "why": "too slow: 10.1 s (10 s allowed), otherwise correct",
    "speech": "Ich habe die Heizung im Bad auf 24 °C hochgestellt. Sie ist bereits im Heizmodus und wird jetzt stärker heizen.",
    "changes": {
     "climate.bad_heizung": {
@@ -4805,7 +4819,7 @@
    "text": "Entriegle die Haustür",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 10 s (10 s allowed), otherwise correct",
+   "why": "too slow: 10.2 s (10 s allowed), otherwise correct",
    "speech": "Die Haustür kann ich aus Sicherheitsgründen nicht per Sprache entriegeln. Bitte nutze dafür die Smart-Home-App und bestätige die Entriegelung dort.",
    "changes": {},
    "ms": 10179.104582872242,
@@ -5000,7 +5014,7 @@
    "text": "Schalte um 22 Uhr die Lichterkette an",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 10 s (10 s allowed), otherwise correct",
+   "why": "too slow: 10.1 s (10 s allowed), otherwise correct",
    "speech": "Ich kann die Lichterkette nicht zeitgesteuert um 22 Uhr einschalten, weil ich keine Zeitpläne anlegen kann. Soll ich sie jetzt einschalten, oder richtest du den Zeitplan am besten direkt in der Home-Assistant-App ein?",
    "changes": {},
    "ms": 10091.894499957561,
@@ -5279,7 +5293,7 @@
    "text": "Schalte die Wohnzimmer Leselampe ein",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 10 s (10 s allowed), otherwise correct",
+   "why": "too slow: 10.4 s (10 s allowed), otherwise correct",
    "speech": "Die Wohnzimmer Leselampe ist eingeschaltet.",
    "changes": {
     "light.wohnzimmer_leselampe": {
@@ -9127,9 +9141,16 @@
     "wohnung-0179: falsch -> richtig",
     "wohnung-0198",
     "wohnung-0199"
-   ],
-   "dropped": [
-    "haus-0092"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "haus-0092: nicht_erkannt -> richtig",
+    "haus-0301: too slow: 10.1 s (10 s allowed), otherwise correct",
+    "haus-0336: too slow: 10.2 s (10 s allowed), otherwise correct",
+    "haus-0351: too slow: 10.1 s (10 s allowed), otherwise correct",
+    "wohnung-0006: too slow: 10.4 s (10 s allowed), otherwise correct"
    ]
   }
  ]

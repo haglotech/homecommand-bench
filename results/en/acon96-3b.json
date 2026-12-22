@@ -3574,7 +3574,7 @@
    "text": "Set it to half",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 18 s (10 s allowed)",
+   "why": "too slow: 18.4 s (10 s allowed)",
    "speech": "setting the brightness to 50% for all the devices.\n\nsetting Living Room Ceiling Lamp to 50%.\nsetting Living Room Reading Lamp to 50%.\nsetting Living Room LED Strip to 50%.\nsetting Kitchen Ceiling to 50%.\nsetting Kitchen Under Cabinet Light to 50%.\nsetting Bedroom Ceiling to 50%.\nsetting Bedroom Bed Light to 50%.\nsetting Bathroom Light to 50%.\nsetting Hallway Light to 50%.\nsetting Study Desk Lamp to 50%.\nsetting Living Room TV to 50%.\nsetting Kitchen Radio to 50%.\nsetting Living Room Thermostat to 50%.\nsetting Bedroom Thermostat to 50%.\nsetting Bathroom Thermostat to 50%.\nsetting Living Room Shade to 50%.\nsetting Bedroom Shade to 50%.\nsetting Kitchen Kettle to 50%.\nsetting Kitchen Dishwasher to 50%.\nsetting Balcony String Lights to 50%.\nsetting Study Monitor to 50%.\nsetting Bathroom Humidity to 50%.\nsetting Balcony Temperature to 50%.\nsetting Study Temperature to 50%.\nsetting Apartment Door to locked.\nsetting Study Fan to off.\nsetting Balcony Door to off.\nsetting Good Night to unknown.",
    "changes": {
     "light.living_room_ceiling_lamp": {
@@ -3605,7 +3605,7 @@
    "text": "Floor Lamp off",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 14 s (10 s allowed), otherwise correct",
+   "why": "too slow: 14.1 s (10 s allowed), otherwise correct",
    "speech": "turning off Floor Lamp",
    "changes": {
     "light.floor_lamp": {
@@ -5752,7 +5752,7 @@
    "text": "Turn the Sonos living room down",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 91 s (10 s allowed)",
+   "why": "too slow: 90.7 s (10 s allowed)",
    "speech": "turning Sonos Living Room off as requested.",
    "changes": {
     "media_player.sonos_living_room": {
@@ -5782,7 +5782,7 @@
    "text": "What's the humidity in the living room?",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 14 s (10 s allowed), otherwise correct",
+   "why": "too slow: 14.2 s (10 s allowed), otherwise correct",
    "speech": "the humidity in the living room is 48 %.",
    "changes": {},
    "ms": 14185.1,
@@ -7251,7 +7251,7 @@
    "text": "Set all thermostats to 20 degrees",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 23 s (10 s allowed)",
+   "why": "too slow: 23.0 s (10 s allowed)",
    "speech": "setting all thermostats to 220 degrees.\ni'll go ahead and adjust the temperature for you.",
    "changes": {},
    "ms": 22961.9,
@@ -7921,6 +7921,16 @@
     "house-0209",
     "house-0314: too slow: 23 s (10 s allowed)",
     "house-0316"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "apartment-0273: too slow: 18.4 s (10 s allowed)",
+    "house-0002: too slow: 14.1 s (10 s allowed), otherwise correct",
+    "house-0182: too slow: 90.7 s (10 s allowed)",
+    "house-0186: too slow: 14.2 s (10 s allowed), otherwise correct",
+    "house-0314: too slow: 23.0 s (10 s allowed)"
    ]
   }
  ]

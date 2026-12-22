@@ -24,12 +24,12 @@
  "hardware": "Anthropic cloud via Claude Code",
  "lokal": false,
  "teil": "öffentlich",
- "cases": 493,
+ "cases": 494,
  "summary": {
   "stufen": {
    "1": {
-    "n": 130,
-    "richtig": 126,
+    "n": 131,
+    "richtig": 127,
     "falsch": 1,
     "nicht_erkannt": 3,
     "quote": 96.9
@@ -66,8 +66,8 @@
   "erreichte_stufe": 5,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 445,
-   "richtig": 434,
+   "n": 446,
+   "richtig": 435,
    "falsch": 2,
    "nicht_erkannt": 9,
    "quote": 97.5
@@ -152,11 +152,11 @@
     "quote": 100.0
    },
    "raum": {
-    "n": 33,
-    "richtig": 30,
+    "n": 34,
+    "richtig": 31,
     "falsch": 0,
     "nicht_erkannt": 3,
-    "quote": 90.9
+    "quote": 91.2
    },
    "rollladen": {
     "n": 21,
@@ -231,7 +231,7 @@
   },
   "komplexitaet": {},
   "zeit_ms": {
-   "median": 2739.6,
+   "median": 2748.8,
    "p95": 4944.8
   }
  },
@@ -374,7 +374,7 @@
    "text": "Arbeitsplatte einschalten",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 11 s (10 s allowed), otherwise correct",
+   "why": "too slow: 10.6 s (10 s allowed), otherwise correct",
    "speech": "Die Arbeitsplatte in der Küche ist an.",
    "changes": {
     "light.kueche_arbeitsplatte": {
@@ -1376,6 +1376,20 @@
    },
    "ms": 4919.78754196316,
    "handled": true
+  },
+  {
+   "id": "haus-0092",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Garten die Rollläden hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Im Garten gibt es keine Rollläden, nur die Markise. Meinst du die? Oder soll ich einen Rollladen in einem anderen Raum hochfahren, zum Beispiel im Schlafzimmer, wo er geschlossen ist?",
+   "changes": {},
+   "ms": 4620.989333838224,
+   "handled": true,
+   "case_key": "6b66d41b3f78261b"
   },
   {
    "id": "haus-0093",
@@ -9059,7 +9073,7 @@
    "text": "Mach es dunkler",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 64 s (10 s allowed), otherwise correct",
+   "why": "too slow: 64.4 s (10 s allowed), otherwise correct",
    "speech": "Welches Licht soll dunkler werden: die Schreibtischlampe im Arbeitszimmer (aktuell 100 %) oder der LED-Streifen im Wohnzimmer (aktuell 40 %)? Sag mir auch, wie dunkel es sein soll.",
    "changes": {},
    "ms": 64355.476833181456,
@@ -9128,9 +9142,14 @@
     "wohnung-0198",
     "wohnung-0199",
     "wohnung-0271: too slow: 64 s (10 s allowed), otherwise correct"
-   ],
-   "dropped": [
-    "haus-0092"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "haus-0010: too slow: 10.6 s (10 s allowed), otherwise correct",
+    "haus-0092: nicht_erkannt -> richtig",
+    "wohnung-0271: too slow: 64.4 s (10 s allowed), otherwise correct"
    ]
   }
  ]

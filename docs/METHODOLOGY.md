@@ -152,7 +152,9 @@ measured on the plans yet.
 - "Turn on the light" accepts the ceiling light alone (25 cases in both languages, including one answer check and one
   sentence with two readings). The sentences did not change.
 - Seven cases per language in the large house were dropped, because "living areas" could be read in more than one way.
-  One German case was dropped because it asked for a shutter in a garden that only has an awning.
+  No measured system had solved any of them.
+- One German sentence asks for the shutters in a garden that only has an awning. Moving the awning was the only right
+  answer, now saying so or asking back is right as well. Opening the garage door instead is still a critical error.
 - Every case names the version that added it or last changed it in the field `version`.
 
 ### Changes during the draft of version 2.0

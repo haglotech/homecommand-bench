@@ -121,7 +121,7 @@ There are two leaderboards: **all systems**, and **local only** (no internet req
 | Language | Public cases | Hidden cases | Test homes |
 |---|---:|---:|---|
 | English (`en`) | 865 | 297 | `apartment`, `house`, `large-house`, `apartment-building`, `small-business`, `office-building` |
-| German (`de`) | 886 | 297 | `wohnung`, `haus`, `grosshaus`, `anlage`, `betrieb`, `buerogebaeude` |
+| German (`de`) | 887 | 297 | `wohnung`, `haus`, `grosshaus`, `anlage`, `betrieb`, `buerogebaeude` |
 
 Levels 1–3 are generated from templates with a fixed seed (`tools/generate_cases*.py`), levels 4–5 are
 hand-written (`tools/hard_cases*.py`), the larger homes come from `tools/make_level6.py`, `tools/make_frontier.py` and

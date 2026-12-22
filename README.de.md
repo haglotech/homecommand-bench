@@ -70,7 +70,7 @@ Gewertet wird, was im Zuhause passiert ist, nicht der Antworttext. In Wohnung un
 
 | Sprache | Öffentlich | Geheim | Testhäuser |
 |---|---:|---:|---|
-| Deutsch (`de`) | 886 | 297 | `wohnung`, `haus`, `grosshaus`, `anlage`, `betrieb`, `buerogebaeude` |
+| Deutsch (`de`) | 887 | 297 | `wohnung`, `haus`, `grosshaus`, `anlage`, `betrieb`, `buerogebaeude` |
 | Englisch (`en`) | 865 | 297 | `apartment`, `house`, `large-house`, `apartment-building`, `small-business`, `office-building` |
 
 Gleiche Kategorien und Stufen in allen Sprachen. Alle Geräte, Namen und Werte sind erfunden.

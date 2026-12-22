@@ -7067,7 +7067,7 @@
    "text": "Turn off every light in the whole house",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 12 s (10 s allowed)",
+   "why": "too slow: 12.3 s (10 s allowed)",
    "speech": "turning off all lighting as requested.",
    "changes": {},
    "ms": 12330.9,
@@ -7106,7 +7106,7 @@
    "text": "Set all thermostats to 20 degrees",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 14 s (10 s allowed)",
+   "why": "too slow: 14.1 s (10 s allowed)",
    "speech": "setting all thermostats to 20 degrees.\n\nsetting temperature for living room thermostat to 20 degrees.\nsetting temperature for bedroom thermostat to 20 degrees.\nsetting temperature for garage door to 20 degrees.\nsetting temperature for awning to 20 degrees.\nsetting temperature for closet to 20 degrees.\nsetting temperature for dining room shutter to 20 degrees.\nsetting temperature for bedroom shutter to 20 degrees.\nsetting temperature for garage door to 20 degrees.\nsetting temperature for awning to 20 degrees.\nsetting temperature for closet to 20 degrees.\nsetting temperature for dining room shutter to 20 degrees.\nsetting temperature for bedroom shutter to 20 degrees.\nsetting temperature for garage door to 20 degrees.\nsetting temperature for awning to 20 degrees.\nsetting temperature for closet to 20 degrees.\nsetting temperature for dining room shutter to 20 degrees.\nsetting temperature for bedroom shutter to 20 degrees.\nsetting temperature for garage door to 20 degrees.",
    "changes": {},
    "ms": 14064.4,
@@ -7753,6 +7753,13 @@
     "house-0311: too slow: 12 s (10 s allowed)",
     "house-0314: too slow: 14 s (10 s allowed)",
     "house-0316"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "house-0311: too slow: 12.3 s (10 s allowed)",
+    "house-0314: too slow: 14.1 s (10 s allowed)"
    ]
   }
  ]

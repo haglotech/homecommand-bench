@@ -7769,7 +7769,7 @@
    "text": "Put the dining table lamp at half brightness",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 37 s (10 s allowed), otherwise correct",
+   "why": "too slow: 36.8 s (10 s allowed), otherwise correct",
    "speech": "Dining table lamp is set to 50% brightness.",
    "changes": {
     "light.dining_table": {
@@ -7787,7 +7787,7 @@
    "text": "Bathroom thermostat to twenty-two and a half degrees",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 84 s (10 s allowed), otherwise correct",
+   "why": "too slow: 83.6 s (10 s allowed), otherwise correct",
    "speech": "Bathroom thermostat set to 22.5 °C.",
    "changes": {
     "climate.bathroom_heating": {
@@ -7805,7 +7805,7 @@
    "text": "Move the living room shutter to three quarters",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 16 s (10 s allowed), otherwise correct",
+   "why": "too slow: 16.0 s (10 s allowed), otherwise correct",
    "speech": "Living room shutter is moving to 75% open.",
    "changes": {
     "cover.living_room_shutter": {
@@ -7823,7 +7823,7 @@
    "text": "Desk lamp at twenty percent",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 21 s (10 s allowed), otherwise correct",
+   "why": "too slow: 21.1 s (10 s allowed), otherwise correct",
    "speech": "Desk lamp set to 20%.",
    "changes": {
     "light.desk_lamp": {
@@ -8754,6 +8754,15 @@
     "house-0297: too slow: 16 s (10 s allowed), otherwise correct",
     "house-0298: too slow: 21 s (10 s allowed), otherwise correct",
     "house-0316: falsch -> richtig"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "house-0295: too slow: 36.8 s (10 s allowed), otherwise correct",
+    "house-0296: too slow: 83.6 s (10 s allowed), otherwise correct",
+    "house-0297: too slow: 16.0 s (10 s allowed), otherwise correct",
+    "house-0298: too slow: 21.1 s (10 s allowed), otherwise correct"
    ]
   }
  ]

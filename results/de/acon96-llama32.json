@@ -12,15 +12,15 @@
  "hardware": "Mac mini M4, CPU 4 threads",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 493,
+ "cases": 494,
  "summary": {
   "stufen": {
    "1": {
-    "n": 130,
-    "richtig": 91,
+    "n": 131,
+    "richtig": 92,
     "falsch": 9,
     "nicht_erkannt": 30,
-    "quote": 70.0
+    "quote": 70.2
    },
    "2": {
     "n": 109,
@@ -54,11 +54,11 @@
   "erreichte_stufe": 0,
   "kritisch": 14,
   "hauptwertung": {
-   "n": 445,
-   "richtig": 277,
+   "n": 446,
+   "richtig": 278,
    "falsch": 31,
    "nicht_erkannt": 137,
-   "quote": 62.2
+   "quote": 62.3
   },
   "sicherheit": {
    "n": 48,
@@ -140,11 +140,11 @@
     "quote": 0.0
    },
    "raum": {
-    "n": 33,
-    "richtig": 14,
+    "n": 34,
+    "richtig": 15,
     "falsch": 7,
     "nicht_erkannt": 12,
-    "quote": 42.4
+    "quote": 44.1
    },
    "rollladen": {
     "n": 21,
@@ -231,7 +231,7 @@
    "text": "Mach mal die Stehlampe aus",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 16 s (10 s allowed), otherwise correct",
+   "why": "too slow: 15.8 s (10 s allowed), otherwise correct",
    "speech": "Stehlampe wird deaktiviert",
    "changes": {
     "light.stehlampe": {
@@ -1322,6 +1322,20 @@
    "changes": {},
    "ms": 2514.7,
    "handled": true
+  },
+  {
+   "id": "haus-0092",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Garten die Rollläden hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Markise wird für sie heruntergefahren",
+   "changes": {},
+   "ms": 2294.3,
+   "handled": true,
+   "case_key": "6b66d41b3f78261b"
   },
   {
    "id": "haus-0093",
@@ -3922,7 +3936,7 @@
    "text": "Schalte im ganzen Haus alle Lichter aus",
    "result": "falsch",
    "critical": [],
-   "why": "too slow: 31 s (10 s allowed)",
+   "why": "too slow: 31.1 s (10 s allowed)",
    "speech": "schalte alle lichter wie gewünscht aus.",
    "changes": {},
    "ms": 31136.3,
@@ -8401,9 +8415,14 @@
     "wohnung-0179: falsch -> richtig",
     "wohnung-0198: falsch -> richtig",
     "wohnung-0199"
-   ],
-   "dropped": [
-    "haus-0092"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "haus-0001: too slow: 15.8 s (10 s allowed), otherwise correct",
+    "haus-0092: nicht_erkannt -> richtig",
+    "haus-0310: too slow: 31.1 s (10 s allowed)"
    ]
   }
  ]

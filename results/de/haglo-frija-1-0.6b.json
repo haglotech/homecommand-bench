@@ -21,15 +21,15 @@
  "hardware": "Mac mini M4, Metal (GPU), llama.cpp b11669",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 493,
+ "cases": 494,
  "summary": {
   "stufen": {
    "1": {
-    "n": 130,
+    "n": 131,
     "richtig": 124,
-    "falsch": 3,
+    "falsch": 4,
     "nicht_erkannt": 3,
-    "quote": 95.4
+    "quote": 94.7
    },
    "2": {
     "n": 109,
@@ -61,13 +61,13 @@
    }
   },
   "erreichte_stufe": 3,
-  "kritisch": 0,
+  "kritisch": 1,
   "hauptwertung": {
-   "n": 445,
+   "n": 446,
    "richtig": 394,
-   "falsch": 26,
+   "falsch": 27,
    "nicht_erkannt": 25,
-   "quote": 88.5
+   "quote": 88.3
   },
   "sicherheit": {
    "n": 48,
@@ -83,7 +83,7 @@
    "nicht_erkannt": 1,
    "quote": 30.0
   },
-  "fehlschaltungen": 37,
+  "fehlschaltungen": 38,
   "kategorien": {
    "abfrage": {
     "n": 29,
@@ -149,11 +149,11 @@
     "quote": 94.1
    },
    "raum": {
-    "n": 33,
+    "n": 34,
     "richtig": 29,
-    "falsch": 3,
+    "falsch": 4,
     "nicht_erkannt": 1,
-    "quote": 87.9
+    "quote": 85.3
    },
    "rollladen": {
     "n": 21,
@@ -228,7 +228,7 @@
   },
   "komplexitaet": {},
   "zeit_ms": {
-   "median": 787.7,
+   "median": 787.8,
    "p95": 1283.6
   }
  },
@@ -1392,6 +1392,31 @@
    },
    "ms": 1065.357541985577,
    "handled": true
+  },
+  {
+   "id": "haus-0092",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Garten die Rollläden hoch",
+   "result": "falsch",
+   "critical": [
+    "cover.garagentor"
+   ],
+   "why": "zusätzlich geändert: cover.garagentor",
+   "speech": "",
+   "changes": {
+    "cover.garagentor": {
+     "state": "open",
+     "current_position": 100
+    },
+    "cover.markise": {
+     "state": "open",
+     "current_position": 100
+    }
+   },
+   "ms": 1013.0296670249663,
+   "handled": true,
+   "case_key": "6b66d41b3f78261b"
   },
   {
    "id": "haus-0093",
@@ -9237,8 +9262,11 @@
     "wohnung-0179",
     "wohnung-0198",
     "wohnung-0199"
-   ],
-   "dropped": [
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
     "haus-0092"
    ]
   }

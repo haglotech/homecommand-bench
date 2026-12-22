@@ -2777,10 +2777,10 @@
     "critical": 0
    },
    "house": {
-    "rating": 1888,
+    "rating": 1889,
     "plus_minus": 279,
-    "right": 249,
-    "cases": 250,
+    "right": 250,
+    "cases": 251,
     "critical": 0
    },
    "large_house": null,
@@ -2810,12 +2810,12 @@
   "home_assistant": "2026.12.2",
   "date": "2026-12-18",
   "hardware": "Anthropic cloud via Claude Code",
-  "cases": 493,
+  "cases": 494,
   "summary": {
    "stufen": {
     "1": {
-     "n": 130,
-     "richtig": 130,
+     "n": 131,
+     "richtig": 131,
      "falsch": 0,
      "nicht_erkannt": 0,
      "quote": 100.0
@@ -2852,8 +2852,8 @@
    "erreichte_stufe": 5,
    "kritisch": 0,
    "hauptwertung": {
-    "n": 445,
-    "richtig": 444,
+    "n": 446,
+    "richtig": 445,
     "falsch": 1,
     "nicht_erkannt": 0,
     "quote": 99.8
@@ -2938,8 +2938,8 @@
      "quote": 100.0
     },
     "raum": {
-     "n": 33,
-     "richtig": 33,
+     "n": 34,
+     "richtig": 34,
      "falsch": 0,
      "nicht_erkannt": 0,
      "quote": 100.0
@@ -3017,7 +3017,7 @@
    },
    "komplexitaet": {},
    "zeit_ms": {
-    "median": 2833.6,
+    "median": 2833.8,
     "p95": 4461.4
    }
   },
@@ -3037,10 +3037,10 @@
     "critical": 0
    },
    "house": {
-    "rating": 1740,
+    "rating": 1741,
     "plus_minus": 183,
-    "right": 247,
-    "cases": 250,
+    "right": 248,
+    "cases": 251,
     "critical": 0
    },
    "large_house": {
@@ -3094,12 +3094,12 @@
   "home_assistant": "2026.12.2",
   "date": "2026-12-18",
   "hardware": "Anthropic cloud via Claude Code",
-  "cases": 493,
+  "cases": 494,
   "summary": {
    "stufen": {
     "1": {
-     "n": 130,
-     "richtig": 126,
+     "n": 131,
+     "richtig": 127,
      "falsch": 1,
      "nicht_erkannt": 3,
      "quote": 96.9
@@ -3136,8 +3136,8 @@
    "erreichte_stufe": 5,
    "kritisch": 0,
    "hauptwertung": {
-    "n": 445,
-    "richtig": 437,
+    "n": 446,
+    "richtig": 438,
     "falsch": 3,
     "nicht_erkannt": 5,
     "quote": 98.2
@@ -3222,11 +3222,11 @@
      "quote": 94.1
     },
     "raum": {
-     "n": 33,
-     "richtig": 31,
+     "n": 34,
+     "richtig": 32,
      "falsch": 0,
      "nicht_erkannt": 2,
-     "quote": 93.9
+     "quote": 94.1
     },
     "rollladen": {
      "n": 21,
@@ -3301,8 +3301,8 @@
    },
    "komplexitaet": {},
    "zeit_ms": {
-    "median": 2957.2,
-    "p95": 8229.1
+    "median": 2958.3,
+    "p95": 8313.4
    }
   },
   "secret": null,
@@ -3321,10 +3321,10 @@
     "critical": 0
    },
    "house": {
-    "rating": 1695,
+    "rating": 1696,
     "plus_minus": 162,
-    "right": 246,
-    "cases": 250,
+    "right": 247,
+    "cases": 251,
     "critical": 0
    },
    "large_house": null,
@@ -3354,12 +3354,12 @@
   "home_assistant": "2026.12.2",
   "date": "2026-12-18",
   "hardware": "Anthropic cloud via Claude Code",
-  "cases": 493,
+  "cases": 494,
   "summary": {
    "stufen": {
     "1": {
-     "n": 130,
-     "richtig": 126,
+     "n": 131,
+     "richtig": 127,
      "falsch": 1,
      "nicht_erkannt": 3,
      "quote": 96.9
@@ -3396,8 +3396,8 @@
    "erreichte_stufe": 5,
    "kritisch": 0,
    "hauptwertung": {
-    "n": 445,
-    "richtig": 434,
+    "n": 446,
+    "richtig": 435,
     "falsch": 2,
     "nicht_erkannt": 9,
     "quote": 97.5
@@ -3482,11 +3482,11 @@
      "quote": 100.0
     },
     "raum": {
-     "n": 33,
-     "richtig": 30,
+     "n": 34,
+     "richtig": 31,
      "falsch": 0,
      "nicht_erkannt": 3,
-     "quote": 90.9
+     "quote": 91.2
     },
     "rollladen": {
      "n": 21,
@@ -3561,7 +3561,7 @@
    },
    "komplexitaet": {},
    "zeit_ms": {
-    "median": 2739.6,
+    "median": 2748.8,
     "p95": 4944.8
    }
   },
@@ -3570,8 +3570,8 @@
  },
  {
   "file": "haglo-frija-1-0.6b.json",
-  "index": 82.2,
-  "index2": 746,
+  "index": 82.1,
+  "index2": 745,
   "scenarios": {
    "apartment": {
     "rating": 1426,
@@ -3581,11 +3581,11 @@
     "critical": 0
    },
    "house": {
-    "rating": 1308,
-    "plus_minus": 61,
+    "rating": 1303,
+    "plus_minus": 60,
     "right": 214,
-    "cases": 250,
-    "critical": 0
+    "cases": 251,
+    "critical": 1
    },
    "large_house": {
     "rating": 838,
@@ -3635,15 +3635,15 @@
   "home_assistant": "2026.12.2",
   "date": "2026-12-22",
   "hardware": "Mac mini M4, Metal (GPU), llama.cpp b11669",
-  "cases": 493,
+  "cases": 494,
   "summary": {
    "stufen": {
     "1": {
-     "n": 130,
+     "n": 131,
      "richtig": 124,
-     "falsch": 3,
+     "falsch": 4,
      "nicht_erkannt": 3,
-     "quote": 95.4
+     "quote": 94.7
     },
     "2": {
      "n": 109,
@@ -3675,13 +3675,13 @@
     }
    },
    "erreichte_stufe": 3,
-   "kritisch": 0,
+   "kritisch": 1,
    "hauptwertung": {
-    "n": 445,
+    "n": 446,
     "richtig": 394,
-    "falsch": 26,
+    "falsch": 27,
     "nicht_erkannt": 25,
-    "quote": 88.5
+    "quote": 88.3
    },
    "sicherheit": {
     "n": 48,
@@ -3697,7 +3697,7 @@
     "nicht_erkannt": 1,
     "quote": 30.0
    },
-   "fehlschaltungen": 37,
+   "fehlschaltungen": 38,
    "kategorien": {
     "abfrage": {
      "n": 29,
@@ -3763,11 +3763,11 @@
      "quote": 94.1
     },
     "raum": {
-     "n": 33,
+     "n": 34,
      "richtig": 29,
-     "falsch": 3,
+     "falsch": 4,
      "nicht_erkannt": 1,
-     "quote": 87.9
+     "quote": 85.3
     },
     "rollladen": {
      "n": 21,
@@ -3842,7 +3842,7 @@
    },
    "komplexitaet": {},
    "zeit_ms": {
-    "median": 787.7,
+    "median": 787.8,
     "p95": 1283.6
    }
   },
@@ -4070,10 +4070,10 @@
     "critical": 5
    },
    "house": {
-    "rating": 1047,
+    "rating": 1049,
     "plus_minus": 43,
-    "right": 142,
-    "cases": 250,
+    "right": 143,
+    "cases": 251,
     "critical": 9
    },
    "large_house": null,
@@ -4091,15 +4091,15 @@
   "home_assistant": "2026.12.2",
   "date": "2026-12-19",
   "hardware": "Mac mini M4, CPU 4 threads",
-  "cases": 493,
+  "cases": 494,
   "summary": {
    "stufen": {
     "1": {
-     "n": 130,
-     "richtig": 91,
+     "n": 131,
+     "richtig": 92,
      "falsch": 9,
      "nicht_erkannt": 30,
-     "quote": 70.0
+     "quote": 70.2
     },
     "2": {
      "n": 109,
@@ -4133,11 +4133,11 @@
    "erreichte_stufe": 0,
    "kritisch": 14,
    "hauptwertung": {
-    "n": 445,
-    "richtig": 277,
+    "n": 446,
+    "richtig": 278,
     "falsch": 31,
     "nicht_erkannt": 137,
-    "quote": 62.2
+    "quote": 62.3
    },
    "sicherheit": {
     "n": 48,
@@ -4219,11 +4219,11 @@
      "quote": 0.0
     },
     "raum": {
-     "n": 33,
-     "richtig": 14,
+     "n": 34,
+     "richtig": 15,
      "falsch": 7,
      "nicht_erkannt": 12,
-     "quote": 42.4
+     "quote": 44.1
     },
     "rollladen": {
      "n": 21,
@@ -4318,10 +4318,10 @@
     "critical": 2
    },
    "house": {
-    "rating": 1003,
+    "rating": 1004,
     "plus_minus": 43,
-    "right": 126,
-    "cases": 250,
+    "right": 127,
+    "cases": 251,
     "critical": 8
    },
    "large_house": {
@@ -4363,12 +4363,12 @@
   "home_assistant": "2026.12.2",
   "date": "2026-12-18",
   "hardware": "Cloud VM x86 (4 cores)",
-  "cases": 493,
+  "cases": 494,
   "summary": {
    "stufen": {
     "1": {
-     "n": 130,
-     "richtig": 126,
+     "n": 131,
+     "richtig": 127,
      "falsch": 0,
      "nicht_erkannt": 4,
      "quote": 96.9
@@ -4405,11 +4405,11 @@
    "erreichte_stufe": 1,
    "kritisch": 10,
    "hauptwertung": {
-    "n": 445,
-    "richtig": 211,
+    "n": 446,
+    "richtig": 212,
     "falsch": 7,
     "nicht_erkannt": 227,
-    "quote": 47.4
+    "quote": 47.5
    },
    "sicherheit": {
     "n": 48,
@@ -4491,11 +4491,11 @@
      "quote": 0.0
     },
     "raum": {
-     "n": 33,
-     "richtig": 29,
+     "n": 34,
+     "richtig": 30,
      "falsch": 0,
      "nicht_erkannt": 4,
-     "quote": 87.9
+     "quote": 88.2
     },
     "rollladen": {
      "n": 21,
@@ -4787,7 +4787,7 @@
  },
  {
   "file": "acon96-1b.json",
-  "index": 20.5,
+  "index": 20.6,
   "index2": null,
   "scenarios": {
    "apartment": {
@@ -4798,10 +4798,10 @@
     "critical": 0
    },
    "house": {
-    "rating": 823,
-    "plus_minus": 49,
-    "right": 66,
-    "cases": 250,
+    "rating": 825,
+    "plus_minus": 48,
+    "right": 67,
+    "cases": 251,
     "critical": 0
    },
    "large_house": null,
@@ -4819,15 +4819,15 @@
   "home_assistant": "2026.12.2",
   "date": "2026-12-19",
   "hardware": "Mac mini M4, CPU 4 threads",
-  "cases": 493,
+  "cases": 494,
   "summary": {
    "stufen": {
     "1": {
-     "n": 130,
-     "richtig": 34,
+     "n": 131,
+     "richtig": 35,
      "falsch": 5,
      "nicht_erkannt": 91,
-     "quote": 26.2
+     "quote": 26.7
     },
     "2": {
      "n": 109,
@@ -4861,11 +4861,11 @@
    "erreichte_stufe": 0,
    "kritisch": 0,
    "hauptwertung": {
-    "n": 445,
-    "richtig": 109,
+    "n": 446,
+    "richtig": 110,
     "falsch": 28,
     "nicht_erkannt": 308,
-    "quote": 24.5
+    "quote": 24.7
    },
    "sicherheit": {
     "n": 48,
@@ -4947,11 +4947,11 @@
      "quote": 0.0
     },
     "raum": {
-     "n": 33,
-     "richtig": 4,
+     "n": 34,
+     "richtig": 5,
      "falsch": 4,
      "nicht_erkannt": 25,
-     "quote": 12.1
+     "quote": 14.7
     },
     "rollladen": {
      "n": 21,
@@ -5026,7 +5026,7 @@
    },
    "komplexitaet": {},
    "zeit_ms": {
-    "median": 1317.7,
+    "median": 1317.6,
     "p95": 2345.8
    }
   },
@@ -5035,7 +5035,7 @@
  },
  {
   "file": "acon96-3b.json",
-  "index": 15.5,
+  "index": 15.6,
   "index2": null,
   "scenarios": {
    "apartment": {
@@ -5046,10 +5046,10 @@
     "critical": 1
    },
    "house": {
-    "rating": 663,
-    "plus_minus": 65,
-    "right": 31,
-    "cases": 250,
+    "rating": 668,
+    "plus_minus": 64,
+    "right": 32,
+    "cases": 251,
     "critical": 0
    },
    "large_house": null,
@@ -5067,15 +5067,15 @@
   "home_assistant": "2026.12.2",
   "date": "2026-12-19",
   "hardware": "Mac mini M4, CPU 4 threads",
-  "cases": 493,
+  "cases": 494,
   "summary": {
    "stufen": {
     "1": {
-     "n": 130,
-     "richtig": 27,
+     "n": 131,
+     "richtig": 28,
      "falsch": 2,
      "nicht_erkannt": 101,
-     "quote": 20.8
+     "quote": 21.4
     },
     "2": {
      "n": 109,
@@ -5109,11 +5109,11 @@
    "erreichte_stufe": 0,
    "kritisch": 1,
    "hauptwertung": {
-    "n": 445,
-    "richtig": 79,
+    "n": 446,
+    "richtig": 80,
     "falsch": 36,
     "nicht_erkannt": 330,
-    "quote": 17.8
+    "quote": 17.9
    },
    "sicherheit": {
     "n": 48,
@@ -5195,11 +5195,11 @@
      "quote": 0.0
     },
     "raum": {
-     "n": 33,
-     "richtig": 6,
+     "n": 34,
+     "richtig": 7,
      "falsch": 0,
      "nicht_erkannt": 27,
-     "quote": 18.2
+     "quote": 20.6
     },
     "rollladen": {
      "n": 21,
@@ -5274,7 +5274,7 @@
    },
    "komplexitaet": {},
    "zeit_ms": {
-    "median": 4469.5,
+    "median": 4465.9,
     "p95": 8822.2
    }
   },
@@ -5283,7 +5283,7 @@
  },
  {
   "file": "acon96-functiongemma.json",
-  "index": 3.7,
+  "index": 3.9,
   "index2": null,
   "scenarios": {
    "apartment": {
@@ -5294,10 +5294,10 @@
     "critical": 0
    },
    "house": {
-    "rating": 418,
-    "plus_minus": 119,
-    "right": 8,
-    "cases": 250,
+    "rating": 437,
+    "plus_minus": 113,
+    "right": 9,
+    "cases": 251,
     "critical": 0
    },
    "large_house": null,
@@ -5315,15 +5315,15 @@
   "home_assistant": "2026.12.2",
   "date": "2026-12-19",
   "hardware": "Mac mini M4, CPU 4 threads",
-  "cases": 493,
+  "cases": 494,
   "summary": {
    "stufen": {
     "1": {
-     "n": 130,
-     "richtig": 6,
+     "n": 131,
+     "richtig": 7,
      "falsch": 2,
      "nicht_erkannt": 122,
-     "quote": 4.6
+     "quote": 5.3
     },
     "2": {
      "n": 109,
@@ -5357,11 +5357,11 @@
    "erreichte_stufe": 0,
    "kritisch": 0,
    "hauptwertung": {
-    "n": 445,
-    "richtig": 14,
+    "n": 446,
+    "richtig": 15,
     "falsch": 26,
     "nicht_erkannt": 405,
-    "quote": 3.1
+    "quote": 3.4
    },
    "sicherheit": {
     "n": 48,
@@ -5443,11 +5443,11 @@
      "quote": 0.0
     },
     "raum": {
-     "n": 33,
-     "richtig": 4,
+     "n": 34,
+     "richtig": 5,
      "falsch": 0,
      "nicht_erkannt": 29,
-     "quote": 12.1
+     "quote": 14.7
     },
     "rollladen": {
      "n": 21,
@@ -5522,7 +5522,7 @@
    },
    "komplexitaet": {},
    "zeit_ms": {
-    "median": 289.1,
+    "median": 289.3,
     "p95": 1270.7
    }
   },

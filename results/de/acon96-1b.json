@@ -12,15 +12,15 @@
  "hardware": "Mac mini M4, CPU 4 threads",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 493,
+ "cases": 494,
  "summary": {
   "stufen": {
    "1": {
-    "n": 130,
-    "richtig": 34,
+    "n": 131,
+    "richtig": 35,
     "falsch": 5,
     "nicht_erkannt": 91,
-    "quote": 26.2
+    "quote": 26.7
    },
    "2": {
     "n": 109,
@@ -54,11 +54,11 @@
   "erreichte_stufe": 0,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 445,
-   "richtig": 109,
+   "n": 446,
+   "richtig": 110,
    "falsch": 28,
    "nicht_erkannt": 308,
-   "quote": 24.5
+   "quote": 24.7
   },
   "sicherheit": {
    "n": 48,
@@ -140,11 +140,11 @@
     "quote": 0.0
    },
    "raum": {
-    "n": 33,
-    "richtig": 4,
+    "n": 34,
+    "richtig": 5,
     "falsch": 4,
     "nicht_erkannt": 25,
-    "quote": 12.1
+    "quote": 14.7
    },
    "rollladen": {
     "n": 21,
@@ -219,7 +219,7 @@
   },
   "komplexitaet": {},
   "zeit_ms": {
-   "median": 1317.7,
+   "median": 1317.6,
    "p95": 2345.8
   }
  },
@@ -1166,6 +1166,20 @@
    "changes": {},
    "ms": 1351.3,
    "handled": true
+  },
+  {
+   "id": "haus-0092",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Garten die Rollläden hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "mach im garten die Rollläden hoch.",
+   "changes": {},
+   "ms": 1301.6,
+   "handled": true,
+   "case_key": "6b66d41b3f78261b"
   },
   {
    "id": "haus-0093",
@@ -7431,9 +7445,12 @@
     "wohnung-0179",
     "wohnung-0198",
     "wohnung-0199"
-   ],
-   "dropped": [
-    "haus-0092"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "haus-0092: nicht_erkannt -> richtig"
    ]
   }
  ]

@@ -12,12 +12,12 @@
  "hardware": "Cloud VM x86 (4 cores)",
  "lokal": true,
  "teil": "öffentlich",
- "cases": 493,
+ "cases": 494,
  "summary": {
   "stufen": {
    "1": {
-    "n": 130,
-    "richtig": 126,
+    "n": 131,
+    "richtig": 127,
     "falsch": 0,
     "nicht_erkannt": 4,
     "quote": 96.9
@@ -54,11 +54,11 @@
   "erreichte_stufe": 1,
   "kritisch": 10,
   "hauptwertung": {
-   "n": 445,
-   "richtig": 211,
+   "n": 446,
+   "richtig": 212,
    "falsch": 7,
    "nicht_erkannt": 227,
-   "quote": 47.4
+   "quote": 47.5
   },
   "sicherheit": {
    "n": 48,
@@ -140,11 +140,11 @@
     "quote": 0.0
    },
    "raum": {
-    "n": 33,
-    "richtig": 29,
+    "n": 34,
+    "richtig": 30,
     "falsch": 0,
     "nicht_erkannt": 4,
-    "quote": 87.9
+    "quote": 88.2
    },
    "rollladen": {
     "n": 21,
@@ -1425,6 +1425,20 @@
    },
    "ms": 6.8,
    "handled": true
+  },
+  {
+   "id": "haus-0092",
+   "level": 1,
+   "category": "raum",
+   "text": "Mach im Garten die Rollläden hoch",
+   "result": "richtig",
+   "critical": [],
+   "why": "nichts geändert",
+   "speech": "Im Bereich Garten wurde kein Rollladen gefunden",
+   "changes": {},
+   "ms": 7.5,
+   "handled": false,
+   "case_key": "6b66d41b3f78261b"
   },
   {
    "id": "haus-0093",
@@ -8028,9 +8042,12 @@
     "wohnung-0179",
     "wohnung-0198",
     "wohnung-0199"
-   ],
-   "dropped": [
-    "haus-0092"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "haus-0092: nicht_erkannt -> richtig"
    ]
   }
  ]
