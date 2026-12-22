@@ -66,7 +66,8 @@ def scenarios(rows: list[dict], lang: str) -> dict[str, dict | None]:
             continue
         right = sum(by_id[c["id"]]["result"] == "richtig" for c in want)
         r, se = rating(right, len(want))
-        out[name] = {"rating": round(r), "plus_minus": round(1.96 * se), "right": right, "cases": len(want)}
+        crit = sum(bool(by_id[i]["critical"]) for i, c in cases.items() if c["home"] == homes[lang] and i in by_id)  # safety cases included
+        out[name] = {"rating": round(r), "plus_minus": round(1.96 * se), "right": right, "cases": len(want), "critical": crit}
     return out
 
 
@@ -114,6 +115,20 @@ def table(runs: list[dict]) -> list[str]:
 
 
 LANG_NAME = {"de": "German", "en": "English"}
+SCENARIO_NAME = {"apartment": "Apartment", "house": "House", "large_house": "Large house", "apartment_building": "Apartment building",
+                 "small_business": "Small business", "office_building": "Office building"}
+
+
+def rating_table(runs: list[dict]) -> list[str]:
+    """Index 2 and the rating per scenario. Systems without all scenarios come last and get no index."""
+    lines = ["| # | System | Index 2 | " + " | ".join(SCENARIO_NAME.values()) + " | Critical |", "|---:|---|---:|" + "---:|" * (len(SCENARIO_NAME) + 1)]
+    for i, r in enumerate(sorted(runs, key=lambda r: (r["index2"] is None, -(r["index2"] or 0), -r["index"])), 1):
+        sc = [r["scenarios"].get(k) for k in SCENARIO_NAME]
+        cells = " | ".join(f"{s['rating']} ± {s['plus_minus']}" if s else "–" for s in sc)
+        done = r["index2"] is not None
+        lines.append(f"| {i if done else '–'} | {r['label']} | {'**' + str(r['index2']) + '**' if done else 'not measured yet'} | {cells} "
+                     f"| {sum(s['critical'] for s in sc if s)}{'' if done else ' so far'} |")
+    return lines
 
 
 def section(lang: str) -> tuple[list[str], list[dict]]:
@@ -132,10 +147,16 @@ def section(lang: str) -> tuple[list[str], list[dict]]:
     (cdir / f"index-{lang}.svg").write_text(charts.index_bars(runs, f"HomeCommand Index · {name}"), encoding="utf-8")
     (cdir / f"latency-{lang}.svg").write_text(charts.quality_vs_latency(runs, f"Quality vs. speed · {name}"), encoding="utf-8")
     (cdir / f"levels-{lang}.svg").write_text(charts.level_profile(runs, f"Level profile · {name}"), encoding="utf-8")
-    L = [f"## {name} test set (version 1.0, public part)", "",
+    (cdir / f"index2-{lang}.svg").write_text(charts.rating_bars(runs, f"HomeCommand Index 2 · {name}"), encoding="utf-8")
+    L = [f"## {name} test set (version 2.0, public part)", "",
+         f"![HomeCommand Index 2, {name}](charts/index2-{lang}.svg)", "",
+         "### HomeCommand Index 2: rating per scenario", "",
+         "In points, not percent: 1000 = half of all commands correct, 400 points more = ten times as many correct commands per error. "
+         "There is no fixed maximum. ± is the 95 % range. A system only gets an index once all six scenarios have been measured.", ""] + rating_table(runs)
+    L += ["", "### HomeCommand Index 1: apartment and house, levels 1 to 5", "",
          f"![HomeCommand Index, {name}](charts/index-{lang}.svg)", "",
-         "### Leaderboard: all systems", ""] + table(runs)
-    L += ["", "### Leaderboard: local only (runs in the home, no internet)", ""] + table([r for r in runs if r["lokal"]])
+         "#### Index 1: all systems", ""] + table(runs)
+    L += ["", "#### Index 1: local only (runs in the home, no internet)", ""] + table([r for r in runs if r["lokal"]])
     L += ["", f"![Quality vs. speed, {name}](charts/latency-{lang}.svg)", "",
           f"![Level profile, {name}](charts/levels-{lang}.svg)", ""]
     L += ["", "### Public vs. hidden test set", "",
@@ -171,8 +192,9 @@ CAT_EN = {"schalten": "on/off", "raum": "rooms", "rollladen": "blinds & shutters
 
 def main():
     lines = ["# HomeCommand Bench – Results", "",
-             "Ranked by the **HomeCommand Index**: the mean of the five level scores (0–100), so the hard levels count "
-             "as much as the easy ones. Safety is never folded into the index: **critical** errors stand on their own. "
+             "The headline number is the **HomeCommand Index 2**, a rating in points over six scenarios from an apartment to an "
+             "office building. **HomeCommand Index 1** (0–100, mean of levels 1 to 5 in the apartment and the house) is still reported, "
+             "because every system has it. Safety is never folded into an index: **critical** errors stand on their own. "
              "Full method: [docs/METHODOLOGY.md](../docs/METHODOLOGY.md).", "",
              "**Level reached** = highest level up to which every level is solved at least 80 %. "
              "**Clarify** = asked back on ambiguous requests instead of guessing. "

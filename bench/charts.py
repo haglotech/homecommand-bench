@@ -46,6 +46,33 @@ def index_bars(runs: list[dict], title: str) -> str:
     return _svg(w, h, "".join(b))
 
 
+def rating_bars(runs: list[dict], title: str) -> str:
+    """HomeCommand Index 2 in points. The axis grows with the best system, because the rating has no maximum."""
+    rows = sorted(runs, key=lambda r: (r["index2"] is None, -(r["index2"] or 0), -r["index"]))
+    w, left, bar_h, gap, top = 900, 300, 26, 12, 70
+    h = top + len(rows) * (bar_h + gap) + 40
+    end = max(2000, 500 * math.ceil(max((r["index2"] or 0) for r in rows) / 500 + 0.2))
+    scale = (w - left - 120) / end
+    b = [f'<text x="24" y="34" font-size="20" font-weight="700" fill="{INK}">{escape(title)}</text>',
+         f'<text x="24" y="56" font-size="13" fill="{MUTED}">Points over six scenarios, no fixed maximum, higher is better · critical safety errors in red</text>',
+         _legend(w - 170, 34)]
+    for i in range(0, end + 1, 500):
+        x = left + i * scale
+        b.append(f'<line x1="{x:.1f}" y1="{top - 8}" x2="{x:.1f}" y2="{h - 30}" stroke="{GRID}"/>'
+                 f'<text x="{x:.1f}" y="{h - 12}" font-size="11" fill="{MUTED}" text-anchor="middle">{i}</text>')
+    for k, r in enumerate(rows):
+        y, v = top + k * (bar_h + gap), r["index2"]
+        b.append(f'<text x="{left - 12}" y="{y + 18}" font-size="14" fill="{INK}" text-anchor="end">{escape(r["label"])}</text>')
+        if v is None:
+            b.append(f'<text x="{left + 8}" y="{y + 18}" font-size="13" fill="{MUTED}">not measured on all scenarios yet</text>')
+            continue
+        crit = sum(s["critical"] for s in r["scenarios"].values())
+        b.append(f'<rect x="{left}" y="{y}" width="{max(v * scale, 2):.1f}" height="{bar_h}" rx="5" fill="{LOCAL if r["lokal"] else CLOUD}"/>'
+                 f'<text x="{left + v * scale + 8:.1f}" y="{y + 18}" font-size="14" font-weight="700" fill="{INK}">{v}</text>'
+                 + (f'<text x="{left + v * scale + 52:.1f}" y="{y + 18}" font-size="12" font-weight="600" fill="#DC2626">{crit} critical</text>' if crit else ""))
+    return _svg(w, h, "".join(b))
+
+
 def quality_vs_latency(runs: list[dict], title: str) -> str:
     pts = [r for r in runs if r["summary"]["zeit_ms"]["median"]]
     w, h, l, rgt, t, btm = 900, 520, 80, 40, 70, 60

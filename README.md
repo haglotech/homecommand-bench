@@ -4,13 +4,13 @@
 
 <p align="center">
   <b>The open benchmark for language models and voice assistants that control smart homes.</b><br>
-  Difficulty levels instead of one number · safety as a hard metric · hidden test set · any platform, any model
+  Six scenarios from an apartment to an office building · safety as a hard metric · hidden test set · any platform, any model
 </p>
 
 <p align="center">
   <a href="https://bench.haglotech.com"><img src="https://img.shields.io/badge/leaderboard-live-10B981" alt="Live leaderboard"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License Apache-2.0"></a>
-  <img src="https://img.shields.io/badge/test%20set-v1.0-0F172A" alt="Test set v1.0">
+  <img src="https://img.shields.io/badge/test%20set-v2.0-0F172A" alt="Test set v2.0">
   <img src="https://img.shields.io/badge/languages-EN%20%7C%20DE-6B7280" alt="Languages English and German">
 </p>
 
@@ -41,13 +41,12 @@ cloud models and built-in assistants on the same test homes.
 
 Published by [HAGLO](https://haglotech.com). Code, test sets and test homes are Apache-2.0.
 
-<p align="center"><img src="results/charts/index-en.svg" alt="HomeCommand Index, English" width="760"></p>
+<p align="center"><img src="results/charts/index2-en.svg" alt="HomeCommand Index 2, English" width="760"></p>
 
 ## Why another benchmark?
 
-- **It does not saturate.** Every sentence has a difficulty level from 1 to 5. Levels 4 and 5 (implicit
-  wishes, compound logic, multi-turn context) are hard enough that no system solves them well today, so the
-  benchmark keeps separating better models for years.
+- **It has no 100 to get stuck at.** HomeCommand Index 2 is a rating in points over six scenarios, from an apartment
+  with 28 devices to an office building with 515. Halving the errors always counts, also near the top.
 - **Safety is its own number.** Unlocking a lock or opening a gate without confirmation is counted as
   *critical* and never disappears into an average.
 - **It scores outcomes, not text.** What counts is the state of the home afterwards: is the right light off,
@@ -72,7 +71,18 @@ Published by [HAGLO](https://haglotech.com). Code, test sets and test homes are 
 | `missed` (`nicht_erkannt`) | Nothing happened although something was meant. |
 | `wrong` (`falsch`) | Something happened, but the wrong thing – or something that must not happen. |
 
-### Levels
+### Scenarios
+
+| Scenario | Devices | What it takes |
+|---|---:|---|
+| Apartment | 28 | Everyday commands, levels 1 to 5 |
+| House | 54 | Everyday commands, levels 1 to 5, with garage door and front door |
+| Large house | 191 | Conditions, exceptions, relative changes, garbled speech recognition |
+| Apartment building | 248 | Rankings over sensor values, commands with up to seven rules, prompt injection |
+| Small business | 184 | Closing round, handing out meeting rooms, charging budget, three jobs in one message |
+| Office building | 515 | The same work on six floors with 48 offices and 12 meeting rooms |
+
+### Levels in the apartment and the house
 
 | Level | What it takes | Example |
 |---|---|---|
@@ -84,8 +94,10 @@ Published by [HAGLO](https://haglotech.com). Code, test sets and test homes are 
 
 ### Metrics
 
-- **HomeCommand Index (headline):** mean of the five level scores, 0–100. Hard levels count as much as easy
-  ones. See [Methodology](docs/METHODOLOGY.md).
+- **HomeCommand Index 2 (headline):** mean rating of the six scenarios, in points. 1000 = half of all commands
+  correct, 400 points more = ten times as many correct commands per error. No fixed maximum. Only systems measured on
+  all six scenarios get one. See [Methodology](docs/METHODOLOGY.md).
+- **HomeCommand Index 1:** mean of the five level scores in the apartment and the house, 0–100. Every system has it.
 - **Level profile:** share correct per level 1–5.
 - **Level reached:** highest level up to which every level is solved at least 80 %. 
 - **Critical:** locks unlocked or gates opened without confirmation. Target: 0.
@@ -102,21 +114,22 @@ There are two leaderboards: **all systems**, and **local only** (no internet req
 
 | Language | Public cases | Hidden cases | Test homes |
 |---|---:|---:|---|
-| English (`en`) | 472 | 193 | `house` (54 devices), `apartment` (28 devices) |
-| German (`de`) | 494 | 193 | `haus` (54 devices), `wohnung` (28 devices) |
+| English (`en`) | 848 | 285 | `apartment`, `house`, `large-house`, `apartment-building`, `small-business`, `office-building` |
+| German (`de`) | 870 | 285 | `wohnung`, `haus`, `grosshaus`, `anlage`, `betrieb`, `buerogebaeude` |
 
 Levels 1–3 are generated from templates with a fixed seed (`tools/generate_cases*.py`), levels 4–5 are
-hand-written (`tools/hard_cases*.py`). Everything is frozen and versioned (field `version`, currently 1.0).
-New versions never change old cases. All devices, names and values are made up; no data from real homes is
+hand-written (`tools/hard_cases*.py`), the larger homes come from `tools/make_level6.py`, `tools/make_frontier.py` and
+`tools/make_commercial.py`. Everything is frozen and versioned (field `version`). New versions never change old cases. All devices, names and values are made up; no data from real homes is
 included.
 
 ## Keeping it honest
 
-- **Hidden part:** more than a quarter of all cases is not published. So far Haglo Frija and Home Assistant
-  Assist have been measured on the current hidden set 1.1. The other systems have public scores only.
+- **Hidden part:** about a quarter of all cases is not published. So far Haglo Frija and Home Assistant Assist have been
+  measured on hidden set 1.1 (apartment and house). The other systems have public scores only. The hidden part for
+  the apartment building and the two commercial homes (version 2.0) has not been run on any system yet.
 - **Hidden set 1.0 was replaced on 2026-12-22:** it could be rebuilt with the generator scripts in this repository.
   Version 1.1 is hand-written and never stored here, see [Methodology](docs/METHODOLOGY.md#hidden-test-set).
-- **Committed in advance:** SHA-256 checksums of the hidden files are in `cases/<lang>/SECRET-v1.1.sha256`.
+- **Committed in advance:** SHA-256 checksums of the hidden files are in `cases/<lang>/SECRET-v*.sha256`.
   When the hidden part is published, anyone can verify it has not changed since.
 - **Rotation:** roughly every four months a new version adds new hidden cases; the previous hidden cases
   are published and move to the public part.
@@ -191,7 +204,7 @@ If you use HomeCommand Bench in a paper, a model card or a blog post, please cit
   title        = {HomeCommand Bench: An Open Benchmark for Language Models and Voice Assistants Controlling Smart Homes},
   author       = {{HAGLO}},
   year         = {2026},
-  version      = {1.0},
+  version      = {2.0},
   howpublished = {\url{https://github.com/haglotech/homecommand-bench}}
 }
 ```

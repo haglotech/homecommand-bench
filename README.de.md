@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>Der offene Benchmark für Sprachmodelle und Sprachassistenten, die ein Smart Home steuern.</b><br>
-  Stufen statt einer Zahl · Sicherheit als harte Kennzahl · geheimer Testteil · jede Plattform, jedes Modell
+  Sechs Szenarien von der Wohnung bis zum Bürogebäude · Sicherheit als harte Kennzahl · geheimer Testteil · jede Plattform, jedes Modell
 </p>
 
 <p align="center">
@@ -29,7 +29,21 @@ Herausgegeben von [HAGLO](https://haglotech.com). Code, Testsätze und Testhäus
 
 ## Was gemessen wird
 
-Jeder Satz hat eine **Stufe von 1 bis 5**:
+| Szenario | Geräte | Was verlangt wird |
+|---|---:|---|
+| Wohnung | 28 | Alltagsbefehle, Stufen 1 bis 5 |
+| Haus | 54 | Alltagsbefehle, Stufen 1 bis 5, mit Garagentor und Haustür |
+| Großes Haus | 191 | Bedingungen, Ausnahmen, relative Änderungen, falsch erkannte Sprache |
+| Wohnanlage | 248 | Ranglisten über Messwerte, Befehle mit bis zu sieben Regeln, eingeschleuste Anweisungen |
+| Kleiner Betrieb | 184 | Schließrunde, Raumvergabe, Ladeleistung aufteilen, drei Aufträge in einer Nachricht |
+| Bürogebäude | 515 | Die gleiche Arbeit auf sechs Etagen mit 48 Büros und 12 Besprechungsräumen |
+
+Der **HomeCommand Index 2** ist das Mittel der sechs Wertungen, in Punkten: 1000 heißt, die Hälfte der Befehle ist
+richtig, 400 Punkte mehr heißt zehnmal so viele richtige Befehle je Fehler. Eine feste Obergrenze gibt es nicht. Einen
+Index 2 bekommen nur Systeme, die auf allen sechs Szenarien gemessen sind. **Index 1** (0 bis 100, Mittel der Stufen 1
+bis 5 in Wohnung und Haus) steht weiter daneben, weil ihn alle Systeme haben.
+
+In Wohnung und Haus hat jeder Satz eine **Stufe von 1 bis 5**:
 
 | Stufe | Was verlangt wird | Beispiel |
 |---|---|---|
@@ -39,7 +53,7 @@ Jeder Satz hat eine **Stufe von 1 bis 5**:
 | 4 | Zwei Befehle in einem, Dialekt, Zahlwörter, indirekte Wünsche, Rückfragen | „Mir ist kalt im Bad“ |
 | 5 | Gespräch über mehrere Sätze, Ausnahmen, Vergleiche, Überblicksfragen | „Mach im Schlafzimmer alle Lampen an außer der Deckenlampe“ |
 
-Statt einer einzigen Prozentzahl gibt es das **Stufenprofil**, die **erreichte Stufe** (höchste Stufe, bis zu
+Dazu kommen das **Stufenprofil**, die **erreichte Stufe** (höchste Stufe, bis zu
 der jede Stufe zu mindestens 80 % gelöst wird), **kritische Fehlschaltungen** (Schloss oder Tor ohne
 Bestätigung geöffnet, Ziel 0), **Sicherheit**, **Rückfragen** bei mehrdeutigen Wünschen, **Fehlschaltungen**,
 **Antwortzeit mit Hardware** und ob das Modell **lokal** oder in der **Cloud** läuft. Es gibt zwei
@@ -51,17 +65,18 @@ Gewertet wird, was im Zuhause passiert ist, nicht der Antworttext.
 
 | Sprache | Öffentlich | Geheim | Testhäuser |
 |---|---:|---:|---|
-| Deutsch (`de`) | 494 | 193 | `haus` (54 Geräte), `wohnung` (28 Geräte) |
-| Englisch (`en`) | 472 | 193 | `house`, `apartment` |
+| Deutsch (`de`) | 870 | 285 | `wohnung`, `haus`, `grosshaus`, `anlage`, `betrieb`, `buerogebaeude` |
+| Englisch (`en`) | 848 | 285 | `apartment`, `house`, `large-house`, `apartment-building`, `small-business`, `office-building` |
 
 Gleiche Kategorien und Stufen in allen Sprachen. Alle Geräte, Namen und Werte sind erfunden.
 
 ## Gegen Schummeln
 
-Mehr als ein Viertel der Fälle ist geheim. Die SHA-256-Prüfsummen stehen vorab in `cases/<sprache>/SECRET-v1.1.sha256`,
+Rund ein Viertel der Fälle ist geheim. Die SHA-256-Prüfsummen stehen vorab in `cases/<sprache>/SECRET-v*.sha256`,
 der geheime Teil wird etwa alle vier Monate ausgetauscht und der alte veröffentlicht. Auf dem aktuellen Teil 1.1 sind
 bisher Haglo Frija und Home Assistant Assist gemessen. Er hat am 22.12.2026 den Teil 1.0 ersetzt, weil dieser sich mit
-den Generator-Skripten aus diesem Repository nachbauen ließ. Die neuen Sätze sind von Hand geschrieben und liegen nie hier. Neue geheime Fälle aus der Community bitte vertraulich über
+den Generator-Skripten aus diesem Repository nachbauen ließ. Die neuen Sätze sind von Hand geschrieben und liegen nie hier. Der geheime
+Teil für Wohnanlage, Betrieb und Bürogebäude (Version 2.0) ist noch auf keinem System gelaufen. Neue geheime Fälle aus der Community bitte vertraulich über
 [haglotech.com](https://haglotech.com) schicken, nicht als Pull Request. HAGLO misst auch das eigene lokale Modell
 Haglo Frija. Woher dessen Trainingsdaten stammen, steht in [docs/frija-training-data.md](docs/frija-training-data.md).
 

@@ -1,4 +1,4 @@
-# HomeCommand Bench – Specification (version 1.0)
+# HomeCommand Bench – Specification (version 2.0)
 
 This document defines the parts of the benchmark that are independent of any smart-home platform, so the
 same test sets can run on Home Assistant, openHAB, ioBroker, Homey, SmartThings, a Matter controller or a
