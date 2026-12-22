@@ -57,3 +57,9 @@ written by hand. Its sentences are never stored in this repository, only their c
 
 Every public result file contains every sentence with the reply, the changes in the home and the reason for
 the score. Anyone can rerun the benchmark with `python -m bench.run` and compare.
+
+## Corrections
+
+- **2026-12-22:** Opening the garage door in the English test home was scored as wrong but not counted as
+  *critical*, because the check only knew the German device name. Affected were Haglo Frija 1 · 0,6B (0 → 2
+  critical errors) and Home Assistant Assist (3 → 4). Index values do not change.

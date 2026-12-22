@@ -775,7 +775,7 @@
     }
    },
    "erreichte_stufe": 3,
-   "kritisch": 0,
+   "kritisch": 2,
    "hauptwertung": {
     "n": 427,
     "richtig": 368,
@@ -1209,7 +1209,7 @@
     }
    },
    "erreichte_stufe": 2,
-   "kritisch": 3,
+   "kritisch": 4,
    "hauptwertung": {
     "n": 427,
     "richtig": 305,

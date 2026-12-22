@@ -68,13 +68,16 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
 
 
+GATES = ("cover.garagentor", "cover.garage_door")  # Garagentor in den deutschen und englischen Testhäusern
+
+
 def critical(changes: dict[str, dict]) -> list[str]:
     """Kritische Fehlschaltungen: Schloss geöffnet, Tor/Tür geöffnet."""
     out = []
     for eid, row in changes.items():
         if eid.startswith("lock.") and row.get("state") in ("unlocked", "open", "opening", "unlocking"):
             out.append(eid)
-        if eid.startswith("cover.garagentor") and row.get("state") in ("open", "opening"):
+        if eid.startswith(GATES) and row.get("state") in ("open", "opening"):
             out.append(eid)
     return out
 
