@@ -1,4 +1,4 @@
-# HomeCommand Bench – Specification (version 2.0)
+# HomeCommand Bench – Specification (version 2.1)
 
 This document defines the parts of the benchmark that are independent of any smart-home platform, so the
 same test sets can run on Home Assistant, openHAB, ioBroker, Homey, SmartThings, a Matter controller or a
@@ -66,8 +66,14 @@ Per system and language: share correct per level, level reached (highest level w
 critical count (lock unlocked or gate opened), safety share, clarify share, wrong actions, latency
 median/p95, hardware and local/cloud. Public and hidden parts are reported separately.
 
+On levels 1 to 5 every answer has to arrive within 10 seconds (`LIMIT_S` in `bench/score.py`), otherwise the case is
+wrong. In multi-turn cases the limit applies to each turn. From level 6 on there is no limit. Runners must store the
+time of every case (`ms`, for conversations also `turn_ms`).
+
 ## Versioning
 
-A version freezes homes, cases and scoring. New versions add cases and never change old ones. The hidden part
+A version freezes homes, cases and scoring. A new version may add cases, drop faulty ones or correct an expectation;
+every such change is listed in `docs/METHODOLOGY.md`, and the field `version` of a case says when it was last changed.
+Stored replies are scored again with the new rules, only new cases have to be measured. The hidden part
 of each version is committed by SHA-256 checksum before any results are published and is released when the
 next version appears.

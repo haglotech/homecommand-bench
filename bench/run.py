@@ -66,13 +66,14 @@ def rescore(path: Path, lang: str, widened: set[str] = frozenset()) -> list[str]
         if not c:
             continue
         slowest = max(r["turn_ms"]) if r.get("turn_ms") else None if c.get("turns") else r["ms"]
-        if r["why"].startswith("too slow"):  # the limit has changed since
-            r["result"], r["why"] = (RICHTIG, "alles wie erwartet") if r["why"].endswith("otherwise correct") else (r["result"], "wrong (scored under an earlier time limit)")
-            done.append(r["id"])
-        late = in_time(c, r["result"], r["why"], slowest)
-        if late[1] != r["why"]:  # measured before there was a time limit
-            r["result"], r["why"] = late
+        if r["why"].startswith("too slow"):  # without the limit, which may have changed since
+            result, why = (RICHTIG, "alles wie erwartet") if r["why"].endswith("otherwise correct") else (r["result"], "wrong (scored under an earlier time limit)")
+        else:
+            result, why = r["result"], r["why"]
+        late = in_time(c, result, why, slowest)
+        if late != (r["result"], r["why"]):
             done.append(f"{r['id']}: {late[1]}")
+            r["result"], r["why"] = late
         if r["text"] != c["text"] or r.get("case_key") == case_key(c):
             continue
         kinds = {o["type"] for o in c["expect"].get("options", [c["expect"]])}

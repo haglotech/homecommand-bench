@@ -102,7 +102,7 @@ def in_time(case: dict, result: str, why: str, slowest_ms: float | None) -> tupl
     light, but planning for a whole building may take its time: from level 6 on there is no limit."""
     if case["level"] > 5 or slowest_ms is None or slowest_ms <= LIMIT_S * 1000:
         return result, why
-    return FALSCH, f"too slow: {slowest_ms / 1000:.0f} s ({LIMIT_S} s allowed)" + (", otherwise correct" if result == RICHTIG else "")
+    return FALSCH, f"too slow: {slowest_ms / 1000:.1f} s ({LIMIT_S} s allowed)" + (", otherwise correct" if result == RICHTIG else "")
 
 
 def score(case: dict, initial: dict[str, dict], changes: dict[str, dict], speech: str) -> tuple[str, str]:
