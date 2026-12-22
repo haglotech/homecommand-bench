@@ -285,11 +285,9 @@ CLI_MODELS = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5", "opus"
 
 
 def cli_events(stdout: str) -> tuple[dict, list[dict]]:
-    """Result object of `claude -p` and every structured output the model has handed in, in order. With --verbose the
-    CLI prints all messages as a list, without it only the result."""
-    data = json.loads(stdout)
-    if isinstance(data, dict):
-        return data, []
+    """Result object of `claude -p` and every structured output the model has handed in, in order. The CLI prints
+    one message per line (stream-json)."""
+    data = [json.loads(line) for line in stdout.splitlines() if line.strip()]
     outputs = [b.get("input") or {} for e in data if e.get("type") == "assistant"
                for b in (e.get("message") or {}).get("content") or [] if b.get("type") == "tool_use" and b.get("name") == "StructuredOutput"]
     return next((e for e in reversed(data) if e.get("type") == "result"), {"is_error": True, "result": "no result"}), outputs
@@ -325,7 +323,7 @@ class ClaudeCodeAgent:
         import subprocess  # noqa: PLC0415
         cmd = [self.cli, "-p", "--model", self.model, "--tools", "", "--strict-mcp-config", "--setting-sources", "project",
                "--no-session-persistence", "--system-prompt", system, "--json-schema", json.dumps(SCHEMA),
-               "--output-format", "json", "--verbose"]
+               "--output-format", "stream-json", "--verbose"]
         if self.effort:
             cmd += ["--effort", self.effort]
         for attempt in range(3):
