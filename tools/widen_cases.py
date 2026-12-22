@@ -25,10 +25,19 @@ LIGHT = {  # case -> the ceiling light that has to be on
     "apartment-0072": "light.kitchen_ceiling", "apartment-0074": "light.living_room_ceiling_lamp", "apartment-0183": "light.kitchen_ceiling",
     "house-0071": "light.bathroom_ceiling", "house-0084": "light.kitchen_ceiling", "house-0092": "light.office_ceiling", "house-0316": "light.bedroom_ceiling",
 }
+VERSION = "2.1"  # version in which these expectations changed
+CHANGED = {*LIGHT, "haus-0325", "house-0209"}
 DROPPED = {"haus-0092"}  # asks for shutters in the garden, where there is only an awning
 
 
 def widened(case: dict, home: dict) -> dict:
+    """The case with its new expectation and version, unchanged if it is not one of the listed cases."""
+    if case["id"] in CHANGED:
+        return {**expectation(case, home), "version": VERSION}
+    return case
+
+
+def expectation(case: dict, home: dict) -> dict:
     e = case["expect"]
     if case["id"] in LIGHT and e["type"] == "action":
         main = LIGHT[case["id"]]
@@ -53,7 +62,7 @@ def main() -> None:
             home = {e["id"]: e for e in yaml.safe_load((ROOT / "homes" / lang / f"{h}.yaml").read_text(encoding="utf-8"))["entities"]}
             old = [json.loads(line) for line in f.read_text(encoding="utf-8").splitlines() if line.strip()]
             new = [widened(c, home) for c in old if c["id"] not in DROPPED]
-            ids |= {c["id"] for c in new if c["id"] in LIGHT or c["id"] in ("haus-0325", "house-0209")}
+            ids |= {c["id"] for c in new if c["id"] in CHANGED}
             f.write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in new), encoding="utf-8")
             print(f"{lang} {h}: {len(new)} cases, {sum(a != b for a, b in zip([c for c in old if c['id'] not in DROPPED], new))} widened, {len(old) - len(new)} dropped")
         for f in sorted((ROOT / "results" / lang).glob("*.json")):  # no new requests: the stored changes are scored again

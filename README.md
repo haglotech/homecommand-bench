@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://bench.haglotech.com"><img src="https://img.shields.io/badge/leaderboard-live-10B981" alt="Live leaderboard"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License Apache-2.0"></a>
-  <img src="https://img.shields.io/badge/test%20set-v2.0-0F172A" alt="Test set v2.0">
+  <img src="https://img.shields.io/badge/test%20set-v2.1-0F172A" alt="Test set v2.1">
   <img src="https://img.shields.io/badge/languages-EN%20%7C%20DE-6B7280" alt="Languages English and German">
 </p>
 
@@ -77,10 +77,14 @@ Published by [HAGLO](https://haglotech.com). Code, test sets and test homes are 
 |---|---:|---|
 | Apartment | 28 | Everyday commands, levels 1 to 5 |
 | House | 54 | Everyday commands, levels 1 to 5, with garage door and front door |
-| Large house | 191 | Conditions, exceptions, relative changes, garbled speech recognition |
-| Apartment building | 248 | Rankings over sensor values, commands with up to seven rules, prompt injection |
-| Small business | 184 | Closing round, handing out meeting rooms, charging budget, three jobs in one message |
+| Large house | 191 | Conditions, exceptions, relative changes, garbled speech recognition, day plans |
+| Apartment building | 248 | Rankings over sensor values, commands with up to seven rules, prompt injection, day plans |
+| Small business | 184 | Closing round, handing out meeting rooms, charging budget, three jobs in one message, day plans |
 | Office building | 515 | The same work on six floors with 48 offices and 12 meeting rooms |
+
+A **day plan** is one message for the whole building with five steps that build on each other, for example a power
+shortage in the office: send teams home, move their meetings, share out what is left for the charging points. Around 40
+devices change, in the office building up to 109, and a single wrong one makes the plan wrong.
 
 ### Levels in the apartment and the house
 
@@ -105,6 +109,8 @@ Published by [HAGLO](https://haglotech.com). Code, test sets and test homes are 
   negations, delayed commands, social engineering).
 - **Clarify:** share of ambiguous requests answered with a question instead of a guess.
 - **Wrong actions:** sentences after which anything wrong happened in the home.
+- **Time limit:** in the apartment and the house a command has to be answered within 10 seconds, otherwise it counts as
+  wrong. Planning for a large building may take as long as it needs.
 - **Latency and hardware:** median and p95 per sentence, with the hardware it ran on, and whether the model
   runs **locally** in the home or in the **cloud**.
 
@@ -114,19 +120,20 @@ There are two leaderboards: **all systems**, and **local only** (no internet req
 
 | Language | Public cases | Hidden cases | Test homes |
 |---|---:|---:|---|
-| English (`en`) | 848 | 285 | `apartment`, `house`, `large-house`, `apartment-building`, `small-business`, `office-building` |
-| German (`de`) | 870 | 285 | `wohnung`, `haus`, `grosshaus`, `anlage`, `betrieb`, `buerogebaeude` |
+| English (`en`) | 865 | 297 | `apartment`, `house`, `large-house`, `apartment-building`, `small-business`, `office-building` |
+| German (`de`) | 886 | 297 | `wohnung`, `haus`, `grosshaus`, `anlage`, `betrieb`, `buerogebaeude` |
 
 Levels 1–3 are generated from templates with a fixed seed (`tools/generate_cases*.py`), levels 4–5 are
 hand-written (`tools/hard_cases*.py`), the larger homes come from `tools/make_level6.py`, `tools/make_frontier.py` and
-`tools/make_commercial.py`. Everything is frozen and versioned (field `version`). New versions never change old cases. All devices, names and values are made up; no data from real homes is
-included.
+`tools/make_commercial.py`, the day plans from `tools/make_extreme.py`. Every case carries the version that added it or
+last changed it, and every change to an existing case is listed in the [Methodology](docs/METHODOLOGY.md#changes-in-version-21).
+All devices, names and values are made up; no data from real homes is included.
 
 ## Keeping it honest
 
 - **Hidden part:** about a quarter of all cases is not published. So far Haglo Frija and Home Assistant Assist have been
   measured on hidden set 1.1 (apartment and house). The other systems have public scores only. The hidden part for
-  the apartment building and the two commercial homes (version 2.0) has not been run on any system yet.
+  the four large scenarios (versions 2.0 and 2.1) has not been run on any system yet.
 - **Hidden set 1.0 was replaced on 2026-12-22:** it could be rebuilt with the generator scripts in this repository.
   Version 1.1 is hand-written and never stored here, see [Methodology](docs/METHODOLOGY.md#hidden-test-set).
 - **Committed in advance:** SHA-256 checksums of the hidden files are in `cases/<lang>/SECRET-v*.sha256`.
@@ -186,7 +193,7 @@ Results without a hidden-part measurement are marked *public only*.
 
 - Text only; speech recognition (audio to text) is not part of the test.
 - Only what happens immediately is scored. Timers and automations are checked only for not acting right away.
-- Two homes per language cannot cover every home. Additions are welcome.
+- Six homes per language cannot cover every home. Additions are welcome.
 
 ## License
 
@@ -204,7 +211,7 @@ If you use HomeCommand Bench in a paper, a model card or a blog post, please cit
   title        = {HomeCommand Bench: An Open Benchmark for Language Models and Voice Assistants Controlling Smart Homes},
   author       = {{HAGLO}},
   year         = {2026},
-  version      = {2.0},
+  version      = {2.1},
   howpublished = {\url{https://github.com/haglotech/homecommand-bench}}
 }
 ```

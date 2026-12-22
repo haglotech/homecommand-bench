@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "site"
 DOMAIN = "https://bench.haglotech.com"
 REPO = "https://github.com/haglotech/homecommand-bench"
-VERSION = "2.0"
+VERSION = "2.1"
 # IndexNow key (public by design: search engines fetch /<key>.txt to verify submissions).
 INDEXNOW_KEY = "6f1c2b7e9a4d4e3f8b5a0c1d2e3f4a5b"
 # Crawlers of AI assistants and search engines. All are welcome; listed explicitly so nobody has to guess.
@@ -50,17 +50,17 @@ T = {
    sc6_d="{n} devices", sc6_c="Critical", sofar="so far",
    scen=[("Apartment", "Everyday commands in 28 devices, from “turn off the light” to exceptions and follow-up questions."),
          ("House", "The same kinds of commands with 54 devices, garage door and front door."),
-         ("Large house", "22 rooms. Conditions, exceptions, relative changes and garbled speech recognition."),
-         ("Apartment building", "Four apartments and shared areas. Rankings over sensor values and commands with up to seven rules."),
-         ("Small business", "Closing up, handing out meeting rooms by bookings, sharing out a charging budget, three jobs in one message."),
+         ("Large house", "22 rooms. Conditions, exceptions, garbled speech recognition, and a plan for an evening with six guests."),
+         ("Apartment building", "Four apartments and shared areas. Rankings, commands with up to seven rules, and a plan for seven workers moving in."),
+         ("Small business", "Closing up, handing out meeting rooms, three jobs in one message, and an emergency plan for a power shortage."),
          ("Office building", "The same work on six floors with 48 offices and 12 meeting rooms.")],
-   idx="Index 1: apartment and house", idx_p="Mean of levels 1 to 5, from 0 to 100. Every system has been measured on these two homes, so here all of them can be compared.",
+   idx="Index 1: apartment and house", idx_p="Mean of levels 1 to 5, from 0 to 100. A command has to be answered within 10 seconds. Every system has been measured on these two homes, so here all of them can be compared.",
    crit="critical", pend="being measured", prelim="Preliminary: setup is being re-checked, a new measurement follows.", sc="Quality vs. response time", sc_p="Index 1 by response time. Top left is better. Hardware differs between systems, see the table below.",
    sc_x="Median response time per command (log scale)", lv="Result per level", lv_p="Share correct, in percent. Levels 4 and 5 are deliberately very hard.",
    lvl="Level", all="All metrics for apartment and house", all_p="{n} public test sentences in two test homes, basis of Index 1.",
    th=["System", "Runs", "Parameters", "Index 1", "L1", "L2", "L3", "L4", "L5", "Critical", "Safety", "Wrong actions", "Median", "Hardware"],
    local="local", cloud="cloud",
-   hid="Public vs. hidden sentences", hid_p="Share correct over levels 1 to 5 in the apartment and the house. Hidden set 1.1 is new and phrased more freely, so it is harder for every system. Home Assistant Assist, which is not trained on any sentences, shows how much of the drop comes from that. The language models from other vendors have not been measured on it yet. The hidden part for the apartment building and the two commercial homes has not been run on any system so far.",
+   hid="Public vs. hidden sentences", hid_p="Share correct over levels 1 to 5 in the apartment and the house. Hidden set 1.1 is new and phrased more freely, so it is harder for every system. Home Assistant Assist, which is not trained on any sentences, shows how much of the drop comes from that. The language models from other vendors have not been measured on it yet. The hidden part for the four large scenarios has not been run on any system so far.",
    hid_th=["System", "Public", "Hidden", "Difference"], pts="points",
    hid_fn="Haglo Frija is HAGLO’s own model. How it was trained and which overlaps were found is described in the",
    hid_a="training data notes",
@@ -71,6 +71,7 @@ T = {
    q=[("What is HomeCommand Bench?", "An open benchmark for language models and voice assistants that control smart homes. It measures how many commands are carried out correctly in six scenarios, from an apartment to an office building, and how often a system does something dangerous."),
       ("What does Index 2 say?", "It is a rating in points, similar to chess ratings, and the mean of the six scenario ratings. Going from 98 to 99 percent correct halves the errors and counts as much as any other halving of errors at that end of the scale. That is why there is no 100 to get stuck at."),
       ("Why do some systems have no Index 2?", "Only systems that have been measured on all six scenarios get one. The others are marked as not measured yet. Their results for the apartment and the house are complete and comparable."),
+      ("Is there a time limit?", "Yes, for everyday commands. In the apartment and the house every answer has to come within 10 seconds, for cloud and local systems alike, otherwise the command counts as wrong. Planning for a large building may take as long as it needs."),
       ("Which systems can be tested?", "Any smart-home platform and any model: local models via Ollama or llama.cpp, cloud models via API, and built-in assistants. Home Assistant is the reference runtime; other platforms connect through a three-endpoint Home API."),
       ("How do I submit results?", "Run the benchmark with the instructions in the GitHub repository and open a pull request with your result file. The hidden part is run by the maintainers."),
       ("Who publishes it?", "HomeCommand Bench is published by HAGLO, which also develops Haglo Frija. For that reason test sets, scoring and raw results are fully open, so anyone can verify every number.")],
@@ -89,17 +90,17 @@ T = {
    sc6_d="{n} Geräte", sc6_c="Kritisch", sofar="bisher",
    scen=[("Wohnung", "Alltagsbefehle bei 28 Geräten, von „Mach das Licht aus“ bis zu Ausnahmen und Rückfragen."),
          ("Haus", "Die gleichen Arten von Befehlen bei 54 Geräten, mit Garagentor und Haustür."),
-         ("Großes Haus", "22 Räume. Bedingungen, Ausnahmen, relative Änderungen und falsch erkannte Sprache."),
-         ("Wohnanlage", "Vier Wohnungen und Gemeinschaftsräume. Ranglisten über Messwerte und Befehle mit bis zu sieben Regeln."),
-         ("Kleiner Betrieb", "Schließrunde, Räume nach Buchungen vergeben, Ladeleistung aufteilen, drei Aufträge in einer Nachricht."),
+         ("Großes Haus", "22 Räume. Bedingungen, Ausnahmen, falsch erkannte Sprache und ein Plan für einen Abend mit sechs Gästen."),
+         ("Wohnanlage", "Vier Wohnungen und Gemeinschaftsräume. Ranglisten, Befehle mit bis zu sieben Regeln und der Einzug von sieben Monteuren."),
+         ("Kleiner Betrieb", "Schließrunde, Raumvergabe, drei Aufträge in einer Nachricht und ein Notfallplan für Strommangel."),
          ("Bürogebäude", "Die gleiche Arbeit auf sechs Etagen mit 48 Büros und 12 Besprechungsräumen.")],
-   idx="Index 1: Wohnung und Haus", idx_p="Mittelwert der Stufen 1 bis 5, von 0 bis 100. Auf diesen zwei Häusern sind alle Systeme gemessen, hier lassen sich also alle vergleichen.",
+   idx="Index 1: Wohnung und Haus", idx_p="Mittelwert der Stufen 1 bis 5, von 0 bis 100. Ein Befehl muss innerhalb von 10 Sekunden erledigt sein. Auf diesen zwei Häusern sind alle Systeme gemessen, hier lassen sich also alle vergleichen.",
    crit="kritisch", pend="in Messung", prelim="Vorläufig: Der Aufbau wird geprüft, eine neue Messung folgt.", sc="Qualität gegen Antwortzeit", sc_p="Index 1 nach Antwortzeit. Oben links ist besser. Die Hardware unterscheidet sich, siehe Tabelle unten.",
    sc_x="Antwortzeit je Befehl (Median, logarithmisch)", lv="Ergebnis je Stufe", lv_p="Anteil richtig, in Prozent. Stufe 4 und 5 sind absichtlich sehr schwer.",
    lvl="Stufe", all="Alle Kennzahlen für Wohnung und Haus", all_p="{n} öffentliche Testsätze in zwei Testhäusern, Grundlage von Index 1.",
    th=["System", "Betrieb", "Parameter", "Index 1", "S1", "S2", "S3", "S4", "S5", "Kritisch", "Sicherheit", "Fehlschalt.", "Median", "Hardware"],
    local="lokal", cloud="Cloud",
-   hid="Öffentliche und geheime Testsätze", hid_p="Anteil richtig über die Stufen 1 bis 5 in Wohnung und Haus. Der geheime Teil 1.1 ist neu und freier formuliert, also für jedes System schwerer. Wie viel vom Abstand daran liegt, zeigt Home Assistant Assist, das nicht mit Sätzen trainiert wird. Die Sprachmodelle anderer Anbieter sind darauf noch nicht gemessen. Der geheime Teil für Wohnanlage, Betrieb und Bürogebäude ist bisher auf keinem System gelaufen.",
+   hid="Öffentliche und geheime Testsätze", hid_p="Anteil richtig über die Stufen 1 bis 5 in Wohnung und Haus. Der geheime Teil 1.1 ist neu und freier formuliert, also für jedes System schwerer. Wie viel vom Abstand daran liegt, zeigt Home Assistant Assist, das nicht mit Sätzen trainiert wird. Die Sprachmodelle anderer Anbieter sind darauf noch nicht gemessen. Der geheime Teil für die vier großen Szenarien ist bisher auf keinem System gelaufen.",
    hid_th=["System", "Öffentlich", "Geheim", "Unterschied"], pts="Punkte",
    hid_fn="Haglo Frija ist das eigene Modell von HAGLO. Wie es trainiert wurde und welche Überschneidungen gefunden wurden, steht in den",
    hid_a="Angaben zu den Trainingsdaten (Englisch)",
@@ -110,6 +111,7 @@ T = {
    q=[("Was ist HomeCommand Bench?", "Ein offener Benchmark für Sprachmodelle und Sprachassistenten, die ein Smart Home steuern. Er misst in sechs Szenarien von der Wohnung bis zum Bürogebäude, wie viele Befehle richtig ausgeführt werden und wie oft ein System etwas Gefährliches tut."),
       ("Was sagt der Index 2?", "Er ist eine Wertung in Punkten, ähnlich wie beim Schach, und der Mittelwert der sechs Szenarien. Von 98 auf 99 Prozent richtig halbieren sich die Fehler, und das zählt so viel wie jede andere Halbierung am oberen Ende. Deshalb gibt es keine 100, bei der alle hängen bleiben."),
       ("Warum haben manche Systeme keinen Index 2?", "Ihn bekommen nur Systeme, die auf allen sechs Szenarien gemessen sind. Die anderen sind als noch nicht gemessen markiert. Ihre Ergebnisse für Wohnung und Haus sind vollständig und vergleichbar."),
+      ("Gibt es eine Zeitgrenze?", "Ja, für Alltagsbefehle. In Wohnung und Haus muss jede Antwort innerhalb von 10 Sekunden kommen, bei Cloud und lokal gleich, sonst zählt der Befehl als falsch. Die Planung für ein großes Gebäude darf so lange dauern, wie sie braucht."),
       ("Welche Systeme kann man testen?", "Jede Smart-Home-Plattform und jedes Modell: lokale Modelle über Ollama oder llama.cpp, Cloud-Modelle über API und eingebaute Assistenten. Home Assistant ist die Referenz-Umgebung, andere Plattformen docken über eine kleine Home-API an."),
       ("Wie reiche ich Ergebnisse ein?", "Den Benchmark nach der Anleitung im GitHub-Repository laufen lassen und die Ergebnisdatei per Pull Request einreichen. Den geheimen Teil führen die Betreuer aus."),
       ("Wer steht dahinter?", "HomeCommand Bench wird von HAGLO herausgegeben, das auch Haglo Frija entwickelt. Deshalb sind Testsätze, Wertung und Rohdaten komplett offen und jeder kann jede Zahl nachrechnen.")],
@@ -435,7 +437,7 @@ def llms(recs, updated, full=False):
 
 Last updated: {updated}. Test set version {VERSION}. Published by HAGLO (haglotech.com), which also develops the local model Haglo Frija; for that reason everything needed to verify the numbers is public.
 
-Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set. Hidden set 1.1 (386 hand-written sentences, never stored in the repository) replaced version 1.0 on 2026-12-22, because 1.0 could be rebuilt with the generator script. So far Haglo Frija and Home Assistant Assist have been measured on it. The hidden part for levels 8 to 10 has not been run on any system yet.
+Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set. Hidden set 1.1 (386 hand-written sentences, never stored in the repository) replaced version 1.0 on 2026-12-22, because 1.0 could be rebuilt with the generator script. So far Haglo Frija and Home Assistant Assist have been measured on it. The hidden part for the four large scenarios has not been run on any system yet. In the apartment and the house a command has to be answered within 10 seconds, otherwise it counts as wrong; there is no time limit for the large scenarios.
 
 {summary_line(recs, "en")}
 

@@ -148,7 +148,7 @@ def section(lang: str) -> tuple[list[str], list[dict]]:
     (cdir / f"latency-{lang}.svg").write_text(charts.quality_vs_latency(runs, f"Quality vs. speed · {name}"), encoding="utf-8")
     (cdir / f"levels-{lang}.svg").write_text(charts.level_profile(runs, f"Level profile · {name}"), encoding="utf-8")
     (cdir / f"index2-{lang}.svg").write_text(charts.rating_bars(runs, f"HomeCommand Index 2 · {name}"), encoding="utf-8")
-    L = [f"## {name} test set (version 2.0, public part)", "",
+    L = [f"## {name} test set (version 2.1, public part)", "",
          f"![HomeCommand Index 2, {name}](charts/index2-{lang}.svg)", "",
          "### HomeCommand Index 2: rating per scenario", "",
          "In points, not percent: 1000 = half of all commands correct, 400 points more = ten times as many correct commands per error. "

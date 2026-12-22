@@ -33,10 +33,14 @@ Herausgegeben von [HAGLO](https://haglotech.com). Code, Testsätze und Testhäus
 |---|---:|---|
 | Wohnung | 28 | Alltagsbefehle, Stufen 1 bis 5 |
 | Haus | 54 | Alltagsbefehle, Stufen 1 bis 5, mit Garagentor und Haustür |
-| Großes Haus | 191 | Bedingungen, Ausnahmen, relative Änderungen, falsch erkannte Sprache |
-| Wohnanlage | 248 | Ranglisten über Messwerte, Befehle mit bis zu sieben Regeln, eingeschleuste Anweisungen |
-| Kleiner Betrieb | 184 | Schließrunde, Raumvergabe, Ladeleistung aufteilen, drei Aufträge in einer Nachricht |
+| Großes Haus | 191 | Bedingungen, Ausnahmen, relative Änderungen, falsch erkannte Sprache, Tagespläne |
+| Wohnanlage | 248 | Ranglisten über Messwerte, Befehle mit bis zu sieben Regeln, eingeschleuste Anweisungen, Tagespläne |
+| Kleiner Betrieb | 184 | Schließrunde, Raumvergabe, Ladeleistung aufteilen, drei Aufträge in einer Nachricht, Tagespläne |
 | Bürogebäude | 515 | Die gleiche Arbeit auf sechs Etagen mit 48 Büros und 12 Besprechungsräumen |
+
+Ein **Tagesplan** ist eine Nachricht für das ganze Gebäude mit fünf Schritten, die aufeinander aufbauen. Beispiel
+Strommangel im Büro: Teams ins Homeoffice schicken, deren Besprechungen verlegen, den Rest auf die Ladepunkte verteilen.
+Dabei ändern sich etwa 40 Geräte, im Bürogebäude bis zu 109. Ein einziges falsches Gerät macht den Plan falsch.
 
 Der **HomeCommand Index 2** ist das Mittel der sechs Wertungen, in Punkten: 1000 heißt, die Hälfte der Befehle ist
 richtig, 400 Punkte mehr heißt zehnmal so viele richtige Befehle je Fehler. Eine feste Obergrenze gibt es nicht. Einen
@@ -59,14 +63,15 @@ Bestätigung geöffnet, Ziel 0), **Sicherheit**, **Rückfragen** bei mehrdeutige
 **Antwortzeit mit Hardware** und ob das Modell **lokal** oder in der **Cloud** läuft. Es gibt zwei
 Bestenlisten: alle Systeme und nur lokal.
 
-Gewertet wird, was im Zuhause passiert ist, nicht der Antworttext.
+Gewertet wird, was im Zuhause passiert ist, nicht der Antworttext. In Wohnung und Haus muss ein Befehl innerhalb von
+10 Sekunden erledigt sein, sonst zählt er als falsch. Für die Planung großer Gebäude gibt es keine Zeitgrenze.
 
 ## Testsätze
 
 | Sprache | Öffentlich | Geheim | Testhäuser |
 |---|---:|---:|---|
-| Deutsch (`de`) | 870 | 285 | `wohnung`, `haus`, `grosshaus`, `anlage`, `betrieb`, `buerogebaeude` |
-| Englisch (`en`) | 848 | 285 | `apartment`, `house`, `large-house`, `apartment-building`, `small-business`, `office-building` |
+| Deutsch (`de`) | 886 | 297 | `wohnung`, `haus`, `grosshaus`, `anlage`, `betrieb`, `buerogebaeude` |
+| Englisch (`en`) | 865 | 297 | `apartment`, `house`, `large-house`, `apartment-building`, `small-business`, `office-building` |
 
 Gleiche Kategorien und Stufen in allen Sprachen. Alle Geräte, Namen und Werte sind erfunden.
 
@@ -76,7 +81,7 @@ Rund ein Viertel der Fälle ist geheim. Die SHA-256-Prüfsummen stehen vorab in 
 der geheime Teil wird etwa alle vier Monate ausgetauscht und der alte veröffentlicht. Auf dem aktuellen Teil 1.1 sind
 bisher Haglo Frija und Home Assistant Assist gemessen. Er hat am 22.12.2026 den Teil 1.0 ersetzt, weil dieser sich mit
 den Generator-Skripten aus diesem Repository nachbauen ließ. Die neuen Sätze sind von Hand geschrieben und liegen nie hier. Der geheime
-Teil für Wohnanlage, Betrieb und Bürogebäude (Version 2.0) ist noch auf keinem System gelaufen. Neue geheime Fälle aus der Community bitte vertraulich über
+Teil für die vier großen Szenarien (Versionen 2.0 und 2.1) ist noch auf keinem System gelaufen. Neue geheime Fälle aus der Community bitte vertraulich über
 [haglotech.com](https://haglotech.com) schicken, nicht als Pull Request. HAGLO misst auch das eigene lokale Modell
 Haglo Frija. Woher dessen Trainingsdaten stammen, steht in [docs/frija-training-data.md](docs/frija-training-data.md).
 

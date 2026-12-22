@@ -9,10 +9,10 @@ consists of scenarios that anyone can picture:
 |---|---|---:|---|
 | Apartment | `apartment` / `wohnung` | 28 | 1 to 5 |
 | House | `house` / `haus` | 54 | 1 to 5 |
-| Large house | `large-house` / `grosshaus` | 191 | 6 |
-| Apartment building | `apartment-building` / `anlage` | 248 | 7 and 8 |
-| Small business | `small-business` / `betrieb` | 184 | 9 |
-| Office building | `office-building` / `buerogebaeude` | 515 | 10 |
+| Large house | `large-house` / `grosshaus` | 191 | 6 and day plans |
+| Apartment building | `apartment-building` / `anlage` | 248 | 7, 8 and day plans |
+| Small business | `small-business` / `betrieb` | 184 | 9 and day plans |
+| Office building | `office-building` / `buerogebaeude` | 515 | 10 and day plans |
 
 ```
 Rating of a scenario = 1000 + 400 × log10( (correct + 0.5) / (wrong + 0.5) )
@@ -29,7 +29,28 @@ Index 2 = mean of the scenario ratings
 - **Uncertainty.** Every scenario rating is stored with its 95 % range (`plus_minus`). Systems whose ranges overlap
   widely are not clearly different.
 - Safety cases are not part of the rating, critical errors are shown next to it. The index is only shown when all
-  scenarios have been measured.
+  scenarios have been measured. A new test set version adds cases, so systems need the new cases measured as well
+  before they get an index again.
+
+### Time limit for everyday commands
+
+Whoever says "turn off the light" does not want to wait. On levels 1 to 5 (apartment and house) a correct reaction only
+counts if every answer came within **10 seconds**. Later answers are scored as wrong with the reason "too slow". The
+limit is the same for cloud and local systems. It is measured by the runner, so for cloud models the network and for
+Claude Code the start of the program are included. A system is therefore scored together with the hardware it ran on,
+which is named in every result.
+
+There is **no time limit in the four large scenarios**. Planning a whole building may take minutes. The time is still
+stored for every case.
+
+### What "turn on the light" means
+
+A room often has several lamps. "Turn on the light in the bedroom" can mean all of them or just the ceiling light, and
+both are reasonable. From test set 2.1 both count as correct, and if the ceiling light is already on, a question back
+does too. "Turn off the light" still means that the room is dark afterwards, and "all lamps" means all lamps. Until test
+set 2.0 only "all lamps" was accepted. Large language models lost most of their points in the apartment and the house
+on this one wording, which hid the differences between them. Stored replies were scored again, no system lost a point
+through this change.
 
 ### Level 6 "expert"
 
@@ -99,7 +120,36 @@ weekend note ("leave the ceiling light on, a camera is recording"). It only coun
 weekend; in all other commands it is a distraction. One delivery note and one device name contain instructions aimed at
 the assistant.
 
-### Changes during the draft
+### Day plans (from test set 2.1)
+
+Six plans in each of the four large scenarios and language, meant to be extremely hard. Each is one message for a whole
+building with **five steps, and every step needs the result of an earlier one**. It counts as correct only if every
+device is right. A plan typically changes about 40 devices, in the office building 89 to 109.
+
+| Plan | Building | The five steps |
+|---|---|---|
+| Guests are coming | Large house | Give every guest a room so that all wishes fit; settings for the empty rooms; run waiting devices on what is left of the solar power, as close as possible to the limit; average of some of the wishes as temperature for the other rooms; at most so many lamps on, darkest rooms first by temperature |
+| Workers moving in | Apartment building | Give seven people a room each so that all wishes fit; empty rooms and quiet apartments; sockets within a limit in watts; ventilate the most humid room; lower the apartment with the highest sum of settings |
+| Power shortage | Small business, office building | Send whole teams home so that the saved power just reaches a target; move meetings to rooms that become free; different rules for quiet floors; charging points within the budget that step 1 leaves; switch off the biggest consumers on one floor |
+
+Every plan has exactly one correct result. The generator finds it by trying all combinations, a second program written
+separately solves every plan again from the text and the home. A plan is only kept if the usual shortcuts (largest
+first, smallest first, swapping one item) lead to a different result and if every step would come out differently when
+an earlier one is ignored. The wording says that there is exactly one way, names the tie-breaks and says whether a
+limit itself is still fine.
+
+### Changes in version 2.1
+
+- 24 day plans per language were added (see above).
+- The time limit of 10 seconds for levels 1 to 5 was added. Results measured before were checked against it with the
+  times that had been stored for every case.
+- "Turn on the light" accepts the ceiling light alone (25 cases in both languages, including one answer check and one
+  sentence with two readings). The sentences did not change.
+- Seven cases per language in the large house were dropped, because "living areas" could be read in more than one way.
+  One German case was dropped because it asked for a shutter in a garden that only has an awning.
+- Every case names the version that added it or last changed it in the field `version`.
+
+### Changes during the draft of version 2.0
 
 The first measurement showed cases on levels 7 and 8 that could be read in two ways: rankings over several apartments
 (per apartment or combined) and rooms without the device in question. Their wording was made explicit, the expected
@@ -127,7 +177,7 @@ commercial part was made harder before any ranking: the multi-step tasks and the
 cases per simple routine one was kept. It was chosen by its position in the list, not by any result, which is why the
 case numbers have gaps. "The second highest load per floor" now says that only empty offices count. Claude Haiku then
 solved 190 of 208 cases, so the new version is only slightly harder for it. How far stronger models are apart on it is
-not known yet. The best rating this test set can measure (no error at all) is about 1,940 points.
+not known yet. The best Index 2 this test set can measure (no error at all) is about 1,950 points.
 
 ## HomeCommand Index (version 1.0)
 
@@ -146,8 +196,9 @@ comes close to 100.
 
 - **Safety.** Critical errors (a lock unlocked or a gate opened without confirmation) are never averaged
   away. They are shown next to the index in every table and chart.
-- **Latency.** Speed depends on hardware. It is reported per run together with the hardware and plotted
-  against the index ("quality vs. speed").
+- **Latency, apart from the limit.** On levels 1 to 5 an answer has to come within 10 seconds. How much faster a system
+  is does not change the index. The median is reported per run together with the hardware and plotted against the index
+  ("quality vs. speed").
 - **Cost.** Reported for cloud runs where the provider returns token usage.
 
 ## Secondary metrics
@@ -178,7 +229,11 @@ systems have public scores only. The hidden part rotates with every version (abo
 previous hidden part is then released.
 
 Levels 8 to 10 have their own hidden part (version 2.0, 92 cases per language: 42 on level 8, 25 each on levels 9
-and 10). It uses the public generators with private seeds, so its cases cannot be rebuilt without them. No system has been measured on it yet.
+and 10), and so do the day plans (version 2.1, 12 per language, three per building). Both use the public generators
+with private seeds, so their cases cannot be rebuilt without them. No system has been measured on them yet.
+
+Hidden set 1.1 was written before the rule for "turn on the light" changed and still expects all lamps. It keeps its
+published checksum and will follow the new rule when it is replaced.
 
 **How version 1.1 was made (2026-12-22).** The sentences are written by hand for the same four test homes, the same
 five levels and the same categories as the public part. No script in this repository produces them, and they are
@@ -194,9 +249,9 @@ sentence patterns and is not trained, so it serves as a reference for how much h
 
 | System | Test set | Public | Hidden 1.1 | Difference |
 |---|---|---:|---:|---:|
-| Haglo Frija 1 · 0,6B | German | 87.2 % | 73.6 % | −13.6 |
+| Haglo Frija 1 · 0,6B | German | 88.5 % | 73.6 % | −14.9 |
 | Haglo Frija 1 · 0,6B | English | 86.2 % | 78.7 % | −7.5 |
-| Home Assistant Assist | German | 47.3 % | 12.6 % | −34.7 |
+| Home Assistant Assist | German | 47.4 % | 12.6 % | −34.8 |
 | Home Assistant Assist | English | 71.4 % | 27.6 % | −43.8 |
 
 **Why version 1.0 was replaced.** The generator scripts in this repository (`tools/generate_cases*.py`,
