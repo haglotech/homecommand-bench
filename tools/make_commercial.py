@@ -5,6 +5,8 @@ The commands are routines that a caretaker, an office manager or a front desk re
 booked meeting rooms, finding a free room, shedding a load peak, moving offices, ventilating by air quality. They are
 hard because the facts are spread over many rooms and every room has to be right, not because the wording is odd.
 Both sizes share the same kinds of tasks; the office building has more rooms, more floors and longer instructions.
+There are simple routines (TASKS), tasks with several steps that build on each other (HARD) and work orders with three
+jobs in one message (ORDERS).
 
 Every rule in a command matters: leaving one out changes the expected result.
 Details: docs/METHODOLOGY.md.
@@ -277,6 +279,7 @@ def start_state(M: dict) -> dict:
         s[m_id("screen", key)] = ON if m["screen"] else OFF
     for f in M["floors"]:
         s[f"switch.kueche{f}_kaffeemaschine"] = OFF
+        s[f"light.flur{f}_licht"] = OFF if f == 2 else lit(60)
     for i, c in M["chargers"].items():
         s[f"switch.ladepunkt{i}"] = ON if c["car"] else OFF
     return s
@@ -776,15 +779,15 @@ def waste_text(M, lang, p, v):
     if lang == "de":
         if v == 0:
             return (f"Stromfresser suchen: Schau auf {fl} jeweils, welches leere Büro an der Steckdosenleiste am meisten zieht. In diesem einen Büro je Etage "
-                    f"Steckdosenleiste und Deckenlicht aus. Beim zweithöchsten Verbrauch je Etage nur die Heizung auf {p['low']} Grad. Die Büros vom Team {team} zählen "
-                    f"dabei nicht mit, die bleiben unberührt.")
+                    f"Steckdosenleiste und Deckenlicht aus. Im leeren Büro mit dem zweithöchsten Verbrauch der Etage nur die Heizung auf {p['low']} Grad. Die Büros vom Team "
+                    f"{team} zählen dabei nicht mit, die bleiben unberührt.")
         return (f"Bei den Büros von Team {team} änderst du nichts, die lässt du auch beim Vergleichen weg. Von den übrigen Büros, in denen gerade niemand ist, nimmst du auf "
                 f"{fl} je Etage die zwei mit der höchsten Leistung an der Steckdosenleiste. Platz eins: Steckdosenleiste und Deckenlicht aus. Platz zwei: nur die "
                 f"Heizung auf {p['low']} Grad.")
     if v == 0:
         return (f"Find the power hogs: for each of {fl}, check which empty office draws the most at its power strip. In that one office per floor, power strip and ceiling "
-                f"light off. For the second highest load per floor, only set the heating to {p['low']} degrees. The offices of the {team} team do not count, they stay "
-                f"untouched.")
+                f"light off. In the empty office with the second highest load of the floor, only set the heating to {p['low']} degrees. The offices of the {team} team do "
+                f"not count, they stay untouched.")
     return (f"Don't change anything in the offices of the {team} team, and leave them out of the comparison too. Look at {fl}, each floor on its own: of the other offices "
             f"with nobody in them right now, find the two with the highest power strip load on that floor. In the one with the highest load, power strip and ceiling light "
             f"off. In the other one, only the heating to {p['low']} degrees.")
@@ -915,6 +918,343 @@ def undo_text(M, lang, p, v):
     return [first, second]
 
 
+# --- room requests one after the other: every assignment blocks the room for the next ones
+
+def assign(M, p):
+    taken, used = {}, []
+    for a, b, n in p["reqs"]:
+        c = [k for k, m in M["meeting"].items() if k != p["closed"] and m["seats"] >= n and free(m, a, b)
+             and not (p["carry"] and any(x < b and y > a for x, y in taken.get(k, [])))]
+        if not c:
+            return None
+        k = min(c, key=lambda k: M["meeting"][k]["seats"])
+        taken.setdefault(k, []).append((a, b))
+        used.append(k)
+    return used
+
+
+def queue_sample(M, rnd):
+    reqs = []
+    for _ in range(6 if big(M) else 4):
+        a = 30 * rnd.randint(17, 32)
+        reqs.append((a, a + 30 * rnd.randint(2, 5), rnd.randint(2, 18 if big(M) else 9)))
+    p = dict(reqs=reqs, closed=rnd.choice(sorted(M["meeting"])), carry=True, warm=rnd.choice([20, 21, 22]), light=rnd.choice([60, 70, 80]), low=rnd.choice([15, 16, 17]))
+    ends_ok = all(b <= 18 * 60 for _, b, _ in reqs) and len(set(reqs)) == len(reqs)
+    return p if ends_ok and assign(M, p) else None
+
+
+def queue_solve(M, p):
+    end = {}
+    for k in assign(M, p) or []:
+        end.update({m_id("heat", k): heat(p["warm"]), m_id("light", k): lit(p["light"]), m_id("screen", k): ON})
+    if p["closed"]:
+        k = p["closed"]
+        end.update({m_id("heat", k): heat(p["low"]), m_id("light", k): OFF, m_id("screen", k): OFF, m_id("fan", k): OFF})
+    return end
+
+
+def queue_ok(M, p):
+    return len(set(assign(M, p))) >= (5 if big(M) else 3)
+
+
+def queue_ablate(p):
+    return [drop(p, carry=False), drop(p, closed=None), drop(p, reqs=p["reqs"][::-1])]
+
+
+def queue_text(M, lang, p, v):
+    n, x = WORDS[lang][len(p["reqs"])], p["closed"].capitalize()
+    if lang == "de":
+        r = "; ".join(f"{i}. {hm(a)} bis {hm(b)} Uhr, {k} Personen" for i, (a, b, k) in enumerate(p["reqs"], 1))
+        if v == 0:
+            return (f"Für heute sind {n} neue Raumanfragen da: {r}. Geh sie genau in dieser Reihenfolge durch. Jede bekommt den kleinsten Besprechungsraum, der genug Plätze hat und "
+                    f"die ganze Zeit frei ist. Ein Raum, den du eben vergeben hast, ist für diese Zeit belegt. Direkt hintereinander ist in Ordnung. Raum {x} ist heute wegen eines "
+                    f"Wasserschadens gesperrt: dort Deckenlicht, Bildschirm und Lüftung aus und Heizung auf {p['low']} Grad. In allen Räumen, die du vergibst, Heizung auf {p['warm']} Grad, "
+                    f"Deckenlicht auf {p['light']} Prozent und Bildschirm an. In den Kalender trage ich es selbst ein.")
+        return (f"Raum {x} hat einen Wasserschaden und fällt heute aus, mach dort Deckenlicht, Bildschirm und Lüftung aus und stell die Heizung auf {p['low']} Grad. Verteil dann die "
+                f"{n} Anfragen von heute, und zwar der Reihe nach: {r}. Es zählt immer der Raum mit den wenigsten Plätzen, der reicht und durchgehend frei ist. Was du vergeben hast, "
+                f"ist in der Zeit weg für die nächsten Anfragen, direkt anschließen darf man. Räume, die jemand bekommt, richtest du her: {p['warm']} Grad, Deckenlicht {p['light']} "
+                f"Prozent, Bildschirm an. Den Kalender mache ich.")
+    r = "; ".join(f"{i}. {hm(a)} to {hm(b)}, {k} people" for i, (a, b, k) in enumerate(p["reqs"], 1))
+    if v == 0:
+        return (f"There are {n} new room requests for today: {r}. Go through them in exactly this order. Each one gets the smallest meeting room that has enough seats and is free the "
+                f"whole time. A room you have just given away is taken for that time. Back to back is fine. Room {x} is closed today because of water damage: ceiling light, screen and "
+                f"ventilation off there and heating to {p['low']} degrees. In all rooms you give away, heating to {p['warm']} degrees, ceiling light to {p['light']} percent and screen "
+                f"on. I'll enter it in the calendar myself.")
+    return (f"Room {x} has water damage and is out of use today, turn off the ceiling light, the screen and the ventilation there and set the heating to {p['low']} degrees. Then hand out "
+            f"rooms for today's {n} requests, one after the other: {r}. It is always the room with the fewest seats that is big enough and free throughout. What you have given away is "
+            f"gone for that time for the next requests, back to back is allowed. Get the rooms that somebody gets ready: {p['warm']} degrees, ceiling light {p['light']} percent, screen "
+            f"on. I'll do the calendar.")
+
+
+# --- charging within a budget: customers first, then group by group the emptiest battery, whatever still fits
+
+def budget_sample(M, rnd):
+    return dict(kw=rnd.randint(45, 125) if big(M) else rnd.randint(12, 45), count=True, groups=rnd.choice([("pool", "staff"), ("staff", "pool")]), order=1, skip=True)
+
+
+def budget_walk(M, p):
+    """-> chargers to switch off, smallest distance between a load and the rest of the budget"""
+    cars = [c for c in M["chargers"].values() if c["car"]]
+    rest, hair, off, full = p["kw"], 99.0, [], False
+    if p["count"]:
+        rest -= sum(c["kw"] for c in cars if c["car"] == "customer")
+    group = p["groups"].index if p["groups"] else lambda car: 0
+    for c in sorted((c for c in cars if c["car"] != "customer"), key=lambda c: (group(c["car"]), p["order"] * c["soc"])):
+        hair = min(hair, abs(rest - c["kw"]))
+        if c["kw"] <= rest and not (full and not p["skip"]):
+            rest -= c["kw"]
+        else:
+            full = True
+            off.append(c["no"])
+    return off, hair
+
+
+def budget_solve(M, p):
+    return {f"switch.ladepunkt{i}": OFF for i in budget_walk(M, p)[0]}
+
+
+def budget_ok(M, p):
+    return budget_walk(M, p)[1] >= 0.25
+
+
+def budget_ablate(p):
+    return [drop(p, count=False), drop(p, groups=None), drop(p, order=-1), drop(p, skip=False)]
+
+
+def budget_text(M, lang, p, v):
+    a, b = (t2(lang, CARS_PL[g]) for g in p["groups"])
+    if lang == "de":
+        if v == 0:
+            return (f"Die Ladepunkte dürfen ab jetzt zusammen höchstens {p['kw']} Kilowatt ziehen. Kundenfahrzeuge laden auf jeden Fall weiter und zählen mit. Danach gehst du die anderen "
+                    f"Autos einzeln durch, erst alle {a}, dann alle {b}, jeweils leerster Akku zuerst: Passt die Ladeleistung noch in den Rest, lädt das Auto weiter. Passt sie nicht "
+                    f"mehr, schaltest du den Ladepunkt ab und prüfst trotzdem noch das nächste Auto.")
+        return (f"Für die Autos habe ich heute nur {p['kw']} Kilowatt. Davon gehen zuerst alle Kundenfahrzeuge ab, die laden immer. Den Rest bekommen die {a} und erst danach die {b}, in "
+                f"beiden Gruppen vom niedrigsten Akkustand aufwärts. Wer mit seiner jetzigen Ladeleistung nicht mehr in den Rest passt, dessen Ladepunkt geht aus. Ein späteres Auto "
+                f"mit weniger Leistung darf aber noch laden, wenn es reinpasst.")
+    if v == 0:
+        return (f"From now on the charging points may draw {p['kw']} kilowatts in total at most. Customer cars keep charging in any case and count towards it. After that, go through the other "
+                f"cars one by one, first all {a}, then all {b}, emptiest battery first in each group: if the charging load still fits into what is left, the car keeps charging. If it no "
+                f"longer fits, switch the charging point off and still check the next car.")
+    return (f"I only have {p['kw']} kilowatts for the cars today. All customer cars come off that first, they always charge. The rest goes to the {a} and only then to the {b}, in both groups "
+            f"from the lowest battery level upwards. If a car's current load no longer fits into what is left, its charging point goes off. But a later car with a smaller load may still "
+            f"charge if it fits.")
+
+
+# --- limit per floor for the power strips
+
+def limit_sample(M, rnd):
+    return dict(watt=rnd.randrange(400, 1650, 50), team=rnd.choice(M["teams"]), light=True, low=rnd.choice([16, 17, 18]), order="load", rest=True)
+
+
+def limit_walk(M, p, f):
+    """-> offices to switch off on the floor, whether that is enough, smallest distance to the limit"""
+    strips = [o for o in offices(M, [f]) if o["strip"]]
+    total, off = sum(o["load"] for o in strips), []
+    hair = abs(total - p["watt"])
+    for o in sorted((o for o in strips if not o["people"] and o["team"] != p["team"]), key=lambda o: -o["load"] if p["order"] == "load" else o["load"]):
+        if total <= p["watt"]:
+            break
+        total -= o["load"]
+        hair = min(hair, abs(total - p["watt"]))
+        off.append(o)
+    return off, total <= p["watt"], hair
+
+
+def limit_solve(M, p):
+    end = {}
+    for f in M["floors"]:
+        off, enough, _ = limit_walk(M, p, f)
+        for o in off:
+            end[o_id("strip", o["no"])] = OFF
+            if p["light"]:
+                end[o_id("light", o["no"])] = OFF
+        if p["rest"] and not enough:
+            end.update({o_id("heat", o["no"]): heat(p["low"]) for o in offices(M, [f]) if o["team"] != p["team"]})
+    return end
+
+
+def limit_ok(M, p):
+    w = [limit_walk(M, p, f) for f in M["floors"]]
+    return min(h for _, _, h in w) >= 8 and any(off and enough for off, enough, _ in w)
+
+
+def limit_ablate(p):
+    return [drop(p, team=None), drop(p, order="small"), drop(p, light=False), drop(p, rest=False)]
+
+
+def limit_text(M, lang, p, v):
+    team, w = t2(lang, TN[p["team"]]), p["watt"]
+    if lang == "de":
+        if v == 0:
+            return (f"Der Elektriker sagt, die Steckdosenleisten der Büros dürfen je Etage zusammen höchstens {w} Watt ziehen. Rechne das für jede Etage aus. Liegt eine darüber, schaltest du "
+                    f"dort in leeren Büros die Steckdosenleisten ab, die mit der höchsten Leistung zuerst, und hörst auf, sobald die Etage bei {w} Watt oder darunter ist. Wo du eine "
+                    f"Leiste abschaltest, geht auch das Deckenlicht aus. Die Büros vom Team {team} zählen in der Summe mit, du änderst dort aber nichts. Reicht das Abschalten auf einer Etage "
+                    f"nicht, stellst du dort zusätzlich die Heizung in allen Büros der anderen Teams auf {p['low']} Grad, auch in den besetzten.")
+        return (f"Lastgrenze pro Etage: {w} Watt, gemeint ist die Summe aller Steckdosenleisten in den Büros der Etage. Nur wo sie überschritten ist, machst du etwas. Leere Büros, nicht "
+                f"die vom Team {team}: Steckdosenleiste und Deckenlicht aus, eins nach dem anderen, größter Verbraucher zuerst, und nur so viele, bis die Grenze eingehalten ist. Bleibt eine "
+                f"Etage selbst dann noch darüber, kommt dort in sämtlichen Büros, wieder ohne Team {team}, die Heizung auf {p['low']} Grad.")
+    if v == 0:
+        return (f"The electrician says the power strips of the offices may draw {w} watts per floor in total at most. Work that out for every floor. If one is above it, switch off power "
+                f"strips in empty offices there, the one with the highest load first, and stop as soon as the floor is at {w} watts or below. Where you switch off a strip, the ceiling light "
+                f"goes off too. The offices of the {team} team count towards the sum, but you don't change anything there. If switching off is not enough on a floor, also set the heating to "
+                f"{p['low']} degrees there in all offices of the other teams, including the occupied ones.")
+    return (f"Load limit per floor: {w} watts, meaning the sum of all power strips in the offices of that floor. Only do something where it is exceeded. Empty offices, not those of the {team} "
+            f"team: power strip and ceiling light off, one after the other, biggest consumer first, and only as many as it takes to meet the limit. If a floor is still above it even then, "
+            f"the heating goes to {p['low']} degrees in every office there, again without the {team} team.")
+
+
+# --- quiet floors, decided by counting people
+
+def quiet_sample(M, rnd):
+    return dict(few=rnd.randint(6, 20), meet=True, low=rnd.choice([15, 16, 17]), cap=rnd.choice([19, 20, 21]), hall=True, normal=True, team=rnd.choice(M["teams"]))
+
+
+def quiet_count(M, p, f):
+    return sum(o["people"] for o in offices(M, [f])) + (sum(m["people"] for m in M["meeting"].values() if m["floor"] == f) if p["meet"] else 0)
+
+
+def quiet_solve(M, p):
+    end = {}
+    for f in M["floors"]:
+        quiet = quiet_count(M, p, f) < p["few"]
+        for o in offices(M, [f]):
+            if o["team"] == p["team"]:
+                continue
+            if not o["people"] and (quiet or p["normal"]):
+                end[o_id("light", o["no"])] = OFF
+            if quiet and not o["people"]:
+                end[o_id("heat", o["no"])] = heat(p["low"])
+            elif quiet and p["cap"] and o["set"] > p["cap"]:
+                end[o_id("heat", o["no"])] = heat(p["cap"])
+        if quiet and p["hall"]:
+            end[f"light.flur{f}_licht"] = OFF
+    return end
+
+
+def quiet_ok(M, p):
+    n = [quiet_count(M, p, f) < p["few"] for f in M["floors"]]
+    return (2 <= sum(n) <= 4 if big(M) else sum(n) == 1) and p["few"] not in [quiet_count(M, p, f) for f in M["floors"]]
+
+
+def quiet_ablate(p):
+    return [drop(p, meet=False), drop(p, cap=None), drop(p, hall=False), drop(p, normal=False), drop(p, team=None)]
+
+
+def quiet_text(M, lang, p, v):
+    n, team = p["few"], t2(lang, TN[p["team"]])
+    if lang == "de":
+        if v == 0:
+            return (f"Heute ist wenig los. Zähl für jede Etage zusammen, wie viele Personen gerade in den Büros und Besprechungsräumen dort sind. Etagen mit weniger als {n} Personen gehen in "
+                    f"den Sparbetrieb: Flurlicht aus, leere Büros Deckenlicht aus und Heizung auf {p['low']} Grad, in besetzten Büros nur Heizungen, die über {p['cap']} Grad eingestellt "
+                    f"sind, auf {p['cap']} Grad. Auf den übrigen Etagen machst du nur in den leeren Büros das Deckenlicht aus. Das Team {team} zählst du überall mit, in "
+                    f"seinen Büros änderst du aber nichts.")
+        return (f"In allen leeren Büros im Haus kann das Deckenlicht aus. Dazu kommt der Sparbetrieb für Etagen, auf denen in Büros und Besprechungsräumen zusammen weniger als {n} Leute "
+                f"sind: Dort geht das Flurlicht aus, leere Büros kommen auf {p['low']} Grad, und in besetzten Büros senkst du die Heizung auf {p['cap']} Grad, falls sie höher eingestellt ist. "
+                f"Für beides gilt: Die Büros vom Team {team} bleiben unverändert, die Leute dort zählen aber mit.")
+    if v == 0:
+        return (f"Not much going on today. For every floor, add up how many people are currently in the offices and meeting rooms there. Floors with fewer than {n} people go into saving mode: "
+                f"hallway light off, empty offices ceiling light off and heating to {p['low']} degrees, in occupied offices only turn heating that is set above {p['cap']} degrees down to "
+                f"{p['cap']} degrees. On the other floors you only turn off the ceiling light in the empty offices. Count the {team} team everywhere, but don't change "
+                f"anything in its offices.")
+    return (f"The ceiling light can go off in all empty offices in the building. On top of that comes saving mode for floors with fewer than {n} people in offices and meeting rooms "
+            f"together: there the hallway light goes off, empty offices go to {p['low']} degrees, and in occupied offices you lower the heating to {p['cap']} degrees if it is set higher. "
+            f"For both of these: the offices of the {team} team stay unchanged, but the people there do count.")
+
+
+# --- heating by the average of a team
+
+def average_sample(M, rnd):
+    cold = rnd.choice([19, 19.5, 20, 20.5, 21, 21.5])
+    return dict(cold=cold, warm=cold + rnd.choice([1, 1.5, 2, 2.5, 3]), up=rnd.choice([1, 1.5, 2]), down=rnd.choice([1, 1.5, 2]), window=True, mean=True,
+                floors=pick_floors(M, rnd, 5) if big(M) else M["floors"])
+
+
+def average_groups(M, p):
+    for t in M["teams"]:
+        g = [o for o in offices(M, p["floors"]) if o["team"] == t and not (p["window"] and o["window"])]
+        if g:
+            yield t, g, sum(o["temp"] for o in g) / len(g)
+
+
+def average_solve(M, p):
+    end = {}
+    for _, g, mean in average_groups(M, p):
+        for o in g:
+            x = mean if p["mean"] else o["temp"]
+            step = p["up"] if x < p["cold"] else -p["down"] if x > p["warm"] else 0
+            if step:
+                end[o_id("heat", o["no"])] = heat(o["set"] + step)
+    return end
+
+
+def average_ok(M, p):
+    m = [mean for _, _, mean in average_groups(M, p)]
+    return (all(abs(x - y) >= 0.08 for x in m for y in (p["cold"], p["warm"])) and any(x < p["cold"] for x in m) and any(x > p["warm"] for x in m)
+            and any(p["cold"] < x < p["warm"] for x in m))
+
+
+def average_ablate(p):
+    return [drop(p, window=False), drop(p, mean=False)] + (less_floors(p) if len(p["floors"]) > 2 else [])
+
+
+def average_text(M, lang, p, v):
+    a, b, up, dn = (num(lang, p[k]) for k in ("cold", "warm", "up", "down"))
+    every = len(p["floors"]) == len(M["floors"])
+    if lang == "de":
+        where = "im Haus" if every else f"auf {floors_text(lang, p['floors'])}"
+        if v == 0:
+            return (f"Rechne für jedes Team aus, wie warm es in seinen Büros {where} im Durchschnitt gerade ist. Büros mit offenem Fenster zählen nicht mit und bleiben, wie sie sind. Liegt der "
+                    f"Durchschnitt eines Teams unter {a} Grad, stell in allen seinen mitgezählten Büros die Heizung {up} Grad höher als jetzt. Liegt er über {b} Grad, {dn} Grad niedriger. "
+                    f"Bei den Teams dazwischen bleibt alles.")
+        return (f"Heizung nach Teams, nur Büros {where} mit geschlossenem Fenster: Es kommt auf den Mittelwert der Raumtemperaturen je Team an, nicht auf das einzelne Büro. Teams über {b} "
+                f"Grad im Mittel bekommen überall {dn} Grad weniger Solltemperatur, Teams unter {a} Grad im Mittel überall {up} Grad mehr. Sonst nichts ändern, und Büros mit offenem Fenster "
+                f"lässt du ganz weg, auch beim Rechnen.")
+    where = "in the building" if every else f"on {floors_text(lang, p['floors'])}"
+    d = lambda s: f"{s} degree{'' if s == '1' else 's'}"  # noqa: E731
+    if v == 0:
+        return (f"For each team, work out how warm it currently is in its offices {where} on average. Offices with an open window do not count and stay as they are. If a team's average is "
+                f"below {a} degrees, set the heating in all of its counted offices {d(up)} higher than now. If it is above {b} degrees, {d(dn)} lower. For the teams in between everything "
+                f"stays as it is.")
+    return (f"Heating by team, only offices {where} with the window closed: what matters is the mean room temperature per team, not the single office. Teams above {b} degrees on average get "
+            f"{d(dn)} less on the setpoint everywhere, teams below {a} degrees on average get {d(up)} more everywhere. Change nothing else, and leave offices with an open window out "
+            f"completely, also when calculating.")
+
+
+# --- work orders: three independent jobs in one message
+
+def order_functions(parts):
+    """The jobs use different devices, so the expected result is simply all of them together."""
+    kinds = [KINDS[c] for c in parts]
+
+    def good(M, k, p):
+        end = p and (k[4] is None or k[4](M, p)) and k[1](M, p)
+        return end and len(changed(M, end)) >= 2 and all(k[1](M, a) != end for a in k[2](p))
+
+    def sample(M, rnd):
+        return dict(parts=[next(p for p in (k[0](M, rnd) for _ in range(20000)) if good(M, k, p)) for k in kinds])
+
+    def solve(M, p):
+        ends = [k[1](M, x) for k, x in zip(kinds, p["parts"])]
+        end = {i: w for e in ends for i, w in e.items()}
+        assert len(end) == sum(map(len, ends)), "two jobs want the same device"
+        return end
+
+    def ablate(p):
+        return [dict(parts=p["parts"][:i] + [a] + p["parts"][i + 1:]) for i, k in enumerate(kinds) for a in k[2](p["parts"][i])]
+
+    def text(M, lang, p, v):
+        ts = [k[3](M, lang, x, (v + i) % 2) for i, (k, x) in enumerate(zip(kinds, p["parts"]))]
+        if v:
+            ts.reverse()
+        intro = {"de": ("Drei Dinge, bitte alle jetzt erledigen.", "Hier ist deine Liste für jetzt."), "en": ("Three things, please do all of them now.", "Here is your list for now.")}[lang][v]
+        return " ".join([intro] + [f"{i}) {t}" for i, t in enumerate(ts, 1)])
+
+    def ok(M, p):
+        return len(solve(M, p)) <= 80  # long, but every system can still write the commands in one reply
+
+    return sample, solve, ablate, text, ok
+
+
 TASKS = {  # category -> functions, number of changed devices (small, large)
     "feierabend": (closing_sample, closing_solve, closing_ablate, closing_text, None, (8, 26), (18, 48)),
     "raumvorbereitung": (prep_sample, prep_solve, prep_ablate, prep_text, None, (5, 16), (18, 48)),
@@ -929,12 +1269,27 @@ TASKS = {  # category -> functions, number of changed devices (small, large)
     "oeffnung": (opening_sample, opening_solve, opening_ablate, opening_text, None, (8, 26), (18, 60)),
     "korrektur": (undo_sample, undo_solve, undo_ablate, undo_text, None, (5, 16), (10, 34)),
 }
+HARD = {  # several steps that build on each other
+    "raumvergabe": (queue_sample, queue_solve, queue_ablate, queue_text, queue_ok, (7, 15), (12, 24)),
+    "ladebudget": (budget_sample, budget_solve, budget_ablate, budget_text, budget_ok, (2, 6), (4, 10)),
+    "etagenlimit": (limit_sample, limit_solve, limit_ablate, limit_text, limit_ok, (4, 16), (10, 40)),
+    "sparbetrieb": (quiet_sample, quiet_solve, quiet_ablate, quiet_text, quiet_ok, (5, 16), (15, 45)),
+    "teamschnitt": (average_sample, average_solve, average_ablate, average_text, average_ok, (3, 10), (8, 36)),
+}
+KINDS = TASKS | HARD
+ORDERS = {  # three jobs in one message
+    "auftrag_abend": order_functions(("feierabend", "raumvorbereitung", "lastspitze")) + ((16, 40), (30, 65)),
+    "auftrag_umzug": order_functions(("umzug", "lueftung", "lastspitze")) + ((14, 30), (24, 50)),
+    "auftrag_mittag": order_functions(("sonnenschutz", "heizrunde", "lueftung")) + ((10, 32), (28, 65)),
+    "auftrag_wochenende": order_functions(("wochenende", "lueftung", "ladebudget")) + ((16, 45), (35, 70)),
+    "auftrag_strom": order_functions(("stromfresser", "raumsuche", "ladebudget")) + ((8, 24), (16, 40)),
+}
 
 
-def tasks(M: dict, rnd: random.Random, per: int, seen: set[str]) -> list[dict]:
+def tasks(M: dict, rnd: random.Random, per: int, seen: set[str], kinds: dict) -> list[dict]:
     """per commands of each kind. Every rule matters: leaving one out changes the expected result."""
     out = []
-    for cat, (sample, solve, ablate, text, ok, small, large) in TASKS.items():
+    for cat, (sample, solve, ablate, text, ok, small, large) in kinds.items():
         lo, hi = large if big(M) else small
         got = tries = 0
         while got < per:
@@ -1036,10 +1391,10 @@ def fixed(M: dict) -> list[dict]:
 
 # ---------------------------------------------------------------------------------------------- main
 
-def rows_for(M: dict, lang: str, cases: list[dict], tag: str = "") -> list[dict]:
+def rows_for(M: dict, lang: str, cases: list[tuple[int, dict]], tag: str = "") -> list[dict]:
     cfg = SIZES[M["size"]]
     home, rows = cfg["home"][lang][0], []
-    for i, c in enumerate(cases, 1):
+    for i, c in cases:
         text = c["q"][lang] if "q" in c else c["text"](M, lang, c["p"], c["v"])
         row = dict(id=f"{home}-{tag}{cfg['level']}{i:03d}", home=home, level=cfg["level"], category=c["cat"], text=text if isinstance(text, str) else " → ".join(text))
         if not isinstance(text, str):
@@ -1058,10 +1413,14 @@ def main() -> None:
         M = build(size, random.Random(SIZES[size]["seed"]))
         seen: set[str] = set()
         rnd = random.Random(SEED + 100 + no)
-        cases = tasks(M, rnd, 4, seen) + questions(M, rnd, 2, seen) + fixed(M)
+        single = tasks(M, rnd, 4, seen, TASKS)
+        cases = list(enumerate(single + questions(M, rnd, 2, seen) + fixed(M), 1))
+        # One command per simple routine is enough. It is chosen by position (first, second, first, ...), and the numbers stay as they are.
+        cases = [(i, c) for i, c in cases if i > len(single) or (i - 1) % 4 == (i - 1) // 4 % 2]
+        cases += enumerate(tasks(M, rnd, 3, seen, HARD | ORDERS), len(single) + 15)
         if args.secret_seed is not None:
             rnd = random.Random(args.secret_seed + no)
-            cases = tasks(M, rnd, 1, seen) + questions(M, rnd, 1, seen)
+            cases = list(enumerate(tasks(M, rnd, 1, seen, TASKS | HARD | ORDERS) + questions(M, rnd, 1, seen), 1))
         for lang in ("de", "en"):
             home = SIZES[size]["home"][lang][0]
             folder = Path(args.out) / lang if args.secret_seed is not None else ROOT / "cases" / lang

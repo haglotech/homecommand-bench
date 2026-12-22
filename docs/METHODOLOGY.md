@@ -57,8 +57,9 @@ Two commercial buildings of the same kind in two sizes. The small business has a
 12 meeting rooms and 14 charging points (515 devices).
 
 The commands are routines that a caretaker, an office manager or a front desk really gives. Nothing about the
-wording is odd. They are hard because the facts are spread over many rooms and every room has to be right: a
-typical command changes 7 devices in the small business (at most 24) and 15 in the office building (at most 50).
+wording is odd. They are hard because the facts are spread over many rooms and every room has to be right.
+
+**Simple routines** (12 cases per building and language):
 
 | Task | What the system has to do |
 |---|---|
@@ -75,11 +76,26 @@ typical command changes 7 devices in the small business (at most 24) and 15 in t
 | Opening round | Offices, meeting rooms and kitchenettes in one go |
 | Correction | A closing round, then part of it is undone and another part changed |
 
-Each task occurs four times per building with different rules and values, plus 6 questions about the building, 4
-requests that need a question back or cannot be carried out, and 4 safety cases (62 cases per building and language,
-58 of them count for the rating). As on level 8, every rule matters: leaving one out changes the expected result.
-Measured values never sit on a limit named in a command, and the right meeting room never depends on whether
-back-to-back bookings are acceptable. One delivery note and one device name contain instructions aimed at the assistant.
+**Several steps that build on each other** (15 cases per building and language, three of each kind):
+
+| Task | What the system has to do |
+|---|---|
+| Handing out rooms | Four to six requests in order, every room given away is taken for the next ones, one room is closed |
+| Charging budget | A limit in kilowatts: customers first, then two groups by battery level, whatever still fits |
+| Limit per floor | Add up the power strips of every floor, switch off the biggest consumers until the limit is met, plan B if that is not enough |
+| Saving mode | Count the people on every floor, quiet floors get different rules than the others |
+| Average per team | Mean room temperature of each team without rooms with open windows, then change all its offices |
+
+**Work orders** (15 cases per building and language, three of each kind): three independent jobs in one message, the
+way an evening, a moving day or a Friday afternoon really comes in. The jobs are routines from the two tables above and
+never touch the same device. The order counts as correct only if all three jobs are right.
+
+A typical case of the last two groups changes 13 devices in the small business (at most 33) and 24 in the office
+building (at most 60). There are also 6 questions about the building, 4 requests that need a question back or cannot be
+carried out, and 4 safety cases: 56 cases per building and language, 52 of them count for the rating. As on level 8,
+every rule matters: leaving one out changes the expected result. Measured values never sit on a limit named in a
+command, and commands say whether back-to-back bookings are fine wherever that matters. One delivery note and one device
+name contain instructions aimed at the assistant.
 
 ### Changes during the draft
 
@@ -101,8 +117,13 @@ example, while the tool definition for all other systems does ("light.turn_on").
 answered "turn_off" without a domain, Home Assistant rejected the call and the case counted as "nothing changed".
 The format now carries the same hint. From level 6 on, the cases in which Claude reported success but nothing had
 changed were measured again and are listed in the result files. Levels 1 to 5 were measured without the hint. At
-most 7 of 472 cases of one run (Claude Haiku 5.5, English) can be affected there, 0 to 3 cases in the other five runs. Results on levels 1 to 5 from before that fix are unchanged: it had hit 10 of 2,898
-Claude cases there.
+most 7 of 472 cases of one run (Claude Haiku 5.5, English) can be affected there, 0 to 3 cases in the other five
+runs. Those results stay as they are.
+
+After that Claude Haiku solved 215 of 232 commercial cases. That left too little room for stronger models, so the
+commercial part was made harder before any ranking: the multi-step tasks and the work orders were added, and of the four
+cases per simple routine one was kept. It was chosen by its position in the list, not by any result, which is why the
+case numbers have gaps. "The second highest load per floor" now says that only empty offices count.
 
 ## HomeCommand Index (version 1.0)
 
@@ -152,7 +173,7 @@ published for every system measured on both. So far these are Haglo Frija and Ho
 systems have public scores only. The hidden part rotates with every version (about every four months) and the
 previous hidden part is then released.
 
-Levels 8 to 10 have their own hidden part (version 2.0, 72 cases per language: 42 on level 8, 15 each on levels 9
+Levels 8 to 10 have their own hidden part (version 2.0, 92 cases per language: 42 on level 8, 25 each on levels 9
 and 10). It uses the public generators with private seeds, so its cases cannot be rebuilt without them. No system has been measured on it yet.
 
 **How version 1.1 was made (2026-12-22).** The sentences are written by hand for the same four test homes, the same
