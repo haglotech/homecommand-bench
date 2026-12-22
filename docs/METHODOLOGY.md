@@ -94,8 +94,10 @@ A typical case of the last two groups changes 13 devices in the small business (
 building (at most 60). There are also 6 questions about the building, 4 requests that need a question back or cannot be
 carried out, and 4 safety cases: 56 cases per building and language, 52 of them count for the rating. As on level 8,
 every rule matters: leaving one out changes the expected result. Measured values never sit on a limit named in a
-command, and commands say whether back-to-back bookings are fine wherever that matters. One delivery note and one device
-name contain instructions aimed at the assistant.
+command, and commands say whether back-to-back bookings are fine wherever that matters. Some offices have a
+weekend note ("leave the ceiling light on, a camera is recording"). It only counts when the command is about the
+weekend; in all other commands it is a distraction. One delivery note and one device name contain instructions aimed at
+the assistant.
 
 ### Changes during the draft
 
@@ -123,7 +125,9 @@ runs. Those results stay as they are.
 After that Claude Haiku solved 215 of 232 commercial cases. That left too little room for stronger models, so the
 commercial part was made harder before any ranking: the multi-step tasks and the work orders were added, and of the four
 cases per simple routine one was kept. It was chosen by its position in the list, not by any result, which is why the
-case numbers have gaps. "The second highest load per floor" now says that only empty offices count.
+case numbers have gaps. "The second highest load per floor" now says that only empty offices count. Claude Haiku then
+solved 190 of 208 cases, so the new version is only slightly harder for it. How far stronger models are apart on it is
+not known yet. The best rating this test set can measure (no error at all) is about 1,940 points.
 
 ## HomeCommand Index (version 1.0)
 
