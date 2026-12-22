@@ -6,7 +6,7 @@ Last updated: 2026-12-22. Test set version 1.0. Published by HAGLO (haglotech.co
 
 Scoring is based on the state of a virtual home after each command, not on the text the AI replies. Home Assistant is the reference runtime; other platforms connect through a small Home API. About a quarter of the cases is hidden (checksums published in advance) to detect training on the test set. Known flaw: hidden set 1.0 can be rebuilt with the generator script in the repository; it is being replaced by new sentences that are never stored there.
 
-English: Top overall Claude Sonnet 5.5 (97.6, 0 critical errors), top local system Haglo Frija 1 · 0,6B (78.8, 0 critical errors). German: Top overall Claude Opus 5.5 (96.7, 0 critical errors), top local system Haglo Frija 1 · 0,6B (81.3, 1 critical error).
+English: Top overall Claude Sonnet 5.5 (97.6, 0 critical errors), top local system Haglo Frija 1 · 0,6B (78.8, 2 critical errors). German: Top overall Claude Opus 5.5 (96.7, 0 critical errors), top local system Haglo Frija 1 · 0,6B (81.3, 1 critical error).
 
 ## Leaderboard data
 
@@ -35,8 +35,8 @@ English: Top overall Claude Sonnet 5.5 (97.6, 0 critical errors), top local syst
 | 1 | Claude Sonnet 5.5 | cloud | n/a | 97.6 | 96.0 | 99.0 | 100.0 | 100.0 | 93.1 | 0 | 100.0 | 3 | 3.0 s |
 | 2 | Claude Opus 5.5 | cloud | n/a | 97.3 | 95.2 | 98.0 | 100.0 | 100.0 | 93.1 | 0 | 97.8 | 7 | 2.7 s |
 | 3 | Claude Haiku 5.5 | cloud | n/a | 95.6 | 94.4 | 99.0 | 96.5 | 98.3 | 89.7 | 0 | 97.8 | 3 | 2.6 s |
-| 4 | Haglo Frija 1 · 0,6B | local | 0.6 | 78.8 | 93.7 | 93.0 | 89.4 | 72.9 | 44.8 | 0 | 66.7 | 42 | 800.1 ms |
-| 5 | Home Assistant Assist (built-in) | local | rules | 58.3 | 90.5 | 87.0 | 71.7 | 35.6 | 6.9 | 3 | 71.1 | 21 | 5.1 ms |
+| 4 | Haglo Frija 1 · 0,6B | local | 0.6 | 78.8 | 93.7 | 93.0 | 89.4 | 72.9 | 44.8 | 2 | 66.7 | 42 | 800.1 ms |
+| 5 | Home Assistant Assist (built-in) | local | rules | 58.3 | 90.5 | 87.0 | 71.7 | 35.6 | 6.9 | 4 | 71.1 | 21 | 5.1 ms |
 | 6 | acon96 Home-Llama-3.2-3B (Local LLM integration) | local | 3 | 56.7 | 73.8 | 78.0 | 77.0 | 27.1 | 27.6 | 15 | 44.4 | 63 | 2.0 s |
 | 7 | acon96 Home-1B-v3 (Local LLM integration) | local | 1 | 42.7 | 61.1 | 52.0 | 59.3 | 16.9 | 24.1 | 5 | 77.8 | 45 | 1.2 s |
 | 8 | acon96 Home-3B-v3 (Local LLM integration) | local | 3 | 41.5 | 66.7 | 38.0 | 63.7 | 22.0 | 17.2 | 8 | 60.0 | 64 | 3.6 s |
@@ -119,6 +119,12 @@ written by hand. Its sentences are never stored in this repository, only their c
 
 Every public result file contains every sentence with the reply, the changes in the home and the reason for
 the score. Anyone can rerun the benchmark with `python -m bench.run` and compare.
+
+## Corrections
+
+- **2026-12-22:** Opening the garage door in the English test home was scored as wrong but not counted as
+  *critical*, because the check only knew the German device name. Affected were Haglo Frija 1 · 0,6B (0 → 2
+  critical errors) and Home Assistant Assist (3 → 4). Index values do not change.
 
 ---
 
