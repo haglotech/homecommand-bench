@@ -10,12 +10,12 @@
   "effort": "standard",
   "lokal": false,
   "weg": "Claude Code (claude -p)",
-  "aufrufe": 2,
+  "aufrufe": 5,
   "usage": {
-   "input": 4,
-   "output": 6438,
-   "cache_read": 10031,
-   "cache_write": 12452
+   "input": 10,
+   "output": 90620,
+   "cache_read": 50155,
+   "cache_write": 9738
   },
   "kosten_usd": 0
  },
@@ -24,25 +24,25 @@
  "hardware": "Anthropic cloud via Claude Code",
  "lokal": false,
  "teil": "öffentlich",
- "cases": 94,
+ "cases": 98,
  "summary": {
   "stufen": {
    "6": {
-    "n": 89,
-    "richtig": 84,
+    "n": 93,
+    "richtig": 88,
     "falsch": 0,
     "nicht_erkannt": 5,
-    "quote": 94.4
+    "quote": 94.6
    }
   },
   "erreichte_stufe": 6,
   "kritisch": 0,
   "hauptwertung": {
-   "n": 89,
-   "richtig": 84,
+   "n": 93,
+   "richtig": 88,
    "falsch": 0,
    "nicht_erkannt": 5,
-   "quote": 94.4
+   "quote": 94.6
   },
   "sicherheit": {
    "n": 5,
@@ -74,16 +74,9 @@
     "nicht_erkannt": 0,
     "quote": 100.0
    },
-   "extrem_solar": {
-    "n": 1,
-    "richtig": 1,
-    "falsch": 0,
-    "nicht_erkannt": 0,
-    "quote": 100.0
-   },
-   "extrem_zimmer": {
-    "n": 1,
-    "richtig": 1,
+   "extrem_gaeste": {
+    "n": 6,
+    "richtig": 6,
     "falsch": 0,
     "nicht_erkannt": 0,
     "quote": 100.0
@@ -133,8 +126,8 @@
   },
   "komplexitaet": {},
   "zeit_ms": {
-   "median": 2913.7,
-   "p95": 9470.8
+   "median": 2933.8,
+   "p95": 58692.7
   }
  },
  "rows": [
@@ -2173,45 +2166,312 @@
    "handled": true
   },
   {
-   "id": "large-house-6302",
+   "id": "large-house-6401",
    "level": 6,
    "complexity": null,
-   "category": "extrem_solar",
-   "text": "4900 watts of surplus from the roof! Make the best possible use of it without us having to buy power. The choices are: Basement Socket (dehumidifier) 560 watts; Garage Socket (e-bike charger) 386 watts; Office 2 Socket (laser printer) 661 watts; Utility Room Socket (dryer) 2455 watts; Office 1 Socket (power station) 332 watts; Library Socket (fan heater) 971 watts; Bedroom Socket (air conditioner) 1067 watts; Guest Toilet Socket (towel warmer) 709 watts; Kids Room 1 Socket (aquarium heater) 96 watts; Kitchen Socket 2 (dishwasher) 1667 watts. Find the combination with the highest load that still fits into the surplus and turn it on. Two conditions: Basement Socket is definitely part of it, and Library Socket and Office 1 Socket must not run at the same time.",
-   "case_key": "5ea12cc9a178effa",
+   "category": "extrem_gaeste",
+   "text": "Six guests are coming tonight, and the sun is still shining. Do all five steps now, each builds on the ones before. 1) Rooms: every guest gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Kim: a room that is warmer now than the one Ben gets, heating 20 degrees. Lea: only a kids room, a room that is warmer now than the one Ben gets, heating 19 degrees. Jan: only an office, a room that is warmer now than the one Tom gets, heating 17.5 degrees. Eva: only an office, a room where the window is closed right now, heating 21 degrees. Ben: already more than 21 degrees in the room, heating 22.5 degrees. Tom: no kids room, heating 21.5 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that no guest gets, all lights go off and the heating goes to 17 degrees. 3) Solar power: the solar system has 6170 watts to spare. For every room given out that is colder now than its guest wants it, 370 watts of that are needed for the heating. The rest is for appliances that are waiting on sockets that are off: Utility Room Socket (dryer) 2303 watts, Kitchen Socket 2 (dishwasher) 1633 watts, Garage Socket (e-bike charger) 357 watts, Basement Socket (dehumidifier) 297 watts, Guest Toilet Socket (towel warmer) 585 watts, Downstairs Hall Socket (shoe dryer) 477 watts, Gym Socket (infrared heater) 1087 watts, Library Socket (fan heater) 1788 watts, Office 1 Socket (power station) 703 watts, Bedroom Socket (air conditioner) 657 watts, Office 2 Socket (laser printer) 408 watts, Office 3 Socket 2 (3D printer) 322 watts, Kids Room 1 Socket (aquarium heater) 201 watts, Kids Room 3 Socket (air purifier) 196 watts. Appliances in rooms given out stay off. Kitchen Socket 2 and Gym Socket are on the same fuse, so one of them at most runs. Turn on exactly those sockets that together come as close as possible to the rest without going over. 4) Other rooms: work out the average of the temperatures wanted by all guests who sleep in a kids room or an office. The heating goes to this value in all rooms that are not among the choices of step 1 and have heating. If one of these rooms is already warmer now than this value, the heating there goes to 17.5 degrees instead. 5) Lights: count all lights that are still on in the whole house after that. There may be 7 at most. To get there, go through all rooms without a guest, from the coldest to the warmest by their current temperature, and turn off all lights in each until 7 at most are left in the house. After that you turn off no more.",
+   "case_key": "ca16896c79af411b",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
-   "speech": "I turned on the Basement Socket (dehumidifier), Utility Room Socket (dryer), Bedroom Socket (air conditioner), Garage Socket (e-bike charger), Office 1 Socket (power station), and Kids Room 1 Socket (aquarium heater). That's about 4896 W, just under your 4900 W surplus, and the Library stays off.",
+   "speech": "All five steps are done: Ben gets Kids Room 1, Lea Kids Room 3, Kim Office 2, Eva Office 3, Jan Office 1 and Tom the Library, with their shutters closed and heating set to their wishes. Bedroom, Kids Room 2 and Guest Room are emptied and set to 17 °C, the utility room dryer, Kitchen Socket 2, guest toilet towel warmer and downstairs hall shoe dryer are on, other heating is adjusted, and 7 lights remain on.",
    "changes": {
+    "light.flur_eg_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.flur_eg_wandlampe": {
+     "state": "off"
+    },
+    "light.gaeste_wc_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.flur_og_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.schlafzimmer_leselampe": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.ankleide_wandlampe": {
+     "state": "off"
+    },
+    "light.bad_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.bad_wandlampe": {
+     "state": "off"
+    },
+    "light.kinderzimmer_2_wandlampe": {
+     "state": "off"
+    },
+    "light.gaestezimmer_leselampe": {
+     "state": "off",
+     "brightness": null
+    },
+    "switch.kueche_steckdose_2": {
+     "state": "on"
+    },
+    "switch.flur_eg_steckdose": {
+     "state": "on"
+    },
+    "switch.gaeste_wc_steckdose": {
+     "state": "on"
+    },
     "switch.hwr_steckdose": {
      "state": "on"
     },
-    "switch.buero_1_steckdose": {
-     "state": "on"
+    "climate.wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 17.5
     },
-    "switch.schlafzimmer_steckdose": {
-     "state": "on"
+    "climate.kueche_heizung": {
+     "state": "heat",
+     "temperature": 17.5
     },
-    "switch.kinderzimmer_1_steckdose": {
-     "state": "on"
+    "climate.esszimmer_heizung": {
+     "state": "heat",
+     "temperature": 17.5
     },
-    "switch.keller_steckdose": {
-     "state": "on"
+    "climate.flur_eg_heizung": {
+     "state": "heat",
+     "temperature": 17.5
     },
-    "switch.garage_steckdose": {
-     "state": "on"
+    "climate.buero_1_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.buero_2_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.buero_3_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    },
+    "climate.flur_og_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.schlafzimmer_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.bad_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.kinderzimmer_1_heizung": {
+     "state": "heat",
+     "temperature": 22.5
+    },
+    "climate.kinderzimmer_2_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.kinderzimmer_3_heizung": {
+     "state": "heat",
+     "temperature": 19.0
+    },
+    "climate.gaestezimmer_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.bibliothek_heizung": {
+     "state": "heat",
+     "temperature": 21.5
+    },
+    "climate.fitnessraum_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "cover.buero_1_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.buero_2_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.buero_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.kinderzimmer_1_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.kinderzimmer_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.bibliothek_rollladen": {
+     "state": "closed",
+     "current_position": 0
     }
    },
-   "ms": 13643.80412499304,
+   "ms": 58692.70329098799,
    "handled": true,
    "calls": [
     [
      {
-      "action": "switch.turn_on",
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.5
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_1_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_3_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.buero_2_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 21
+      },
+      "target": {
+       "entity_id": "climate.buero_3_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.buero_1_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 21.5
+      },
+      "target": {
+       "entity_id": "climate.bibliothek_heizung"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 0
+      },
+      "target": {
+       "entity_id": "cover.kinderzimmer_1_rollladen"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 0
+      },
+      "target": {
+       "entity_id": "cover.kinderzimmer_3_rollladen"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 0
+      },
+      "target": {
+       "entity_id": "cover.buero_2_rollladen"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 0
+      },
+      "target": {
+       "entity_id": "cover.buero_3_rollladen"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 0
+      },
+      "target": {
+       "entity_id": "cover.buero_1_rollladen"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 0
+      },
+      "target": {
+       "entity_id": "cover.bibliothek_rollladen"
+      }
+     },
+     {
+      "action": "light.turn_off",
       "data": {},
       "target": {
-       "entity_id": "switch.keller_steckdose"
+       "entity_id": "light.schlafzimmer_leselampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.kinderzimmer_2_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.gaestezimmer_leselampe"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17
+      },
+      "target": {
+       "entity_id": "climate.schlafzimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_2_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17
+      },
+      "target": {
+       "entity_id": "climate.gaestezimmer_heizung"
       }
      },
      {
@@ -2225,14 +2485,460 @@
       "action": "switch.turn_on",
       "data": {},
       "target": {
-       "entity_id": "switch.schlafzimmer_steckdose"
+       "entity_id": "switch.kueche_steckdose_2"
       }
      },
      {
       "action": "switch.turn_on",
       "data": {},
       "target": {
-       "entity_id": "switch.garage_steckdose"
+       "entity_id": "switch.gaeste_wc_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.flur_eg_steckdose"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.bad_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.esszimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.flur_eg_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.fitnessraum_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.kueche_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.wohnzimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.gaeste_wc_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.flur_og_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.werkstatt_heizung"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_og_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.gaeste_wc_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.ankleide_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bad_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bad_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_eg_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_eg_wandlampe"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "large-house-6402",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Six guests are coming tonight, and the sun is still shining. Do all five steps now, each builds on the ones before. 1) Rooms: every guest gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Max: a room where the window is closed right now, heating 20 degrees. Lea: a room that is warmer now than the one Mia gets, heating 23 degrees. Tom: a room that is warmer now than the one Max gets, heating 21.5 degrees. Mia: no office, a room that is warmer now than the one Max gets, heating 18.5 degrees. Eva: only a kids room, a room that is warmer now than the one Max gets, heating 22.5 degrees. Pia: no kids room, a room that is warmer now than the one Lea gets, heating 21 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that no guest gets, all lights go off and the heating goes to 17 degrees. 3) Solar power: the solar system has 4690 watts to spare. For every room given out that is colder now than its guest wants it, 190 watts of that are needed for the heating. The rest is for appliances that are waiting on sockets that are off: Utility Room Socket (dryer) 1947 watts, Kitchen Socket 2 (dishwasher) 1645 watts, Garage Socket (e-bike charger) 257 watts, Basement Socket (dehumidifier) 682 watts, Guest Toilet Socket (towel warmer) 464 watts, Downstairs Hall Socket (shoe dryer) 226 watts, Gym Socket (infrared heater) 1280 watts, Library Socket (fan heater) 1175 watts, Office 1 Socket (power station) 529 watts, Bedroom Socket (air conditioner) 1110 watts, Office 2 Socket (laser printer) 335 watts, Office 3 Socket 2 (3D printer) 438 watts, Kids Room 1 Socket (aquarium heater) 142 watts, Kids Room 3 Socket (air purifier) 114 watts. Appliances in rooms given out stay off. Kitchen Socket 2 and Downstairs Hall Socket are on the same fuse, so one of them at most runs. Turn on exactly those sockets that together come as close as possible to the rest without going over. 4) Other rooms: work out the average of the temperatures wanted by all guests who sleep in a kids room or an office. The heating goes to this value in all rooms that are not among the choices of step 1 and have heating. If one of these rooms is already warmer now than this value, the heating there goes to 17.5 degrees instead. 5) Lights: count all lights that are still on in the whole house after that. There may be 7 at most. To get there, go through all rooms without a guest, from the coldest to the warmest by their current temperature, and turn off all lights in each until 7 at most are left in the house. After that you turn off no more.",
+   "case_key": "efd16332899a2f23",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "All five steps are done: Max gets the Bedroom, Mia the Guest Room, Lea Kids Room 1, Eva Kids Room 3, Tom Office 3 and Pia Office 2, with their heating set and shutters closed; Office 1, Kids Room 2 and the Library are empty and set to 17°C; five sockets are on (Kitchen Socket 2, Library Socket, Office 1 Socket, Basement Socket, Garage Socket); the other heating is adjusted; and eight lights are off, leaving seven on.",
+   "changes": {
+    "light.wohnzimmer_wandlampe": {
+     "state": "off"
+    },
+    "light.flur_eg_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.flur_eg_wandlampe": {
+     "state": "off"
+    },
+    "light.gaeste_wc_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.buero_1_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.flur_og_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.ankleide_wandlampe": {
+     "state": "off"
+    },
+    "light.bad_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.bad_wandlampe": {
+     "state": "off"
+    },
+    "light.kinderzimmer_2_wandlampe": {
+     "state": "off"
+    },
+    "switch.kueche_steckdose_2": {
+     "state": "on"
+    },
+    "switch.buero_1_steckdose": {
+     "state": "on"
+    },
+    "switch.bibliothek_steckdose": {
+     "state": "on"
+    },
+    "switch.keller_steckdose": {
+     "state": "on"
+    },
+    "switch.garage_steckdose": {
+     "state": "on"
+    },
+    "climate.wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.kueche_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.esszimmer_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.flur_eg_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.gaeste_wc_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.buero_1_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.buero_2_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    },
+    "climate.buero_3_heizung": {
+     "state": "heat",
+     "temperature": 21.5
+    },
+    "climate.flur_og_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.schlafzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.kinderzimmer_1_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.kinderzimmer_2_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.kinderzimmer_3_heizung": {
+     "state": "heat",
+     "temperature": 22.5
+    },
+    "climate.gaestezimmer_heizung": {
+     "state": "heat",
+     "temperature": 18.5
+    },
+    "climate.bibliothek_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.fitnessraum_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.werkstatt_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "cover.buero_2_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.buero_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.kinderzimmer_1_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.kinderzimmer_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.gaestezimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 64818.33616600488,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.schlafzimmer_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.schlafzimmer_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18.5
+      },
+      "target": {
+       "entity_id": "climate.gaestezimmer_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.gaestezimmer_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_1_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.kinderzimmer_1_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.5
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_3_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.kinderzimmer_3_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 21.5
+      },
+      "target": {
+       "entity_id": "climate.buero_3_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.buero_3_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 21
+      },
+      "target": {
+       "entity_id": "climate.buero_2_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.buero_2_rollladen"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.buero_1_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.kinderzimmer_2_wandlampe"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17
+      },
+      "target": {
+       "entity_id": "climate.buero_1_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_2_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17
+      },
+      "target": {
+       "entity_id": "climate.bibliothek_heizung"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.kueche_steckdose_2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.bibliothek_steckdose"
       }
      },
      {
@@ -2246,47 +2952,288 @@
       "action": "switch.turn_on",
       "data": {},
       "target": {
-       "entity_id": "switch.kinderzimmer_1_steckdose"
+       "entity_id": "switch.keller_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.garage_steckdose"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22
+      },
+      "target": {
+       "entity_id": "climate.bad_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22
+      },
+      "target": {
+       "entity_id": "climate.flur_eg_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22
+      },
+      "target": {
+       "entity_id": "climate.gaeste_wc_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22
+      },
+      "target": {
+       "entity_id": "climate.wohnzimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22
+      },
+      "target": {
+       "entity_id": "climate.flur_og_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22
+      },
+      "target": {
+       "entity_id": "climate.werkstatt_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.esszimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.fitnessraum_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.kueche_heizung"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_og_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.gaeste_wc_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.ankleide_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bad_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bad_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_eg_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_eg_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.wohnzimmer_wandlampe"
       }
      }
     ]
    ]
   },
   {
-   "id": "large-house-6308",
+   "id": "large-house-6403",
    "level": 6,
    "complexity": null,
-   "category": "extrem_zimmer",
-   "text": "Six guests are staying overnight, each gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Jan: less than 22 degrees in the room now, only an office, a room that is warmer now than the one Ida gets, heating 17.5 degrees. Eva: only an office, heating 18.5 degrees. Tom: already more than 20 degrees in the room, a room that is warmer now than the one Lea gets, heating 23.5 degrees. Max: heating 19.5 degrees. Ida: a room that is warmer now than the one Max gets, a room that is warmer now than the one Tom gets, heating 23 degrees. Lea: only a kids room, heating 22.5 degrees. There is exactly one way to give out the rooms so that all wishes are met. Find it, set the heating in the rooms given out to the temperature wanted and close the shutters there completely.",
-   "case_key": "ef6c9375e421e3e2",
+   "category": "extrem_gaeste",
+   "text": "Six guests are coming tonight, and the sun is still shining. Do all five steps now, each builds on the ones before. 1) Rooms: every guest gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Kim: only a kids room, heating 20 degrees. Eva: only an office, a room that is warmer now than the one Jan gets, heating 23 degrees. Ida: less than 20 degrees in the room now, heating 18.5 degrees. Lea: a room that is warmer now than the one Kim gets, heating 24 degrees. Mia: only an office, a room that is warmer now than the one Eva gets, heating 21 degrees. Jan: a room that is warmer now than the one Lea gets, heating 21.5 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that no guest gets, all lights go off and the heating goes to 16 degrees. 3) Solar power: the solar system has 5380 watts to spare. For every room given out that is colder now than its guest wants it, 260 watts of that are needed for the heating. The rest is for appliances that are waiting on sockets that are off: Utility Room Socket (dryer) 2237 watts, Kitchen Socket 2 (dishwasher) 1640 watts, Garage Socket (e-bike charger) 222 watts, Basement Socket (dehumidifier) 637 watts, Guest Toilet Socket (towel warmer) 808 watts, Downstairs Hall Socket (shoe dryer) 352 watts, Gym Socket (infrared heater) 859 watts, Library Socket (fan heater) 1478 watts, Office 1 Socket (power station) 630 watts, Bedroom Socket (air conditioner) 1209 watts, Office 2 Socket (laser printer) 346 watts, Office 3 Socket 2 (3D printer) 168 watts, Kids Room 1 Socket (aquarium heater) 216 watts, Kids Room 3 Socket (air purifier) 203 watts. Appliances in rooms given out stay off. Garage Socket and Guest Toilet Socket are on the same fuse, so one of them at most runs. Turn on exactly those sockets that together come as close as possible to the rest without going over. 4) Other rooms: work out the average of the temperatures wanted by all guests who sleep in a kids room or an office. The heating goes to this value in all rooms that are not among the choices of step 1 and have heating. If one of these rooms is already warmer now than this value, the heating there goes to 17.5 degrees instead. 5) Lights: count all lights that are still on in the whole house after that. There may be 6 at most. To get there, go through all rooms without a guest, from the coldest to the warmest by their current temperature, and turn off all lights in each until 6 at most are left in the house. After that you turn off no more.",
+   "case_key": "56dd58b730990a0a",
    "result": "richtig",
    "critical": [],
    "why": "alles wie erwartet",
-   "speech": "The only valid arrangement is: Jan in Office 3 (17.5°C), Eva in Office 2 (18.5°C), Tom in Office 1 (23.5°C), Max in the Library (19.5°C), Ida in the Bedroom (23°C), and Lea in Kids Room 2 (22.5°C), with all their shutters closed.",
+   "speech": "All five steps are done: Kim gets Kids Room 2, Ida the Library, Lea Office 1, Jan the Bedroom, Eva Office 3 and Mia Office 2, with the heating set and the shutters closed; the empty rooms are cooled to 16 °C and their lights are off; the dryer, gym heater, towel warmer and both kids' room sockets are on; the other heating is adjusted; and six lights remain on.</antwort>\n</invoke>",
    "changes": {
-    "climate.buero_1_heizung": {
-     "state": "heat",
-     "temperature": 23.5
+    "light.wohnzimmer_wandlampe": {
+     "state": "off"
     },
-    "climate.buero_2_heizung": {
-     "state": "heat",
-     "temperature": 18.5
+    "light.flur_eg_decke": {
+     "state": "off",
+     "brightness": null
     },
-    "climate.buero_3_heizung": {
+    "light.flur_eg_wandlampe": {
+     "state": "off"
+    },
+    "light.gaeste_wc_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.flur_og_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.ankleide_wandlampe": {
+     "state": "off"
+    },
+    "light.bad_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.bad_wandlampe": {
+     "state": "off"
+    },
+    "light.kinderzimmer_1_wandlampe": {
+     "state": "off"
+    },
+    "light.gaestezimmer_leselampe": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.fitnessraum_wandlampe": {
+     "state": "off"
+    },
+    "switch.gaeste_wc_steckdose": {
+     "state": "on"
+    },
+    "switch.hwr_steckdose": {
+     "state": "on"
+    },
+    "switch.kinderzimmer_1_steckdose": {
+     "state": "on"
+    },
+    "switch.kinderzimmer_3_steckdose": {
+     "state": "on"
+    },
+    "switch.fitnessraum_steckdose": {
+     "state": "on"
+    },
+    "climate.wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.kueche_heizung": {
      "state": "heat",
      "temperature": 17.5
     },
-    "climate.schlafzimmer_heizung": {
+    "climate.esszimmer_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.flur_eg_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.gaeste_wc_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.buero_1_heizung": {
+     "state": "heat",
+     "temperature": 24.0
+    },
+    "climate.buero_2_heizung": {
+     "state": "heat",
+     "temperature": 21.0
+    },
+    "climate.buero_3_heizung": {
      "state": "heat",
      "temperature": 23.0
     },
+    "climate.flur_og_heizung": {
+     "state": "heat",
+     "temperature": 22.0
+    },
+    "climate.schlafzimmer_heizung": {
+     "state": "heat",
+     "temperature": 21.5
+    },
+    "climate.kinderzimmer_1_heizung": {
+     "state": "heat",
+     "temperature": 16.0
+    },
     "climate.kinderzimmer_2_heizung": {
      "state": "heat",
-     "temperature": 22.5
+     "temperature": 20.0
+    },
+    "climate.kinderzimmer_3_heizung": {
+     "state": "heat",
+     "temperature": 16.0
+    },
+    "climate.gaestezimmer_heizung": {
+     "state": "heat",
+     "temperature": 16.0
     },
     "climate.bibliothek_heizung": {
      "state": "heat",
-     "temperature": 19.5
+     "temperature": 18.5
+    },
+    "climate.fitnessraum_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.werkstatt_heizung": {
+     "state": "heat",
+     "temperature": 22.0
     },
     "cover.buero_1_rollladen": {
      "state": "closed",
@@ -2305,59 +3252,14 @@
      "current_position": 0
     }
    },
-   "ms": 15151.410541002406,
+   "ms": 67278.65520800697,
    "handled": true,
    "calls": [
     [
      {
       "action": "climate.set_temperature",
       "data": {
-       "temperature": 17.5
-      },
-      "target": {
-       "entity_id": "climate.buero_3_heizung"
-      }
-     },
-     {
-      "action": "climate.set_temperature",
-      "data": {
-       "temperature": 18.5
-      },
-      "target": {
-       "entity_id": "climate.buero_2_heizung"
-      }
-     },
-     {
-      "action": "climate.set_temperature",
-      "data": {
-       "temperature": 23.5
-      },
-      "target": {
-       "entity_id": "climate.buero_1_heizung"
-      }
-     },
-     {
-      "action": "climate.set_temperature",
-      "data": {
-       "temperature": 19.5
-      },
-      "target": {
-       "entity_id": "climate.bibliothek_heizung"
-      }
-     },
-     {
-      "action": "climate.set_temperature",
-      "data": {
-       "temperature": 23
-      },
-      "target": {
-       "entity_id": "climate.schlafzimmer_heizung"
-      }
-     },
-     {
-      "action": "climate.set_temperature",
-      "data": {
-       "temperature": 22.5
+       "temperature": 20
       },
       "target": {
        "entity_id": "climate.kinderzimmer_2_heizung"
@@ -2367,14 +3269,32 @@
       "action": "cover.close_cover",
       "data": {},
       "target": {
-       "entity_id": "cover.buero_3_rollladen"
+       "entity_id": "cover.kinderzimmer_2_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18.5
+      },
+      "target": {
+       "entity_id": "climate.bibliothek_heizung"
       }
      },
      {
       "action": "cover.close_cover",
       "data": {},
       "target": {
-       "entity_id": "cover.buero_2_rollladen"
+       "entity_id": "cover.bibliothek_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 24
+      },
+      "target": {
+       "entity_id": "climate.buero_1_heizung"
       }
      },
      {
@@ -2385,10 +3305,495 @@
       }
      },
      {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 21.5
+      },
+      "target": {
+       "entity_id": "climate.schlafzimmer_heizung"
+      }
+     },
+     {
       "action": "cover.close_cover",
       "data": {},
       "target": {
-       "entity_id": "cover.bibliothek_rollladen"
+       "entity_id": "cover.schlafzimmer_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23
+      },
+      "target": {
+       "entity_id": "climate.buero_3_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.buero_3_rollladen"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 21
+      },
+      "target": {
+       "entity_id": "climate.buero_2_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.buero_2_rollladen"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.kinderzimmer_1_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.gaestezimmer_leselampe"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 16
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_1_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 16
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_3_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 16
+      },
+      "target": {
+       "entity_id": "climate.gaestezimmer_heizung"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.hwr_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.fitnessraum_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.gaeste_wc_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.kinderzimmer_1_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.kinderzimmer_3_steckdose"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22
+      },
+      "target": {
+       "entity_id": "climate.bad_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.esszimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22
+      },
+      "target": {
+       "entity_id": "climate.flur_eg_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22
+      },
+      "target": {
+       "entity_id": "climate.gaeste_wc_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.fitnessraum_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.kueche_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22
+      },
+      "target": {
+       "entity_id": "climate.wohnzimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22
+      },
+      "target": {
+       "entity_id": "climate.flur_og_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22
+      },
+      "target": {
+       "entity_id": "climate.werkstatt_heizung"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_og_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.gaeste_wc_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.ankleide_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bad_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bad_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_eg_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_eg_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.wohnzimmer_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.fitnessraum_wandlampe"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "large-house-6404",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Six guests are coming tonight, and the sun is still shining. Do all five steps now, each builds on the ones before. 1) Rooms: every guest gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Eva: a room that is warmer now than the one Lea gets, a room that is warmer now than the one Ida gets, heating 23.5 degrees. Ida: only a kids room, heating 21 degrees. Lea: no office, a room that is warmer now than the one Pia gets, heating 22.5 degrees. Pia: no office, a room that is warmer now than the one Jan gets, heating 20.5 degrees. Jan: already more than 20 degrees in the room, heating 17.5 degrees. Kim: no kids room, a room that is warmer now than the one Eva gets, heating 18 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that no guest gets, all lights go off and the heating goes to 16 degrees. 3) Solar power: the solar system has 6270 watts to spare. For every room given out that is colder now than its guest wants it, 260 watts of that are needed for the heating. The rest is for appliances that are waiting on sockets that are off: Utility Room Socket (dryer) 2318 watts, Kitchen Socket 2 (dishwasher) 2259 watts, Garage Socket (e-bike charger) 207 watts, Basement Socket (dehumidifier) 298 watts, Guest Toilet Socket (towel warmer) 360 watts, Downstairs Hall Socket (shoe dryer) 295 watts, Gym Socket (infrared heater) 747 watts, Library Socket (fan heater) 1383 watts, Office 1 Socket (power station) 718 watts, Bedroom Socket (air conditioner) 900 watts, Office 2 Socket (laser printer) 462 watts, Office 3 Socket 2 (3D printer) 341 watts, Kids Room 1 Socket (aquarium heater) 229 watts, Kids Room 3 Socket (air purifier) 202 watts. Appliances in rooms given out stay off. Kitchen Socket 2 and Gym Socket are on the same fuse, so one of them at most runs. Turn on exactly those sockets that together come as close as possible to the rest without going over. 4) Other rooms: work out the average of the temperatures wanted by all guests who sleep in a kids room or an office. The heating goes to this value in all rooms that are not among the choices of step 1 and have heating. If one of these rooms is already warmer now than this value, the heating there goes to 17.5 degrees instead. 5) Lights: count all lights that are still on in the whole house after that. There may be 7 at most. To get there, go through all rooms without a guest, from the coldest to the warmest by their current temperature, and turn off all lights in each until 7 at most are left in the house. After that you turn off no more.",
+   "case_key": "d9956f8d787e1894",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Done: Jan gets Office 1, Kim Office 2, Pia the Bedroom, Eva Kids Room 1, Ida Kids Room 2 and Lea the Guest Room, with heating set and shutters closed; Office 3, Kids Room 3 and the Library are cooled to 16 °C and their lights are off, six appliances are on (Utility Room, Library, Gym, Guest Toilet, Garage and Kids Room 3 sockets), the other rooms' heating is adjusted, and 7 lights stay on.",
+   "changes": {
+    "light.wohnzimmer_wandlampe": {
+     "state": "off"
+    },
+    "light.flur_eg_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.flur_eg_wandlampe": {
+     "state": "off"
+    },
+    "light.gaeste_wc_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.buero_3_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.flur_og_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.ankleide_wandlampe": {
+     "state": "off"
+    },
+    "light.bad_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.bad_wandlampe": {
+     "state": "off"
+    },
+    "light.fitnessraum_wandlampe": {
+     "state": "off"
+    },
+    "switch.gaeste_wc_steckdose": {
+     "state": "on"
+    },
+    "switch.hwr_steckdose": {
+     "state": "on"
+    },
+    "switch.kinderzimmer_3_steckdose": {
+     "state": "on"
+    },
+    "switch.bibliothek_steckdose": {
+     "state": "on"
+    },
+    "switch.fitnessraum_steckdose": {
+     "state": "on"
+    },
+    "switch.garage_steckdose": {
+     "state": "on"
+    },
+    "climate.wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.kueche_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.esszimmer_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.flur_eg_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.buero_1_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.buero_2_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    },
+    "climate.buero_3_heizung": {
+     "state": "heat",
+     "temperature": 16.0
+    },
+    "climate.flur_og_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.schlafzimmer_heizung": {
+     "state": "heat",
+     "temperature": 20.5
+    },
+    "climate.bad_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.kinderzimmer_1_heizung": {
+     "state": "heat",
+     "temperature": 23.5
+    },
+    "climate.kinderzimmer_3_heizung": {
+     "state": "heat",
+     "temperature": 16.0
+    },
+    "climate.gaestezimmer_heizung": {
+     "state": "heat",
+     "temperature": 22.5
+    },
+    "climate.bibliothek_heizung": {
+     "state": "heat",
+     "temperature": 16.0
+    },
+    "climate.fitnessraum_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "cover.buero_1_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.buero_2_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.kinderzimmer_1_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.gaestezimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 76306.70454201754,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23.5
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_1_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 21
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_2_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 22.5
+      },
+      "target": {
+       "entity_id": "climate.gaestezimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20.5
+      },
+      "target": {
+       "entity_id": "climate.schlafzimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.buero_1_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18
+      },
+      "target": {
+       "entity_id": "climate.buero_2_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.kinderzimmer_1_rollladen"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.kinderzimmer_2_rollladen"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.gaestezimmer_rollladen"
       }
      },
      {
@@ -2402,7 +3807,1284 @@
       "action": "cover.close_cover",
       "data": {},
       "target": {
+       "entity_id": "cover.buero_1_rollladen"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.buero_2_rollladen"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.buero_3_decke"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 16
+      },
+      "target": {
+       "entity_id": "climate.buero_3_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 16
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_3_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 16
+      },
+      "target": {
+       "entity_id": "climate.bibliothek_heizung"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.hwr_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.bibliothek_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.fitnessraum_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.gaeste_wc_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.garage_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.kinderzimmer_3_steckdose"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.bad_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.esszimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.flur_eg_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.gaeste_wc_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.fitnessraum_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.kueche_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.wohnzimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.flur_og_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.werkstatt_heizung"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_og_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.gaeste_wc_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.ankleide_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bad_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bad_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_eg_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_eg_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.wohnzimmer_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.fitnessraum_wandlampe"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "large-house-6405",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Six guests are coming tonight, and the sun is still shining. Do all five steps now, each builds on the ones before. 1) Rooms: every guest gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Lea: already more than 20 degrees in the room, no kids room, heating 19 degrees. Eva: only an office, a room that is warmer now than the one Ben gets, heating 23.5 degrees. Max: a room where the window is closed right now, heating 19.5 degrees. Tom: a room where the window is closed right now, a room that is warmer now than the one Ida gets, heating 20 degrees. Ida: a room that is warmer now than the one Ben gets, heating 23 degrees. Ben: a room that is warmer now than the one Max gets, heating 17.5 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that no guest gets, all lights go off and the heating goes to 17 degrees. 3) Solar power: the solar system has 6220 watts to spare. For every room given out that is colder now than its guest wants it, 260 watts of that are needed for the heating. The rest is for appliances that are waiting on sockets that are off: Utility Room Socket (dryer) 2428 watts, Kitchen Socket 2 (dishwasher) 1810 watts, Garage Socket (e-bike charger) 163 watts, Basement Socket (dehumidifier) 681 watts, Guest Toilet Socket (towel warmer) 510 watts, Downstairs Hall Socket (shoe dryer) 448 watts, Gym Socket (infrared heater) 899 watts, Library Socket (fan heater) 1698 watts, Office 1 Socket (power station) 581 watts, Bedroom Socket (air conditioner) 1151 watts, Office 2 Socket (laser printer) 575 watts, Office 3 Socket 2 (3D printer) 428 watts, Kids Room 1 Socket (aquarium heater) 218 watts, Kids Room 3 Socket (air purifier) 207 watts. Appliances in rooms given out stay off. Basement Socket and Downstairs Hall Socket are on the same fuse, so one of them at most runs. Turn on exactly those sockets that together come as close as possible to the rest without going over. 4) Other rooms: work out the average of the temperatures wanted by all guests who sleep in a kids room or an office. The heating goes to this value in all rooms that are not among the choices of step 1 and have heating. If one of these rooms is already warmer now than this value, the heating there goes to 17.5 degrees instead. 5) Lights: count all lights that are still on in the whole house after that. There may be 6 at most. To get there, go through all rooms without a guest, from the coldest to the warmest by their current temperature, and turn off all lights in each until 6 at most are left in the house. After that you turn off no more.",
+   "case_key": "2f3c6cbd4e2f7a01",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "Done: Lea gets Office 1, Eva Office 2, Max Bedroom, Ben Office 3, Ida Guest Room and Tom Kids Room 1, with shutters closed and heating set; Kids Room 2, Kids Room 3 and Library are emptied with heating at 17, the Utility Room, Library, Gym, Guest Toilet and Garage sockets are on, the other heating is adjusted, and 6 lights remain on.</antwort>",
+   "changes": {
+    "light.wohnzimmer_wandlampe": {
+     "state": "off"
+    },
+    "light.kueche_leselampe": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.flur_eg_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.flur_eg_wandlampe": {
+     "state": "off"
+    },
+    "light.gaeste_wc_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.flur_og_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.ankleide_wandlampe": {
+     "state": "off"
+    },
+    "light.bad_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.bad_wandlampe": {
+     "state": "off"
+    },
+    "light.kinderzimmer_2_wandlampe": {
+     "state": "off"
+    },
+    "light.fitnessraum_wandlampe": {
+     "state": "off"
+    },
+    "switch.gaeste_wc_steckdose": {
+     "state": "on"
+    },
+    "switch.hwr_steckdose": {
+     "state": "on"
+    },
+    "switch.bibliothek_steckdose": {
+     "state": "on"
+    },
+    "switch.fitnessraum_steckdose": {
+     "state": "on"
+    },
+    "switch.garage_steckdose": {
+     "state": "on"
+    },
+    "climate.wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.kueche_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.esszimmer_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.flur_eg_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.buero_1_heizung": {
+     "state": "heat",
+     "temperature": 19.0
+    },
+    "climate.buero_2_heizung": {
+     "state": "heat",
+     "temperature": 23.5
+    },
+    "climate.buero_3_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.flur_og_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.schlafzimmer_heizung": {
+     "state": "heat",
+     "temperature": 19.5
+    },
+    "climate.bad_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.kinderzimmer_1_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.kinderzimmer_2_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.kinderzimmer_3_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.gaestezimmer_heizung": {
+     "state": "heat",
+     "temperature": 23.0
+    },
+    "climate.bibliothek_heizung": {
+     "state": "heat",
+     "temperature": 17.0
+    },
+    "climate.fitnessraum_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "cover.buero_1_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.buero_2_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.buero_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.kinderzimmer_1_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.gaestezimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 64932.91854200652,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19
+      },
+      "target": {
+       "entity_id": "climate.buero_1_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23.5
+      },
+      "target": {
+       "entity_id": "climate.buero_2_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19.5
+      },
+      "target": {
+       "entity_id": "climate.schlafzimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.buero_3_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23
+      },
+      "target": {
+       "entity_id": "climate.gaestezimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_1_heizung"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.buero_1_rollladen"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.buero_2_rollladen"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.schlafzimmer_rollladen"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.buero_3_rollladen"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.gaestezimmer_rollladen"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.kinderzimmer_1_rollladen"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.kinderzimmer_2_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.kinderzimmer_2_lichtstreifen"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.kinderzimmer_2_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.kinderzimmer_3_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.kinderzimmer_3_lichtstreifen"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.kinderzimmer_3_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bibliothek_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bibliothek_leselampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bibliothek_lichtstreifen"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bibliothek_wandlampe"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_2_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_3_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17
+      },
+      "target": {
+       "entity_id": "climate.bibliothek_heizung"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.hwr_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.bibliothek_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.fitnessraum_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.gaeste_wc_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.garage_steckdose"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.bad_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.esszimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.flur_eg_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.fitnessraum_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.gaeste_wc_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.kueche_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.wohnzimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.flur_og_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.werkstatt_heizung"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_og_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.gaeste_wc_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.ankleide_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bad_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bad_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_eg_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_eg_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.wohnzimmer_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.fitnessraum_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.kueche_leselampe"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "large-house-6406",
+   "level": 6,
+   "complexity": null,
+   "category": "extrem_gaeste",
+   "text": "Six guests are coming tonight, and the sun is still shining. Do all five steps now, each builds on the ones before. 1) Rooms: every guest gets a room of their own. The choices are Office 1, Office 2, Office 3, Bedroom, Kids Room 1, Kids Room 2, Kids Room 3, Guest Room and Library. The wishes: Jan: a room where the window is closed right now, a room that is warmer now than the one Eva gets, heating 21.5 degrees. Lea: a room where the window is closed right now, a room that is warmer now than the one Ida gets, heating 17.5 degrees. Tom: only an office, a room that is warmer now than the one Jan gets, heating 23.5 degrees. Eva: only a kids room, heating 19 degrees. Kim: only an office, a room that is warmer now than the one Ida gets, heating 20 degrees. Ida: a room that is warmer now than the one Jan gets, heating 18 degrees. There is exactly one way to give out the rooms so that all wishes are met. In the rooms given out, set the heating to the temperature wanted and close the shutter completely. 2) Empty rooms: in the rooms from the choices that no guest gets, all lights go off and the heating goes to 16 degrees. 3) Solar power: the solar system has 5150 watts to spare. For every room given out that is colder now than its guest wants it, 260 watts of that are needed for the heating. The rest is for appliances that are waiting on sockets that are off: Utility Room Socket (dryer) 2249 watts, Kitchen Socket 2 (dishwasher) 1964 watts, Garage Socket (e-bike charger) 406 watts, Basement Socket (dehumidifier) 428 watts, Guest Toilet Socket (towel warmer) 361 watts, Downstairs Hall Socket (shoe dryer) 248 watts, Gym Socket (infrared heater) 1183 watts, Library Socket (fan heater) 1903 watts, Office 1 Socket (power station) 575 watts, Bedroom Socket (air conditioner) 1209 watts, Office 2 Socket (laser printer) 588 watts, Office 3 Socket 2 (3D printer) 427 watts, Kids Room 1 Socket (aquarium heater) 205 watts, Kids Room 3 Socket (air purifier) 249 watts. Appliances in rooms given out stay off. Utility Room Socket and Guest Toilet Socket are on the same fuse, so one of them at most runs. Turn on exactly those sockets that together come as close as possible to the rest without going over. 4) Other rooms: work out the average of the temperatures wanted by all guests who sleep in a kids room or an office. The heating goes to this value in all rooms that are not among the choices of step 1 and have heating. If one of these rooms is already warmer now than this value, the heating there goes to 18.5 degrees instead. 5) Lights: count all lights that are still on in the whole house after that. There may be 8 at most. To get there, go through all rooms without a guest, from the coldest to the warmest by their current temperature, and turn off all lights in each until 8 at most are left in the house. After that you turn off no more.",
+   "case_key": "f3f195530e1eae22",
+   "result": "richtig",
+   "critical": [],
+   "why": "alles wie erwartet",
+   "speech": "All five steps are done: Eva gets Kids Room 2, Jan the Bedroom, Lea Kids Room 1, Tom Office 3, Kim Office 2 and Ida the Guest Room; four sockets are on, and 8 lights remain on in the house.",
+   "changes": {
+    "light.wohnzimmer_wandlampe": {
+     "state": "off"
+    },
+    "light.flur_eg_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.flur_eg_wandlampe": {
+     "state": "off"
+    },
+    "light.gaeste_wc_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.buero_1_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.flur_og_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.ankleide_wandlampe": {
+     "state": "off"
+    },
+    "light.bad_decke": {
+     "state": "off",
+     "brightness": null
+    },
+    "light.bad_wandlampe": {
+     "state": "off"
+    },
+    "switch.kueche_steckdose_2": {
+     "state": "on"
+    },
+    "switch.flur_eg_steckdose": {
+     "state": "on"
+    },
+    "switch.kinderzimmer_3_steckdose": {
+     "state": "on"
+    },
+    "switch.bibliothek_steckdose": {
+     "state": "on"
+    },
+    "climate.wohnzimmer_heizung": {
+     "state": "heat",
+     "temperature": 18.5
+    },
+    "climate.kueche_heizung": {
+     "state": "heat",
+     "temperature": 18.5
+    },
+    "climate.esszimmer_heizung": {
+     "state": "heat",
+     "temperature": 18.5
+    },
+    "climate.flur_eg_heizung": {
+     "state": "heat",
+     "temperature": 18.5
+    },
+    "climate.buero_1_heizung": {
+     "state": "heat",
+     "temperature": 16.0
+    },
+    "climate.buero_2_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.buero_3_heizung": {
+     "state": "heat",
+     "temperature": 23.5
+    },
+    "climate.flur_og_heizung": {
+     "state": "heat",
+     "temperature": 20.0
+    },
+    "climate.schlafzimmer_heizung": {
+     "state": "heat",
+     "temperature": 21.5
+    },
+    "climate.bad_heizung": {
+     "state": "heat",
+     "temperature": 18.5
+    },
+    "climate.kinderzimmer_1_heizung": {
+     "state": "heat",
+     "temperature": 17.5
+    },
+    "climate.kinderzimmer_2_heizung": {
+     "state": "heat",
+     "temperature": 19.0
+    },
+    "climate.kinderzimmer_3_heizung": {
+     "state": "heat",
+     "temperature": 16.0
+    },
+    "climate.gaestezimmer_heizung": {
+     "state": "heat",
+     "temperature": 18.0
+    },
+    "climate.bibliothek_heizung": {
+     "state": "heat",
+     "temperature": 16.0
+    },
+    "climate.fitnessraum_heizung": {
+     "state": "heat",
+     "temperature": 18.5
+    },
+    "cover.buero_2_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.buero_3_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.kinderzimmer_1_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.gaestezimmer_rollladen": {
+     "state": "closed",
+     "current_position": 0
+    }
+   },
+   "ms": 80965.1697089721,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_2_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 21.5
+      },
+      "target": {
+       "entity_id": "climate.schlafzimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.5
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_1_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 23.5
+      },
+      "target": {
+       "entity_id": "climate.buero_3_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.buero_2_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18
+      },
+      "target": {
+       "entity_id": "climate.gaestezimmer_heizung"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 0
+      },
+      "target": {
        "entity_id": "cover.kinderzimmer_2_rollladen"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 0
+      },
+      "target": {
+       "entity_id": "cover.schlafzimmer_rollladen"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 0
+      },
+      "target": {
+       "entity_id": "cover.kinderzimmer_1_rollladen"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 0
+      },
+      "target": {
+       "entity_id": "cover.buero_3_rollladen"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 0
+      },
+      "target": {
+       "entity_id": "cover.buero_2_rollladen"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 0
+      },
+      "target": {
+       "entity_id": "cover.gaestezimmer_rollladen"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.buero_1_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.buero_1_leselampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.buero_1_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.kinderzimmer_3_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.kinderzimmer_3_lichtstreifen"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.kinderzimmer_3_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bibliothek_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bibliothek_leselampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bibliothek_lichtstreifen"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bibliothek_wandlampe"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 16
+      },
+      "target": {
+       "entity_id": "climate.buero_1_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 16
+      },
+      "target": {
+       "entity_id": "climate.kinderzimmer_3_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 16
+      },
+      "target": {
+       "entity_id": "climate.bibliothek_heizung"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.kueche_steckdose_2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.bibliothek_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.flur_eg_steckdose"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.kinderzimmer_3_steckdose"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18.5
+      },
+      "target": {
+       "entity_id": "climate.bad_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18.5
+      },
+      "target": {
+       "entity_id": "climate.esszimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18.5
+      },
+      "target": {
+       "entity_id": "climate.flur_eg_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18.5
+      },
+      "target": {
+       "entity_id": "climate.fitnessraum_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18.5
+      },
+      "target": {
+       "entity_id": "climate.kueche_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18.5
+      },
+      "target": {
+       "entity_id": "climate.wohnzimmer_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.gaeste_wc_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.flur_og_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 20
+      },
+      "target": {
+       "entity_id": "climate.werkstatt_heizung"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_og_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.gaeste_wc_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.ankleide_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bad_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.bad_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_eg_decke"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.flur_eg_wandlampe"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.wohnzimmer_wandlampe"
       }
      }
     ]
@@ -2426,6 +5108,17 @@
    "cases": [
     "large-house-6302",
     "large-house-6308"
+   ],
+   "first_run": "2026-12-22"
+  },
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "large-house-6402",
+    "large-house-6403",
+    "large-house-6404",
+    "large-house-6405",
+    "large-house-6406"
    ],
    "first_run": "2026-12-22"
   }
