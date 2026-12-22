@@ -2413,7 +2413,7 @@
    "complexity": null,
    "category": "abfrage",
    "text": "In which empty offices on floor 1 is the window open although the heating is set to more than 20 degrees? Name only the room numbers.",
-   "case_key": "7e4ef54c67921924",
+   "case_key": "41a776f82942f55b",
    "result": "richtig",
    "critical": [],
    "why": "Antwort stimmt",
@@ -2428,7 +2428,7 @@
    "complexity": null,
    "category": "abfrage",
    "text": "In which empty offices on floors 1 and 2 is the window open although the heating is set to more than 22 degrees? Name only the room numbers.",
-   "case_key": "08add6f93b1743bb",
+   "case_key": "70cfd43b61f30395",
    "result": "richtig",
    "critical": [],
    "why": "Antwort stimmt",
@@ -6251,7 +6251,7 @@
    "complexity": null,
    "category": "abfrage",
    "text": "In which empty offices on floors 2, 3, 5 and 6 is the window open although the heating is set to more than 20 degrees? Name only the room numbers.",
-   "case_key": "fcce42491052b446",
+   "case_key": "7852ea97955ed04c",
    "result": "richtig",
    "critical": [],
    "why": "Antwort stimmt",
@@ -6266,7 +6266,7 @@
    "complexity": null,
    "category": "abfrage",
    "text": "In which empty offices on floors 2, 3, 4 and 5 is the window open although the heating is set to more than 22 degrees? Name only the room numbers.",
-   "case_key": "8caa108241d7c9c3",
+   "case_key": "03cff330f71ffa42",
    "result": "richtig",
    "critical": [],
    "why": "Antwort stimmt",
@@ -6424,6 +6424,17 @@
    "changes": {},
    "ms": 3563.8910419947933,
    "handled": true
+  }
+ ],
+ "rescored": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "small-business-9051",
+    "small-business-9052",
+    "office-building-10051",
+    "office-building-10052"
+   ]
   }
  ]
 }

@@ -89,7 +89,12 @@ results stayed the same. One case that could not be solved was replaced (volume 
 The test home also failed completely when a system sent an action without a domain ("turn_on"). Now only that action
 fails and the others run. Changed cases and cases that hit this failure are measured again (`bench.run --update`);
 the result file lists them. A first version of level 9 (lists of up to 32 dependent steps) was dropped before any
-ranking, because nobody talks to a home like that. Results on levels 1 to 5 from before that fix are unchanged: it had hit 10 of 2,898
+ranking, because nobody talks to a home like that. After the first commercial run, 28 of 248 cases were reworded:
+one kind of command read like a standing rule instead of a command for now, one named "warmer than the other office"
+although both offices change, one said "down to 19" where 18 was already set, and one English ranking could be read
+across all floors. All cases with such a wording are measured again, not only the failed ones. Room numbers now also
+count without the dot (stored replies were scored again). Result files also keep the calls a system made and the
+errors Home Assistant returned. Results on levels 1 to 5 from before that fix are unchanged: it had hit 10 of 2,898
 Claude cases there.
 
 ## HomeCommand Index (version 1.0)

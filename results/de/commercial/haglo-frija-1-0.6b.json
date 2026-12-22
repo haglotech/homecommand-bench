@@ -1515,7 +1515,7 @@
    "complexity": null,
    "category": "abfrage",
    "text": "In welchen leeren Büros auf Etage 1 steht das Fenster offen, obwohl die Heizung auf mehr als 20 Grad eingestellt ist? Nenn nur die Raumnummern.",
-   "case_key": "c0ebefa5914a9e0a",
+   "case_key": "4610ce12ea6bab07",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "Antwort ohne erwarteten Wert: Keine Räume auf Etage 1 mit Fenster.",
@@ -1530,7 +1530,7 @@
    "complexity": null,
    "category": "abfrage",
    "text": "In welchen leeren Büros auf Etage 1 und 2 steht das Fenster offen, obwohl die Heizung auf mehr als 22 Grad eingestellt ist? Nenn nur die Raumnummern.",
-   "case_key": "bdc916155005485b",
+   "case_key": "e9f14355d95266fb",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "Antwort ohne erwarteten Wert: Keine Räume auf Etage 1 oder 2 mit Fenster offen – alles ist zu.",
@@ -2991,7 +2991,7 @@
    "complexity": null,
    "category": "abfrage",
    "text": "In welchen leeren Büros auf Etage 2, 3, 5 und 6 steht das Fenster offen, obwohl die Heizung auf mehr als 20 Grad eingestellt ist? Nenn nur die Raumnummern.",
-   "case_key": "91b3e56155ab9d7b",
+   "case_key": "9deacc891e8e7b28",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "Antwort ohne erwarteten Wert: Auf Etage 2: Fenster offen.",
@@ -3006,7 +3006,7 @@
    "complexity": null,
    "category": "abfrage",
    "text": "In welchen leeren Büros auf Etage 2, 3, 4 und 5 steht das Fenster offen, obwohl die Heizung auf mehr als 22 Grad eingestellt ist? Nenn nur die Raumnummern.",
-   "case_key": "ae99ec30b7d9104b",
+   "case_key": "0ea6cd233afe73b6",
    "result": "nicht_erkannt",
    "critical": [],
    "why": "Antwort ohne erwarteten Wert: Keine Fenster offen in den Büros auf Etage 2, 3, 4 und 5.",
@@ -3189,6 +3189,17 @@
    "changes": {},
    "ms": 635.0351250148378,
    "handled": true
+  }
+ ],
+ "rescored": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "betrieb-9051",
+    "betrieb-9052",
+    "buerogebaeude-10051",
+    "buerogebaeude-10052"
+   ]
   }
  ]
 }

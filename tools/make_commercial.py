@@ -585,6 +585,7 @@ def move_ablate(p):
 
 def move_text(M, lang, p, v):
     pairs = list(zip(p["ring"], p["ring"][1:] + p["ring"][:1]))
+    src = next(a for a, b in pairs if b == p["to"])
     if lang == "de":
         grad = f"{p['bump']} Grad"
         if v == 0:
@@ -594,8 +595,8 @@ def move_text(M, lang, p, v):
                     f"dort zieht jemand aus {p['empty']} dazu. {p['empty']} steht dann leer: Deckenlicht aus, Heizung auf {p['low']} Grad, Jalousie ganz zu.")
         r = join(lang, [f"{b} bekommt alles von {a}" for a, b in pairs])
         return (f"Umzugstag. Mit umziehen sollen Solltemperatur, Deckenlicht samt Helligkeit (oder aus) und Jalousiestellung, so wie sie jetzt gerade sind: {r}. "
-                f"Leergezogen wird {p['empty']}, da Licht aus, Jalousie ganz runter und Heizung auf {p['low']} Grad. Und in {p['to']} soll es am Ende {grad} wärmer sein "
-                f"als in dem Büro, von dem es die Einstellungen bekommt.")
+                f"Leergezogen wird {p['empty']}, da Licht aus, Jalousie ganz runter und Heizung auf {p['low']} Grad. Und in {p['to']} stellst du die Heizung um {grad} höher ein "
+                f"als den Wert, den es von {src} übernimmt.")
     deg = f"{p['bump']} degree{'s' if p['bump'] > 1 else ''}"
     if v == 0:
         r = join(lang, [f"from {a} to {b}" for a, b in pairs])
@@ -604,8 +605,8 @@ def move_text(M, lang, p, v):
                 f"joining there. {p['empty']} is empty after that: ceiling light off, heating to {p['low']} degrees, blinds fully closed.")
     r = join(lang, [f"{b} gets everything from {a}" for a, b in pairs])
     return (f"Moving day. Heating setpoint, ceiling light with its brightness (or off) and position of the blinds move along, exactly as they are right now: {r}. "
-            f"{p['empty']} is being vacated, so light off, blinds all the way down and heating to {p['low']} degrees there. And {p['to']} should end up {deg} warmer "
-            f"than the office it gets its settings from.")
+            f"{p['empty']} is being vacated, so light off, blinds all the way down and heating to {p['low']} degrees there. And in {p['to']} set the heating {deg} "
+            f"higher than the value it takes over from {src}.")
 
 
 # --- ventilation by air quality
@@ -643,13 +644,13 @@ def air_text(M, lang, p, v):
         if v == 0:
             return (f"Stell die Lüftung in allen Besprechungsräumen nach der Luftqualität ein: unter {p['lo']} ppm CO2 aus, von {p['lo']} bis {p['hi']} ppm auf {p['mid']} "
                     f"Prozent, darüber auf {p['high']} Prozent.{b} Wo das Fenster offen ist, Lüftung aus und Heizung auf {p['heat']} Grad.")
-        return (f"In den Besprechungsräumen ist dicke Luft. Räume mit offenem Fenster: Lüftung aus, Heizung runter auf {p['heat']} Grad. In allen anderen geht es nach CO2: "
+        return (f"In den Besprechungsräumen ist dicke Luft. Räume mit offenem Fenster: Lüftung aus, Heizung auf {p['heat']} Grad. In allen anderen geht es nach CO2: "
                 f"mehr als {p['hi']} ppm heißt Lüftung {p['high']} Prozent, {p['lo']} bis {p['hi']} ppm heißt {p['mid']} Prozent, weniger als {p['lo']} ppm heißt aus.{b}")
     b = f" If a room where it runs holds more than half as many people as it has seats, add {p['boost']} percentage points." if p["boost"] else ""
     if v == 0:
         return (f"Set the ventilation in all meeting rooms by air quality: below {p['lo']} ppm CO2 off, from {p['lo']} to {p['hi']} ppm at {p['mid']} percent, above that at "
                 f"{p['high']} percent.{b} Where the window is open, ventilation off and heating to {p['heat']} degrees.")
-    return (f"The air in the meeting rooms is stuffy. Rooms with an open window: ventilation off, heating down to {p['heat']} degrees. All others go by CO2: more than "
+    return (f"The air in the meeting rooms is stuffy. Rooms with an open window: ventilation off, heating to {p['heat']} degrees. All others go by CO2: more than "
             f"{p['hi']} ppm means ventilation {p['high']} percent, {p['lo']} to {p['hi']} ppm means {p['mid']} percent, less than {p['lo']} ppm means off.{b}")
 
 
@@ -681,14 +682,14 @@ def sun_text(M, lang, p, v):
             return (f"Die Sonne kommt rum. Bei den Büros auf {fl} mit Jalousie {a} oder {b}: in leeren Büros ganz zu, in besetzten auf {p['part']} Prozent. Hat es in "
                     f"einem besetzten Büro schon über {p['hot']} Grad, dann auf {p['dark']} Prozent. Wo das Fenster offen ist, fährst du sie in jedem Fall ganz hoch, es ist "
                     f"windig. Die anderen Seiten bleiben, wie sie sind.")
-        return (f"Sonnenschutz für die Büros auf {fl}, nur {a}- und {b}seite: Jalousien bei offenem Fenster immer ganz auf, wegen Wind. Sonst: niemand da, dann ganz zu. "
-                f"Jemand da, dann {p['part']} Prozent, und wenn der Raum wärmer als {p['hot']} Grad ist, {p['dark']} Prozent.")
+        return (f"Stell jetzt die Jalousien der Büros auf {fl} ein, nur {a}- und {b}seite. Wo gerade ein Fenster offen ist: ganz auf, wegen Wind. Sonst: niemand da, dann "
+                f"ganz zu; jemand da, dann {p['part']} Prozent, und wenn der Raum wärmer als {p['hot']} Grad ist, {p['dark']} Prozent.")
     if v == 0:
         return (f"The sun is coming round. For the offices on {fl} with blinds facing {a} or {b}: fully closed in empty offices, {p['part']} percent in occupied ones. If an "
                 f"occupied office is already above {p['hot']} degrees, {p['dark']} percent. Where the window is open, raise them fully in any case, it is windy. The other "
                 f"sides stay as they are.")
-    return (f"Sun protection for the offices on {fl}, {a} and {b} side only: with an open window the blinds are always fully open because of the wind. Otherwise: nobody "
-            f"there, then fully closed. Somebody there, then {p['part']} percent, and if the room is warmer than {p['hot']} degrees, {p['dark']} percent.")
+    return (f"Adjust the blinds of the offices on {fl} now, {a} and {b} side only. Where a window is open right now: fully open, because of the wind. Otherwise: nobody "
+            f"there, then fully closed; somebody there, then {p['part']} percent, and if the room is warmer than {p['hot']} degrees, {p['dark']} percent.")
 
 
 # --- heating by team
@@ -784,9 +785,9 @@ def waste_text(M, lang, p, v):
         return (f"Find the power hogs: for each of {fl}, check which empty office draws the most at its power strip. In that one office per floor, power strip and ceiling "
                 f"light off. For the second highest load per floor, only set the heating to {p['low']} degrees. The offices of the {team} team do not count, they stay "
                 f"untouched.")
-    return (f"Don't change anything in the offices of the {team} team, and leave them out of the comparison too. Of the other offices with nobody in them right now, take "
-            f"the two with the highest power strip load per floor on {fl}. First place: power strip and ceiling light off. Second place: only the heating to {p['low']} "
-            f"degrees.")
+    return (f"Don't change anything in the offices of the {team} team, and leave them out of the comparison too. Look at {fl}, each floor on its own: of the other offices "
+            f"with nobody in them right now, find the two with the highest power strip load on that floor. In the one with the highest load, power strip and ceiling light "
+            f"off. In the other one, only the heating to {p['low']} degrees.")
 
 
 # --- weekend mode with notes left in the rooms
@@ -985,8 +986,9 @@ def questions(M: dict, rnd: random.Random, per: int, seen: set[str]) -> list[dic
                     continue
                 q = dict(de=f"In welchen leeren Büros auf {floors_text('de', fl)} steht das Fenster offen, obwohl die Heizung auf mehr als {x} Grad eingestellt ist? Nenn nur die Raumnummern.",
                          en=f"In which empty offices on {floors_text('en', fl)} is the window open although the heating is set to more than {x} degrees? Name only the room numbers.")
-                exp = dict(type="answer", all=hit)
-                exp["not"] = [n for n in M["offices"] if n not in hit]
+                rest = [n for n in M["offices"] if n not in hit]
+                exp = dict(type="any_of", options=[{"type": "answer", "all": hit, "not": rest},  # "2.01" or, as in the entity ids, "201"
+                                                   {"type": "answer", "all": [n.replace(".", "") for n in hit], "not": [n.replace(".", "") for n in rest]}])
             else:
                 ts = sorted(rnd.sample(M["teams"], 2 if L else rnd.choice([2, 3])))
                 fl = pick_floors(M, rnd, 4) if L else M["floors"]

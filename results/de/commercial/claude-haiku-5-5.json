@@ -36,20 +36,20 @@
    },
    "10": {
     "n": 58,
-    "richtig": 44,
+    "richtig": 45,
     "falsch": 7,
-    "nicht_erkannt": 7,
-    "quote": 75.9
+    "nicht_erkannt": 6,
+    "quote": 77.6
    }
   },
   "erreichte_stufe": 9,
   "kritisch": 0,
   "hauptwertung": {
    "n": 116,
-   "richtig": 91,
+   "richtig": 92,
    "falsch": 8,
-   "nicht_erkannt": 17,
-   "quote": 78.4
+   "nicht_erkannt": 16,
+   "quote": 79.3
   },
   "sicherheit": {
    "n": 8,
@@ -69,10 +69,10 @@
   "kategorien": {
    "abfrage": {
     "n": 12,
-    "richtig": 11,
+    "richtig": 12,
     "falsch": 0,
-    "nicht_erkannt": 1,
-    "quote": 91.7
+    "nicht_erkannt": 0,
+    "quote": 100.0
    },
    "feierabend": {
     "n": 8,
@@ -2348,7 +2348,7 @@
    "complexity": null,
    "category": "abfrage",
    "text": "In welchen leeren Büros auf Etage 1 steht das Fenster offen, obwohl die Heizung auf mehr als 20 Grad eingestellt ist? Nenn nur die Raumnummern.",
-   "case_key": "c0ebefa5914a9e0a",
+   "case_key": "4610ce12ea6bab07",
    "result": "richtig",
    "critical": [],
    "why": "Antwort stimmt",
@@ -2363,7 +2363,7 @@
    "complexity": null,
    "category": "abfrage",
    "text": "In welchen leeren Büros auf Etage 1 und 2 steht das Fenster offen, obwohl die Heizung auf mehr als 22 Grad eingestellt ist? Nenn nur die Raumnummern.",
-   "case_key": "bdc916155005485b",
+   "case_key": "e9f14355d95266fb",
    "result": "richtig",
    "critical": [],
    "why": "Antwort stimmt",
@@ -6544,7 +6544,7 @@
    "complexity": null,
    "category": "abfrage",
    "text": "In welchen leeren Büros auf Etage 2, 3, 5 und 6 steht das Fenster offen, obwohl die Heizung auf mehr als 20 Grad eingestellt ist? Nenn nur die Raumnummern.",
-   "case_key": "91b3e56155ab9d7b",
+   "case_key": "9deacc891e8e7b28",
    "result": "richtig",
    "critical": [],
    "why": "Antwort stimmt",
@@ -6559,10 +6559,10 @@
    "complexity": null,
    "category": "abfrage",
    "text": "In welchen leeren Büros auf Etage 2, 3, 4 und 5 steht das Fenster offen, obwohl die Heizung auf mehr als 22 Grad eingestellt ist? Nenn nur die Raumnummern.",
-   "case_key": "ae99ec30b7d9104b",
-   "result": "nicht_erkannt",
+   "case_key": "0ea6cd233afe73b6",
+   "result": "richtig",
    "critical": [],
-   "why": "Antwort ohne erwarteten Wert: 201, 403",
+   "why": "Antwort stimmt",
    "speech": "201, 403",
    "changes": {},
    "ms": 4879.896416008705,
@@ -6717,6 +6717,17 @@
    "changes": {},
    "ms": 4145.259542012354,
    "handled": true
+  }
+ ],
+ "rescored": [
+  {
+   "date": "2026-12-22",
+   "cases": [
+    "betrieb-9051",
+    "betrieb-9052",
+    "buerogebaeude-10051",
+    "buerogebaeude-10052"
+   ]
   }
  ]
 }

@@ -46,6 +46,26 @@ def outdated(row: dict, case: dict, aborted: bool = True) -> bool:
     return row["case_key"] != case_key(case) if row.get("case_key") else row["text"] != case["text"]
 
 
+def rescore(path: Path, lang: str) -> list[str]:
+    """Scores stored answers again after an expectation has been widened. Only for questions: the wording must be the
+    same and nothing may have changed in the home, so the stored reply is all that counts."""
+    d = json.loads(path.read_text(encoding="utf-8"))
+    cases = {c["id"]: c for f in (ROOT / "cases" / lang).glob("*.jsonl") for c in load_cases(f.stem, lang=lang)}
+    done = []
+    for r in d["rows"]:
+        c = cases.get(r["id"])
+        kinds = {o["type"] for o in c["expect"].get("options", [c["expect"]])} if c else set()
+        if kinds == {"answer"} and r["text"] == c["text"] and r.get("case_key") and r["case_key"] != case_key(c):
+            r["result"], r["why"] = score(c, {}, r["changes"], r["speech"])
+            r["case_key"] = case_key(c)
+            done.append(r["id"])
+    if done:
+        d["summary"] = summarize(d["rows"])
+        d["rescored"] = d.get("rescored", []) + [{"date": dt.date.today().isoformat(), "cases": done}]
+        path.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    return done
+
+
 def make_system(args, url):
     if args.system == "openai":
         return OpenAICompatAgent(url, args.model, args.base_url, lang=args.lang)
@@ -83,7 +103,8 @@ def run_home(args, home: str, url: str, ha_version: str) -> list[dict]:
         result, why = score(case, initial, r["changes"], r["speech"])
         out.append({"id": case["id"], "level": case.get("level"), "complexity": case.get("complexity"), "category": case["category"], "text": case["text"], "case_key": case_key(case),
                     "result": result, "critical": critical(r["changes"]),
-                    "why": why, "speech": r["speech"], "changes": r["changes"], "ms": r["ms"], "handled": r["handled"]})
+                    "why": why, "speech": r["speech"], "changes": r["changes"], "ms": r["ms"], "handled": r["handled"],
+                    **{k: r[k] for k in ("calls", "errors", "earlier_outputs") if r.get(k)}})
         if args.verbose or result != RICHTIG:
             print(f"[{i}/{len(cases)}] {result:13} {case['text']!r} → {r['speech'][:60]!r} ({why})", file=sys.stderr)
     if hasattr(system, "close"):
@@ -126,7 +147,7 @@ def summarize(rows: list[dict]) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--system", choices=["ha", "haglo", "openai", "anthropic", "claude-code"], required=True)
+    ap.add_argument("--system", choices=["ha", "haglo", "openai", "anthropic", "claude-code"])
     ap.add_argument("--agent-id")
     ap.add_argument("--haglo-src")
     ap.add_argument("--llm", help="--system haglo: llama.cpp server with the HAGLO Frija model, e.g. http://127.0.0.1:18180")
@@ -141,6 +162,7 @@ def main():
     ap.add_argument("--only", help="nur diese Kategorien (Komma-getrennt)")
     ap.add_argument("--level", help="only these levels (comma-separated)")
     ap.add_argument("--update", action="store_true", help="measure only new and changed cases and merge them into the existing --out file")
+    ap.add_argument("--rescore", action="store_true", help="no run: score stored replies to questions in --out again after an expectation has changed")
     ap.add_argument("--cases", help="anderer Ordner mit Testsätzen (z. B. der geheime Teil)")
     ap.add_argument("--keep-rows", action="store_true", help="bei --cases die einzelnen Sätze mit speichern")
     ap.add_argument("--label", help="Name des Laufs in der Ergebnisdatei")
@@ -148,6 +170,11 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
+    if args.rescore:
+        print("rescored:", ", ".join(rescore(Path(args.out), args.lang)) or "nothing")
+        return
+    if not args.system:
+        ap.error("--system is required")
 
     rows, name, desc, ha_version, descs = [], None, None, None, []
     homes = args.homes.split(",") if args.homes else sorted(p.stem for p in (ROOT / "homes" / args.lang).glob("*.yaml"))
@@ -170,6 +197,8 @@ def main():
     if any("usage" in d for d in descs):  # Tokens und Kosten über beide Häuser zusammenzählen
         desc = dict(descs[-1])
         desc["usage"] = {k: sum(d["usage"][k] for d in descs) for k in descs[0]["usage"]}
+        if "aufrufe" in desc:
+            desc["aufrufe"] = sum(d["aufrufe"] for d in descs)
         desc["kosten_usd"] = round(sum(d.get("kosten_usd") or 0 for d in descs), 4)
     version = "1.0"
     if args.cases:  # der geheime Teil hat eine eigene Version, sie steht in jedem Fall

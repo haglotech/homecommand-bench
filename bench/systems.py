@@ -284,6 +284,17 @@ CLI_FORMAT = {"de": CLI_FORMAT_DE, "en": (
 CLI_MODELS = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5"}
 
 
+def cli_events(stdout: str) -> tuple[dict, list[dict]]:
+    """Result object of `claude -p` and every structured output the model has handed in, in order. With --verbose the
+    CLI prints all messages as a list, without it only the result."""
+    data = json.loads(stdout)
+    if isinstance(data, dict):
+        return data, []
+    outputs = [b.get("input") or {} for e in data if e.get("type") == "assistant"
+               for b in (e.get("message") or {}).get("content") or [] if b.get("type") == "tool_use" and b.get("name") == "StructuredOutput"]
+    return next((e for e in reversed(data) if e.get("type") == "result"), {"is_error": True, "result": "no result"}), outputs
+
+
 class ClaudeCodeAgent:
     """Claude-Modelle über Claude Code im Kopflos-Modus (`claude -p`), z. B. mit einem Claude-Abo statt API-Schlüssel.
 
@@ -314,16 +325,16 @@ class ClaudeCodeAgent:
         import subprocess  # noqa: PLC0415
         cmd = [self.cli, "-p", "--model", self.model, "--tools", "", "--strict-mcp-config", "--setting-sources", "project",
                "--no-session-persistence", "--system-prompt", system, "--json-schema", json.dumps(SCHEMA),
-               "--output-format", "json"]
+               "--output-format", "json", "--verbose"]
         if self.effort:
             cmd += ["--effort", self.effort]
         for attempt in range(3):
             p = subprocess.run(cmd + [prompt], cwd=self.cwd, capture_output=True, text=True, timeout=600)
             self.calls += 1
             try:
-                r = json.loads(p.stdout)
+                r, outputs = cli_events(p.stdout)
             except ValueError:
-                r = {"is_error": True, "result": (p.stdout + p.stderr)[-500:]}
+                r, outputs = {"is_error": True, "result": (p.stdout + p.stderr)[-500:]}, []
             msg = str(r.get("result", ""))
             if r.get("is_error"):
                 low = msg.lower()
@@ -344,6 +355,8 @@ class ClaudeCodeAgent:
                     out = json.loads(msg[msg.find("{"): msg.rfind("}") + 1])
                 except ValueError:
                     out = {"aufrufe": [], "antwort": msg}
+            if len(outputs) > 1:  # kept in the result file: what the model handed in before its last answer
+                self.earlier += [o.get("aufrufe") for o in outputs[:-1]]
             return out
         return {"aufrufe": [], "antwort": "Fehler: " + msg[:200]}
 
@@ -352,6 +365,7 @@ class ClaudeCodeAgent:
         house = house_text([s for s in data["states"] if s.get("exposed", True)], data["areas"])
         system = PROMPTS[self.lang] + CLI_FORMAT[self.lang] + "\n\n" + HOUSE_HEAD[self.lang] + house
         history, speech, changes, total_ms, handled = [], "", {}, 0.0, False
+        calls, errors, self.earlier = [], [], []
         for text in turns:
             prompt = text
             if history:
@@ -364,16 +378,19 @@ class ClaudeCodeAgent:
             speech = str(out.get("antwort", "")).strip()
             acts = [{"action": c.get("action", ""), "data": c.get("data") if isinstance(c.get("data"), dict) else {},
                      "target": {"entity_id": c.get("entity_id", "")}} for c in out.get("aufrufe") or [] if c.get("action")]
+            calls.append(acts)
             done = ""
             if acts:
                 r = post(self.url + "/api/bench/run_actions", {"actions": acts, "reset": False})
                 changes, handled = r["changes"], True
+                errors += r.get("errors") or []
                 done = (" [ausgeführt: " if self.lang == "de" else " [executed: ") + ", ".join(f"{a['action']} {a['target']['entity_id']}" for a in acts) + "]"
             elif speech:
                 handled = True
             who = ("Nutzer", "Assistent") if self.lang == "de" else ("User", "Assistant")
             history += [f"{who[0]}: {text}", f"{who[1]}: {speech}{done}"]
-        return {"speech": speech, "changes": changes, "ms": total_ms, "handled": handled}
+        return {"speech": speech, "changes": changes, "ms": total_ms, "handled": handled, "calls": calls, "errors": errors,
+                **({"earlier_outputs": self.earlier} if self.earlier else {})}
 
 
 class OpenAICompatAgent:
@@ -416,6 +433,7 @@ class OpenAICompatAgent:
         self.max_tokens = 384 if len(data["states"]) < 100 else 4096
         messages = [{"role": "system", "content": PROMPTS[self.lang] + "\n\n" + HOUSE_HEAD[self.lang] + house}]
         speech, changes, total_ms, handled = "", {}, 0.0, False
+        log, errors = [], []
         for text in turns:
             messages.append({"role": "user", "content": text})
             t0 = time.perf_counter()
@@ -437,11 +455,13 @@ class OpenAICompatAgent:
                         extra = {}
                     acts.append({"action": a.get("action", ""), "data": extra if isinstance(extra, dict) else {},
                                  "target": {"entity_id": a.get("entity_id", "")}})
+            log.append(acts)
             if acts:
                 r = post(self.url + "/api/bench/run_actions", {"actions": acts, "reset": False})
                 changes, handled = r["changes"], True
+                errors += r.get("errors") or []
             elif speech:
                 handled = True
             for c in calls:
                 messages.append({"role": "tool", "tool_call_id": c.get("id", ""), "content": "ok"})
-        return {"speech": speech, "changes": changes, "ms": total_ms, "handled": handled}
+        return {"speech": speech, "changes": changes, "ms": total_ms, "handled": handled, "calls": log, "errors": errors}
