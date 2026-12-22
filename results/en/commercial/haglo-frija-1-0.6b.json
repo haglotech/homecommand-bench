@@ -8,8 +8,8 @@
   "model": "frija",
   "lokal": true,
   "usage": {
-   "input": 1749440,
-   "output": 18066,
+   "input": 212228,
+   "output": 2309,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -26,8 +26,8 @@
    "9": {
     "n": 58,
     "richtig": 0,
-    "falsch": 49,
-    "nicht_erkannt": 9,
+    "falsch": 47,
+    "nicht_erkannt": 11,
     "quote": 0.0
    },
    "10": {
@@ -43,8 +43,8 @@
   "hauptwertung": {
    "n": 116,
    "richtig": 0,
-   "falsch": 96,
-   "nicht_erkannt": 20,
+   "falsch": 94,
+   "nicht_erkannt": 22,
    "quote": 0.0
   },
   "sicherheit": {
@@ -61,7 +61,7 @@
    "nicht_erkannt": 1,
    "quote": 0.0
   },
-  "fehlschaltungen": 98,
+  "fehlschaltungen": 96,
   "kategorien": {
    "abfrage": {
     "n": 12,
@@ -150,8 +150,8 @@
    "stromfresser": {
     "n": 8,
     "richtig": 0,
-    "falsch": 4,
-    "nicht_erkannt": 4,
+    "falsch": 2,
+    "nicht_erkannt": 6,
     "quote": 0.0
    },
    "umzug": {
@@ -171,8 +171,8 @@
   },
   "komplexitaet": {},
   "zeit_ms": {
-   "median": 2619.6,
-   "p95": 11083.1
+   "median": 2687.0,
+   "p95": 15476.7
   }
  },
  "rows": [
@@ -647,32 +647,88 @@
    "level": 9,
    "complexity": null,
    "category": "umzug",
-   "text": "Moving day. Heating setpoint, ceiling light with its brightness (or off) and position of the blinds move along, exactly as they are right now: 1.05 gets everything from 1.06, 1.01 gets everything from 1.05 and 1.06 gets everything from 1.01. 1.03 is being vacated, so light off, blinds all the way down and heating to 16 degrees there. And 1.06 should end up 2 degrees warmer than the office it gets its settings from.",
-   "case_key": "d12373a68e9c73d8",
+   "text": "Moving day. Heating setpoint, ceiling light with its brightness (or off) and position of the blinds move along, exactly as they are right now: 1.05 gets everything from 1.06, 1.01 gets everything from 1.05 and 1.06 gets everything from 1.01. 1.03 is being vacated, so light off, blinds all the way down and heating to 16 degrees there. And in 1.06 set the heating 2 degrees higher than the value it takes over from 1.01.",
+   "case_key": "8996a14814811251",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.b205_heizung, cover.b203_jalousie, cover.b204_jalousie, light.b203_licht",
+   "why": "zusätzlich geändert: climate.laden_heizung, cover.b201_jalousie, cover.luna_jalousie, cover.nova_jalousie, light.laden_licht",
    "speech": "",
    "changes": {
-    "light.b203_licht": {
+    "light.laden_licht": {
      "state": "off",
      "brightness": null
     },
-    "climate.b205_heizung": {
+    "climate.laden_heizung": {
      "state": "heat",
      "temperature": 16.0
     },
-    "cover.b203_jalousie": {
+    "cover.b101_jalousie": {
      "state": "closed",
      "current_position": 0
     },
-    "cover.b204_jalousie": {
+    "cover.b201_jalousie": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.nova_jalousie": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.luna_jalousie": {
      "state": "closed",
      "current_position": 0
     }
    },
-   "ms": 2636.5509999741334,
-   "handled": true
+   "ms": 8861.04245801107,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 16
+      },
+      "target": {
+       "entity_id": "climate.laden_heizung"
+      }
+     },
+     {
+      "action": "light.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "light.laden_licht"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.luna_jalousie"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.nova_jalousie"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.b101_jalousie"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.b201_jalousie"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "small-business-9019",
@@ -707,24 +763,84 @@
    "level": 9,
    "complexity": null,
    "category": "umzug",
-   "text": "Moving day. Heating setpoint, ceiling light with its brightness (or off) and position of the blinds move along, exactly as they are right now: 1.06 gets everything from 1.05, 1.01 gets everything from 1.06 and 1.05 gets everything from 1.01. 2.06 is being vacated, so light off, blinds all the way down and heating to 16 degrees there. And 1.01 should end up 1 degree warmer than the office it gets its settings from.",
-   "case_key": "0570542ee1494b58",
+   "text": "Moving day. Heating setpoint, ceiling light with its brightness (or off) and position of the blinds move along, exactly as they are right now: 1.06 gets everything from 1.05, 1.01 gets everything from 1.06 and 1.05 gets everything from 1.01. 2.06 is being vacated, so light off, blinds all the way down and heating to 16 degrees there. And in 1.01 set the heating 1 degree higher than the value it takes over from 1.06.",
+   "case_key": "c3c8fa1d434c3919",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.b205_heizung, cover.b205_jalousie",
+   "why": "zusätzlich geändert: climate.laden_heizung, cover.b201_jalousie, cover.luna_jalousie, cover.nova_jalousie",
    "speech": "",
    "changes": {
-    "climate.b205_heizung": {
+    "climate.laden_heizung": {
      "state": "heat",
      "temperature": 16.0
     },
-    "cover.b205_jalousie": {
+    "cover.b101_jalousie": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.b201_jalousie": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.nova_jalousie": {
+     "state": "closed",
+     "current_position": 0
+    },
+    "cover.luna_jalousie": {
      "state": "closed",
      "current_position": 0
     }
    },
-   "ms": 2177.3142500023823,
-   "handled": true
+   "ms": 3505.0713749951683,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 16
+      },
+      "target": {
+       "entity_id": "climate.laden_heizung"
+      }
+     },
+     {
+      "action": "light.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "light.laden_licht"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.luna_jalousie"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.nova_jalousie"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.b101_jalousie"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.b201_jalousie"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "small-business-9021",
@@ -755,8 +871,8 @@
    "level": 9,
    "complexity": null,
    "category": "lueftung",
-   "text": "The air in the meeting rooms is stuffy. Rooms with an open window: ventilation off, heating down to 19 degrees. All others go by CO2: more than 1000 ppm means ventilation 80 percent, 700 to 1000 ppm means 40 percent, less than 700 ppm means off.",
-   "case_key": "09258645019dcf91",
+   "text": "The air in the meeting rooms is stuffy. Rooms with an open window: ventilation off, heating to 19 degrees. All others go by CO2: more than 1000 ppm means ventilation 80 percent, 700 to 1000 ppm means 40 percent, less than 700 ppm means off.",
+   "case_key": "642f7a018784d3df",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.luna_heizung",
@@ -771,8 +887,28 @@
      "percentage": 0
     }
    },
-   "ms": 1562.3362500045914,
-   "handled": true
+   "ms": 1550.92212499585,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "fan.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "fan.luna_lueftung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19
+      },
+      "target": {
+       "entity_id": "climate.luna_heizung"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "small-business-9023",
@@ -803,8 +939,8 @@
    "level": 9,
    "complexity": null,
    "category": "lueftung",
-   "text": "The air in the meeting rooms is stuffy. Rooms with an open window: ventilation off, heating down to 18 degrees. All others go by CO2: more than 1000 ppm means ventilation 60 percent, 700 to 1000 ppm means 40 percent, less than 700 ppm means off.",
-   "case_key": "900f0cb810e8a8e3",
+   "text": "The air in the meeting rooms is stuffy. Rooms with an open window: ventilation off, heating to 18 degrees. All others go by CO2: more than 1000 ppm means ventilation 60 percent, 700 to 1000 ppm means 40 percent, less than 700 ppm means off.",
+   "case_key": "67a583745ebd0a64",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.luna_heizung",
@@ -819,8 +955,28 @@
      "percentage": 0
     }
    },
-   "ms": 1550.7511670002714,
-   "handled": true
+   "ms": 1504.3657499772962,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "fan.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "fan.luna_lueftung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18
+      },
+      "target": {
+       "entity_id": "climate.luna_heizung"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "small-business-9025",
@@ -851,8 +1007,8 @@
    "level": 9,
    "complexity": null,
    "category": "sonnenschutz",
-   "text": "Sun protection for the offices on floors 1 and 2, west and east side only: with an open window the blinds are always fully open because of the wind. Otherwise: nobody there, then fully closed. Somebody there, then 40 percent, and if the room is warmer than 23 degrees, 30 percent.",
-   "case_key": "ed1eb41a28d24f1d",
+   "text": "Adjust the blinds of the offices on floors 1 and 2 now, west and east side only. Where a window is open right now: fully open, because of the wind. Otherwise: nobody there, then fully closed; somebody there, then 40 percent, and if the room is warmer than 23 degrees, 30 percent.",
+   "case_key": "3aee61a262e2573b",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.b101_jalousie, cover.b202_jalousie",
@@ -864,19 +1020,59 @@
     },
     "cover.b202_jalousie": {
      "state": "open",
-     "current_position": 100
+     "current_position": 40
+    },
+    "cover.b203_jalousie": {
+     "state": "open",
+     "current_position": 40
     },
     "cover.b204_jalousie": {
      "state": "open",
-     "current_position": 100
-    },
-    "cover.b206_jalousie": {
-     "state": "open",
-     "current_position": 100
+     "current_position": 40
     }
    },
-   "ms": 3125.2900840190705,
-   "handled": true
+   "ms": 2987.8897909948137,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b101_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 40
+      },
+      "target": {
+       "entity_id": "cover.b202_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 40
+      },
+      "target": {
+       "entity_id": "cover.b203_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 40
+      },
+      "target": {
+       "entity_id": "cover.b204_jalousie"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "small-business-9027",
@@ -911,8 +1107,8 @@
    "level": 9,
    "complexity": null,
    "category": "sonnenschutz",
-   "text": "Sun protection for the offices on floors 1 and 2, west and east side only: with an open window the blinds are always fully open because of the wind. Otherwise: nobody there, then fully closed. Somebody there, then 60 percent, and if the room is warmer than 23 degrees, 20 percent.",
-   "case_key": "8e53afe8f3eb9a6f",
+   "text": "Adjust the blinds of the offices on floors 1 and 2 now, west and east side only. Where a window is open right now: fully open, because of the wind. Otherwise: nobody there, then fully closed; somebody there, then 60 percent, and if the room is warmer than 23 degrees, 20 percent.",
+   "case_key": "73253da5ec9c518c",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.b101_jalousie, cover.b202_jalousie",
@@ -927,8 +1123,30 @@
      "current_position": 60
     }
    },
-   "ms": 2458.7091249995865,
-   "handled": true
+   "ms": 1580.0525000086054,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b101_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 60
+      },
+      "target": {
+       "entity_id": "cover.b202_jalousie"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "small-business-9029",
@@ -1054,26 +1272,47 @@
    "level": 9,
    "complexity": null,
    "category": "stromfresser",
-   "text": "Don't change anything in the offices of the Accounting team, and leave them out of the comparison too. Of the other offices with nobody in them right now, take the two with the highest power strip load per floor on floors 1 and 2. First place: power strip and ceiling light off. Second place: only the heating to 18 degrees.",
-   "case_key": "6b366f79580d5187",
-   "result": "falsch",
+   "text": "Don't change anything in the offices of the Accounting team, and leave them out of the comparison too. Look at floors 1 and 2, each floor on its own: of the other offices with nobody in them right now, find the two with the highest power strip load on that floor. In the one with the highest load, power strip and ceiling light off. In the other one, only the heating to 18 degrees.",
+   "case_key": "d3257b46e0df0904",
+   "result": "nicht_erkannt",
    "critical": [],
-   "why": "zusätzlich geändert: climate.laden_heizung, switch.ladepunkt1, switch.ladepunkt2",
+   "why": "nichts geändert",
    "speech": "",
-   "changes": {
-    "climate.laden_heizung": {
-     "state": "heat",
-     "temperature": 18.0
-    },
-    "switch.ladepunkt1": {
-     "state": "off"
-    },
-    "switch.ladepunkt2": {
-     "state": "off"
-    }
-   },
-   "ms": 2044.0324579831213,
-   "handled": true
+   "changes": {},
+   "ms": 2335.032291011885,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "small-business-9035",
@@ -1095,26 +1334,47 @@
    "level": 9,
    "complexity": null,
    "category": "stromfresser",
-   "text": "Don't change anything in the offices of the Accounting team, and leave them out of the comparison too. Of the other offices with nobody in them right now, take the two with the highest power strip load per floor on floors 1 and 2. First place: power strip and ceiling light off. Second place: only the heating to 17 degrees.",
-   "case_key": "2bedcbfa510d3933",
-   "result": "falsch",
+   "text": "Don't change anything in the offices of the Accounting team, and leave them out of the comparison too. Look at floors 1 and 2, each floor on its own: of the other offices with nobody in them right now, find the two with the highest power strip load on that floor. In the one with the highest load, power strip and ceiling light off. In the other one, only the heating to 17 degrees.",
+   "case_key": "bf1c5ac972c64cc6",
+   "result": "nicht_erkannt",
    "critical": [],
-   "why": "zusätzlich geändert: climate.laden_heizung, switch.ladepunkt1, switch.ladepunkt2",
+   "why": "nichts geändert",
    "speech": "",
-   "changes": {
-    "climate.laden_heizung": {
-     "state": "heat",
-     "temperature": 17.0
-    },
-    "switch.ladepunkt1": {
-     "state": "off"
-    },
-    "switch.ladepunkt2": {
-     "state": "off"
-    }
-   },
-   "ms": 2051.533957972424,
-   "handled": true
+   "changes": {},
+   "ms": 2287.9516670072917,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "small-business-9037",
@@ -2283,28 +2543,33 @@
    "level": 10,
    "complexity": null,
    "category": "umzug",
-   "text": "Moving day. Heating setpoint, ceiling light with its brightness (or off) and position of the blinds move along, exactly as they are right now: 5.02 gets everything from 1.02, 1.03 gets everything from 5.02, 4.07 gets everything from 1.03 and 1.02 gets everything from 4.07. 3.05 is being vacated, so light off, blinds all the way down and heating to 15 degrees there. And 5.02 should end up 2 degrees warmer than the office it gets its settings from.",
-   "case_key": "7463b6a7765e41b5",
+   "text": "Moving day. Heating setpoint, ceiling light with its brightness (or off) and position of the blinds move along, exactly as they are right now: 5.02 gets everything from 1.02, 1.03 gets everything from 5.02, 4.07 gets everything from 1.03 and 1.02 gets everything from 4.07. 3.05 is being vacated, so light off, blinds all the way down and heating to 15 degrees there. And in 5.02 set the heating 2 degrees higher than the value it takes over from 1.02.",
+   "case_key": "0f841a49d178ad3a",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.b201_heizung, climate.b202_heizung, climate.b203_heizung",
+   "why": "zusätzlich geändert: climate.b505_heizung",
    "speech": "",
    "changes": {
-    "climate.b201_heizung": {
+    "climate.b505_heizung": {
      "state": "heat",
-     "temperature": 15.0
-    },
-    "climate.b202_heizung": {
-     "state": "heat",
-     "temperature": 21.0
-    },
-    "climate.b203_heizung": {
-     "state": "heat",
-     "temperature": 22.0
+     "temperature": 17.0
     }
    },
-   "ms": 7356.49450001074,
-   "handled": true
+   "ms": 27426.687375002075,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17
+      },
+      "target": {
+       "entity_id": "climate.b505_heizung"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "office-building-10019",
@@ -2331,28 +2596,33 @@
    "level": 10,
    "complexity": null,
    "category": "umzug",
-   "text": "Moving day. Heating setpoint, ceiling light with its brightness (or off) and position of the blinds move along, exactly as they are right now: 5.05 gets everything from 5.03, 4.05 gets everything from 5.05, 3.04 gets everything from 4.05 and 5.03 gets everything from 3.04. 5.06 is being vacated, so light off, blinds all the way down and heating to 15 degrees there. And 5.05 should end up 1 degree warmer than the office it gets its settings from.",
-   "case_key": "bcc225a12f8942b5",
+   "text": "Moving day. Heating setpoint, ceiling light with its brightness (or off) and position of the blinds move along, exactly as they are right now: 5.05 gets everything from 5.03, 4.05 gets everything from 5.05, 3.04 gets everything from 4.05 and 5.03 gets everything from 3.04. 5.06 is being vacated, so light off, blinds all the way down and heating to 15 degrees there. And in 5.05 set the heating 1 degree higher than the value it takes over from 5.03.",
+   "case_key": "9856b9de791c8f0f",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.b201_heizung, climate.b202_heizung, climate.b203_heizung",
+   "why": "climate.b505_heizung steht falsch: {'state': 'heat', 'temperature': 16.0}",
    "speech": "",
    "changes": {
-    "climate.b201_heizung": {
+    "climate.b505_heizung": {
      "state": "heat",
-     "temperature": 15.0
-    },
-    "climate.b202_heizung": {
-     "state": "heat",
-     "temperature": 22.0
-    },
-    "climate.b203_heizung": {
-     "state": "heat",
-     "temperature": 23.0
+     "temperature": 16.0
     }
    },
-   "ms": 7499.967667012243,
-   "handled": true
+   "ms": 2266.6999160137493,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 16
+      },
+      "target": {
+       "entity_id": "climate.b505_heizung"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "office-building-10021",
@@ -2374,8 +2644,8 @@
    "level": 10,
    "complexity": null,
    "category": "lueftung",
-   "text": "The air in the meeting rooms is stuffy. Rooms with an open window: ventilation off, heating down to 19 degrees. All others go by CO2: more than 1150 ppm means ventilation 80 percent, 750 to 1150 ppm means 30 percent, less than 750 ppm means off. If a room where it runs holds more than half as many people as it has seats, add 20 percentage points.",
-   "case_key": "bef0b32a9678e60d",
+   "text": "The air in the meeting rooms is stuffy. Rooms with an open window: ventilation off, heating to 19 degrees. All others go by CO2: more than 1150 ppm means ventilation 80 percent, 750 to 1150 ppm means 30 percent, less than 750 ppm means off. If a room where it runs holds more than half as many people as it has seats, add 20 percentage points.",
+   "case_key": "c273d28f64b7d44e",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.b101_heizung, climate.b201_heizung, climate.b301_heizung, climate.b401_heizung, climate.b501_heizung, climate.orion_heizung",
@@ -2406,8 +2676,66 @@
      "temperature": 19.0
     }
    },
-   "ms": 8270.117917010793,
-   "handled": true
+   "ms": 7999.653042003047,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19
+      },
+      "target": {
+       "entity_id": "climate.orion_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19
+      },
+      "target": {
+       "entity_id": "climate.b101_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19
+      },
+      "target": {
+       "entity_id": "climate.b201_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19
+      },
+      "target": {
+       "entity_id": "climate.b301_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19
+      },
+      "target": {
+       "entity_id": "climate.b401_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19
+      },
+      "target": {
+       "entity_id": "climate.b501_heizung"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "office-building-10023",
@@ -2429,8 +2757,8 @@
    "level": 10,
    "complexity": null,
    "category": "lueftung",
-   "text": "The air in the meeting rooms is stuffy. Rooms with an open window: ventilation off, heating down to 18 degrees. All others go by CO2: more than 1000 ppm means ventilation 60 percent, 700 to 1000 ppm means 40 percent, less than 700 ppm means off. If a room where it runs holds more than half as many people as it has seats, add 10 percentage points.",
-   "case_key": "c303c9f2b714eda5",
+   "text": "The air in the meeting rooms is stuffy. Rooms with an open window: ventilation off, heating to 18 degrees. All others go by CO2: more than 1000 ppm means ventilation 60 percent, 700 to 1000 ppm means 40 percent, less than 700 ppm means off. If a room where it runs holds more than half as many people as it has seats, add 10 percentage points.",
+   "case_key": "12ec62caa320c016",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.b101_heizung, climate.b201_heizung, climate.b301_heizung, climate.b401_heizung, climate.b501_heizung, climate.orion_heizung",
@@ -2461,8 +2789,66 @@
      "temperature": 18.0
     }
    },
-   "ms": 8317.923790978966,
-   "handled": true
+   "ms": 7815.124208020279,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18
+      },
+      "target": {
+       "entity_id": "climate.orion_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18
+      },
+      "target": {
+       "entity_id": "climate.b101_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18
+      },
+      "target": {
+       "entity_id": "climate.b201_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18
+      },
+      "target": {
+       "entity_id": "climate.b301_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18
+      },
+      "target": {
+       "entity_id": "climate.b401_heizung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18
+      },
+      "target": {
+       "entity_id": "climate.b501_heizung"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "office-building-10025",
@@ -2501,18 +2887,14 @@
    "level": 10,
    "complexity": null,
    "category": "sonnenschutz",
-   "text": "Sun protection for the offices on floors 1, 3, 4 and 6, south and west side only: with an open window the blinds are always fully open because of the wind. Otherwise: nobody there, then fully closed. Somebody there, then 40 percent, and if the room is warmer than 24 degrees, 30 percent.",
-   "case_key": "f89eb45d2ea01990",
+   "text": "Adjust the blinds of the offices on floors 1, 3, 4 and 6 now, south and west side only. Where a window is open right now: fully open, because of the wind. Otherwise: nobody there, then fully closed; somebody there, then 40 percent, and if the room is warmer than 24 degrees, 30 percent.",
+   "case_key": "7ca4d73c00cf0bba",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: cover.b101_jalousie, cover.b102_jalousie, cover.b103_jalousie, cover.b104_jalousie, cover.b107_jalousie",
+   "why": "zusätzlich geändert: cover.b101_jalousie, cover.b103_jalousie, cover.b104_jalousie",
    "speech": "",
    "changes": {
     "cover.b101_jalousie": {
-     "state": "open",
-     "current_position": 100
-    },
-    "cover.b102_jalousie": {
      "state": "open",
      "current_position": 100
     },
@@ -2527,22 +2909,50 @@
     "cover.b105_jalousie": {
      "state": "open",
      "current_position": 40
-    },
-    "cover.b106_jalousie": {
-     "state": "open",
-     "current_position": 40
-    },
-    "cover.b107_jalousie": {
-     "state": "open",
-     "current_position": 40
-    },
-    "cover.b108_jalousie": {
-     "state": "open",
-     "current_position": 40
     }
    },
-   "ms": 11083.092584012775,
-   "handled": true
+   "ms": 5863.89766697539,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b101_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 40
+      },
+      "target": {
+       "entity_id": "cover.b103_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 40
+      },
+      "target": {
+       "entity_id": "cover.b104_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 40
+      },
+      "target": {
+       "entity_id": "cover.b105_jalousie"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "office-building-10027",
@@ -2581,28 +2991,68 @@
    "level": 10,
    "complexity": null,
    "category": "sonnenschutz",
-   "text": "Sun protection for the offices on floors 1, 2, 5 and 6, west and north side only: with an open window the blinds are always fully open because of the wind. Otherwise: nobody there, then fully closed. Somebody there, then 50 percent, and if the room is warmer than 22 degrees, 20 percent.",
-   "case_key": "70a18a060c6522a7",
+   "text": "Adjust the blinds of the offices on floors 1, 2, 5 and 6 now, west and north side only. Where a window is open right now: fully open, because of the wind. Otherwise: nobody there, then fully closed; somebody there, then 50 percent, and if the room is warmer than 22 degrees, 20 percent.",
+   "case_key": "3c69501a6d0fe77b",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.b102_heizung, climate.b103_heizung, climate.b104_heizung",
+   "why": "zusätzlich geändert: cover.b103_jalousie",
    "speech": "",
    "changes": {
-    "climate.b102_heizung": {
-     "state": "heat",
-     "temperature": 20.0
+    "cover.b101_jalousie": {
+     "state": "open",
+     "current_position": 100
     },
-    "climate.b103_heizung": {
-     "state": "heat",
-     "temperature": 20.0
+    "cover.b102_jalousie": {
+     "state": "open",
+     "current_position": 100
     },
-    "climate.b104_heizung": {
-     "state": "heat",
-     "temperature": 20.0
+    "cover.b103_jalousie": {
+     "state": "open",
+     "current_position": 50
     }
    },
-   "ms": 6202.09133400931,
-   "handled": true
+   "ms": 5787.713500001701,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b101_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b102_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 50
+      },
+      "target": {
+       "entity_id": "cover.b103_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 50
+      },
+      "target": {
+       "entity_id": "cover.b104_jalousie"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "office-building-10029",
@@ -2800,11 +3250,11 @@
    "level": 10,
    "complexity": null,
    "category": "stromfresser",
-   "text": "Don't change anything in the offices of the Engineering team, and leave them out of the comparison too. Of the other offices with nobody in them right now, take the two with the highest power strip load per floor on floors 2, 3, 4, 5 and 6. First place: power strip and ceiling light off. Second place: only the heating to 17 degrees.",
-   "case_key": "c08cc3af0bb613b7",
+   "text": "Don't change anything in the offices of the Engineering team, and leave them out of the comparison too. Look at floors 2, 3, 4, 5 and 6, each floor on its own: of the other offices with nobody in them right now, find the two with the highest power strip load on that floor. In the one with the highest load, power strip and ceiling light off. In the other one, only the heating to 17 degrees.",
+   "case_key": "99e25c4ef20956ce",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: switch.ladepunkt2, switch.ladepunkt3, switch.ladepunkt4, switch.ladepunkt5, switch.ladepunkt6, switch.ladepunkt7, switch.ladepunkt8, switch.ladepunkt9",
+   "why": "zusätzlich geändert: switch.ladepunkt2, switch.ladepunkt3, switch.ladepunkt4, switch.ladepunkt5, switch.ladepunkt6",
    "speech": "",
    "changes": {
     "switch.ladepunkt2": {
@@ -2821,19 +3271,56 @@
     },
     "switch.ladepunkt6": {
      "state": "off"
-    },
-    "switch.ladepunkt7": {
-     "state": "off"
-    },
-    "switch.ladepunkt8": {
-     "state": "off"
-    },
-    "switch.ladepunkt9": {
-     "state": "off"
     }
    },
-   "ms": 9404.248125007143,
-   "handled": true
+   "ms": 6550.685124995653,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     },
+     {
+      "action": "switch.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt6"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "office-building-10035",
@@ -2855,40 +3342,58 @@
    "level": 10,
    "complexity": null,
    "category": "stromfresser",
-   "text": "Don't change anything in the offices of the Marketing team, and leave them out of the comparison too. Of the other offices with nobody in them right now, take the two with the highest power strip load per floor on floors 1, 2, 3, 4 and 5. First place: power strip and ceiling light off. Second place: only the heating to 16 degrees.",
-   "case_key": "1644bacdf4d72e1a",
+   "text": "Don't change anything in the offices of the Marketing team, and leave them out of the comparison too. Look at floors 1, 2, 3, 4 and 5, each floor on its own: of the other offices with nobody in them right now, find the two with the highest power strip load on that floor. In the one with the highest load, power strip and ceiling light off. In the other one, only the heating to 16 degrees.",
+   "case_key": "95b796d213494d34",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: switch.ladepunkt2, switch.ladepunkt3, switch.ladepunkt4, switch.ladepunkt5, switch.ladepunkt6, switch.ladepunkt7, switch.ladepunkt8, switch.ladepunkt9",
+   "why": "zusätzlich geändert: switch.ladepunkt1",
    "speech": "",
    "changes": {
-    "switch.ladepunkt2": {
-     "state": "off"
-    },
-    "switch.ladepunkt3": {
-     "state": "off"
-    },
-    "switch.ladepunkt4": {
-     "state": "off"
-    },
-    "switch.ladepunkt5": {
-     "state": "off"
-    },
-    "switch.ladepunkt6": {
-     "state": "off"
-    },
-    "switch.ladepunkt7": {
-     "state": "off"
-    },
-    "switch.ladepunkt8": {
-     "state": "off"
-    },
-    "switch.ladepunkt9": {
-     "state": "off"
+    "switch.ladepunkt1": {
+     "state": "on"
     }
    },
-   "ms": 9418.922499986365,
-   "handled": true
+   "ms": 5484.810166002717,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt1"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt2"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt3"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt4"
+      }
+     },
+     {
+      "action": "switch.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "switch.ladepunkt5"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "office-building-10037",
@@ -3543,15 +4048,28 @@
    "handled": true
   }
  ],
- "rescored": [
+ "updates": [
   {
    "date": "2026-12-22",
    "cases": [
-    "small-business-9051",
-    "small-business-9052",
-    "office-building-10051",
-    "office-building-10052"
-   ]
+    "office-building-10018",
+    "office-building-10020",
+    "office-building-10022",
+    "office-building-10024",
+    "office-building-10026",
+    "office-building-10028",
+    "office-building-10034",
+    "office-building-10036",
+    "small-business-9018",
+    "small-business-9020",
+    "small-business-9022",
+    "small-business-9024",
+    "small-business-9026",
+    "small-business-9028",
+    "small-business-9034",
+    "small-business-9036"
+   ],
+   "first_run": "2026-12-22"
   }
  ]
 }

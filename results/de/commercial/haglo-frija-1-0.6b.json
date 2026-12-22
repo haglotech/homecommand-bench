@@ -8,8 +8,8 @@
   "model": "frija",
   "lokal": true,
   "usage": {
-   "input": 1921970,
-   "output": 21697,
+   "input": 174818,
+   "output": 1772,
    "cache_read": 0,
    "cache_write": 0
   },
@@ -171,8 +171,8 @@
   },
   "komplexitaet": {},
   "zeit_ms": {
-   "median": 3273.2,
-   "p95": 11837.4
+   "median": 3597.1,
+   "p95": 12274.1
   }
  },
  "rows": [
@@ -618,28 +618,33 @@
    "level": 9,
    "complexity": null,
    "category": "umzug",
-   "text": "Umzugstag. Mit umziehen sollen Solltemperatur, Deckenlicht samt Helligkeit (oder aus) und Jalousiestellung, so wie sie jetzt gerade sind: 1.05 bekommt alles von 1.06, 1.01 bekommt alles von 1.05 und 1.06 bekommt alles von 1.01. Leergezogen wird 1.03, da Licht aus, Jalousie ganz runter und Heizung auf 16 Grad. Und in 1.06 soll es am Ende 2 Grad wärmer sein als in dem Büro, von dem es die Einstellungen bekommt.",
-   "case_key": "9bde5bc000f04349",
+   "text": "Umzugstag. Mit umziehen sollen Solltemperatur, Deckenlicht samt Helligkeit (oder aus) und Jalousiestellung, so wie sie jetzt gerade sind: 1.05 bekommt alles von 1.06, 1.01 bekommt alles von 1.05 und 1.06 bekommt alles von 1.01. Leergezogen wird 1.03, da Licht aus, Jalousie ganz runter und Heizung auf 16 Grad. Und in 1.06 stellst du die Heizung um 2 Grad höher ein als den Wert, den es von 1.01 übernimmt.",
+   "case_key": "16fbcfdafdee1404",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.werkstatt_heizung, cover.luna_jalousie, cover.nova_jalousie",
+   "why": "zusätzlich geändert: climate.werkstatt_heizung",
    "speech": "",
    "changes": {
     "climate.werkstatt_heizung": {
      "state": "heat",
      "temperature": 16.0
-    },
-    "cover.nova_jalousie": {
-     "state": "closed",
-     "current_position": 0
-    },
-    "cover.luna_jalousie": {
-     "state": "closed",
-     "current_position": 0
     }
    },
-   "ms": 3118.5140000015963,
-   "handled": true
+   "ms": 6525.904125010129,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 16.0
+      },
+      "target": {
+       "entity_id": "climate.werkstatt_heizung"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "betrieb-9019",
@@ -682,28 +687,33 @@
    "level": 9,
    "complexity": null,
    "category": "umzug",
-   "text": "Umzugstag. Mit umziehen sollen Solltemperatur, Deckenlicht samt Helligkeit (oder aus) und Jalousiestellung, so wie sie jetzt gerade sind: 1.06 bekommt alles von 1.05, 1.01 bekommt alles von 1.06 und 1.05 bekommt alles von 1.01. Leergezogen wird 2.06, da Licht aus, Jalousie ganz runter und Heizung auf 16 Grad. Und in 1.01 soll es am Ende 1 Grad wärmer sein als in dem Büro, von dem es die Einstellungen bekommt.",
-   "case_key": "8ce441926cff0773",
+   "text": "Umzugstag. Mit umziehen sollen Solltemperatur, Deckenlicht samt Helligkeit (oder aus) und Jalousiestellung, so wie sie jetzt gerade sind: 1.06 bekommt alles von 1.05, 1.01 bekommt alles von 1.06 und 1.05 bekommt alles von 1.01. Leergezogen wird 2.06, da Licht aus, Jalousie ganz runter und Heizung auf 16 Grad. Und in 1.01 stellst du die Heizung um 1 Grad höher ein als den Wert, den es von 1.06 übernimmt.",
+   "case_key": "67fb0b76cee5e012",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.werkstatt_heizung, cover.luna_jalousie, cover.nova_jalousie",
+   "why": "zusätzlich geändert: climate.werkstatt_heizung",
    "speech": "",
    "changes": {
     "climate.werkstatt_heizung": {
      "state": "heat",
-     "temperature": 16.0
-    },
-    "cover.nova_jalousie": {
-     "state": "closed",
-     "current_position": 0
-    },
-    "cover.luna_jalousie": {
-     "state": "closed",
-     "current_position": 0
+     "temperature": 17.0
     }
    },
-   "ms": 2645.615875022486,
-   "handled": true
+   "ms": 1260.5080830107909,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 17.0
+      },
+      "target": {
+       "entity_id": "climate.werkstatt_heizung"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "betrieb-9021",
@@ -730,8 +740,8 @@
    "level": 9,
    "complexity": null,
    "category": "lueftung",
-   "text": "In den Besprechungsräumen ist dicke Luft. Räume mit offenem Fenster: Lüftung aus, Heizung runter auf 19 Grad. In allen anderen geht es nach CO2: mehr als 1000 ppm heißt Lüftung 80 Prozent, 700 bis 1000 ppm heißt 40 Prozent, weniger als 700 ppm heißt aus.",
-   "case_key": "acfeaee1cb6e08f1",
+   "text": "In den Besprechungsräumen ist dicke Luft. Räume mit offenem Fenster: Lüftung aus, Heizung auf 19 Grad. In allen anderen geht es nach CO2: mehr als 1000 ppm heißt Lüftung 80 Prozent, 700 bis 1000 ppm heißt 40 Prozent, weniger als 700 ppm heißt aus.",
+   "case_key": "64bb48c341d1f9b1",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.luna_heizung",
@@ -746,8 +756,28 @@
      "percentage": 0
     }
    },
-   "ms": 1722.3827919806354,
-   "handled": true
+   "ms": 1674.889042013092,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "fan.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "fan.luna_lueftung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19
+      },
+      "target": {
+       "entity_id": "climate.luna_heizung"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "betrieb-9023",
@@ -774,8 +804,8 @@
    "level": 9,
    "complexity": null,
    "category": "lueftung",
-   "text": "In den Besprechungsräumen ist dicke Luft. Räume mit offenem Fenster: Lüftung aus, Heizung runter auf 18 Grad. In allen anderen geht es nach CO2: mehr als 1000 ppm heißt Lüftung 60 Prozent, 700 bis 1000 ppm heißt 40 Prozent, weniger als 700 ppm heißt aus.",
-   "case_key": "44610e7a06029c40",
+   "text": "In den Besprechungsräumen ist dicke Luft. Räume mit offenem Fenster: Lüftung aus, Heizung auf 18 Grad. In allen anderen geht es nach CO2: mehr als 1000 ppm heißt Lüftung 60 Prozent, 700 bis 1000 ppm heißt 40 Prozent, weniger als 700 ppm heißt aus.",
+   "case_key": "50c55381be013668",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.luna_heizung",
@@ -790,8 +820,28 @@
      "percentage": 0
     }
    },
-   "ms": 1668.728042015573,
-   "handled": true
+   "ms": 1653.2112080021761,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "fan.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "fan.luna_lueftung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18
+      },
+      "target": {
+       "entity_id": "climate.luna_heizung"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "betrieb-9025",
@@ -834,8 +884,8 @@
    "level": 9,
    "complexity": null,
    "category": "sonnenschutz",
-   "text": "Sonnenschutz für die Büros auf Etage 1 und 2, nur West- und Ostseite: Jalousien bei offenem Fenster immer ganz auf, wegen Wind. Sonst: niemand da, dann ganz zu. Jemand da, dann 40 Prozent, und wenn der Raum wärmer als 23 Grad ist, 30 Prozent.",
-   "case_key": "05218ea1af71569a",
+   "text": "Stell jetzt die Jalousien der Büros auf Etage 1 und 2 ein, nur West- und Ostseite. Wo gerade ein Fenster offen ist: ganz auf, wegen Wind. Sonst: niemand da, dann ganz zu; jemand da, dann 40 Prozent, und wenn der Raum wärmer als 23 Grad ist, 30 Prozent.",
+   "case_key": "7296777a8b0dcd4d",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.b101_jalousie, cover.b104_jalousie",
@@ -854,8 +904,48 @@
      "current_position": 100
     }
    },
-   "ms": 3228.321542002959,
-   "handled": true
+   "ms": 3245.1924159831833,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b101_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b102_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b104_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b205_jalousie"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "betrieb-9027",
@@ -890,8 +980,8 @@
    "level": 9,
    "complexity": null,
    "category": "sonnenschutz",
-   "text": "Sonnenschutz für die Büros auf Etage 1 und 2, nur West- und Ostseite: Jalousien bei offenem Fenster immer ganz auf, wegen Wind. Sonst: niemand da, dann ganz zu. Jemand da, dann 60 Prozent, und wenn der Raum wärmer als 23 Grad ist, 20 Prozent.",
-   "case_key": "7f17f3e08f2216f2",
+   "text": "Stell jetzt die Jalousien der Büros auf Etage 1 und 2 ein, nur West- und Ostseite. Wo gerade ein Fenster offen ist: ganz auf, wegen Wind. Sonst: niemand da, dann ganz zu; jemand da, dann 60 Prozent, und wenn der Raum wärmer als 23 Grad ist, 20 Prozent.",
+   "case_key": "c9379d0e2e085d7a",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: cover.b101_jalousie, cover.b104_jalousie",
@@ -910,8 +1000,48 @@
      "current_position": 100
     }
    },
-   "ms": 3273.2394589984324,
-   "handled": true
+   "ms": 3175.0014169956557,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b101_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b102_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b104_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b205_jalousie"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "betrieb-9029",
@@ -2142,8 +2272,8 @@
    "level": 10,
    "complexity": null,
    "category": "umzug",
-   "text": "Umzugstag. Mit umziehen sollen Solltemperatur, Deckenlicht samt Helligkeit (oder aus) und Jalousiestellung, so wie sie jetzt gerade sind: 5.02 bekommt alles von 1.02, 1.03 bekommt alles von 5.02, 4.07 bekommt alles von 1.03 und 1.02 bekommt alles von 4.07. Leergezogen wird 3.05, da Licht aus, Jalousie ganz runter und Heizung auf 15 Grad. Und in 5.02 soll es am Ende 2 Grad wärmer sein als in dem Büro, von dem es die Einstellungen bekommt.",
-   "case_key": "4b9aa5a989de83e1",
+   "text": "Umzugstag. Mit umziehen sollen Solltemperatur, Deckenlicht samt Helligkeit (oder aus) und Jalousiestellung, so wie sie jetzt gerade sind: 5.02 bekommt alles von 1.02, 1.03 bekommt alles von 5.02, 4.07 bekommt alles von 1.03 und 1.02 bekommt alles von 4.07. Leergezogen wird 3.05, da Licht aus, Jalousie ganz runter und Heizung auf 15 Grad. Und in 5.02 stellst du die Heizung um 2 Grad höher ein als den Wert, den es von 1.02 übernimmt.",
+   "case_key": "8d16f0de379fcda1",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.kantine_heizung",
@@ -2154,8 +2284,35 @@
      "temperature": 15.0
     }
    },
-   "ms": 4635.880707995966,
-   "handled": true
+   "ms": 32786.12858298584,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 15.0
+      },
+      "target": {
+       "entity_id": "climate.kantine_heizung"
+      }
+     },
+     {
+      "action": "light.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "light.kane_licht"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.kane_jalousie"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "buerogebaeude-10019",
@@ -2186,8 +2343,8 @@
    "level": 10,
    "complexity": null,
    "category": "umzug",
-   "text": "Umzugstag. Mit umziehen sollen Solltemperatur, Deckenlicht samt Helligkeit (oder aus) und Jalousiestellung, so wie sie jetzt gerade sind: 5.05 bekommt alles von 5.03, 4.05 bekommt alles von 5.05, 3.04 bekommt alles von 4.05 und 5.03 bekommt alles von 3.04. Leergezogen wird 5.06, da Licht aus, Jalousie ganz runter und Heizung auf 15 Grad. Und in 5.05 soll es am Ende 1 Grad wärmer sein als in dem Büro, von dem es die Einstellungen bekommt.",
-   "case_key": "e27eb60926c098b7",
+   "text": "Umzugstag. Mit umziehen sollen Solltemperatur, Deckenlicht samt Helligkeit (oder aus) und Jalousiestellung, so wie sie jetzt gerade sind: 5.05 bekommt alles von 5.03, 4.05 bekommt alles von 5.05, 3.04 bekommt alles von 4.05 und 5.03 bekommt alles von 3.04. Leergezogen wird 5.06, da Licht aus, Jalousie ganz runter und Heizung auf 15 Grad. Und in 5.05 stellst du die Heizung um 1 Grad höher ein als den Wert, den es von 5.03 übernimmt.",
+   "case_key": "f66e58ec160cbcc6",
    "result": "falsch",
    "critical": [],
    "why": "zusätzlich geändert: climate.kantine_heizung",
@@ -2198,8 +2355,35 @@
      "temperature": 15.0
     }
    },
-   "ms": 4564.961583004333,
-   "handled": true
+   "ms": 4395.972083002562,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 15.0
+      },
+      "target": {
+       "entity_id": "climate.kantine_heizung"
+      }
+     },
+     {
+      "action": "light.turn_on",
+      "data": {},
+      "target": {
+       "entity_id": "light.kane_licht"
+      }
+     },
+     {
+      "action": "cover.close_cover",
+      "data": {},
+      "target": {
+       "entity_id": "cover.jalousie"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "buerogebaeude-10021",
@@ -2221,20 +2405,55 @@
    "level": 10,
    "complexity": null,
    "category": "lueftung",
-   "text": "In den Besprechungsräumen ist dicke Luft. Räume mit offenem Fenster: Lüftung aus, Heizung runter auf 19 Grad. In allen anderen geht es nach CO2: mehr als 1150 ppm heißt Lüftung 80 Prozent, 750 bis 1150 ppm heißt 30 Prozent, weniger als 750 ppm heißt aus. Sitzen in einem Raum, in dem sie läuft, mehr als halb so viele Leute, wie es Plätze gibt, gib 20 Prozentpunkte dazu.",
-   "case_key": "36e72a65447f46a1",
+   "text": "In den Besprechungsräumen ist dicke Luft. Räume mit offenem Fenster: Lüftung aus, Heizung auf 19 Grad. In allen anderen geht es nach CO2: mehr als 1150 ppm heißt Lüftung 80 Prozent, 750 bis 1150 ppm heißt 30 Prozent, weniger als 750 ppm heißt aus. Sitzen in einem Raum, in dem sie läuft, mehr als halb so viele Leute, wie es Plätze gibt, gib 20 Prozentpunkte dazu.",
+   "case_key": "58bca7bbf7d478e5",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.andromeda_heizung",
+   "why": "zusätzlich geändert: climate.foyer_heizung",
    "speech": "",
    "changes": {
-    "climate.andromeda_heizung": {
+    "climate.foyer_heizung": {
      "state": "heat",
      "temperature": 19.0
+    },
+    "fan.luna_lueftung": {
+     "state": "off",
+     "percentage": 0
+    },
+    "fan.vega_lueftung": {
+     "state": "off",
+     "percentage": 0
     }
    },
-   "ms": 2668.3570830209646,
-   "handled": true
+   "ms": 4563.401124993106,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "fan.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "fan.luna_lueftung"
+      }
+     },
+     {
+      "action": "fan.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "fan.vega_lueftung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 19.0
+      },
+      "target": {
+       "entity_id": "climate.foyer_heizung"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "buerogebaeude-10023",
@@ -2256,20 +2475,55 @@
    "level": 10,
    "complexity": null,
    "category": "lueftung",
-   "text": "In den Besprechungsräumen ist dicke Luft. Räume mit offenem Fenster: Lüftung aus, Heizung runter auf 18 Grad. In allen anderen geht es nach CO2: mehr als 1000 ppm heißt Lüftung 60 Prozent, 700 bis 1000 ppm heißt 40 Prozent, weniger als 700 ppm heißt aus. Sitzen in einem Raum, in dem sie läuft, mehr als halb so viele Leute, wie es Plätze gibt, gib 10 Prozentpunkte dazu.",
-   "case_key": "0bcb4b90376bf39a",
+   "text": "In den Besprechungsräumen ist dicke Luft. Räume mit offenem Fenster: Lüftung aus, Heizung auf 18 Grad. In allen anderen geht es nach CO2: mehr als 1000 ppm heißt Lüftung 60 Prozent, 700 bis 1000 ppm heißt 40 Prozent, weniger als 700 ppm heißt aus. Sitzen in einem Raum, in dem sie läuft, mehr als halb so viele Leute, wie es Plätze gibt, gib 10 Prozentpunkte dazu.",
+   "case_key": "9e8e93d6d7a3c522",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: climate.andromeda_heizung",
+   "why": "zusätzlich geändert: climate.foyer_heizung",
    "speech": "",
    "changes": {
-    "climate.andromeda_heizung": {
+    "climate.foyer_heizung": {
      "state": "heat",
      "temperature": 18.0
+    },
+    "fan.luna_lueftung": {
+     "state": "off",
+     "percentage": 0
+    },
+    "fan.vega_lueftung": {
+     "state": "off",
+     "percentage": 0
     }
    },
-   "ms": 2615.920832991833,
-   "handled": true
+   "ms": 4487.075957993511,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "fan.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "fan.luna_lueftung"
+      }
+     },
+     {
+      "action": "fan.turn_off",
+      "data": {},
+      "target": {
+       "entity_id": "fan.vega_lueftung"
+      }
+     },
+     {
+      "action": "climate.set_temperature",
+      "data": {
+       "temperature": 18.0
+      },
+      "target": {
+       "entity_id": "climate.foyer_heizung"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "buerogebaeude-10025",
@@ -2308,36 +2562,68 @@
    "level": 10,
    "complexity": null,
    "category": "sonnenschutz",
-   "text": "Sonnenschutz für die Büros auf Etage 1, 3, 4 und 6, nur Süd- und Westseite: Jalousien bei offenem Fenster immer ganz auf, wegen Wind. Sonst: niemand da, dann ganz zu. Jemand da, dann 40 Prozent, und wenn der Raum wärmer als 24 Grad ist, 30 Prozent.",
-   "case_key": "825e333bfca08c60",
+   "text": "Stell jetzt die Jalousien der Büros auf Etage 1, 3, 4 und 6 ein, nur Süd- und Westseite. Wo gerade ein Fenster offen ist: ganz auf, wegen Wind. Sonst: niemand da, dann ganz zu; jemand da, dann 40 Prozent, und wenn der Raum wärmer als 24 Grad ist, 30 Prozent.",
+   "case_key": "8fc6f1d2bfa02c2a",
    "result": "falsch",
    "critical": [],
-   "why": "zusätzlich geändert: cover.b203_jalousie, cover.b204_jalousie, cover.b205_jalousie, cover.b206_jalousie, cover.b208_jalousie",
+   "why": "zusätzlich geändert: cover.b101_jalousie, cover.b103_jalousie, cover.b104_jalousie",
    "speech": "",
    "changes": {
-    "cover.b203_jalousie": {
+    "cover.b101_jalousie": {
      "state": "open",
      "current_position": 100
     },
-    "cover.b204_jalousie": {
+    "cover.b103_jalousie": {
      "state": "open",
      "current_position": 100
     },
-    "cover.b205_jalousie": {
-     "state": "open",
-     "current_position": 100
-    },
-    "cover.b206_jalousie": {
-     "state": "open",
-     "current_position": 100
-    },
-    "cover.b208_jalousie": {
+    "cover.b104_jalousie": {
      "state": "open",
      "current_position": 100
     }
    },
-   "ms": 9424.419499991927,
-   "handled": true
+   "ms": 6447.947624983499,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b101_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b103_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b104_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b106_jalousie"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "buerogebaeude-10027",
@@ -2376,32 +2662,170 @@
    "level": 10,
    "complexity": null,
    "category": "sonnenschutz",
-   "text": "Sonnenschutz für die Büros auf Etage 1, 2, 5 und 6, nur West- und Nordseite: Jalousien bei offenem Fenster immer ganz auf, wegen Wind. Sonst: niemand da, dann ganz zu. Jemand da, dann 50 Prozent, und wenn der Raum wärmer als 22 Grad ist, 20 Prozent.",
-   "case_key": "574be0ec799c3472",
+   "text": "Stell jetzt die Jalousien der Büros auf Etage 1, 2, 5 und 6 ein, nur West- und Nordseite. Wo gerade ein Fenster offen ist: ganz auf, wegen Wind. Sonst: niemand da, dann ganz zu; jemand da, dann 50 Prozent, und wenn der Raum wärmer als 22 Grad ist, 20 Prozent.",
+   "case_key": "d941a68259580457",
    "result": "falsch",
    "critical": [],
-   "why": "cover.b101_jalousie steht falsch: {'state': 'open', 'current_position': 10}",
+   "why": "zusätzlich geändert: cover.b104_jalousie, cover.b107_jalousie, cover.b108_jalousie",
    "speech": "",
    "changes": {
-    "cover.b202_jalousie": {
+    "cover.b101_jalousie": {
      "state": "open",
      "current_position": 100
     },
-    "cover.b204_jalousie": {
+    "cover.b102_jalousie": {
      "state": "open",
      "current_position": 100
     },
-    "cover.b205_jalousie": {
+    "cover.b104_jalousie": {
      "state": "open",
      "current_position": 100
     },
-    "cover.b206_jalousie": {
+    "cover.b105_jalousie": {
+     "state": "open",
+     "current_position": 100
+    },
+    "cover.b107_jalousie": {
+     "state": "open",
+     "current_position": 100
+    },
+    "cover.b108_jalousie": {
      "state": "open",
      "current_position": 100
     }
    },
-   "ms": 6673.1167909747455,
-   "handled": true
+   "ms": 20034.94579202379,
+   "handled": true,
+   "calls": [
+    [
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b101_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b102_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b104_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b105_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b106_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b107_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b108_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b109_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b104_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b105_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b106_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b107_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b108_jalousie"
+      }
+     },
+     {
+      "action": "cover.set_cover_position",
+      "data": {
+       "position": 100
+      },
+      "target": {
+       "entity_id": "cover.b109_jalousie"
+      }
+     }
+    ]
+   ]
   },
   {
    "id": "buerogebaeude-10029",
@@ -3191,15 +3615,24 @@
    "handled": true
   }
  ],
- "rescored": [
+ "updates": [
   {
    "date": "2026-12-22",
    "cases": [
-    "betrieb-9051",
-    "betrieb-9052",
-    "buerogebaeude-10051",
-    "buerogebaeude-10052"
-   ]
+    "betrieb-9018",
+    "betrieb-9020",
+    "betrieb-9022",
+    "betrieb-9024",
+    "betrieb-9026",
+    "betrieb-9028",
+    "buerogebaeude-10018",
+    "buerogebaeude-10020",
+    "buerogebaeude-10022",
+    "buerogebaeude-10024",
+    "buerogebaeude-10026",
+    "buerogebaeude-10028"
+   ],
+   "first_run": "2026-12-22"
   }
  ]
 }
