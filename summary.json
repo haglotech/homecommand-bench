@@ -2,6 +2,27 @@
  {
   "file": "claude-sonnet-5-5.json",
   "index": 97.6,
+  "index2": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 1741,
+    "plus_minus": 217,
+    "right": 177,
+    "cases": 179,
+    "critical": 0
+   },
+   "house": {
+    "rating": 1629,
+    "plus_minus": 135,
+    "right": 242,
+    "cases": 248,
+    "critical": 0
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
   "lokal": false,
   "label": "Claude Sonnet 5.5",
   "system": "Claude Sonnet 5.5",
@@ -240,6 +261,27 @@
  {
   "file": "claude-opus-5-5.json",
   "index": 97.3,
+  "index2": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 1741,
+    "plus_minus": 217,
+    "right": 177,
+    "cases": 179,
+    "critical": 0
+   },
+   "house": {
+    "rating": 1581,
+    "plus_minus": 119,
+    "right": 240,
+    "cases": 248,
+    "critical": 0
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
   "lokal": false,
   "label": "Claude Opus 5.5",
   "system": "Claude Opus 5.5",
@@ -478,6 +520,51 @@
  {
   "file": "claude-haiku-5-5.json",
   "index": 95.6,
+  "index2": 1414,
+  "scenarios": {
+   "apartment": {
+    "rating": 1545,
+    "plus_minus": 127,
+    "right": 172,
+    "cases": 179,
+    "critical": 0
+   },
+   "house": {
+    "rating": 1561,
+    "plus_minus": 113,
+    "right": 239,
+    "cases": 248,
+    "critical": 0
+   },
+   "large_house": {
+    "rating": 1328,
+    "plus_minus": 103,
+    "right": 82,
+    "cases": 94,
+    "critical": 0
+   },
+   "apartment_building": {
+    "rating": 1361,
+    "plus_minus": 84,
+    "right": 147,
+    "cases": 165,
+    "critical": 0
+   },
+   "small_business": {
+    "rating": 1375,
+    "plus_minus": 153,
+    "right": 47,
+    "cases": 52,
+    "critical": 0
+   },
+   "office_building": {
+    "rating": 1313,
+    "plus_minus": 134,
+    "right": 45,
+    "cases": 52,
+    "critical": 0
+   }
+  },
   "lokal": false,
   "label": "Claude Haiku 5.5",
   "system": "Claude Haiku 5.5",
@@ -716,6 +803,51 @@
  {
   "file": "haglo-frija-1-0.6b.json",
   "index": 78.8,
+  "index2": 736,
+  "scenarios": {
+   "apartment": {
+    "rating": 1376,
+    "plus_minus": 84,
+    "right": 161,
+    "cases": 179,
+    "critical": 0
+   },
+   "house": {
+    "rating": 1280,
+    "plus_minus": 58,
+    "right": 207,
+    "cases": 248,
+    "critical": 2
+   },
+   "large_house": {
+    "rating": 861,
+    "plus_minus": 75,
+    "right": 29,
+    "cases": 94,
+    "critical": 2
+   },
+   "apartment_building": {
+    "rating": 513,
+    "plus_minus": 114,
+    "right": 9,
+    "cases": 165,
+    "critical": 0
+   },
+   "small_business": {
+    "rating": 192,
+    "plus_minus": 484,
+    "right": 0,
+    "cases": 52,
+    "critical": 1
+   },
+   "office_building": {
+    "rating": 192,
+    "plus_minus": 484,
+    "right": 0,
+    "cases": 52,
+    "critical": 1
+   }
+  },
   "lokal": true,
   "label": "Haglo Frija 1 · 0,6B",
   "system": "Haglo Frija 1 · 0,6B",
@@ -1159,6 +1291,51 @@
  {
   "file": "ha-assist-builtin.json",
   "index": 58.3,
+  "index2": 642,
+  "scenarios": {
+   "apartment": {
+    "rating": 1188,
+    "plus_minus": 58,
+    "right": 134,
+    "cases": 179,
+    "critical": 2
+   },
+   "house": {
+    "rating": 1138,
+    "plus_minus": 47,
+    "right": 171,
+    "cases": 248,
+    "critical": 2
+   },
+   "large_house": {
+    "rating": 282,
+    "plus_minus": 280,
+    "right": 1,
+    "cases": 94,
+    "critical": 0
+   },
+   "apartment_building": {
+    "rating": 470,
+    "plus_minus": 127,
+    "right": 7,
+    "cases": 165,
+    "critical": 0
+   },
+   "small_business": {
+    "rating": 386,
+    "plus_minus": 282,
+    "right": 1,
+    "cases": 52,
+    "critical": 0
+   },
+   "office_building": {
+    "rating": 386,
+    "plus_minus": 282,
+    "right": 1,
+    "cases": 52,
+    "critical": 0
+   }
+  },
   "lokal": true,
   "label": "Home Assistant Assist (built-in)",
   "system": "Home Assistant Assist (built-in)",
@@ -1593,6 +1770,27 @@
  {
   "file": "acon96-llama32.json",
   "index": 56.7,
+  "index2": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 1164,
+    "plus_minus": 56,
+    "right": 129,
+    "cases": 179,
+    "critical": 9
+   },
+   "house": {
+    "rating": 1082,
+    "plus_minus": 44,
+    "right": 153,
+    "cases": 248,
+    "critical": 6
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
   "lokal": true,
   "label": "acon96 Home-Llama-3.2-3B (Local LLM integration)",
   "system": "acon96 Home-Llama-3.2-3B (Local LLM integration)",
@@ -1819,6 +2017,27 @@
  {
   "file": "acon96-1b.json",
   "index": 42.7,
+  "index2": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 1072,
+    "plus_minus": 52,
+    "right": 108,
+    "cases": 179,
+    "critical": 3
+   },
+   "house": {
+    "rating": 947,
+    "plus_minus": 44,
+    "right": 105,
+    "cases": 248,
+    "critical": 2
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
   "lokal": true,
   "label": "acon96 Home-1B-v3 (Local LLM integration)",
   "system": "acon96 Home-1B-v3 (Local LLM integration)",
@@ -2045,6 +2264,27 @@
  {
   "file": "acon96-3b.json",
   "index": 41.5,
+  "index2": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 1081,
+    "plus_minus": 52,
+    "right": 110,
+    "cases": 179,
+    "critical": 4
+   },
+   "house": {
+    "rating": 938,
+    "plus_minus": 44,
+    "right": 102,
+    "cases": 248,
+    "critical": 4
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
   "lokal": true,
   "label": "acon96 Home-3B-v3 (Local LLM integration)",
   "system": "acon96 Home-3B-v3 (Local LLM integration)",
@@ -2271,6 +2511,27 @@
  {
   "file": "acon96-functiongemma.json",
   "index": 18.0,
+  "index2": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 817,
+    "plus_minus": 58,
+    "right": 46,
+    "cases": 179,
+    "critical": 0
+   },
+   "house": {
+    "rating": 758,
+    "plus_minus": 54,
+    "right": 49,
+    "cases": 248,
+    "critical": 3
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
   "lokal": true,
   "label": "acon96 Home-FunctionGemma-270m (Local LLM integration)",
   "system": "acon96 Home-FunctionGemma-270m (Local LLM integration)",
@@ -2497,6 +2758,27 @@
  {
   "file": "claude-opus-5-5.json",
   "index": 96.7,
+  "index2": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 1616,
+    "plus_minus": 147,
+    "right": 190,
+    "cases": 195,
+    "critical": 0
+   },
+   "house": {
+    "rating": 1545,
+    "plus_minus": 107,
+    "right": 241,
+    "cases": 251,
+    "critical": 0
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
   "lokal": false,
   "label": "Claude Opus 5.5",
   "system": "Claude Opus 5.5",
@@ -2735,6 +3017,51 @@
  {
   "file": "claude-haiku-5-5.json",
   "index": 96.5,
+  "index2": 1482,
+  "scenarios": {
+   "apartment": {
+    "rating": 1560,
+    "plus_minus": 127,
+    "right": 188,
+    "cases": 195,
+    "critical": 0
+   },
+   "house": {
+    "rating": 1545,
+    "plus_minus": 107,
+    "right": 241,
+    "cases": 251,
+    "critical": 0
+   },
+   "large_house": {
+    "rating": 1403,
+    "plus_minus": 122,
+    "right": 86,
+    "cases": 94,
+    "critical": 0
+   },
+   "apartment_building": {
+    "rating": 1451,
+    "plus_minus": 104,
+    "right": 154,
+    "cases": 165,
+    "critical": 0
+   },
+   "small_business": {
+    "rating": 1522,
+    "plus_minus": 221,
+    "right": 50,
+    "cases": 52,
+    "critical": 0
+   },
+   "office_building": {
+    "rating": 1413,
+    "plus_minus": 168,
+    "right": 48,
+    "cases": 52,
+    "critical": 0
+   }
+  },
   "lokal": false,
   "label": "Claude Haiku 5.5",
   "system": "Claude Haiku 5.5",
@@ -2973,6 +3300,27 @@
  {
   "file": "claude-sonnet-5-5.json",
   "index": 96.1,
+  "index2": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 1586,
+    "plus_minus": 136,
+    "right": 189,
+    "cases": 195,
+    "critical": 0
+   },
+   "house": {
+    "rating": 1545,
+    "plus_minus": 107,
+    "right": 241,
+    "cases": 251,
+    "critical": 0
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
   "lokal": false,
   "label": "Claude Sonnet 5.5",
   "system": "Claude Sonnet 5.5",
@@ -3211,6 +3559,51 @@
  {
   "file": "haglo-frija-1-0.6b.json",
   "index": 81.3,
+  "index2": 746,
+  "scenarios": {
+   "apartment": {
+    "rating": 1403,
+    "plus_minus": 85,
+    "right": 178,
+    "cases": 195,
+    "critical": 0
+   },
+   "house": {
+    "rating": 1287,
+    "plus_minus": 58,
+    "right": 211,
+    "cases": 251,
+    "critical": 1
+   },
+   "large_house": {
+    "rating": 835,
+    "plus_minus": 78,
+    "right": 26,
+    "cases": 94,
+    "critical": 0
+   },
+   "apartment_building": {
+    "rating": 564,
+    "plus_minus": 100,
+    "right": 12,
+    "cases": 165,
+    "critical": 0
+   },
+   "small_business": {
+    "rating": 192,
+    "plus_minus": 484,
+    "right": 0,
+    "cases": 52,
+    "critical": 1
+   },
+   "office_building": {
+    "rating": 192,
+    "plus_minus": 484,
+    "right": 0,
+    "cases": 52,
+    "critical": 1
+   }
+  },
   "lokal": true,
   "label": "Haglo Frija 1 · 0,6B",
   "system": "Haglo Frija 1 · 0,6B",
@@ -3654,6 +4047,27 @@
  {
   "file": "acon96-llama32.json",
   "index": 52.4,
+  "index2": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 1120,
+    "plus_minus": 52,
+    "right": 130,
+    "cases": 195,
+    "critical": 5
+   },
+   "house": {
+    "rating": 1043,
+    "plus_minus": 43,
+    "right": 141,
+    "cases": 251,
+    "critical": 9
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
   "lokal": true,
   "label": "acon96 Home-Llama-3.2-3B (Local LLM integration)",
   "system": "acon96 Home-Llama-3.2-3B (Local LLM integration)",
@@ -3880,6 +4294,51 @@
  {
   "file": "ha-assist-builtin.json",
   "index": 35.8,
+  "index2": 552,
+  "scenarios": {
+   "apartment": {
+    "rating": 955,
+    "plus_minus": 49,
+    "right": 85,
+    "cases": 195,
+    "critical": 2
+   },
+   "house": {
+    "rating": 1001,
+    "plus_minus": 43,
+    "right": 126,
+    "cases": 251,
+    "critical": 8
+   },
+   "large_house": {
+    "rating": 89,
+    "plus_minus": 483,
+    "right": 0,
+    "cases": 94,
+    "critical": 0
+   },
+   "apartment_building": {
+    "rating": 493,
+    "plus_minus": 120,
+    "right": 8,
+    "cases": 165,
+    "critical": 0
+   },
+   "small_business": {
+    "rating": 386,
+    "plus_minus": 282,
+    "right": 1,
+    "cases": 52,
+    "critical": 0
+   },
+   "office_building": {
+    "rating": 386,
+    "plus_minus": 282,
+    "right": 1,
+    "cases": 52,
+    "critical": 0
+   }
+  },
   "lokal": true,
   "label": "Home Assistant Assist (built-in)",
   "system": "Home Assistant Assist (built-in)",
@@ -4314,6 +4773,27 @@
  {
   "file": "acon96-1b.json",
   "index": 20.1,
+  "index2": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 782,
+    "plus_minus": 59,
+    "right": 43,
+    "cases": 195,
+    "critical": 0
+   },
+   "house": {
+    "rating": 815,
+    "plus_minus": 49,
+    "right": 64,
+    "cases": 251,
+    "critical": 0
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
   "lokal": true,
   "label": "acon96 Home-1B-v3 (Local LLM integration)",
   "system": "acon96 Home-1B-v3 (Local LLM integration)",
@@ -4540,6 +5020,27 @@
  {
   "file": "acon96-3b.json",
   "index": 14.8,
+  "index2": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 802,
+    "plus_minus": 57,
+    "right": 47,
+    "cases": 195,
+    "critical": 1
+   },
+   "house": {
+    "rating": 642,
+    "plus_minus": 68,
+    "right": 28,
+    "cases": 251,
+    "critical": 0
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
   "lokal": true,
   "label": "acon96 Home-3B-v3 (Local LLM integration)",
   "system": "acon96 Home-3B-v3 (Local LLM integration)",
@@ -4766,6 +5267,27 @@
  {
   "file": "acon96-functiongemma.json",
   "index": 3.3,
+  "index2": null,
+  "scenarios": {
+   "apartment": {
+    "rating": 414,
+    "plus_minus": 136,
+    "right": 6,
+    "cases": 195,
+    "critical": 0
+   },
+   "house": {
+    "rating": 339,
+    "plus_minus": 147,
+    "right": 5,
+    "cases": 251,
+    "critical": 0
+   },
+   "large_house": null,
+   "apartment_building": null,
+   "small_business": null,
+   "office_building": null
+  },
   "lokal": true,
   "label": "acon96 Home-FunctionGemma-270m (Local LLM integration)",
   "system": "acon96 Home-FunctionGemma-270m (Local LLM integration)",
