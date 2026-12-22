@@ -3,7 +3,7 @@
 All three use an apartment building with four apartments and shared areas (248 devices, every room name exists
 four times). Level 7 consists of fixed command types, level 8 composes one command from two to seven blocks, level 9
 chains 2 to 32 dependent steps. Every block and every step must matter: leaving one out changes the expected result.
-Longer chains can be generated at any time, so the ladder has no top. Details: docs/METHODOLOGY.md.
+Details: docs/METHODOLOGY.md.
 
 Deterministic: the same seed always produces the same files. Run from the repository root:
     python3 tools/make_frontier.py

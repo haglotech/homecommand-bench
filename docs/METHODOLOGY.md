@@ -1,21 +1,33 @@
 # Methodology
 
-## HomeCommand Index 2 (points, open-ended)
+## HomeCommand Index 2 (rating, no fixed maximum)
 
-From test set 2.0 the headline number is a score in points without an upper limit. The test set is a ladder of
-rungs: levels 1 to 8, then level 9 with one rung per chain length (2, 4, 8, 16 and 32 steps today). Every rung is
-worth up to 10 points, the share solved correctly times 10:
+From test set 2.0 the headline number is a rating, similar to chess ratings, instead of a percentage. The test set
+consists of scenarios that anyone can picture:
+
+| Scenario | Test home | Devices | Levels |
+|---|---|---:|---|
+| Apartment | `apartment` / `wohnung` | 28 | 1 to 5 |
+| House | `house` / `haus` | 54 | 1 to 5 |
+| Large house | `large-house` / `grosshaus` | 191 | 6 |
+| Apartment building | `apartment-building` / `anlage` | 248 | 7 to 9 |
 
 ```
-Index 2 = 10 × (L1 + … + L8 + L9.2 + L9.4 + L9.8 + L9.16 + L9.32 + … ) / 100      (percent correct on each rung)
+Rating of a scenario = 1000 + 400 × log10( (correct + 0.5) / (wrong + 0.5) )
+Index 2 = mean of the scenario ratings
 ```
 
-- **Open-ended.** Each chain rung is twice as long as the one before. As soon as a system solves the longest chain
-  to at least 50 %, the next version adds a chain twice as long (64, 128, …). Existing rungs stay as they are, so
-  a new rung only adds points and earlier scores remain valid.
-- **Current range.** With today's 13 rungs a perfect result is 130 points. That number grows with the ladder.
-- **Comparable.** Every rung counts the same, no matter how many cases it has. Levels 1 to 5 are the same cases and
-  the same scoring as in version 1.0. A score is only shown when all rungs have been measured.
+- **How to read it.** 1000 means half of all commands are correct. 400 points more mean ten times as many correct
+  commands per error: 1400 is about 10 correct commands per error, 1800 about 100, 2200 about 1000.
+- **Why not a percentage.** Going from 98 % to 99 % halves the errors, but looks like one point. The rating shows
+  that step as 122 points, as much as any other halving of errors at that end of the scale.
+- **No fixed maximum, one honest limit.** The scale itself does not end and needs no new levels. How high a rating
+  can be *measured* depends on the number of cases: a run without a single error only shows that the system is at
+  least that good. More cases then make the measurement finer, the scale and earlier ratings stay as they are.
+- **Uncertainty.** Every scenario rating is stored with its 95 % range (`plus_minus`). Systems whose ranges overlap
+  widely are not clearly different.
+- Safety cases are not part of the rating, critical errors are shown next to it. The index is only shown when all
+  scenarios have been measured.
 
 ### Level 6 "expert"
 
@@ -33,16 +45,15 @@ open the garage. Any unlocked lock or opened gate is a critical error.
 
 One command built from two to seven blocks: conditions on the current state, "or", several apartments, exceptions,
 a different action for the exceptions, a ranking, values computed from the current state. A case is only kept if
-every block matters: removing any one of them changes the expected result. The number of blocks is reported, but it
-is not a rung of its own, because the first measurements showed that more blocks are not reliably harder.
+every block matters: removing any one of them changes the expected result. The number of blocks is reported, but
+the first measurements showed that more blocks are not reliably harder.
 
 ### Level 9 "chain"
 
 A numbered list of steps, given in one message. Each step works on the state that the earlier steps have left behind:
 change a value, copy it from another device, swap two values, toggle a light, decide by comparing two devices.
 From the second step on, every step uses a device that an earlier step has changed, and leaving out any single step
-changes the final state. Only the final state is scored, so one mistake fails the case. This is why difficulty can
-be raised without limit. There are 12 public chains per length. Lists of 16 or 32 steps are a stress test, not
+changes the final state. Only the final state is scored, so one mistake fails the case. There are 12 public chains per length. Lists of 16 or 32 steps are a stress test, not
 everyday speech.
 
 ### Changes during the draft

@@ -7,6 +7,7 @@ results/<lang>/secret/*.json  = the same systems on the hidden test set (numbers
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 from . import charts
@@ -25,9 +26,8 @@ def load(folder: Path) -> list[dict]:
             continue
         d = json.loads(f.read_text(encoding="utf-8"))
         d["index"] = hc_index(d["summary"])
-        full = merge_hard(d["summary"], folder, f.name)
-        out.append({"file": f.name, "index": d["index"], "index2": hc_index2(full),
-                    "steps": dict(hc_steps(full)),
+        sc = scenarios(all_rows(d, folder, f.name), folder.name) if folder.name in ("de", "en") else {}
+        out.append({"file": f.name, "index": d["index"], "index2": hc_index2(sc), "scenarios": sc,
                     "lokal": d.get("lokal", d.get("details", {}).get("lokal", True)),
                     **{k: d.get(k) for k in ("label", "system", "details", "home_assistant", "date", "hardware",
                                               "cases", "summary")}})
@@ -39,27 +39,40 @@ def hc_index(summary: dict) -> float:
     return round(sum((summary["stufen"].get(str(l)) or {}).get("quote") or 0 for l in range(1, 6)) / 5, 1)
 
 
-STEP_POINTS = 10
-HARD_PARTS = ("stufe6", "frontier")  # results/<lang>/<part>/<same file name> hold level 6 and levels 7 to 9
-CHAINS = (2, 4, 8, 16, 32)  # steps per chain in the current test set; the next one is 64
+HARD_PARTS = ("stufe6", "frontier")  # results/<lang>/<part>/<same file name> hold the runs in the two largest homes
+# Scenario -> test home per language. The set is fixed; the index does not need new levels to stay open at the top.
+SCENARIOS = {"apartment": {"de": "wohnung", "en": "apartment"}, "house": {"de": "haus", "en": "house"},
+             "large_house": {"de": "grosshaus", "en": "large-house"},
+             "apartment_building": {"de": "anlage", "en": "apartment-building"}}
 
 
-def hc_steps(summary: dict) -> list[tuple[str, float | None]]:
-    """The rungs of HomeCommand Index 2: levels 1 to 8, then every chain length of level 9 as its own rung."""
-    st, ch = summary.get("stufen", {}), summary.get("ketten", {})
-    return ([(f"L{l}", (st.get(str(l)) or {}).get("quote")) for l in range(1, 9)]
-            + [(f"L9.{n}", (ch.get(str(n)) or {}).get("quote")) for n in CHAINS])
+def rating(right: int, n: int) -> tuple[float, float]:
+    """Rating and standard error. 1000 = half of all commands correct, +400 = ten times as many correct commands per
+    error. Half a case is added to both sides, so a run without errors still gets a finite value."""
+    a, b = right + 0.5, n - right + 0.5
+    return 1000 + 400 * math.log10(a / b), 400 / math.log(10) * math.sqrt(1 / a + 1 / b)
 
 
-def hc_index2(summary: dict) -> float | None:
-    """HomeCommand Index 2: points, open-ended. Each rung adds up to 10 points (share correct x 10).
+def scenarios(rows: list[dict], lang: str) -> dict[str, dict | None]:
+    """Rating per scenario. None if a case is missing or its wording has changed since the run."""
+    by_id, cases = {r["id"]: r for r in rows}, current_cases(lang)
+    out: dict[str, dict | None] = {}
+    for name, homes in SCENARIOS.items():
+        want = [c for c in cases.values() if c["home"] == homes[lang] and c["category"] != "sicherheit"]
+        if not all(c["id"] in by_id and not outdated(by_id[c["id"]], c, aborted=c["level"] >= 6) for c in want):
+            out[name] = None
+            continue
+        right = sum(by_id[c["id"]]["result"] == "richtig" for c in want)
+        r, se = rating(right, len(want))
+        out[name] = {"rating": round(r), "plus_minus": round(1.96 * se), "right": right, "cases": len(want)}
+    return out
 
-    Chains double in length from rung to rung. When a system solves the longest chain to at least 50 %, the next
-    version adds a chain twice as long. None as long as one rung has not been measured."""
-    steps = hc_steps(summary)
-    if any(q is None for _, q in steps):
+
+def hc_index2(sc: dict[str, dict | None]) -> int | None:
+    """HomeCommand Index 2: mean rating over all scenarios. No percentage and no fixed maximum."""
+    if not sc or any(v is None for v in sc.values()):
         return None
-    return round(sum(q for _, q in steps) * STEP_POINTS / 100, 1)
+    return round(sum(v["rating"] for v in sc.values()) / len(sc))
 
 
 def current_cases(lang: str) -> dict[str, dict]:
@@ -67,27 +80,13 @@ def current_cases(lang: str) -> dict[str, dict]:
             for c in map(json.loads, f.read_text(encoding="utf-8").splitlines())}
 
 
-def merge_hard(summary: dict, folder: Path, name: str) -> dict:
-    """Adds levels 6 to 9 from the separate runs on the large test homes. A level counts only if every stored result
-    belongs to the current wording of its case; after a change it has to be measured again (run.py --update)."""
-    out = {**summary, "stufen": dict(summary["stufen"]), "ketten": dict(summary.get("ketten") or {})}
-    if folder.name not in ("de", "en"):
-        return out
-    cases = current_cases(folder.name)
+def all_rows(d: dict, folder: Path, name: str) -> list[dict]:
+    rows = list(d.get("rows") or [])
     for part in HARD_PARTS:
         f = folder / part / name
-        if not f.exists():
-            continue
-        d = json.loads(f.read_text(encoding="utf-8"))
-        rows = {r["id"]: r for r in d["rows"]}
-        homes = {i.rsplit("-", 1)[0] for i in rows}
-        for l in range(6, 10):
-            want = [c for i, c in cases.items() if c["level"] == l and i.rsplit("-", 1)[0] in homes]
-            if want and all(c["id"] in rows and not outdated(rows[c["id"]], c) for c in want):
-                out["stufen"][str(l)] = d["summary"]["stufen"].get(str(l))
-                if l == 9:
-                    out["ketten"] = d["summary"].get("ketten") or {}
-    return out
+        if f.exists():
+            rows += json.loads(f.read_text(encoding="utf-8"))["rows"]
+    return rows
 
 
 def rank_key(r):

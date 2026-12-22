@@ -39,9 +39,9 @@ def case_key(case: dict) -> str:
     return hashlib.sha256(json.dumps([case["text"], case.get("turns"), case["expect"]], sort_keys=True).encode()).hexdigest()[:16]
 
 
-def outdated(row: dict, case: dict) -> bool:
+def outdated(row: dict, case: dict, aborted: bool = True) -> bool:
     """True if a stored result no longer belongs to the case, or if the test home itself had failed (HTTP 500)."""
-    if (row.get("speech") or "").startswith("Fehler: HTTP Error 500"):
+    if aborted and (row.get("speech") or "").startswith("Fehler: HTTP Error 500"):
         return True
     return row["case_key"] != case_key(case) if row.get("case_key") else row["text"] != case["text"]
 
