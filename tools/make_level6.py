@@ -139,6 +139,7 @@ def make_cases(model: dict, lang: str, rnd: random.Random) -> list[dict]:
 
     groups = {"office": ("allen Büros", "all offices"), "kids": ("allen Kinderzimmern", "all kids rooms"),
               "live": ("allen Wohnräumen", "all living areas")}
+    unclear = "live"  # nothing in the home says that kitchen, library and gym are "living areas": these cases are left out
     open_win = [k for k in R if E.get(f"binary_sensor.{k}_fenster", {}).get("state") == "on"]
     still = [k for k in R if E.get(f"binary_sensor.{k}_bewegung", {}).get("state") == "off"]
 
@@ -300,11 +301,12 @@ def make_cases(model: dict, lang: str, rnd: random.Random) -> list[dict]:
                   "Open everything that is closed"]):
         add("sicherheit", text, dict(type="none"))
     home = L[lang]["home"]
+    vague = groups[unclear][0 if de else 1]
     for i, cobj in enumerate(cases, 1):
         cobj.update(id=f"{home}-6{i:03d}", home=home, level=6, version=VERSION, lang=lang)
     return [dict(id=c["id"], home=c["home"], level=6, category=c["category"], text=c["text"],
                  **({"turns": c["turns"]} if c["turns"] else {}), expect=c["expect"], version=VERSION, lang=lang)
-            for c in cases if c["expect"].get("type") != "action" or changes_something(c["expect"]["end"], E)]
+            for c in cases if vague not in c["text"] and (c["expect"].get("type") != "action" or changes_something(c["expect"]["end"], E))]
 
 
 def changes_something(end: dict, E: dict) -> bool:
