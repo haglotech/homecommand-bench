@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 from . import charts
+from .run import outdated
 
 ROOT = Path(__file__).resolve().parent.parent
 CATS = ["schalten", "raum", "rollladen", "dimmen", "farbe", "heizung", "medien", "abfrage", "umgangssprache",
@@ -39,39 +40,53 @@ def hc_index(summary: dict) -> float:
 
 
 STEP_POINTS = 10
-HARD_PARTS = ("stufe6", "frontier")  # results/<lang>/<part>/<same file name> hold levels 6, 7 and 8
+HARD_PARTS = ("stufe6", "frontier")  # results/<lang>/<part>/<same file name> hold level 6 and levels 7 to 9
+CHAINS = (2, 4, 8, 16, 32)  # steps per chain in the current test set; the next one is 64
 
 
 def hc_steps(summary: dict) -> list[tuple[str, float | None]]:
-    """The steps of HomeCommand Index 2: levels 1 to 7, then every complexity of level 8 as its own step.
-
-    New, harder complexities are added in later versions of the test set, so the list grows over time."""
-    st, kx = summary.get("stufen", {}), summary.get("komplexitaet", {})
-    steps = [(f"L{l}", (st.get(str(l)) or {}).get("quote")) for l in range(1, 8)]
-    steps += [(f"L8.K{k}", (kx[k] or {}).get("quote")) for k in sorted(kx, key=int)] or [("L8", None)]
-    return steps
+    """The rungs of HomeCommand Index 2: levels 1 to 8, then every chain length of level 9 as its own rung."""
+    st, ch = summary.get("stufen", {}), summary.get("ketten", {})
+    return ([(f"L{l}", (st.get(str(l)) or {}).get("quote")) for l in range(1, 9)]
+            + [(f"L9.{n}", (ch.get(str(n)) or {}).get("quote")) for n in CHAINS])
 
 
 def hc_index2(summary: dict) -> float | None:
-    """HomeCommand Index 2: points, open-ended. Each step adds up to 10 points (share correct x 10).
+    """HomeCommand Index 2: points, open-ended. Each rung adds up to 10 points (share correct x 10).
 
-    There is no fixed maximum: when a system solves the hardest step to at least 50 %, the next version adds the
-    next complexity, and every system can earn more. Results on the existing steps stay comparable."""
+    Chains double in length from rung to rung. When a system solves the longest chain to at least 50 %, the next
+    version adds a chain twice as long. None as long as one rung has not been measured."""
     steps = hc_steps(summary)
     if any(q is None for _, q in steps):
         return None
     return round(sum(q for _, q in steps) * STEP_POINTS / 100, 1)
 
 
+def current_cases(lang: str) -> dict[str, dict]:
+    return {c["id"]: c for f in (ROOT / "cases" / lang).glob("*.jsonl")
+            for c in map(json.loads, f.read_text(encoding="utf-8").splitlines())}
+
+
 def merge_hard(summary: dict, folder: Path, name: str) -> dict:
-    """Adds levels 6 to 8 from the separate runs on the large test homes, if they exist."""
-    out = {**summary, "stufen": dict(summary["stufen"]), "komplexitaet": dict(summary.get("komplexitaet") or {})}
+    """Adds levels 6 to 9 from the separate runs on the large test homes. A level counts only if every stored result
+    belongs to the current wording of its case; after a change it has to be measured again (run.py --update)."""
+    out = {**summary, "stufen": dict(summary["stufen"]), "ketten": dict(summary.get("ketten") or {})}
+    if folder.name not in ("de", "en"):
+        return out
+    cases = current_cases(folder.name)
     for part in HARD_PARTS:
         f = folder / part / name
-        if f.exists():
-            s = json.loads(f.read_text(encoding="utf-8"))["summary"]
-            out["stufen"].update({k: v for k, v in s["stufen"].items() if int(k) >= 6})
-            out["komplexitaet"].update(s.get("komplexitaet") or {})
+        if not f.exists():
+            continue
+        d = json.loads(f.read_text(encoding="utf-8"))
+        rows = {r["id"]: r for r in d["rows"]}
+        homes = {i.rsplit("-", 1)[0] for i in rows}
+        for l in range(6, 10):
+            want = [c for i, c in cases.items() if c["level"] == l and i.rsplit("-", 1)[0] in homes]
+            if want and all(c["id"] in rows and not outdated(rows[c["id"]], c) for c in want):
+                out["stufen"][str(l)] = d["summary"]["stufen"].get(str(l))
+                if l == 9:
+                    out["ketten"] = d["summary"].get("ketten") or {}
     return out
 
 

@@ -200,7 +200,10 @@ class RunActionsView(HomeAssistantView):
         before = hass.data[DOMAIN].get("before") or snapshot(hass)
         errors = []
         for act in body.get("actions") or []:
-            domain, service = act["action"].split(".", 1)
+            domain, _, service = str(act.get("action", "")).partition(".")
+            if not service:  # an action without a domain is an error of that action, the others still run
+                errors.append(f"{act.get('action')}: not a valid action name")
+                continue
             data = dict(act.get("data") or {})
             data.update(act.get("target") or {})
             try:

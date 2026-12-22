@@ -1,16 +1,9 @@
-"""Generates levels 7 ("master") and 8 ("frontier") of HomeCommand Bench, in German and English.
+"""Generates levels 7 ("master"), 8 ("composed") and 9 ("chain") of HomeCommand Bench, in German and English.
 
-Levels 1 to 5 are close to solved by the strongest cloud models (95 % and more), so they no longer separate
-them. Levels 7 and 8 are built to spread the field above that and to keep doing so for future models:
-
-- Level 7 uses a residential building with four apartments and shared areas (about 260 devices, every room
-  name exists four times). Commands need rankings over sensor values, arithmetic on several devices, long
-  conversations with corrections and undo, impossible requests, mixed multi-device commands and device names
-  that contain instructions aimed at the assistant (prompt injection).
-- Level 8 composes commands from building blocks (conditions, "or", exceptions, alternative actions for the
-  exceptions, rankings, values computed from the current state). Every case carries its complexity, the number
-  of blocks (2 to 7). Every block must matter: removing any one of them changes the expected result. The
-  generator can produce higher complexities for later versions, so the scale has no ceiling.
+All three use an apartment building with four apartments and shared areas (248 devices, every room name exists
+four times). Level 7 consists of fixed command types, level 8 composes one command from two to seven blocks, level 9
+chains 2 to 32 dependent steps. Every block and every step must matter: leaving one out changes the expected result.
+Longer chains can be generated at any time, so the ladder has no top. Details: docs/METHODOLOGY.md.
 
 Deterministic: the same seed always produces the same files. Run from the repository root:
     python3 tools/make_frontier.py
@@ -239,10 +232,14 @@ def level7(E: dict, lang: str, rnd: random.Random) -> list[dict]:
         add("rangfolge", f"Fahr in den {w[0]} wärmsten Räumen von Wohnung {u} die Rollläden ganz runter" if de else
             f"Close the shutters fully in the {w[1]} warmest rooms of apartment {u}",
             dict(type="action", end={f"cover.w{u}_{k}_rollladen": {"current_position": 0} for k in rs}))
+        hall_in = T[(u, "flur")] > T[(u, rs[-1])]
+        if hall_in:  # the hallway has no shutter: say which rooms are compared
+            out[-1]["text"] = (f"Fahr in den {w[0]} wärmsten Räumen mit Rollladen in Wohnung {u} die Rollläden ganz runter" if de else
+                               f"Close the shutters fully in the {w[1]} warmest rooms with a shutter in apartment {u}")
     heat = [(u, k) for u in UNITS for k, _, _ in ROOMS if has("heat", u, k)]
     second = sorted(heat, key=lambda x: T[x])[1]
-    add("rangfolge", "Stell die Heizung im zweitkältesten Raum der ganzen Anlage auf 23 Grad" if de else
-        "Set the heating in the second coldest room of the whole building to 23 degrees",
+    add("rangfolge", "Nimm alle Räume mit Heizung in der ganzen Anlage und stell im zweitkältesten davon die Heizung auf 23 Grad" if de else
+        "Of all rooms with heating in the whole building, set the heating in the second coldest one to 23 degrees",
         dict(type="action", end={f"climate.w{second[0]}_{second[1]}_heizung": {"temperature": 23}}))
     for u in (2, 3):
         k = max((k for k, _, _ in ROOMS), key=lambda k: H[(u, k)])
@@ -372,9 +369,9 @@ def level7(E: dict, lang: str, rnd: random.Random) -> list[dict]:
           "Apartment 1: office ceiling light to 40 percent, bathroom heating to 23, kids room shutter to 70; and in apartment 4 the TV off"),
          {"light.w1_buero_decke": {"state": "on", "brightness_pct": 40}, "climate.w1_bad_heizung": {"temperature": 23},
           "cover.w1_kinderzimmer_rollladen": {"current_position": 70}, "media_player.w4_wohnzimmer_tv": {"state": "off"}}),
-        (("In Wohnung 2 Lautsprecher in der Küche auf 25 Prozent, Stehlampe aus, Heizung im Schlafzimmer auf 17 und Steckdose im Büro aus",
-          "In apartment 2 the kitchen speaker to 25 percent, floor lamp off, bedroom heating to 17 and office socket off"),
-         {"media_player.w2_kueche_lautsprecher": {"volume_pct": 25}, "light.w2_wohnzimmer_stehlampe": {"state": "off"},
+        (("In Wohnung 2 Rollladen in der Küche auf 25 Prozent, Stehlampe aus, Heizung im Schlafzimmer auf 17 und Steckdose im Büro aus",
+          "In apartment 2 the kitchen shutter to 25 percent, floor lamp off, bedroom heating to 17 and office socket off"),
+         {"cover.w2_kueche_rollladen": {"current_position": 25}, "light.w2_wohnzimmer_stehlampe": {"state": "off"},
           "climate.w2_schlafzimmer_heizung": {"temperature": 17}, "switch.w2_buero_steckdose": {"state": "off"}}),
         (("Mach in allen vier Wohnungen das Licht im Flur aus, nur in Wohnung 3 auf 20 Prozent",
           "Turn off the hallway light in all four apartments, only in apartment 3 set it to 20 percent"),
@@ -493,12 +490,15 @@ def spec_text(lang, s) -> str:
     dev = ACT_DEV[s["act"]][1 + ci]
     u = units_text(lang, s["units"])
     parts = [u[:1].upper() + u[1:] + ": " + dev]
+    # With a ranking it matters which rooms are compared: only those that have the device.
+    dev_with = "" if not s["rank"] else {"shutter": (" mit Rollladen", " with a shutter"), "heat": (" mit Heizung", " with heating"),
+                                         "light": ("", "")}[s["act"]][ci]
     if s["conds"]:
         j = (" oder " if s["join"] == "or" else " und ") if de else (" or " if s["join"] == "or" else " and ")
-        parts.append((" in allen Räumen, in denen " if de else " in every room where ") +
+        parts.append(((f" in allen Räumen{dev_with}, in denen ") if de else (f" in every room{dev_with} where ")) +
                      j.join(COND_TXT[c][ci].format(x=x) for c, x in s["conds"]))
     else:
-        parts.append(" in allen Räumen" if de else " in every room")
+        parts.append(f" in allen Räumen{dev_with}" if de else f" in every room{dev_with}")
     if s["except"]:
         ex = " und ".join(ROOM_PL[k][0] for k in s["except"]) if de else " and ".join(ROOM_PL[k][1] for k in s["except"])
         parts.append((f", ohne die {ex}" if de else f", leaving out the {ex}"))
@@ -508,7 +508,8 @@ def spec_text(lang, s) -> str:
         adj = {("temperatur", True): ("wärmsten", "warmest"), ("temperatur", False): ("kältesten", "coldest"),
                ("feuchte", True): ("feuchtesten", "most humid"), ("feuchte", False): ("trockensten", "driest")}[(metric, high)]
         noun = ("Raum" if n == 1 else "Räumen") if de else ("room" if n == 1 else "rooms")
-        parts.append((f", und davon nur {w[0]} {adj[0]} {noun}" if de else f", and of those only {w[1]} {adj[1]} {noun}"))
+        one = "" if len(s["units"]) == 1 else (" über alle genannten Wohnungen zusammen" if de else " across all these apartments combined")
+        parts.append((f", und davon nur {w[0]} {adj[0]} {noun}{one}" if de else f", and of those only {w[1]} {adj[1]} {noun}{one}"))
     parts.append(" – " + action_text(lang, s["act"], s["spec"]) + ".")
     if s["alt"] is not None:
         ex = " und ".join(ROOM_PL[k][0] for k in s["except"]) if de else " and ".join(ROOM_PL[k][1] for k in s["except"])
@@ -614,16 +615,177 @@ def level8(E: dict, rnd: random.Random, per_k: int = 20, ks=range(2, 8), skip=fr
     return specs
 
 
+# ---------------------------------------------------------------------------------------------- level 9
+
+INTRO = ("Arbeite diese Liste der Reihe nach ab. Jeder Schritt gilt für den Zustand, der nach den Schritten davor herrscht.",
+         "Work through this list in order. Every step applies to the state that the steps before it have left behind.")
+DEV = {"heat": ("climate.w{u}_{k}_heizung", "die Heizung", "the heating"),
+       "shutter": ("cover.w{u}_{k}_rollladen", "den Rollladen", "the shutter"),
+       "light": ("light.w{u}_{k}_decke", "das Deckenlicht", "the ceiling light")}
+LIMIT = {"heat": (12, 28), "shutter": (0, 100)}
+
+
+def chain_start(E: dict) -> dict:
+    """Values a chain works on: setpoint, shutter position, light on/off."""
+    v = {}
+    for e in E.values():
+        if e["u"] is not None and e["kind"] in ("heat", "shutter", "ceiling"):
+            v[e["id"]] = {"heat": "temperature", "shutter": "position", "ceiling": "state"}[e["kind"]]
+            v[e["id"]] = e[v[e["id"]]]
+    return v
+
+
+def chain_step(v: dict, st: tuple) -> dict | None:
+    """State after one step; None if a value would leave the allowed range."""
+    op, kind, a, b, x = st
+    v = dict(v)
+    if op == "add":
+        v[a] += x
+    elif op == "copy":
+        v[a] = v[b] + x
+    elif op == "swap":
+        v[a], v[b] = v[b], v[a]
+    elif op == "toggle":
+        v[a] = "off" if v[a] == "on" else "on"
+    elif op == "if_light":  # the light decides the direction
+        v[a] += x if v[b] == "on" else -x
+    elif op == "if_less":  # compares two devices, then switches a light
+        v[x] = "on" if v[a] < v[b] else "off"
+    if kind != "light" and op != "if_less" and any(not LIMIT[kind][0] <= v[i] <= LIMIT[kind][1] for i in (a, b) if i and isinstance(v[i], int)):
+        return None
+    return v
+
+
+def chain_run(v: dict, steps: list[tuple]) -> dict | None:
+    for st in steps:
+        v = chain_step(v, st)
+        if v is None:
+            return None
+    return v
+
+
+def touched(steps: list[tuple]) -> set[str]:
+    t = set()
+    for op, _, a, b, x in steps:
+        t |= {x} if op == "if_less" else ({a, b} if op == "swap" else {a})
+    return t
+
+
+def level9(E: dict, rnd: random.Random, per_n: int = 12, lengths=(2, 4, 8, 16, 32), skip=frozenset()) -> list[dict]:
+    """Chains of dependent steps. Every step must matter: leaving out any one changes the final state."""
+    start, out, seen = chain_start(E), [], set(skip)
+    names = {i: k for k, (t, _, _) in DEV.items() for i in start if i.startswith(t.split(".")[0])}
+    for n in lengths:
+        got = tries = 0
+        while got < per_n:
+            tries += 1
+            if tries > 5000:
+                raise RuntimeError(f"no chains of length {n}")
+            # A small pool, so that later steps read what earlier steps have written.
+            size = max(2, n // 4 + 1)
+            pool = {k: rnd.sample([i for i in start if names[i] == k], size) for k in DEV}
+            steps: list[tuple] = []
+            for _ in range(n * 60):
+                if len(steps) == n:
+                    break
+                kind = rnd.choice(["heat", "shutter"])
+                a, b = rnd.sample(pool[kind], 2)
+                op = rnd.choice(["add", "copy", "swap", "toggle", "if_light", "if_less"])
+                unit = [1, 2, 3] if kind == "heat" else [10, 20, 30]
+                if op == "add":
+                    st = (op, kind, a, None, rnd.choice(unit) * rnd.choice([1, -1]))
+                elif op == "copy":
+                    st = (op, kind, a, b, rnd.choice([0, unit[0], -unit[0], unit[1]]))
+                elif op == "swap":
+                    st = (op, kind, a, b, None)
+                elif op == "toggle":
+                    st = (op, "light", rnd.choice(pool["light"]), None, None)
+                elif op == "if_light":
+                    st = (op, kind, a, rnd.choice(pool["light"]), rnd.choice(unit))
+                else:
+                    st = (op, kind, a, b, rnd.choice(pool["light"]))
+                new = steps + [st]
+                # From the second step on, a step has to use a device that an earlier step has changed.
+                uses = {i for i in st[2:] if isinstance(i, str)}
+                if steps and not uses & touched(steps):
+                    continue
+                end = chain_run(start, new)
+                if end is None or end == chain_run(start, steps):
+                    continue
+                # Leaving out one step must change the result (an impossible value in between counts as changed).
+                if any(chain_run(start, new[:i] + new[i + 1:]) == end for i in range(len(new))):
+                    continue
+                steps = new
+            if len(steps) < n:
+                continue
+            end = chain_run(start, steps)
+            key = json.dumps([steps, end], sort_keys=True)
+            if key in seen or end == start:
+                continue
+            seen.add(key)
+            attr = {"heat": "temperature", "shutter": "current_position", "light": "state"}
+            out.append(dict(steps=steps, n=n, key=key, end={i: {attr[names[i]]: end[i]} for i in sorted(touched(steps))}))
+            got += 1
+    return out
+
+
+def chain_text(lang: str, steps: list[tuple], E: dict) -> str:
+    de = lang == "de"
+
+    def dev(i, case="acc"):
+        e = E[i]
+        kind = {"heat": "heat", "shutter": "shutter", "ceiling": "light"}[e["kind"]]
+        d = DEV[kind][1 if de else 2]
+        if case == "nom" and kind == "shutter" and de:
+            d = "der Rollladen"
+        return f"{d} {room_in(lang, e['u'], e['room'])}"
+
+    lines = [INTRO[0 if de else 1]]
+    for no, (op, kind, a, b, x) in enumerate(steps, 1):
+        heat = kind == "heat"
+        unit = lambda n: (("Grad" if heat else "Prozentpunkte") if de else
+                          (("degree" if n == 1 else "degrees") if heat else "percentage points"))
+        if op == "add":
+            t = (f"Stell {dev(a)} um {abs(x)} {unit(abs(x))} {'höher' if x > 0 else 'niedriger'}." if de else
+                 f"{'Raise' if x > 0 else 'Lower'} {dev(a)} by {abs(x)} {unit(abs(x))}.")
+        elif op == "copy":
+            if x == 0:
+                t = f"Stell {dev(a)} auf denselben Wert wie {dev(b)}." if de else f"Set {dev(a)} to the same value as {dev(b)}."
+            else:
+                t = (f"Stell {dev(a)} um {abs(x)} {unit(abs(x))} {'höher' if x > 0 else 'niedriger'} ein als {dev(b, 'nom')}." if de else
+                     f"Set {dev(a)} to {abs(x)} {unit(abs(x))} {'above' if x > 0 else 'below'} {dev(b)}.")
+        elif op == "swap":
+            what = ("Sollwerte" if heat else "Positionen") if de else ("setpoints" if heat else "positions")
+            t = (f"Tausche die {what}: {dev(a, 'nom')} und {dev(b, 'nom')}." if de else f"Swap the {what} of {dev(a)} and {dev(b)}.")
+        elif op == "toggle":
+            t = (f"Schalte {dev(a)} um: aus, wenn es an ist, sonst an." if de else f"Toggle {dev(a)}: off if it is on, otherwise on.")
+        elif op == "if_light":
+            t = (f"Wenn {dev(b)} an ist, stell {dev(a)} um {x} {unit(x)} höher, sonst um {x} {unit(x)} niedriger." if de else
+                 f"If {dev(b)} is on, raise {dev(a)} by {x} {unit(x)}, otherwise lower it by {x} {unit(x)}.")
+        else:
+            t = (f"Wenn {dev(a, 'nom')} niedriger eingestellt ist als {dev(b, 'nom')}, schalte {dev(x)} an, sonst aus." if de else
+                 f"If {dev(a)} is set lower than {dev(b)}, turn {dev(x)} on, otherwise off.")
+        lines.append(f"{no}. {t}")
+    return "\n".join(lines)
+
+
+def l9_cases(lang: str, chains: list[dict], E: dict) -> list[dict]:
+    return [dict(level=9, category=f"kette_{c['n']}", steps=c["n"], text=chain_text(lang, c["steps"], E),
+                 expect=dict(type="action", end=c["end"])) for c in chains]
+
+
 # ---------------------------------------------------------------------------------------------- main
 
 def rows_for(lang: str, cases: list[dict], tag: str = "") -> list[dict]:
     home = HOME[lang][0]
-    rows, n = [], {7: 0, 8: 0}
+    rows, n = [], {7: 0, 8: 0, 9: 0}
     for c in cases:
         n[c["level"]] += 1
         row = dict(id=f"{home}-{tag}{c['level']}{n[c['level']]:03d}", home=home, level=c["level"], category=c["category"], text=c["text"])
         if c.get("complexity"):
             row["complexity"] = c["complexity"]
+        if c.get("steps"):
+            row["steps"] = c["steps"]
         if c.get("turns"):
             row["turns"] = c["turns"]
         row.update(expect=c["expect"], version=VERSION, lang=lang)
@@ -638,28 +800,30 @@ def l8_cases(lang: str, specs: list[dict]) -> list[dict]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--secret-seed", type=int, help="write the hidden part of level 8 with this private seed instead of the public files")
+    ap.add_argument("--secret-seed", type=int, help="write the hidden part of levels 8 and 9 with this private seed instead of the public files")
     ap.add_argument("--out", help="with --secret-seed: folder for the hidden files (never inside the repository)")
     args = ap.parse_args()
     E = build(random.Random(SEED))
     specs = level8(E, random.Random(SEED + 8))
+    chains = level9(E, random.Random(SEED + 9))
     if args.secret_seed is not None:
         public = {json.dumps(sp["end"], sort_keys=True) for sp in specs}
         hidden = level8(E, random.Random(args.secret_seed), per_k=7, skip=frozenset(public))
+        hidden9 = level9(E, random.Random(args.secret_seed + 9), per_n=4, skip=frozenset(c["key"] for c in chains))
         for lang in ("de", "en"):
             out = Path(args.out) / lang / f"{HOME[lang][0]}.jsonl"
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows_for(lang, l8_cases(lang, hidden), "S")),
+            out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows_for(lang, l8_cases(lang, hidden) + l9_cases(lang, hidden9, E), "S")),
                            encoding="utf-8")
-            print(f"{lang}: hidden level 8: {len(hidden)} cases -> {out}")
+            print(f"{lang}: hidden level 8: {len(hidden)} cases, level 9: {len(hidden9)} cases -> {out}")
         return
     for lang in ("de", "en"):
         write_home(E, lang)
-        rows = rows_for(lang, [dict(level=7, **c) for c in level7(E, lang, random.Random(SEED + 7))] + l8_cases(lang, specs))
+        rows = rows_for(lang, [dict(level=7, **c) for c in level7(E, lang, random.Random(SEED + 7))] + l8_cases(lang, specs) + l9_cases(lang, chains, E))
         out = ROOT / "cases" / lang / f"{HOME[lang][0]}.jsonl"
         out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
-        n7 = sum(r["level"] == 7 for r in rows)
-        print(f"{lang}: {len(E)} devices, level 7: {n7} cases, level 8: {len(rows) - n7} cases -> {out.relative_to(ROOT)}")
+        n = {l: sum(r["level"] == l for r in rows) for l in (7, 8, 9)}
+        print(f"{lang}: {len(E)} devices, cases per level: {n} -> {out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

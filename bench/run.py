@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import platform
 import statistics
@@ -33,6 +34,18 @@ def load_cases(home: str, limit: int | None = None, cases_dir: Path | None = Non
     return rows[:limit] if limit else rows
 
 
+def case_key(case: dict) -> str:
+    """Fingerprint of wording and expectation, to notice when a measured case has changed."""
+    return hashlib.sha256(json.dumps([case["text"], case.get("turns"), case["expect"]], sort_keys=True).encode()).hexdigest()[:16]
+
+
+def outdated(row: dict, case: dict) -> bool:
+    """True if a stored result no longer belongs to the case, or if the test home itself had failed (HTTP 500)."""
+    if (row.get("speech") or "").startswith("Fehler: HTTP Error 500"):
+        return True
+    return row["case_key"] != case_key(case) if row.get("case_key") else row["text"] != case["text"]
+
+
 def make_system(args, url):
     if args.system == "openai":
         return OpenAICompatAgent(url, args.model, args.base_url, lang=args.lang)
@@ -52,6 +65,12 @@ def run_home(args, home: str, url: str, ha_version: str) -> list[dict]:
     cases = load_cases(home, args.limit, Path(args.cases) if args.cases else None, args.lang)
     if args.only:
         cases = [c for c in cases if c["category"] in args.only.split(",")]
+    if args.level:
+        cases = [c for c in cases if str(c["level"]) in args.level.split(",")]
+    if args.update:  # only new cases and cases whose wording or expectation has changed since that run
+        old = {r["id"]: r for r in json.loads(Path(args.out).read_text(encoding="utf-8"))["rows"]}
+        cases = [c for c in cases if c["id"] not in old or outdated(old[c["id"]], c)]
+        print(f"{home}: {len(cases)} cases to measure", file=sys.stderr)
     for i, case in enumerate(cases, 1):
         try:
             r = system.ask(case.get("turns") or [case["text"]])
@@ -62,8 +81,8 @@ def run_home(args, home: str, url: str, ha_version: str) -> list[dict]:
         except Exception as e:  # noqa: BLE001
             r = {"speech": f"Fehler: {e}", "changes": {}, "ms": None, "handled": False}
         result, why = score(case, initial, r["changes"], r["speech"])
-        out.append({"id": case["id"], "level": case.get("level"), "complexity": case.get("complexity"),
-                    "category": case["category"], "text": case["text"],
+        out.append({"id": case["id"], "level": case.get("level"), "complexity": case.get("complexity"), "steps": case.get("steps"),
+                    "category": case["category"], "text": case["text"], "case_key": case_key(case),
                     "result": result, "critical": critical(r["changes"]),
                     "why": why, "speech": r["speech"], "changes": r["changes"], "ms": r["ms"], "handled": r["handled"]})
         if args.verbose or result != RICHTIG:
@@ -101,6 +120,8 @@ def summarize(rows: list[dict]) -> dict:
         "kategorien": {c: block([r for r in rows if r["category"] == c]) for c in cats},
         "komplexitaet": {str(k): block([r for r in main if r.get("complexity") == k])
                          for k in sorted({r["complexity"] for r in main if r.get("complexity")})},
+        "ketten": {str(k): block([r for r in main if r.get("steps") == k])
+                   for k in sorted({r["steps"] for r in main if r.get("steps")})},
         "zeit_ms": {"median": round(statistics.median(times), 1) if times else None,
                     "p95": round(sorted(times)[int(0.95 * (len(times) - 1))], 1) if times else None},
     }
@@ -121,6 +142,8 @@ def main():
     ap.add_argument("--port", type=int, default=8124)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--only", help="nur diese Kategorien (Komma-getrennt)")
+    ap.add_argument("--level", help="only these levels (comma-separated)")
+    ap.add_argument("--update", action="store_true", help="measure only new and changed cases and merge them into the existing --out file")
     ap.add_argument("--cases", help="anderer Ordner mit Testsätzen (z. B. der geheime Teil)")
     ap.add_argument("--keep-rows", action="store_true", help="bei --cases die einzelnen Sätze mit speichern")
     ap.add_argument("--label", help="Name des Laufs in der Ergebnisdatei")
@@ -141,6 +164,12 @@ def main():
                 r, name, desc = run_home(args, home, sb.url, ha_version)
         rows += r
         descs.append(desc)
+    if args.update:
+        old = json.loads(Path(args.out).read_text(encoding="utf-8"))
+        current = {c["id"]: i for i, c in enumerate(c for h in homes for c in load_cases(h, lang=args.lang))}
+        measured = {r["id"] for r in rows}
+        remeasured = sorted(measured)
+        rows = sorted([r for r in old["rows"] if r["id"] in current and r["id"] not in measured] + rows, key=lambda r: current[r["id"]])
     if any("usage" in d for d in descs):  # Tokens und Kosten über beide Häuser zusammenzählen
         desc = dict(descs[-1])
         desc["usage"] = {k: sum(d["usage"][k] for d in descs) for k in descs[0]["usage"]}
@@ -152,6 +181,8 @@ def main():
            "date": dt.date.today().isoformat(), "hardware": args.hardware,
            "lokal": (desc or {}).get("lokal", True), "teil": "geheim" if args.cases else "öffentlich", "cases": len(rows),
            "summary": summarize(rows), "rows": rows}
+    if args.update:
+        res["updates"] = old.get("updates", []) + [{"date": res["date"], "cases": remeasured, "first_run": old["date"]}]
     if args.cases and not args.keep_rows:
         res["rows"] = []  # geheimer Teil: keine Sätze in die Ergebnisdatei, nur die Zahlen
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

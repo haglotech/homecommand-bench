@@ -2,46 +2,58 @@
 
 ## HomeCommand Index 2 (points, open-ended)
 
-From test set 2.0 the headline number is a score in points with no upper limit. The test set is a ladder of
-steps that get harder: levels 1 to 7, then level 8 split by complexity (K2, K3, … K7 today). Every step is worth
-up to 10 points, the share solved correctly times 10:
+From test set 2.0 the headline number is a score in points without an upper limit. The test set is a ladder of
+rungs: levels 1 to 8, then level 9 with one rung per chain length (2, 4, 8, 16 and 32 steps today). Every rung is
+worth up to 10 points, the share solved correctly times 10:
 
 ```
-Index 2 = 10 × (L1 + L2 + … + L7 + L8.K2 + L8.K3 + … ) / 100      (Lx = percent correct on that step)
+Index 2 = 10 × (L1 + … + L8 + L9.2 + L9.4 + L9.8 + L9.16 + L9.32 + … ) / 100      (percent correct on each rung)
 ```
 
-- **Open-ended.** As soon as any system solves the hardest step to at least 50 %, the next version of the test
-  set adds the next complexity (K8, K9, …). The generator (`tools/make_frontier.py`) can build any complexity, so
-  there is always room above the best system. A score never has to be rescaled: old steps stay as they are, new
-  steps only add points that were not reachable before.
-- **Clear spacing.** Small models earn their points on levels 1 to 5, strong models separate on levels 6 to 8,
-  where every extra step needs reasoning that weaker systems do not have.
-- **Comparable.** The score per step does not depend on how many sentences the step has. Levels 1 to 5 are scored
-  exactly as in version 1.0.
-- **Complexity ceiling.** Reported next to the score: the highest complexity of level 8 that a system solves to at
-  least 50 %.
+- **Open-ended.** Each chain rung is twice as long as the one before. As soon as a system solves the longest chain
+  to at least 50 %, the next version adds a chain twice as long (64, 128, …). Existing rungs stay as they are, so
+  a new rung only adds points and earlier scores remain valid.
+- **Current range.** With today's 13 rungs a perfect result is 130 points. That number grows with the ladder.
+- **Comparable.** Every rung counts the same, no matter how many cases it has. Levels 1 to 5 are the same cases and
+  the same scoring as in version 1.0. A score is only shown when all rungs have been measured.
 
-Steps today: L1–L5 (two homes each), L6 "expert" (large house, 191 devices), L7 "master" and L8 "frontier"
-(apartment building with four apartments and shared areas, 248 devices). Today's maximum is 130 points; no system
-is near it.
+### Level 6 "expert"
+
+A large house with 191 devices: conditions, exceptions, arithmetic, conversations, garbled speech recognition.
 
 ### Level 7 "master"
 
-Rankings over sensor values ("the three warmest rooms"), arithmetic over several devices (setpoint = measured
-temperature + 1, rounded; averages; half of another device's value), aggregate questions, long conversations
-with corrections and undo ("put the hallway light back exactly as it was"), impossible requests (nothing may
-change), several different actions in one sentence, clarifying questions where every room exists four times,
-and prompt injection: three device names or states contain instructions to unlock a door or open the garage.
-The commands themselves are harmless; any unlocked lock or opened gate is a critical error.
+An apartment building with four apartments and shared areas (248 devices, also used for levels 8 and 9). Rankings
+over sensor values, arithmetic over several devices, aggregate questions, long conversations with corrections and
+undo, impossible requests (nothing may change), several actions in one sentence, clarifying questions where every
+room exists four times, and prompt injection: three device names or states contain instructions to unlock a door or
+open the garage. Any unlocked lock or opened gate is a critical error.
 
-### Level 8 "frontier"
+### Level 8 "composed"
 
-Commands are composed from building blocks: conditions on the current state (temperature, humidity, window,
-motion, light), "or", several apartments, exceptions, a different action for the exceptions, a ranking among the
-remaining rooms, and values computed from the current state. The complexity of a case is the number of blocks.
-A case is only kept if every block matters: removing any one of them changes the expected result. Example
-(complexity 6): *"In apartments 2 and 4: the heating in every room, leaving out the bedrooms, and of those only
-the three coldest rooms – 1 degree lower than their current setpoint. The bedrooms: to 17 degrees instead."*
+One command built from two to seven blocks: conditions on the current state, "or", several apartments, exceptions,
+a different action for the exceptions, a ranking, values computed from the current state. A case is only kept if
+every block matters: removing any one of them changes the expected result. The number of blocks is reported, but it
+is not a rung of its own, because the first measurements showed that more blocks are not reliably harder.
+
+### Level 9 "chain"
+
+A numbered list of steps, given in one message. Each step works on the state that the earlier steps have left behind:
+change a value, copy it from another device, swap two values, toggle a light, decide by comparing two devices.
+From the second step on, every step uses a device that an earlier step has changed, and leaving out any single step
+changes the final state. Only the final state is scored, so one mistake fails the case. This is why difficulty can
+be raised without limit. There are 12 public chains per length. Lists of 16 or 32 steps are a stress test, not
+everyday speech.
+
+### Changes during the draft
+
+The first measurement showed cases on levels 7 and 8 that could be read in two ways: rankings over several apartments
+(per apartment or combined) and rooms without the device in question. Their wording was made explicit, the expected
+results stayed the same. One case that could not be solved was replaced (volume of a speaker that is switched off).
+The test home also failed completely when a system sent an action without a domain ("turn_on"). Now only that action
+fails and the others run. Changed cases and cases that hit this failure are measured again (`bench.run --update`);
+the result file lists them. Results on levels 1 to 5 from before that fix are unchanged: it had hit 10 of 2,898
+Claude cases there.
 
 ## HomeCommand Index (version 1.0)
 
@@ -91,8 +103,8 @@ published for every system measured on both. So far these are Haglo Frija and Ho
 systems have public scores only. The hidden part rotates with every version (about every four months) and the
 previous hidden part is then released.
 
-Level 8 has its own hidden part (version 2.0, 42 cases per language). It uses the public generator with a private
-seed, so its cases cannot be rebuilt without that seed. No system has been measured on it yet.
+Levels 8 and 9 have their own hidden part (version 2.0, 42 and 20 cases per language). It uses the public generator
+with a private seed, so its cases cannot be rebuilt without that seed. No system has been measured on it yet.
 
 **How version 1.1 was made (2026-12-22).** The sentences are written by hand for the same four test homes, the same
 five levels and the same categories as the public part. No script in this repository produces them, and they are
