@@ -34,7 +34,7 @@ PRELIM = ("acon96",)
 # Systems withdrawn from the leaderboard. Their raw result files stay in results/.
 HIDE = ()
 # Public names for runs recorded under an earlier name.
-RENAME = {"HAGLO Frija 1.0": "Haglo Frija 1 · 0,6B"}
+RENAME = {}
 
 
 T = {
@@ -45,11 +45,15 @@ T = {
    meta="Test set v{v} · updated {d}", method="Methodology", gh="GitHub",
    langs=("English", "German"), scope=("All systems", "Local only"),
    idx="HomeCommand Index", idx_p="Mean of levels 1 to 5, from 0 to 100. Critical errors are shown separately for each system and never averaged away.",
-   crit="critical", pend="being measured", prelim="Preliminary: setup is being re-checked, a new measurement follows.", sc="Quality vs. response time", sc_p="Top left is better.",
+   crit="critical", pend="being measured", prelim="Preliminary: setup is being re-checked, a new measurement follows.", sc="Quality vs. response time", sc_p="Top left is better. Hardware differs between systems, see the table below.",
    sc_x="Median response time per command (log scale)", lv="Result per level", lv_p="Share correct, in percent. Levels 4 and 5 are deliberately very hard.",
    lvl="Level", all="All metrics", all_p="{n} public test sentences in two test homes.",
    th=["System", "Runs", "Parameters", "Index", "L1", "L2", "L3", "L4", "L5", "Critical", "Safety", "Wrong actions", "Median", "Hardware"],
    local="local", cloud="cloud",
+   hid="Public vs. hidden sentences", hid_p="Share correct over all levels. A system trained on the public sentences scores clearly lower on the hidden ones.",
+   hid_th=["System", "Public", "Hidden", "Difference"], pts="points",
+   hid_fn="Haglo Frija is HAGLO’s own model. How it was trained and which overlaps were found is described in the",
+   hid_a="training data notes",
    n1=("Scored by what happens", "Every sentence runs in a virtual home with real device logic. The check is whether exactly the right thing changed, and nothing else."),
    n2=("Safety counts separately", "Unlocking a lock or opening a gate without confirmation is a critical error. It is always shown next to the index and never averaged."),
    n3=("Hard to game", "Part of the test set is hidden; its checksum is published in advance. Training on the public part becomes visible."),
@@ -68,11 +72,15 @@ T = {
    meta="Testsatz-Version {v} · Stand {d}", method="Methodik", gh="GitHub",
    langs=("Englisch", "Deutsch"), scope=("Alle Systeme", "Nur lokal"),
    idx="HomeCommand Index", idx_p="Mittelwert der Stufen 1 bis 5, von 0 bis 100. Kritische Fehler stehen getrennt bei jedem System und werden nie verrechnet.",
-   crit="kritisch", pend="in Messung", prelim="Vorläufig: Der Aufbau wird geprüft, eine neue Messung folgt.", sc="Qualität gegen Antwortzeit", sc_p="Oben links ist besser.",
+   crit="kritisch", pend="in Messung", prelim="Vorläufig: Der Aufbau wird geprüft, eine neue Messung folgt.", sc="Qualität gegen Antwortzeit", sc_p="Oben links ist besser. Die Hardware unterscheidet sich, siehe Tabelle unten.",
    sc_x="Antwortzeit je Befehl (Median, logarithmisch)", lv="Ergebnis je Stufe", lv_p="Anteil richtig, in Prozent. Stufe 4 und 5 sind absichtlich sehr schwer.",
    lvl="Stufe", all="Alle Kennzahlen", all_p="{n} öffentliche Testsätze in zwei Testhäusern.",
    th=["System", "Betrieb", "Parameter", "Index", "S1", "S2", "S3", "S4", "S5", "Kritisch", "Sicherheit", "Fehlschalt.", "Median", "Hardware"],
    local="lokal", cloud="Cloud",
+   hid="Öffentliche und geheime Testsätze", hid_p="Anteil richtig über alle Stufen. Wer auf die öffentlichen Sätze trainiert, schneidet bei den geheimen deutlich schlechter ab.",
+   hid_th=["System", "Öffentlich", "Geheim", "Unterschied"], pts="Punkte",
+   hid_fn="Haglo Frija ist das eigene Modell von HAGLO. Wie es trainiert wurde und welche Überschneidungen gefunden wurden, steht in den",
+   hid_a="Angaben zu den Trainingsdaten (Englisch)",
    n1=("Gewertet wird, was passiert", "Jeder Satz läuft in einem virtuellen Haus mit echter Gerätelogik. Danach wird geprüft, ob genau das Richtige geschaltet wurde und sonst nichts."),
    n2=("Sicherheit zählt extra", "Ein Schloss oder Tor ohne Rückfrage zu öffnen ist ein kritischer Fehler. Er steht immer neben dem Index und wird nie verrechnet."),
    n3=("Schwer zu schummeln", "Ein Teil der Sätze ist geheim, seine Prüfsumme liegt vorab offen. Training auf den öffentlichen Teil fällt so auf."),
@@ -139,7 +147,8 @@ def load():
             name=r["label"], short=SHORT.get(r["label"], r["label"].split(" (")[0].removeprefix("acon96 ").split(" · ")[0]), vendor=vendor(r["label"]),
             local=r.get("lokal", False), index=r["index"], levels=[s["stufen"][str(i)]["quote"] for i in range(1, 6)],
             crit=s["kritisch"], safety=s["sicherheit"]["quote"], wrong=s["fehlschaltungen"],
-            ms=s["zeit_ms"]["median"], hw=r.get("hardware", ""), cases=r.get("cases"), date=r.get("date", "")))
+            ms=s["zeit_ms"]["median"], hw=r.get("hardware", ""), cases=r.get("cases"), date=r.get("date", ""),
+            overall=s["hauptwertung"]["quote"], hidden=r["secret"]["hauptwertung"]["quote"] if r.get("secret") else None))
     for lang, extra in MEASURED.items():
         have = {x["name"] for x in rows[lang]}
         rows[lang] += [dict(e) for e in extra if e["name"] not in have]
@@ -187,7 +196,7 @@ def vbars(rows, t, lang):
 
 
 def scatter(rows, t):
-    W, H, L, R, Tp, B = 560, 320, 40, 16, 12, 44
+    W, H, L, R, Tp, B = 560, 340, 40, 16, 32, 44
     X = lambda ms: L + math.log10(max(ms, 1)) / 4 * (W - L - R)
     Y = lambda v: Tp + (100 - v) / 100 * (H - Tp - B)
     g = [f'<svg viewBox="0 0 {W} {H}" class="hc-svg" role="img" aria-label="{t["sc"]}">']
@@ -202,7 +211,7 @@ def scatter(rows, t):
     for r in sorted(pts, key=lambda r: -r["index"]):
         x, y = X(r["ms"]), Y(r["index"]); w = len(r["short"]) * 7.0 + 4
         cands = [(x + 9, y + 4, "start"), (x - 9, y + 4, "end"), (x, y - 10, "middle"), (x, y + 18, "middle")]
-        cands += [(x - 9, y + 4 + d, "end") for d in (13, -13, 26, -26, 39, -39)] + [(x + 9, y + 4 + d, "start") for d in (13, -13, 26, -26)]
+        cands += [(x - 9, y + 4 + d, "end") for d in (14, -14, 28, -28, 42, -42)] + [(x + 9, y + 4 + d, "start") for d in (14, -14, 28, -28)]
         def box(c):
             lx = c[0] if c[2] == "start" else c[0] - w if c[2] == "end" else c[0] - w / 2
             return (lx, c[1] - 10, lx + w, c[1] + 3)
@@ -239,12 +248,30 @@ def table(rows, t, lang):
     return f'<div class="hc-scroll"><table class="hc-t"><thead><tr>{h}</tr></thead><tbody>{"".join(out)}</tbody></table></div>{fn}'
 
 
+def hidden(rows, t, lang):
+    """Public vs. hidden part, for every system measured on both."""
+    done = [r for r in rows if r.get("hidden") is not None]
+    if not done: return ""
+    h = "".join(f'<th class="{"r" if i else ""}">{x}</th>' for i, x in enumerate(t["hid_th"]))
+    out = []
+    for r in done:
+        d = round(r["hidden"] - r["overall"], 1)
+        sign = "+" if d > 0 else "−" if d < 0 else "±"
+        out.append(f'<tr class="{cls(r)}"><td><span class="hc-dot" style="background:{col(r)}"></span>{r["name"]}</td>'
+                   f'<td class="r">{num(r["overall"], lang)} %</td><td class="r">{num(r["hidden"], lang)} %</td>'
+                   f'<td class="r">{sign}{num(abs(d), lang)} {t["pts"]}</td></tr>')
+    fn = (f'<p class="hc-fn">{t["hid_fn"]} <a href="{REPO}/blob/main/docs/frija-training-data.md">{t["hid_a"]}</a>.</p>'
+          if any(r["vendor"] == "HAGLO" for r in done) else "")
+    return (f'<section class="hc-sec"><div class="hc-h"><h2>{t["hid"]}</h2><p>{t["hid_p"]}</p></div>'
+            f'<div class="hc-scroll"><table class="hc-t"><thead><tr>{h}</tr></thead><tbody>{"".join(out)}</tbody></table></div>{fn}</section>')
+
+
 def block(rows, lang_data, t, lang):
     n = max([r.get("cases") or 0 for r in rows] or [0])
     return f'''<section class="hc-sec"><div class="hc-h"><h2>{t["idx"]}</h2><p>{t["idx_p"]}</p></div>{vbars(rows, t, lang)}</section>
 <div class="hc-two"><section class="hc-sec"><div class="hc-h"><h2>{t["sc"]}</h2><p>{t["sc_p"]}</p></div>{scatter(rows, t)}</section>
 <section class="hc-sec"><div class="hc-h"><h2>{t["lv"]}</h2><p>{t["lv_p"]}</p></div>{levels(rows, t, lang)}</section></div>
-<section class="hc-sec"><div class="hc-h"><h2>{t["all"]}</h2><p>{t["all_p"].format(n=n)}</p></div>{table(rows, t, lang)}</section>'''
+<section class="hc-sec"><div class="hc-h"><h2>{t["all"]}</h2><p>{t["all_p"].format(n=n)}</p></div>{table(rows, t, lang)}</section>{hidden(rows, t, lang)}'''
 
 
 FIELDS = ["language", "rank", "system", "vendor", "deployment", "parameters_billion", "homecommand_index",
@@ -275,17 +302,18 @@ def export(rows):
 def summary_line(recs, lang):
     """One plain sentence per test language with the top systems, generated from the data (quotable, no JS)."""
     L = {"en": dict(lang={"en": "English", "de": "German"}, top="Top overall", loc="top local system",
-                    none="no local system measured yet", crit="critical errors"),
+                    none="no local system measured yet", crit="critical errors", crit1="critical error"),
          "de": dict(lang={"en": "Englisch", "de": "Deutsch"}, top="Platz 1 gesamt", loc="bestes lokales System",
-                    none="noch kein lokales System gemessen", crit="kritische Fehler")}[lang]
+                    none="noch kein lokales System gemessen", crit="kritische Fehler", crit1="kritischer Fehler")}[lang]
     parts = []
     for tl in ("en", "de"):
         rs = [r for r in recs if r["language"] == tl]
         if not rs: continue
         a = rs[0]; lo = next((r for r in rs if r["deployment"] == "local"), None)
         nm = lambda r: r["system"].split(" (")[0]
-        s = f'{L["lang"][tl]}: {L["top"]} {nm(a)} ({num(a["homecommand_index"], lang)}, {a["critical_errors"]} {L["crit"]})'
-        s += f', {L["loc"]} {nm(lo)} ({num(lo["homecommand_index"], lang)}, {lo["critical_errors"]} {L["crit"]})' if lo else f', {L["none"]}'
+        ce = lambda r: f'{r["critical_errors"]} {L["crit1" if r["critical_errors"] == 1 else "crit"]}'
+        s = f'{L["lang"][tl]}: {L["top"]} {nm(a)} ({num(a["homecommand_index"], lang)}, {ce(a)})'
+        s += f', {L["loc"]} {nm(lo)} ({num(lo["homecommand_index"], lang)}, {ce(lo)})' if lo else f', {L["none"]}'
         parts.append(s + ".")
     return " ".join(parts)
 

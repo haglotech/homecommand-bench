@@ -128,7 +128,7 @@ def main():
         L, runs = section(lang)
         lines += L
         allruns += runs
-    cost = [r for r in allruns if (r.get("details") or {}).get("kosten_usd") is not None]
+    cost = [r for r in allruns if not r["lokal"] and (r.get("details") or {}).get("kosten_usd") is not None]
     if cost:
         lines += ["## API cost of cloud runs", "", "| System | Language | Input tokens | of which cached | Output tokens | Cost |",
                   "|---|---|---:|---:|---:|---:|"]

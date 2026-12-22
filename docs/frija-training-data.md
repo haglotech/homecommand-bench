@@ -5,20 +5,49 @@ trustworthy, this page states what Frija is and what it was trained on.
 
 | | |
 |---|---|
-| Model | Haglo Frija 1 · 0,6B (model ID `haglo-frija-1-0.6b`, released 2026-12-18; first published as “HAGLO Frija 1.0”) |
-| File | GGUF, Q8_0, 639 MB, sha256 `94187aff…` (internal build 1.0.2) |
-| Base model | Qwen3-0.6B by the Qwen team (Apache-2.0), fine-tuned by HAGLO and merged into one model file |
-| Training data | 14,099 German smart-home commands with the intended device actions, plus 404 validation examples |
-| Language | Trained on German only; measured on both test sets |
-| Runs on | CPU, no GPU needed (measured with 4 threads) |
+| Model | Haglo Frija 1 · 0,6B (model ID `haglo-frija-1-0.6b`, build 2.0 of 2026-12-22) |
+| File | GGUF, Q8_0, 805 MB, sha256 `851005eb47faf92760900f5e2f857d59d089262a2166d32884941ab96fcc74d6` |
+| Base model | Qwen3-0.6B by the Qwen team (Apache-2.0), all weights fine-tuned by HAGLO |
+| Training data | 28,854 German and English smart-home conversations with the intended device actions; this build has seen 5,600 of them |
+| Language | German and English |
+| Measured on | Mac mini M4 with GPU (Metal), llama.cpp b11669. The other local language models were measured on the CPU of the same machine, so response times are not directly comparable |
 
-**Separation from the benchmark.** The training data was created in October 2026. The benchmark test sets
-were written afterwards, in December 2026, from scratch. No benchmark sentence – public or hidden – was part
-of the training data. The public-vs-hidden comparison in the results table is the independent check: a model
-trained on the public sentences would score clearly lower on the hidden ones.
+**Model only.** Frija is measured exactly like the cloud models: standard prompt, full device list, one tool,
+conversation history. No rules, no preselection of devices and no checks by an app are involved. Results
+published before 2026-12-22 were measured inside the HAGLO app (fixed rules plus model). They are no longer
+on the leaderboard and are kept in [results/archive/app-plus-model](../results/archive/app-plus-model).
 
-**Rules plus model.** Frija combines fast rules for simple commands with the model for everything else.
-The leaderboard lists Frija as shipped, that is rules plus model.
+**What Frija has an advantage in.** It was trained on inputs built like the ones in this benchmark: a system
+prompt, the full device list with states and one tool for device actions. The benchmark's own prompt and exact
+tool description were not part of the training, but one of the four tool names used in training is the same.
+
+**Separation from the benchmark.** The training data of this build was generated on 2026-12-22, after the test
+sets were written, and HAGLO wrote both. Training sentences were checked automatically against the public test
+sentences, matches and near matches were removed, and the test homes were not used.
+
+**Overlap with the hidden part.** That check did not cover the hidden sentences. Counting them afterwards
+(327 cases, 339 sentences including follow-ups) showed that the sentence generator had produced some of them
+by chance:
+
+| Build | Same wording | Same or nearly the same |
+|---|---:|---:|
+| 0,6B, build 2.0: whole training set | 21 | 38 |
+| 0,6B, build 2.0: actually seen in training | 5 | 14 |
+| 0,6B, build 1.0.2 (archived) | 14 | 20 |
+| 2B, build 1.1 (archived) | 22 | 33 |
+
+An earlier version of this page said that no hidden sentence was part of the training data. That was wrong.
+Future builds are filtered against the hidden part as well.
+
+**Result on the hidden part** (share correct over all levels, build 2.0):
+
+| Test set | Public | Hidden | Hidden, without the cases that overlap with the training set |
+|---|---:|---:|---:|
+| German | 87.2 % | 81.8 % (117 of 143) | 80.8 % (101 of 125) |
+| English | 86.2 % | 89.6 % (146 of 163) | 88.9 % (128 of 144) |
+
+Before measuring, we had set a limit of 5 points for the drop from public to hidden. English is within it,
+German misses it with 5.4 points.
 
 ## Versions
 
@@ -27,6 +56,6 @@ for configuration files and a release date. Each published result names the exac
 
 | Name | Model ID | Released | Internal build | Notes |
 |---|---|---|---|---|
-| Haglo Frija 1 · 0,6B | `haglo-frija-1-0.6b` | 2026-12-18 | 1.0.2 | Trained on German only. First published as “HAGLO Frija 1.0” (model ID `haglo-frija-1-0`); raw result files keep that name |
-| Haglo Frija 1 · 2B | `haglo-frija-1-2b` | 2026-12-21 | 1.1 | German and English. Qwen3.5-2B with LoRA on the bilingual Frija 1.1 data, measured as GGUF Q8_0 on CPU (4 threads) |
-| Haglo Frija 1 · 0,8B / 4B | `haglo-frija-1-0.8b`, `-4b` | upcoming | – | German and English. Results are added when measured |
+| Haglo Frija 1 · 0,6B | `haglo-frija-1-0.6b` | 2026-12-22 | 2.0 | German and English. Measured as a model on its own |
+| Haglo Frija 1 · 0,6B (first version) | `haglo-frija-1-0.6b` | 2026-12-18 | 1.0.2 | Trained on German only, measured inside the app, archived. First published as “HAGLO Frija 1.0” (model ID `haglo-frija-1-0`); raw result files keep that name |
+| Haglo Frija 1 · 2B | `haglo-frija-1-2b` | 2026-12-21 | 1.1 | German and English. Qwen3.5-2B with LoRA, measured inside the app, archived |
